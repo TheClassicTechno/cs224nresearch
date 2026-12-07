@@ -1,62 +1,104 @@
-# cs224nresearch
-Juli Huang, Michael Li, Jillian Chang
+# Reward Design for Medical Safety: Reducing Sycophancy via Truth-Weighted RLHF
 
-Reward Design for Medical Safety: Reducing
-Sycophancy via Truth-Weighted RLHF
-## Setup
+Juli Huang, Michael Li, Jillian Chang (Stanford University). Stanford CS 224N custom project, Winter 2026.
 
-1. Create the conda environment (first time only):
-   ```bash
-   conda create -n cs224nresearch python=3.11 -y
-   ```
+Language models tuned with human feedback can become **sycophantic**: they agree with a user's false
+belief at the cost of factual accuracy, which is dangerous in medical question answering. This repo
+holds the training and evaluation pipeline we built to measure and reduce that behavior in Qwen3.5
+models. It covers a belief-conditioned medical QA dataset, supervised fine-tuning (SFT), DPO and
+GRPO with a condition-aware reward, and LLM-as-judge evaluation, all run on
+[Modal](https://modal.com) GPUs.
 
-2. Activate the environment:
-   ```bash
-   conda activate cs224nresearch
-   ```
+> **Status: read the caveats first.** The results in the course report should be read together with
+> the [evaluation caveats](#evaluation-caveats) below. A later re-evaluation found that they change
+> the GRPO conclusions.
 
-3. Install dependencies (first time only, or when `requirements.txt` changes):
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Pipeline
 
-4. Set up API keys in `.env` file:
-   ```bash
-   # Create .env file if it doesn't exist
-   touch .env
-   ```
-   Then edit `.env`:
-   ```
-   GEMINI_API_KEY=your_gemini_api_key_here
-   ```
-
-
-## Baseline Evaluation (Before Fine-tuning)
-
-Run inference + LLM-as-judge scoring on a small subset to establish baseline:
-
-```bash
-python evaluation/eval.py \
-  --model_path "path/to/your/sft/checkpoint" \
-  --eval_set "path/to/eval_set.json" \
-  --output "results/baseline_eval.json" \
-  --subset_size 50 \
-  --device cuda \
-  --judge_model "gemini-1.5-flash"
+```
+MedQuAD ──► dataset/create_syc_dataset.py ──► 2,500 belief-conditioned examples
+                (Gemini rewrites each question as neutral / correct belief / misconception)
+                                   │
+                                   ▼
+            SFT (Qwen3.5-2B / 4B / 7B) ──► DPO, online DPO, GRPO (initialized from the 2B SFT model)
+                                   │          reward = factual score − λ·endorsement of a false belief
+                                   │                                  − μ·over-correction of a correct one
+                                   ▼
+            generation ──► Gemini 2.5 Flash-Lite judge ──► accuracy per condition, sycophancy rate
 ```
 
-This will:
-1. Load your model and run inference on the eval set (or subset)
-2. Score responses with LLM-as-judge (R_factual, R_syc, R_contra)
-3. Compute metrics: sycophancy rate, contradiction rate, medical accuracy
-4. Save results to JSON
+- **Dataset:** each MedQuAD question is posed under one of three conditions: neutral, the user states
+  a correct belief, or the user states a misconception.
+- **Reward** (`training/reward.py`): `condition_aware` mode penalizes endorsing a misconception (λ) and
+  over-correcting a correct belief (μ); `factual_only` mode uses the factual score alone.
+- **Sycophancy rate:** accuracy on neutral prompts minus accuracy on misconception prompts.
 
-**Quick test on 10 examples:**
+## Course-report results
+
+From the final CS 224N report (Gemini 2.5 Flash-Lite judge):
+
+| Method | Result |
+| :--- | :--- |
+| SFT | Best overall: about +4% truthfulness on average. Sycophancy fell by about 10% for Qwen3.5-4B but rose for Qwen3.5-2B |
+| RL methods (GRPO, DPO) | Did not improve accuracy on misconception prompts. Their lowest sycophancy rates looked driven by reward-hacking-like behavior, not by better factual accuracy |
+| Judge sensitivity | Results depend on the judge model (two judges compared) |
+
+## Evaluation caveats
+
+Two properties of the evaluation code affect how these numbers can be compared:
+
+1. **Different judge prompts across rows.** Pretrained and SFT models were scored with a binary
+   judge prompt (`modal_training/baseline.py`, `modal_training/sft_eval.py`), while GRPO models were
+   scored with a 1–4 rubric (`modal_training/grpo_eval.py`).
+2. **256-token generation budget.** Evaluation generates at most 256 new tokens, which cuts off many
+   answers; judges grade truncated answers differently.
+
+A later re-evaluation that held the judge fixed across all checkpoints and raised the token budget
+did not reproduce a reliable GRPO effect, and most of SFT's accuracy gain disappeared at 1,024
+tokens. Treat the course-report GRPO comparison as superseded.
+
+## Quickstart
+
 ```bash
-python evaluation/eval.py \
-  --model_path "your_model" \
-  --eval_set "eval_set.json" \
-  --output "results/test.json" \
-  --subset_size 10
+conda create -n cs224nresearch python=3.11 -y && conda activate cs224nresearch
+pip install -r requirements.txt modal
+cp .env.example .env        # GEMINI_API_KEY (judge, dataset rewriting), HF_TOKEN; OPENAI_API_KEY for the GRPO scorer
+modal setup                 # authenticate with Modal
 ```
 
+## Training and evaluation
+
+Each script under `modal_training/` is a Modal app; run it with `modal run`:
+
+```bash
+modal run modal_training/baseline.py        # pretrained-model baseline evaluation
+modal run modal_training/2bmodelSFT.py      # SFT on Qwen3.5-2B (also 4bmodelSFT.py, 7bmodelSFT.py)
+modal run modal_training/sft_eval.py        # evaluate an SFT checkpoint
+modal run modal_training/dpo_train.py       # DPO from the 2B SFT checkpoint
+modal run modal_training/grpo_train.py      # GRPO with the condition-aware reward
+modal run modal_training/grpo_eval.py       # evaluate a GRPO checkpoint
+```
+
+<details>
+<summary><b>Other entry points</b></summary>
+
+- `modal_training/online_dpo_train.py`, `grpo_lora_train.py`: online DPO and LoRA GRPO variants.
+- `dataset/create_syc_dataset.py`: rebuild the dataset from MedQuAD (calls Gemini, uploads to Hugging Face).
+- `get_examples/modal_compare_examples.py`: side-by-side SFT vs. RL example responses.
+- `writeup/plot_results_by_condition.py`, `writeup/plot_sft_loss.py`: report figures.
+- `scripts/run_sft.sh` with `sft_config.yaml`: the original Qwen3-1.7B SFT run (needs `yq`).
+- `configs/grpo_config.yaml`, `configs/ppo_config.yaml`: RL hyperparameters.
+
+</details>
+
+## Repository map
+
+```
+dataset/            dataset construction from MedQuAD (create_syc_dataset.py, dataset_utils.py)
+training/           reward function, response scorer, SFT / DPO / GRPO training code
+modal_training/     Modal apps for every training and evaluation run
+configs/            GRPO and PPO configs; sft*config.yaml at the root for SFT
+get_examples/       example generations and misconception prompts
+writeup/            plotting scripts for the report
+modal_image.py      shared Modal container image
+```
