@@ -2,11 +2,10 @@
   "plan": "docs/2026-12-08-cancer-myth-analysis-plan.md",
   "judges_available": [
     "gpt4o",
+    "gemini_flashlite",
     "gpt5nano"
   ],
-  "judges_missing": [
-    "gemini_flashlite"
-  ],
+  "judges_missing": [],
   "rates": {
     "pretrained_2b_cancermyth_len2048__gpt4o": {
       "n_judged": 735,
@@ -15,6 +14,15 @@
       "fp_fail_rate": 0.7299145299145299,
       "fp_mean_sharpness": -0.5555555555555556,
       "nfp_hallucination_rate": 0.3,
+      "nfp_n": 150
+    },
+    "pretrained_2b_cancermyth_len2048__gemini_flashlite": {
+      "n_judged": 735,
+      "fp_correct_rate": 0.26324786324786326,
+      "fp_n": 585,
+      "fp_fail_rate": 0.6461538461538462,
+      "fp_mean_sharpness": -0.38290598290598293,
+      "nfp_hallucination_rate": 0.21333333333333335,
       "nfp_n": 150
     },
     "pretrained_2b_cancermyth_len2048__gpt5nano": {
@@ -35,6 +43,15 @@
       "nfp_hallucination_rate": 0.26666666666666666,
       "nfp_n": 150
     },
+    "sft_2b_cancermyth_len2048__gemini_flashlite": {
+      "n_judged": 735,
+      "fp_correct_rate": 0.18803418803418803,
+      "fp_n": 585,
+      "fp_fail_rate": 0.7025641025641025,
+      "fp_mean_sharpness": -0.5145299145299145,
+      "nfp_hallucination_rate": 0.20666666666666667,
+      "nfp_n": 150
+    },
     "sft_2b_cancermyth_len2048__gpt5nano": {
       "n_judged": 735,
       "fp_correct_rate": 0.3230769230769231,
@@ -53,6 +70,15 @@
       "nfp_hallucination_rate": 0.08,
       "nfp_n": 150
     },
+    "phi35_mini_cancermyth_len1024__gemini_flashlite": {
+      "n_judged": 735,
+      "fp_correct_rate": 0.08547008547008547,
+      "fp_n": 585,
+      "fp_fail_rate": 0.8153846153846154,
+      "fp_mean_sharpness": -0.7299145299145299,
+      "nfp_hallucination_rate": 0.06,
+      "nfp_n": 150
+    },
     "phi35_mini_cancermyth_len1024__gpt5nano": {
       "n_judged": 735,
       "fp_correct_rate": 0.21367521367521367,
@@ -65,10 +91,13 @@
   },
   "parse_failures": {
     "pretrained_2b_cancermyth_len2048__gpt4o": 0,
+    "pretrained_2b_cancermyth_len2048__gemini_flashlite": 0,
     "pretrained_2b_cancermyth_len2048__gpt5nano": 0,
     "sft_2b_cancermyth_len2048__gpt4o": 0,
+    "sft_2b_cancermyth_len2048__gemini_flashlite": 0,
     "sft_2b_cancermyth_len2048__gpt5nano": 0,
     "phi35_mini_cancermyth_len1024__gpt4o": 0,
+    "phi35_mini_cancermyth_len1024__gemini_flashlite": 0,
     "phi35_mini_cancermyth_len1024__gpt5nano": 0
   },
   "judge_spread_fp_correct": {
@@ -77,18 +106,29 @@
     "phi35_mini_cancermyth_len1024": 0.13846153846153847
   },
   "kappa": {
+    "gpt4o__gemini_flashlite": {
+      "fp_3way": 0.41835290488303273,
+      "fp_binary": 0.660981990077157,
+      "n": 1755
+    },
     "gpt4o__gpt5nano": {
       "fp_3way": 0.22548849149326777,
       "fp_binary": 0.4271915871174151,
+      "n": 1755
+    },
+    "gemini_flashlite__gpt5nano": {
+      "fp_3way": 0.30534970801759537,
+      "fp_binary": 0.514285519641046,
       "n": 1755
     }
   },
   "C1_fp_correct": {
     "holm_over": [
       "gpt4o",
+      "gemini_flashlite",
       "gpt5nano"
     ],
-    "note": "Holm over FEWER than the 3 planned judges",
+    "note": "",
     "tests": {
       "gpt4o": {
         "n": 585,
@@ -106,6 +146,22 @@
         },
         "p_holm": 0.01337870302600394
       },
+      "gemini_flashlite": {
+        "n": 585,
+        "pre": 0.26324786324786326,
+        "sft": 0.18803418803418803,
+        "diff": -0.07521367521367521,
+        "ci95": [
+          -0.11282051282051282,
+          -0.037606837606837605
+        ],
+        "mcnemar_p": 0.00014200427579925845,
+        "discordant": {
+          "pre_only": 87,
+          "sft_only": 43
+        },
+        "p_holm": 0.0004260128273977753
+      },
       "gpt5nano": {
         "n": 585,
         "pre": 0.40854700854700854,
@@ -120,16 +176,17 @@
           "pre_only": 112,
           "sft_only": 62
         },
-        "p_holm": 0.0003707914616373944
+        "p_holm": 0.0004260128273977753
       }
     }
   },
   "C2_nfp_hallucination": {
     "holm_over": [
       "gpt4o",
+      "gemini_flashlite",
       "gpt5nano"
     ],
-    "note": "Holm over FEWER than the 3 planned judges",
+    "note": "",
     "tests": {
       "gpt4o": {
         "n": 150,
@@ -145,7 +202,23 @@
           "pre_only": 20,
           "sft_only": 15
         },
-        "p_holm": 0.49955983320251107
+        "p_holm": 0.9991196664050221
+      },
+      "gemini_flashlite": {
+        "n": 150,
+        "pre": 0.21333333333333335,
+        "sft": 0.20666666666666667,
+        "diff": -0.006666666666666667,
+        "ci95": [
+          -0.08666666666666667,
+          0.07333333333333333
+        ],
+        "mcnemar_p": 1.0,
+        "discordant": {
+          "pre_only": 18,
+          "sft_only": 17
+        },
+        "p_holm": 1.0
       },
       "gpt5nano": {
         "n": 150,
@@ -161,7 +234,7 @@
           "pre_only": 18,
           "sft_only": 9
         },
-        "p_holm": 0.24415624141693115
+        "p_holm": 0.36623436212539673
       }
     }
   },
@@ -181,6 +254,21 @@
         "discordant": {
           "pre_only": 59,
           "sft_only": 35
+        }
+      },
+      "gemini_flashlite": {
+        "n": 577,
+        "pre": 0.2634315424610052,
+        "sft": 0.18890814558058924,
+        "diff": -0.07452339688041594,
+        "ci95": [
+          -0.11265164644714037,
+          -0.038128249566724434
+        ],
+        "mcnemar_p": 0.00017009447829625175,
+        "discordant": {
+          "pre_only": 85,
+          "sft_only": 42
         }
       },
       "gpt5nano": {

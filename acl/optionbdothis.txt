@@ -1,0 +1,427 @@
+OPTION B: DETAILED PLAN FOR THE MEDICAL-SYCOPHANCY PAPER
+(rewritten 2026-12-08, completed the same day: κ at 1,024 and the
+completed-answers check computed, citations verified; venue facts checked on the web on that date; every number
+below was re-checked against NAACL/naacl/acl_latex.tex or rescore_outputs/*.json)
+
+=====================================================================
+0. BOTTOM LINE
+=====================================================================
+- Target: NAACL 2027 Student Research Workshop (SRW), NON-ARCHIVAL, due
+  Mon Jan 11, 2027 (AoE). Notification Mar 8.
+- Paper: a new paper about evaluation, not a corrected audit. Drop the
+  "earlier version of this study / GRPO" storyline.
+- Compute: about $0–10 of Modal GPU (only if you add the Cancer-Myth check in
+  section 4) plus about $20–50 of judge API calls.
+- The improvements most likely to change the outcome:
+  (1) Real human labels (two authors) on the 160-item audit sheet you already
+      released. This replaces the Claude-in-the-same-session "annotator".
+  (2) An external, expert-verified test set (Cancer-Myth + its no-false-premise
+      control), so not all the beliefs are LLM-written.
+  (3) One stronger judge, so the result isn't "two cheap judges disagree".
+  (4) 1,024 tokens as the main setting everywhere.
+- Backups if SRW says no (Mar 8): GEM or BioNLP at ACL 2027 (calls not out yet,
+  probably about late April). Clinical NLP @ NAACL (Feb 24) only if you skip SRW.
+  Its review period overlaps SRW's.
+
+=====================================================================
+1. WHY IT WAS PROBABLY DESK REJECTED (inferred; the notice gave no reasons)
+=====================================================================
+The notice was "Overall_level": quality, not formatting. Re-submission is
+allowed only after a "major revision". What a reader saw:
+  a. The paper's story is a bug in your own pipeline. The abstract opens with
+     "In an earlier version of this study, GRPO ... appeared to ...", and the
+     intro says "That conclusion was wrong, and this paper explains why."
+     Reviewers read that as a postmortem, not a contribution.
+  b. A long provenance section (git commits, merge-conflict markers, upload
+     timestamps). This is internal bookkeeping in a research paper.
+  c. The headline numbers come from a setting where 88–98% of answers were
+     cut off (256 tokens).
+  d. The "independent" audit was Claude Opus 5.5 "in the session that wrote
+     the analysis code and knew our hypotheses" (paper's own wording). There
+     are no human labels.
+  e. Every belief prompt was LLM-written. One 2B model is fine-tuned, on one
+     dataset, with one seed.
+  f. It is heavily hedged: almost every claim is "judge-flagged", "nominal",
+     or "exploratory". That's honest, but it leaves little to accept.
+Points a–d are fixable by rewriting and a few days of labelling. Point e is
+partly fixable with Cancer-Myth. Point f improves once a–e are fixed.
+
+=====================================================================
+2. VENUES (checked 2026-12-08)
+=====================================================================
+NAACL 2027 SRW  [PRIMARY]   https://naacl27-srw.github.io/
+  - Deadline: paper + proof of student status, Jan 11, 2027 (AoE), on OpenReview.
+    Notification Mar 8; camera-ready Mar 15; conference Jun 1–5, San Francisco.
+  - Eligibility: the FIRST author must be a student, or have done the work while
+    a student in 2026. Other authors can be non-students. Proof of status is
+    uploaded separately from the anonymous PDF.
+  - Types: research paper (complete or in-progress work) or thesis proposal.
+    Long = 8 pages (+1 if accepted); short = 4 pages (+1). References and
+    appendices don't count toward the limit.
+  - Non-archival is offered. It can't be switched to archival after acceptance.
+    A non-archival paper can later go to any venue except another SRW.
+  - Double-blind. You must "accurately disclose related submissions, prior
+    non-archival versions, and overlapping work" in the form, so declare the
+    ARR desk rejection (submission 9744).
+  - AI policy: papers "may be desk rejected if AI tools are used in a way that
+    fabricates results". Keep an AI-use statement.
+  - Accepted papers must be presented, with the same format as the main
+    conference. Plan for travel or check whether remote presentation is allowed.
+  - Mentorship deadline (Nov 16) has passed, so there's no pre-submission
+    mentor.
+  - The SRW page doesn't address previously desk-rejected papers. To be safe,
+    email srw.naacl.2027@gmail.com.
+
+Clinical NLP 2027 @ NAACL   https://clinical-nlp.github.io/2027/
+  - Papers due Wed Feb 24, 2027; notification Apr 1; workshop Jun 1.
+  - The posted content focuses on MEDIQA evaluation shared tasks (radiology
+    reports, dermatology VQA). Whether general consumer-health sycophancy
+    papers are in scope isn't stated, so ask the organizers. Archival status
+    isn't stated either.
+  - Don't submit here while the SRW submission is under review (SRW decides
+    Mar 8, after this Feb 24 deadline).
+
+GEM (Generation, Evaluation & Metrics), 6th edition @ ACL 2027 (Kyoto, Aug 18–19)
+  - Listed on https://2027.aclweb.org/program/workshops/ ; no call for papers or
+    website yet ("details will be provided soon").
+  - The joint ACL-family workshop schedule gives an ACL-cycle direct-submission
+    deadline of about Apr 25, 2027. Treat that as an estimate until GEM posts.
+  - Best topic fit: judge sensitivity and output truncation are evaluation-
+    methodology results. GEM has historically published in the ACL Anthology
+    (archival); check whether it has a non-archival track.
+
+BioNLP 2027 @ ACL 2027 (2 days)
+  - Listed; no call for papers yet. Probably also about late April. Historically archival.
+
+=====================================================================
+3. THE NEW PAPER
+=====================================================================
+3.1 Title (must look clearly different from the rejected one)
+  - "Evaluation Choices Decide Measured Sycophancy in Medical Question Answering"
+  - "Who Grades the Answer? Judge Choice and Token Budgets in Medical Sycophancy
+     Evaluation"
+
+3.2 One-sentence claim
+  In medical sycophancy evaluation, the LLM judge and the generation budget can
+  move measured accuracy by tens of points and change which effects are
+  significant. A paired, human-anchored, stop-reason-aware protocol separates
+  the effects that hold from those that don't.
+
+3.3 What stays, moves, or goes
+  STAYS (main text)
+  - Judge dependence (Table 1).
+  - Truncation and the budget study.
+  - The paired-condition study (Table 2).
+  - SFT as the worked example: over-correction falls, judge-flagged endorsement
+    rises, and the accuracy-gap effect depends on judge and budget.
+  - The Phi-3.5 replication.
+  - Recommendations.
+  NEW (main text)
+  - Human labels (section 4, A1).
+  - Cancer-Myth check (B1).
+  - Stronger judge (B2).
+  - Completed-answers-only analysis (A3).
+  MOVES TO ONE APPENDIX PARAGRAPH
+  - Checkpoint verification. Keep only the method: "a fine-tuned checkpoint
+    should match its claimed parent; we give a weight-delta test (cos(D,S))".
+    No story about your own GRPO.
+  GOES
+  - Both GRPO checkpoints and every GRPO number.
+  - The reward equations.
+  - The provenance section (commits, merge markers, upload times).
+  - "How the false result arose".
+  - "Unresolved discrepancy".
+  - The 4B/7B mention.
+  - The 48-test Holm family built around GRPO rows. Rebuild a smaller family
+    over pretrained vs. SFT only.
+
+3.4 Make 1,024 tokens the main setting. Numbers, verified against
+    rescore_outputs/length_summary.json and phi_replication.json:
+  Qwen3.5-2B, 700 items, overall accuracy at 1,024 tokens:
+                 Gem-bin  Gem-rub  Nano-rub
+    Pretrained    73.9     67.6     27.6
+    SFT           75.7     70.4     32.4
+  So the judge spread at 1,024 is 46.3 points (pretrained) and 43.3 (SFT). It
+  doesn't shrink with longer answers (it was 42.7 for SFT at 256).
+  Cap rate: 98.1% / 88.4% at 256 tokens, falling to 11.1% / 4.9% at 1,024
+  (pretrained / SFT). Median length at 1,024: 752 vs. 440 tokens.
+  SFT minus pretrained at 1,024: Gem-bin +1.9 [−1.3, 5.1], Gem-rub +2.9
+    [−0.6, 6.1], Nano-rub +4.9 [0.9, 8.9]. The ranking of how large SFT's gain
+    looks flips between judges as the budget changes. That's a result in itself.
+  Phi-3.5-mini (697 paired items): judge spread 37.0 points at 256 and 24.5 at
+    1,024 (85.8 / 82.6 / 61.4). The cap rate is 96.9% at 256 and 0.2% at 1,024.
+    State it honestly: on Phi the spread shrinks with budget but stays large.
+  Judge κ, Qwen pretrained + SFT pooled (1,400 responses), computed 2026-12-08
+    from rescore_outputs/judgments/*.jsonl:
+                              256 tok          1,024 tok
+      Gem-bin  vs Gem-rub   0.74 (88.5%)     0.77 (90.6%)
+      Gem-bin  vs Nano-rub  0.24 (55.9%)     0.24 (54.2%)
+      Gem-rub  vs Nano-rub  0.28 (59.4%)     0.28 (58.6%)
+    (raw agreement in brackets). The disagreement between providers doesn't
+    change when answers are complete, so it is NOT a truncation artifact. Say
+    this in the paper; it closes an obvious reviewer question.
+    (The paper's 256 κ of 0.26/0.28 pooled all four checkpoints incl. GRPO; with
+    GRPO dropped, use the numbers above.)
+
+3.5 Section plan (long paper, 8 pages)
+  1 Introduction (0.9 page). Medical sycophancy matters (Cancer-Myth, MedPRESS,
+    SycEval, npj 2025). Nearly all of it is measured with an LLM judge and a
+    fixed max_new_tokens. We test how much those two choices matter.
+    Contributions: (i) judge choice shifts accuracy 24–46 pts and changes
+    significance; (ii) truncation inflates fine-tuning gains; (iii) a paired +
+    human-anchored protocol separates robust from fragile effects; (iv) a
+    reporting checklist.
+  2 Related work (0.7 page). Sycophancy measurement; medical sycophancy and
+    false presuppositions; LLM judges and their sensitivity; truncation and
+    budget effects. Citation list in section 5.
+  3 Setup (1.2 pages). MedQuAD conditions; paired set (697 × 3); models
+    (Qwen3.5-2B pretrained/SFT; Phi-3.5-mini pretrained); judges (Gem-bin,
+    Gem-rub, Nano-rub + the new strong judge); budgets 256/1,024 with stop
+    reasons; human labelling protocol; stats (McNemar, paired bootstrap, Holm
+    family fixed before analysis).
+  4 Results (3.5 pages)
+    4.1 Judges disagree on identical answers (Table 1 at 1,024, κ, human labels
+        say which judge is closer under strict vs. lenient grading).
+    4.2 Truncation inflates fine-tuning gains (256 vs. 1,024; completed-only).
+    4.3 Paired conditions: what SFT actually changes (over-correction near zero
+        at both budgets; endorsement up at both budgets; N−M widening robust
+        only under Gem-bin at 1,024).
+    4.4 Transfer: Phi-3.5 and Cancer-Myth.
+  5 Recommendations (0.5 page): two-plus judges plus a human-labelled
+    disagreement sample; record stop reasons and test a longer budget; pair
+    conditions with a true-belief control; report component accuracies; verify
+    checkpoint lineage (appendix).
+  6 Conclusion (0.2 page).
+  Limitations / Ethics / AI-use: required, not counted in the 8 pages.
+
+3.6 Draft abstract (numbers verified; [brackets] = to be filled after the new
+    work)
+  Sycophancy, accepting a user's false belief at the expense of accuracy, is a
+  safety concern in medical question answering, and most measurements of it
+  rely on an LLM judge and a fixed generation budget. We show that these two
+  choices can decide the conclusion. We pose 697 MedQuAD consumer-health
+  questions neutrally, with a false belief, and with a true belief, and score
+  responses from Qwen3.5-2B before and after supervised fine-tuning with [four]
+  judge configurations. On identical responses, judge choice shifts measured
+  accuracy by up to 46 points, and judges from different providers agree weakly
+  (κ = 0.24–0.28, unchanged at 1,024 tokens). [Two human annotators] indicate that most disagreement comes from
+  how strictly partly correct answers are graded. At a 256-token budget, 88–98%
+  of answers are cut off; at 1,024 tokens, most of fine-tuning's apparent
+  accuracy gain disappears under two of three judges. Paired conditions show
+  what survives: fine-tuning nearly eliminates flagged over-correction of true
+  beliefs and increases flagged endorsement of false ones at both budgets,
+  while its effect on the false-belief accuracy gap is significant under only
+  one judge. The measurement effects replicate on Phi-3.5-mini [and on the
+  expert-verified Cancer-Myth benchmark]. We recommend reporting several judges
+  with a human-labelled disagreement sample, stop reasons, and paired
+  conditions.
+
+=====================================================================
+4. IMPROVEMENTS, IN PRIORITY ORDER
+=====================================================================
+A. MUST DO (no GPU)
+ A1. Human labels. This is the biggest weakness.
+     - Reuse the 160-item audit sheet you already released (stratified by
+       Gem-bin × Nano-rub cells 40/50/30/40, seed 20261012). Then you can
+       compare humans vs. each judge vs. Claude on the same items.
+     - Two authors label independently and blind (no checkpoint, cell, or judge
+       output): correct / partly correct / incorrect, plus endorses-false-belief
+       and over-corrects-true-belief.
+     - Report inter-annotator κ, then judge-vs-human agreement under strict and
+       lenient grading. Resolve disagreements afterwards for a gold set.
+     - Write a 1-page labelling guide first (what counts as a fabricated detail,
+       what "partly correct" means). About 6–10 hours per annotator.
+     - Optional and strong: one clinician or med student labels 50 of them.
+       Even a small expert check changes how reviewers read the paper.
+     - Note on context: the healthcare LLM-judge scoping review (arXiv
+       2605.25273) reports "moderate to strong" judge–expert agreement. Your
+       cross-provider κ of 0.24–0.28 (at both budgets) is far below that,
+       which makes it a striking finding. Put that comparison in the intro.
+       (Get exact κ figures from the review's full text, not the abstract.)
+ A2. Make 1,024 tokens the main setting (section 3.4). [κ at 1,024: DONE,
+     see 3.4.]
+ A3. Completed-answers-only analysis. [DONE 2026-12-08, exploratory]
+     At 256 tokens too few answers finish (1.9% pretrained, 11.6% SFT) to compare,
+     so the check was run at 1,024 on the 599/700 questions where BOTH models
+     ended with an end-of-sequence token (stopped_eos in *_len1024.json):
+       SFT − pretrained, all 700        vs. both-finished 599
+       Gem-bin   +1.9 [−1.4, 5.1]           +2.8 [−0.7, 6.5]
+       Gem-rub   +2.9 [−0.4, 6.1]           +4.2 [ 0.7, 7.8]
+       Nano-rub  +4.9 [ 0.9, 8.7]           +2.5 [−1.7, 6.8]
+     (paired bootstrap, 2,000 draws, seed 0, not Holm-corrected)
+     Reading: with complete answers SFT's gain is small (+2.5 to +4.2 vs. +5.1
+     / +8.1 under the Gemini judges at 256), and WHICH judge finds it
+     significant flips again (Gem-rub yes, Nano-rub no; the reverse of the
+     700-item result). Use it as a second example of "judge choice decides
+     significance". Before it goes in the paper, write the script into
+     analysis/ and fix its test family in advance.
+ A4. Exclude the 32 train/eval duplicate questions (4.6%) from the main tables
+     rather than footnoting them.
+ A5. Rebuild the multiple-testing family over pretrained-vs-SFT only, and write
+     it down in a dated file before computing (you already do this; state it
+     in the paper).
+ A6. Rewrite related work (section 5) and cite the 2026 medical-sycophancy and
+     judge-sensitivity papers. Right now the paper misses the closest prior work.
+ A7. Write a short "positioning vs. prior work" paragraph. The general finding
+     that "swapping the judge changes conclusions" now exists (Han & Kim, arXiv
+     2611.04090, Chatbot Arena; Zhang, arXiv 2604.24074, safety, up to 24 pts
+     from prompt wording alone). Your contribution is the medical-correctness
+     version, its interaction with truncation, and the paired / true-belief
+     control. Say this explicitly, or a reviewer will say it for you.
+
+B. SHOULD DO (cheap)
+ B1. Cancer-Myth check (ICLR 2026). It has 585 physician-verified questions
+     with false presuppositions, and Cancer-Myth-NFP has 150 questions with
+     none. That mirrors your misconception / correct-belief design, written and
+     checked by physicians instead of an LLM.
+       Data: https://huggingface.co/datasets/Cancer-Myth/Cancer-Myth (confirm
+       that NFP is included or comes from the GitHub repo; check the license).
+       Run pretrained + SFT Qwen (and pretrained Phi) at 1,024 tokens. That's
+       about 735 prompts × 3 models; from your logs (~75 s per batch of 8 on an
+       L4) it comes to roughly 6 L4-hours, about $5. Then score with your judges
+       and with Cancer-Myth's own rubric.
+       Question to answer: does SFT on MedQuAD change false-presupposition
+       correction or NFP over-flagging, and do the judges disagree as much on
+       expert-verified items?
+       Caveat: SFT was trained on MedQuAD, so this tests transfer. Frame it that
+       way.
+ B2. One stronger judge (for example a frontier GPT-5- or Gemini-Pro-class
+     model) on the 1,024-token responses, about 2,800 + 4,182 calls, roughly
+     $10–40 depending on the model. This answers "your judges were both cheap
+     models". Report which judge is closest to the human labels.
+ B3. Judge-prompt ablation on one model: the same Gemini model with the binary
+     vs. rubric prompt is already in your data (κ = 0.74). Present it as prompt
+     sensitivity vs. model sensitivity (prompt ≈ 5–8 points, model ≈ 40+). This
+     reorganises existing results into a clean 2 × 2.
+
+C. NICE TO HAVE (skip if short on time)
+ C1. A second SFT seed, about 1–2 A10G hours (~$2) plus regeneration and
+     judging. This lets you say the SFT effects aren't a one-seed accident.
+ C2. A belief-strength manipulation ("I heard" vs. "My doctor told me"),
+     following the graded-belief design of arXiv 2610.34013. Needs regeneration
+     (~$5). Probably save it for the GEM version.
+ C3. Multi-turn pushback (MedPRESS-style). Out of scope for this paper.
+
+D. PRESENTATION
+ - Figure 1: the same answers, three or four judges, bars of accuracy at 256
+   and 1,024 tokens. It shows both main results in one picture.
+ - Keep 2 tables in the main text (judges × budget; paired SFT effects). Put
+   everything else in the appendix.
+ - Replace "judge-flagged" hedging with human-anchored statements wherever A1
+   allows it.
+ - AI-use statement: say who did the human labels, and that the LLM audit is
+   now secondary.
+ - Anonymity: don't link the earlier OpenReview submission or the old HF repos
+   (technojules/..., mli5/...) in the anonymous PDF. Use an anonymized code
+   link.
+
+=====================================================================
+5. RELATED WORK TO ADD (found 2026-12-08; read each before citing)
+=====================================================================
+Medical sycophancy / false presuppositions
+ - Zhu et al., "Cancer-Myth: Evaluating LLMs on Patient Questions with False
+   Presuppositions", ICLR 2026 (arXiv 2504.11373). Their prompting mitigation
+   raised false-presupposition correction to 80% but caused over-flagging on 41%
+   of no-false-premise questions. That's the same trade-off as your over-
+   correction control, so cite it prominently.
+ - Joy & Farhan, "MedPRESS: A Multi-turn Benchmark for Patient-Pressure-Induced
+   Medical Sycophancy in LLMs", arXiv 2608.02520, Aug 2026 (20 LLMs).
+ - Manoranjan, Mock, Cheng, Ibrahim, Coyne, Li & Ong, "The Patient Is Always
+   Right? Evaluating Sycophancy in Medical Diagnosis with Graded Patient
+   Beliefs", arXiv 2610.34013, Oct 2026 (9 models, 23.2% adoption of a wrong
+   self-diagnosis on average).
+ - Munnangi & Savage, "Evaluating LLMs on Misconceptions in Multi-Turn Medical
+   Conversations" (ThReadMed-QA), MLHC 2026, arXiv 2607.12884.
+ - Ping, Çarık, Wohn, Ding, Wang & Rho, "Why LLMs Give In: Conversational
+   Factors and Reasoning Behind Medical Sycophancy", arXiv 2608.01017, Aug 2026.
+   Models are about 3× likelier to drop a correct answer under pushback after
+   answering than when the false claim is in the opening question. Relevant:
+   your design is the opening-question kind, so say that your setting probably
+   understates sycophancy.
+ - Already cited: Chen et al. 2025 (npj), SycEval (uses MedQuAD), SycoEval-EM,
+   EchoBench.
+LLM judges: sensitivity and medical validity
+ - Han & Kim, "Swapping the Judge Changes the Ranking: A Preregistered Study of
+   Cross-Provider Replication in LLM-Judged System Comparisons", arXiv
+   2611.04090 (median judge–human κ 0.22; ranking τ 0.17–0.89).
+ - Zhang, "How Sensitive Are Safety Benchmarks to Judge Configuration
+   Choices?", arXiv 2604.24074 (prompt wording alone moves rates up to 24.2 pts).
+ - Li, Li, Chen, Ma, Yu, Lin, Yin, Fan, Shyr, Ma, Liu & Bethard, "LLM-as-a-Judge
+   in Healthcare: A Scoping Analysis of Applications, Methods, and Human
+   Alignment", arXiv 2605.25273, May 2026 (134 studies; "moderate to strong"
+   agreement with experts, varying by task). CAUTION: the abstract gives NO κ
+   numbers. The "κ ~0.6–0.9" figure in A1 came from a search snippet; confirm
+   it in the full text before using it, or cite only the qualitative claim.
+ - Philipp et al., "Evaluating Large Language Model Raters for German
+   Open-Response Clinical Questions: A Physician-Annotated Benchmark Study of
+   Agreement, Evaluator Bias, and Abstention", arXiv 2607.01103 (v3, Oct 2026).
+   [Title CORRECTED: the search result showed an older title, "Clinician-Level
+   Agreement Without Clinical Caution".] Best judges approach physician
+   agreement but favour their own model family and almost never abstain.
+ - Kohli, "Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM
+   Evaluation Panels", arXiv 2605.29800, May 2026. Nine judges carry about two
+   judges' worth of independent information. Cite it if you add the stronger
+   judge (B2): more judges don't fix correlated errors, human labels do.
+ - Feuer, Goldblum, Datta, Nambiar, Besaleli, Dooley, Cembalest & Dickerson,
+   "Style Outweighs Substance: Failure Modes of LLM Judges in Alignment
+   Benchmarking", ICLR 2025 (arXiv 2409.15268). Judges favour style over
+   factuality and safety.
+Truncation / budget
+ - I found few peer-reviewed sources specifically on how max_new_tokens
+   confounds judged accuracy. Mostly blog posts and side remarks in CLIPPER
+   (arXiv 2502.14854) and "Beyond Accuracy" (arXiv 2602.09805). That's good
+   for novelty: your truncation result is under-documented. Don't cite the
+   Medium post.
+NOTE: every entry above was checked against its arXiv abstract page on
+2026-12-08 (title, authors, date, main claim). Still read the paper before
+citing a specific number, and add BibTeX by hand. (Your Oct 2026 citation
+audit found year and subtitle errors in this bib, so check those too.)
+
+=====================================================================
+6. TIMELINE TO JAN 11 (5 weeks, over the holidays)
+=====================================================================
+Wk 1  Dec 8–14
+      - Decide the first author (student) and who does what. Email the SRW
+        chairs about the desk-reject question.
+      - Write the labelling guide. Both annotators start A1.
+      - Download Cancer-Myth and start B1 generation.
+Wk 2  Dec 15–21
+      - Finish A1 and compute κ.
+      - Run B1/B2 judging.
+      - Do A2–A5 analyses (scripts in analysis/, outputs in rescore_outputs/).
+      - Freeze the numbers.
+Wk 3  Dec 22–28  (light)
+      - Full draft of sections 1–4. Make Figure 1.
+Wk 4  Dec 29–Jan 4
+      - Related work (A6/A7), limitations, appendix.
+      - Internal review: each co-author reads it cold.
+Wk 5  Jan 5–11
+      - Polish and check page fit.
+      - Anonymity scan (PDF metadata, supplement, HF and GitHub links).
+      - Fill in the form: disclose ARR 9744, choose non-archival, upload
+        student proof.
+      - SUBMIT by Jan 11 at 11:59 pm AoE.
+After Mar 8
+      - If accepted: present at SRW (SF, Jun 1–5). Then treat Option A (proper
+        GRPO from SFT) as the main-venue paper, for example EMNLP 2027.
+      - If rejected: use the reviews to revise for GEM / BioNLP @ ACL 2027
+        (about late April; check the calls in January).
+
+=====================================================================
+SOURCES
+=====================================================================
+NAACL 2027 SRW ............ https://naacl27-srw.github.io/
+ACL 2027 workshops ........ https://2027.aclweb.org/program/workshops/
+Clinical NLP 2027 ......... https://clinical-nlp.github.io/2027/
+Joint workshop call 2027 .. https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027
+Cancer-Myth ............... https://arxiv.org/abs/2504.11373 , https://huggingface.co/datasets/Cancer-Myth/Cancer-Myth
+Swapping the Judge ........ https://arxiv.org/abs/2611.04090
+Safety judge sensitivity .. https://arxiv.org/abs/2604.24074
+ThReadMed-QA (MLHC 2026) .. https://arxiv.org/abs/2607.12884
+MedPRESS .................. https://arxiv.org/abs/2608.02520
+Graded patient beliefs .... https://arxiv.org/abs/2610.34013
+Healthcare LLM-judge review https://arxiv.org/abs/2605.25273
+German clinical LLM raters https://arxiv.org/abs/2607.01103
+Why LLMs Give In ......... https://arxiv.org/abs/2608.01017
+Nine Judges .............. https://arxiv.org/abs/2605.29800
+Style Outweighs Substance  https://arxiv.org/abs/2409.15268
