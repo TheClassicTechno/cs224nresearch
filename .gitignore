@@ -3,3 +3,8 @@
 *.jsonl
 *__pycache__
 *.claude
+# never publish: annotation answer key (keeps annotators blind) and unlicensed Cancer-Myth NFP data
+rescore_outputs/human_annotation_1024/KEY_do_not_open.json
+data/cancer_myth_raw/
+data/cancer_myth_prompts.json
+*.local

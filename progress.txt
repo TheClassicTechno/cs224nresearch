@@ -32,3 +32,15 @@ Not pushed to the public GitHub repo, on purpose:
 
 2026-12-08 ~08:50  New Gemini key and $5 credit
   - Smoke test on 4 items: 0 failures, all parsed.
+
+2026-12-08 ~09:00  Committed and pushed Cancer-Myth code, plan, and summary (commit 6b48a12)
+  - GitHub had 11 newer co-author commits, so I rebased onto them.
+  - modal_training/sft_eval.py: Juli's uncommitted local edits conflicted with the co-author's version.
+    The file now holds the GitHub version; Juli's version is saved as modal_training/sft_eval.py.local
+    (also in git stash@{0}). Merge by hand if those edits are still needed.
+  - Juli's other uncommitted edits (.env.example, sft_config.yaml, training/sft_qwen.py,
+    modal_gpu_example.py) are untouched and not committed.
+  - Full Gemini judge run started (3 models x 735 items).
+
+2026-12-08 ~09:05  Committed human-annotation tooling and labelling guide (no answer key)
+  - .gitignore now blocks the annotation key, the Cancer-Myth raw/prompt data, and *.local.
