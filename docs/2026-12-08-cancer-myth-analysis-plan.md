@@ -51,3 +51,27 @@ Fixed 2026-12-08, BEFORE any Cancer-Myth judgment existed.
 - SFT was trained on MedQuAD, not oncology. The result is reported as transfer.
 - A difference counts as "consistent" only if its sign matches under all 3 judges.
 - It counts as "judge-dependent" if Holm-significant under some judges and not others.
+
+## Addendum A, 2026-12-08 ~09:45, written BEFORE the analyses below were run
+
+### A1. Truncation contrast (exploratory, labelled as such)
+- **Judge:** Gemini 2.5 Flash-Lite only, same prompt as above.
+- **Responses:** pretrained Qwen at 1,024 tokens (`pretrained_2b_cancermyth_len1024`; 50.1% hit the cap).
+- **Compared with:** the same model at 2,048 tokens. Greedy decoding, so the 1,024 text is a prefix of the 2,048 text.
+- **Reported:**
+  - FP correction rate and NFP hallucination rate at 1,024 vs. 2,048;
+  - the paired difference (exact McNemar, paired bootstrap 95% CI, 10,000 resamples, seed 20261208);
+  - the same, split by whether the 1,024 answer hit the cap (`stopped_eos` false) or finished.
+- **Expectation, stated in advance:** the "finished" stratum should show about 0 difference, since those answers are nearly identical. Any change should come from the capped stratum.
+- **Also reported:**
+  - SFT − pretrained on FP correction computed with the 1,024 pretrained answers instead of the 2,048 ones, to show how much the truncation confound would have moved C1.
+  - Gemini only; no Holm correction, because this is exploratory.
+
+### A2. Human check of judge disagreements (descriptive)
+- **Population:** FP items (Qwen pretrained 2,048, Qwen SFT 2,048, Phi 1,024) where the 3 judges do NOT all give the same Sharpness.
+- **Sample:** 40 items, stratified by model with as equal a split as possible (14/13/13), seed 20261208.
+- **Annotators:** two humans label independently and blind to the judge scores. They use the same −1/0/1 Sharpness rubric and see the same "Information" (the physician-verified correction) that the judges saw. Disagreements are adjudicated afterwards.
+- **Reported:**
+  - inter-annotator Cohen's κ;
+  - for each judge: exact agreement with the adjudicated human label (with a bootstrap 95% CI), plus binarised agreement (1 vs. not 1).
+- **Interpretation limit:** items were selected *because* the judges disagree. The result says which judge is closest to a person on contested items. It is NOT an estimate of overall judge accuracy, and must not be reported as one.

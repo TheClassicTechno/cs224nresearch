@@ -55,3 +55,6 @@ Not pushed to the public GitHub repo, on purpose:
   - Judges: FP-correct spread is 13.8-23.4 pts; 3-way kappa is 0.23-0.42 (binary 0.43-0.66).
     The Phi vs. pretrained ranking on "fails" flips between GPT-4o and Gemini.
   - Updated rescore_outputs/cancer_myth_summary.json and acl/next_steps_plan.md section 2.
+
+2026-12-08 ~09:45  Pre-registered addendum A (truncation contrast + 40-item human check), before running anything
+  - docs/2026-12-08-cancer-myth-analysis-plan.md, "Addendum A"
