@@ -66,3 +66,11 @@ Not pushed to the public GitHub repo, on purpose:
     (as predicted: identical text gives an identical score, so the judge is deterministic).
   - C1 with truncated pretrained answers: -5.8 instead of -7.5. Truncation understates the SFT effect by about 1/4.
   - analysis/cancer_myth_truncation.py and rescore_outputs/cancer_myth_truncation.json
+
+2026-12-08 ~10:10  Step 2: human check of judge disagreements (Addendum A2); sheet built, NOT labelled
+  - The judges disagree on 1,005 of 1,755 FP items (57%).
+  - 40 items, split 14/13/13 by model, seed 20261208, in rescore_outputs/cancer_myth_human/ (A/B packets and CSVs).
+  - Key is git-ignored. Guide: acl/cancer_myth_labelling_guide.md. Tool: analysis/cancer_myth_human.py.
+  - Scoring tested on random labels in a scratch copy (kappa ~ 0; adjudication path OK). Real sheets are blank.
+  - acl/next_steps_plan.md section 2 updated with the steps 1 and 2 results.
+  - Next: Juli and Jillian label it (about 2-3 h each), ideally Dec 17-18 after the 160 MedQuAD items.

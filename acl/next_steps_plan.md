@@ -142,9 +142,31 @@ Counts: 585 false-presupposition (FP) items and 150 NFP items per cell.
 
 **Cost:** about $10–12 on Modal for generation (including about $3–5 lost to the first 2,048 run that died), about $20 on OpenAI, and under $5 on Gemini.
 
-**Possible follow-ups (optional, not started)**
-1. A human spot-check of about 40 Cancer-Myth FP items where the judges disagree, which would show which judge is closest to a person. It would go well with the main 160-item human labels.
-2. The truncation contrast that was pre-registered as exploratory: score pretrained Qwen's 1,024-token answers with Gemini, then compare against its 2,048-token answers (cheap, under $1).
+**DONE Dec 8: truncation contrast (exploratory, Gemini only; plan Addendum A1)**
+- Script: `analysis/cancer_myth_truncation.py`. Output: `rescore_outputs/cancer_myth_truncation.json`.
+- Pretrained Qwen's 1,024-token answers were scored with Gemini (735 judgments, 1 parse failure on an NFP item; that item is dropped).
+- At 1,024 tokens, 283 of 585 FP answers and 85 of 150 NFP answers were capped.
+
+| FP correction rate, pretrained Qwen | n | 1,024 | 2,048 | Difference [95% CI] | McNemar p |
+|---|---|---|---|---|---|
+| All FP items | 585 | 24.6% | 26.3% | +1.7 [+0.5, +2.9] | 0.013 |
+| Capped at 1,024 | 283 | 21.9% | 25.4% | +3.5 [+1.1, +6.4] | 0.013 |
+| Finished before 1,024 | 302 | 27.2% | 27.2% | 0.0 | 1 |
+
+- **Answers that finished show exactly 0 change**, as predicted in the plan. The text is identical and Gemini at temperature 0 gives identical scores, so the judge is deterministic.
+- **The whole effect comes from the capped answers.** Cutting them off hides some corrections: 3.5 points on the capped items.
+- **Effect on C1:** with the truncated pretrained answers, SFT − pretrained would have been −5.8 [−9.6, −2.2] instead of −7.5 [−11.3, −3.8]. Truncation would have understated the SFT effect by about a quarter. The direction is the same, but the size is biased.
+- **NFP hallucination:** +2.7 [−2.0, +7.4], not significant.
+- **For the paper:** a second, independent example of the truncation confound, this time on an external benchmark. It is smaller than on MedQuAD, probably because a correction usually comes early in the answer. Report it as exploratory.
+
+**Human check of judge disagreements (plan Addendum A2): sheet ready, needs 2 humans**
+- Judges disagree on 1,005 of 1,755 FP items (57%): 332 pretrained, 318 SFT, 355 Phi, each out of 585.
+- 40 of these, split 14/13/13 by model (seed 20261208), are in `rescore_outputs/cancer_myth_human/`: `packet_A.md` / `annotator_A.csv` and `packet_B.md` / `annotator_B.csv`.
+- The key (`KEY_do_not_open.json`) is git-ignored. Michael holds it.
+- Guide: `acl/cancer_myth_labelling_guide.md`, which uses the Cancer-Myth rubric word for word. About 2–3 hours per person.
+- Score with `python analysis/cancer_myth_human.py score`. I tested it on dummy labels in a scratch copy: κ ≈ 0, as expected, and the adjudication path works. The real sheets are blank.
+- Report only as "which judge is closest to a person on contested items", never as overall accuracy.
+- **Suggested timing:** Dec 17–18, right after the 160-item MedQuAD labels, so the calibration is still fresh.
 
 ## 3. Other analyses (no new GPU)
 

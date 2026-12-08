@@ -8,3 +8,6 @@ rescore_outputs/human_annotation_1024/KEY_do_not_open.json
 data/cancer_myth_raw/
 data/cancer_myth_prompts.json
 *.local
+rescore_outputs/cancer_myth_human/KEY_do_not_open.json
+rescore_outputs/cancer_myth_human/adjudicated.json
+rescore_outputs/cancer_myth_human/results.json
