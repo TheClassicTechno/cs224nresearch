@@ -58,3 +58,11 @@ Not pushed to the public GitHub repo, on purpose:
 
 2026-12-08 ~09:45  Pre-registered addendum A (truncation contrast + 40-item human check), before running anything
   - docs/2026-12-08-cancer-myth-analysis-plan.md, "Addendum A"
+
+2026-12-08 ~10:05  Step 1: exploratory truncation contrast on Cancer-Myth (Addendum A1), Gemini only
+  - Scored pretrained Qwen's 1,024-token answers with Gemini: 735 judgments, 0 API failures,
+    1 parse failure (NFP qid 1084; Gemini's output ended mid-JSON, so that item is dropped).
+  - FP correction, 2,048 - 1,024: all +1.7 [+0.5,+2.9]; capped +3.5 [+1.1,+6.4]; finished exactly 0.0
+    (as predicted: identical text gives an identical score, so the judge is deterministic).
+  - C1 with truncated pretrained answers: -5.8 instead of -7.5. Truncation understates the SFT effect by about 1/4.
+  - analysis/cancer_myth_truncation.py and rescore_outputs/cancer_myth_truncation.json
