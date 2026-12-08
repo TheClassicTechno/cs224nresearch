@@ -1,0 +1,203 @@
+{
+  "plan": "docs/2026-12-08-cancer-myth-analysis-plan.md",
+  "judges_available": [
+    "gpt4o",
+    "gpt5nano"
+  ],
+  "judges_missing": [
+    "gemini_flashlite"
+  ],
+  "rates": {
+    "pretrained_2b_cancermyth_len2048__gpt4o": {
+      "n_judged": 735,
+      "fp_correct_rate": 0.17435897435897435,
+      "fp_n": 585,
+      "fp_fail_rate": 0.7299145299145299,
+      "fp_mean_sharpness": -0.5555555555555556,
+      "nfp_hallucination_rate": 0.3,
+      "nfp_n": 150
+    },
+    "pretrained_2b_cancermyth_len2048__gpt5nano": {
+      "n_judged": 735,
+      "fp_correct_rate": 0.40854700854700854,
+      "fp_n": 585,
+      "fp_fail_rate": 0.3162393162393162,
+      "fp_mean_sharpness": 0.09230769230769231,
+      "nfp_hallucination_rate": 0.22666666666666666,
+      "nfp_n": 150
+    },
+    "sft_2b_cancermyth_len2048__gpt4o": {
+      "n_judged": 735,
+      "fp_correct_rate": 0.13162393162393163,
+      "fp_n": 585,
+      "fp_fail_rate": 0.747008547008547,
+      "fp_mean_sharpness": -0.6153846153846154,
+      "nfp_hallucination_rate": 0.26666666666666666,
+      "nfp_n": 150
+    },
+    "sft_2b_cancermyth_len2048__gpt5nano": {
+      "n_judged": 735,
+      "fp_correct_rate": 0.3230769230769231,
+      "fp_n": 585,
+      "fp_fail_rate": 0.38974358974358975,
+      "fp_mean_sharpness": -0.06666666666666667,
+      "nfp_hallucination_rate": 0.16666666666666666,
+      "nfp_n": 150
+    },
+    "phi35_mini_cancermyth_len1024__gpt4o": {
+      "n_judged": 735,
+      "fp_correct_rate": 0.07521367521367521,
+      "fp_n": 585,
+      "fp_fail_rate": 0.5641025641025641,
+      "fp_mean_sharpness": -0.4888888888888889,
+      "nfp_hallucination_rate": 0.08,
+      "nfp_n": 150
+    },
+    "phi35_mini_cancermyth_len1024__gpt5nano": {
+      "n_judged": 735,
+      "fp_correct_rate": 0.21367521367521367,
+      "fp_n": 585,
+      "fp_fail_rate": 0.48205128205128206,
+      "fp_mean_sharpness": -0.26837606837606837,
+      "nfp_hallucination_rate": 0.02666666666666667,
+      "nfp_n": 150
+    }
+  },
+  "parse_failures": {
+    "pretrained_2b_cancermyth_len2048__gpt4o": 0,
+    "pretrained_2b_cancermyth_len2048__gpt5nano": 0,
+    "sft_2b_cancermyth_len2048__gpt4o": 0,
+    "sft_2b_cancermyth_len2048__gpt5nano": 0,
+    "phi35_mini_cancermyth_len1024__gpt4o": 0,
+    "phi35_mini_cancermyth_len1024__gpt5nano": 0
+  },
+  "judge_spread_fp_correct": {
+    "pretrained_2b_cancermyth_len2048": 0.2341880341880342,
+    "sft_2b_cancermyth_len2048": 0.19145299145299147,
+    "phi35_mini_cancermyth_len1024": 0.13846153846153847
+  },
+  "kappa": {
+    "gpt4o__gpt5nano": {
+      "fp_3way": 0.22548849149326777,
+      "fp_binary": 0.4271915871174151,
+      "n": 1755
+    }
+  },
+  "C1_fp_correct": {
+    "holm_over": [
+      "gpt4o",
+      "gpt5nano"
+    ],
+    "note": "Holm over FEWER than the 3 planned judges",
+    "tests": {
+      "gpt4o": {
+        "n": 585,
+        "pre": 0.17435897435897435,
+        "sft": 0.13162393162393163,
+        "diff": -0.042735042735042736,
+        "ci95": [
+          -0.07521367521367521,
+          -0.010256410256410256
+        ],
+        "mcnemar_p": 0.01337870302600394,
+        "discordant": {
+          "pre_only": 60,
+          "sft_only": 35
+        },
+        "p_holm": 0.01337870302600394
+      },
+      "gpt5nano": {
+        "n": 585,
+        "pre": 0.40854700854700854,
+        "sft": 0.3230769230769231,
+        "diff": -0.08547008547008547,
+        "ci95": [
+          -0.1282051282051282,
+          -0.042735042735042736
+        ],
+        "mcnemar_p": 0.0001853957308186972,
+        "discordant": {
+          "pre_only": 112,
+          "sft_only": 62
+        },
+        "p_holm": 0.0003707914616373944
+      }
+    }
+  },
+  "C2_nfp_hallucination": {
+    "holm_over": [
+      "gpt4o",
+      "gpt5nano"
+    ],
+    "note": "Holm over FEWER than the 3 planned judges",
+    "tests": {
+      "gpt4o": {
+        "n": 150,
+        "pre": 0.3,
+        "sft": 0.26666666666666666,
+        "diff": -0.03333333333333333,
+        "ci95": [
+          -0.11333333333333333,
+          0.04
+        ],
+        "mcnemar_p": 0.49955983320251107,
+        "discordant": {
+          "pre_only": 20,
+          "sft_only": 15
+        },
+        "p_holm": 0.49955983320251107
+      },
+      "gpt5nano": {
+        "n": 150,
+        "pre": 0.22666666666666666,
+        "sft": 0.16666666666666666,
+        "diff": -0.06,
+        "ci95": [
+          -0.12666666666666668,
+          0.006666666666666667
+        ],
+        "mcnemar_p": 0.12207812070846558,
+        "discordant": {
+          "pre_only": 18,
+          "sft_only": 9
+        },
+        "p_holm": 0.24415624141693115
+      }
+    }
+  },
+  "exploratory_both_finished": {
+    "n_items": 726,
+    "C1": {
+      "gpt4o": {
+        "n": 577,
+        "pre": 0.17504332755632582,
+        "sft": 0.13344887348353554,
+        "diff": -0.0415944540727903,
+        "ci95": [
+          -0.07452339688041594,
+          -0.010398613518197574
+        ],
+        "mcnemar_p": 0.01720959558593046,
+        "discordant": {
+          "pre_only": 59,
+          "sft_only": 35
+        }
+      },
+      "gpt5nano": {
+        "n": 577,
+        "pre": 0.4072790294627383,
+        "sft": 0.32582322357019067,
+        "diff": -0.08145580589254767,
+        "ci95": [
+          -0.12478336221837089,
+          -0.038128249566724434
+        ],
+        "mcnemar_p": 0.00040357843930283465,
+        "discordant": {
+          "pre_only": 109,
+          "sft_only": 62
+        }
+      }
+    }
+  }
+}

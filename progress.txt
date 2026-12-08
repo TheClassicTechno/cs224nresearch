@@ -1,0 +1,34 @@
+PROGRESS LOG: NAACL 2027 SRW resubmission (sycophancy / judge-sensitivity paper)
+Newest entries at the bottom. Each entry: date/time (PST), what was done, where it lives, commit.
+
+Not pushed to the public GitHub repo, on purpose:
+- data/cancer_myth_raw/ and data/cancer_myth_prompts.json: the Cancer-Myth NFP set has no license, so don't redistribute it.
+- rescore_outputs/human_annotation_1024/KEY_do_not_open.json: the annotators must stay blind to the judge verdicts.
+- *.jsonl judgment caches: gitignored.
+- Model response JSONs, because they contain the NFP question text.
+
+------------------------------------------------------------------------------------------
+2026-12-08 ~01:50  Human-annotation materials
+  - analysis/human_annotation.py (make / score) and acl/labelling_guide.md
+  - 160-item stratified sheet in rescore_outputs/human_annotation_1024/, seed 20261208
+  - Not yet labelled; this needs two humans (Juli + Jillian), with Michael holding the key.
+
+2026-12-08 ~02:26  Cancer-Myth generation at 1,024 tokens
+  - 3 models x 735 prompts
+  - Pretrained Qwen hit the cap on 50.1% of answers, SFT on 13.6%, Phi on 0.1%.
+
+2026-12-08 ~07:45  Pretrained + SFT Qwen regenerated at 2,048 tokens
+  - Cap hit on 0.3% / 1.0% of answers.
+  - Every 2,048 answer begins with its 1,024 text (greedy decoding is consistent).
+
+2026-12-08 ~07:50  Cancer-Myth judged with GPT-4o and gpt-5-nano
+  - Pre-registered plan: docs/2026-12-08-cancer-myth-analysis-plan.md
+  - Judge: analysis/cancer_myth_judge.py. Prompts are byte-identical to the authors' validate.py / validate_nfp.py.
+  - 4,410 judgments, 0 failures.
+  - Analysis: analysis/cancer_myth_analyze.py writes rescore_outputs/cancer_myth_summary.json
+  - C1 (SFT - pretrained, FP correction): -4.3 (GPT-4o, p_holm=.013), -8.5 (nano, p_holm=.0004)
+  - C2 (NFP hallucination): not significant
+  - Gemini was blocked by depleted credit (402).
+
+2026-12-08 ~08:50  New Gemini key and $5 credit
+  - Smoke test on 4 items: 0 failures, all parsed.
