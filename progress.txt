@@ -106,3 +106,18 @@ Not pushed to the public GitHub repo, on purpose:
   - Smoke test, 10 items: confirmed on gpt-5-2025-08-07, all parsed, about 1,091 in / 755 out tokens,
     about 15.8 s per call. Estimated cost about $12.50 for 1,400 responses.
   - Full run started on pretrained + SFT at 1,024 tokens (1,400 responses).
+
+2026-12-09 ~02:40  Figure 1 draft, paper audit, revision plan (no paper edits yet; waiting for approval)
+  - SRW/fig_judges.pdf from analysis/make_fig_judges.py: reads JSON only. Palette checked with the
+    dataviz validator (hue = provider, line style = configuration, direct labels). Fonts are TrueType.
+    GPT5-rub is added automatically when its run is complete.
+  - SRW/audit.txt: 9 strengths, 14 substance weaknesses, 7 presentation issues, 5 compliance items,
+    and a verification log.
+    Main finds:
+      W3 - my own error: Setup says Nano-rub uses "the same rubric"; its prompt actually differs from
+           Gem-rub's in 5 ways, so model and prompt are confounded.
+      W2 - the gap is asserted, not shown.
+      W4 - no research questions.
+      W5 - "truncation inflates gains" is false under Nano-rub.
+  - SRW/revision_plan.txt: K1-K5 computations, F1-F3 figures, 10 section steps, and decisions D1-D6
+    for Juli.

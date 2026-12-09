@@ -1,0 +1,142 @@
+AUDIT: SRW/acl_latex.tex, "Who Grades the Answer? Judge Choice and Token Budgets in Medical
+Sycophancy Evaluation" (NAACL 2027 SRW, non-archival, double-blind, long paper)
+Written 2026-12-09.
+
+Standards used:
+  (1) acl/CLAUDE.md: rules 1-5 and the style rules.
+  (2) acl/berkeleyresearchpaperreviewstandards.txt (A. J. Smith, "The Task of the Referee"), section 4
+      questions: problem, significance, novelty, method validity, correct execution, correct
+      conclusions, presentation, "what did you learn", and section 8.1 (unrevised retries).
+  (3) The desk-rejection diagnosis in acl/optionbdothis.txt, section 1 (points a-f).
+
+Read for this audit: SRW/acl_latex.tex, SRW/custom.bib, SRW/NUMBERS.md, the outputs in rescore_outputs/,
+the judge code (analysis/rescore_judge.py, origin/main training/response_scorer.py), acl/naaclcomments.txt.
+
+=====================================================================================================
+VERIFICATION LOG (what I recomputed or checked in this session)
+=====================================================================================================
+V1  kappa at 256 and 1,024, pooled over 1,400 responses: recomputed with analysis/judge_kappa_budget.py.
+    Matches the text (0.74/0.24/0.28 at 256; 0.77/0.24/0.28 at 1,024).
+V2  Both-finished subset: recomputed with analysis/completed_only.py. n=599; +2.8/+4.2/+2.5. Matches.
+V3  Asymmetry at 1,024: Gem-bin-only 634, Nano-only 7 (641 disagreements). Matches the text.
+V4  Verified-subset shift: at most 0.19 points at 1,024 and 0.89 at 256 (paired_robustness.json). Matches.
+V5  Every cited claim checked against the arXiv abstract (2026-12-08):
+    - zhu2026cancermyth (80% / 41%), zhang2026sensitive (24.2 pts), ping2026giveIn (about 3x),
+      han2026swapping, kohli2026nine, feuer2025style, joy2026medpress, manoranjan2026patient: OK.
+    - EXCEPTION, see W14: han2026swapping reports a MEDIAN judge-human kappa of 0.22, not "as low as".
+V6  Judge prompts: compared Gem-rub (origin/main modal_training/grpo_eval.py) with Nano-rub
+    (origin/main training/response_scorer.py). They differ by more than the paper says; see W3.
+V7  Mechanical checks:
+    - banned words (CLAUDE.md list): 0
+    - names, usernames, course, repo, HF ids in .tex/.bib/NUMBERS.md: 0
+    - PDF metadata: Title and Author empty
+    - figure fonts: TrueType, embedded, no Type 3
+    - build: 0 undefined references, 0 overfull boxes
+    - \pending markers: 11 (all human labels)
+
+=====================================================================================================
+STRENGTHS
+=====================================================================================================
+S1  Clear, practical problem: two routine evaluation choices (judge, max_new_tokens) change what a
+    medical-sycophancy study reports. Smith section 4: "is the problem real?" Yes: shown on
+    identical answers.
+S2  Controlled design: the same responses are re-scored by every judge, so judge differences cannot
+    come from model behaviour. Every model is compared on the same items (paired tests).
+S3  Paired conditions (697 x 3) with a true-belief control remove the item-difficulty confound that
+    unpaired "sycophancy gaps" carry.
+S4  Pre-registration discipline: dated plans before the 1,024 paired test, Cancer-Myth C1/C2, the
+    truncation contrast, the human check and the stronger judge. The paper states which results are
+    exploratory.
+S5  An external, expert-verified benchmark (Cancer-Myth), scored with its own rubric (byte-identical
+    prompts) and its own judge (GPT-4o). This answers desk-rejection point (e): not all beliefs are
+    LLM-written.
+S6  The truncation result is new and under-documented in prior work. The Cancer-Myth contrast shows
+    it is causal: finished answers 0.0 change, capped answers +3.5.
+S7  A second model family (Phi-3.5) with three predictions fixed in advance, all of which held.
+S8  Desk-rejection points (a) (b) (c) are fixed: no GRPO postmortem, no provenance story, and 1,024 is
+    the main setting. Smith 8.1 ("unrevised retries"): this is a substantially new paper.
+S9  Every number is traceable (SRW/NUMBERS.md); the scripts are released; there are no hand-typed results.
+
+=====================================================================================================
+WEAKNESSES: substance (ordered by how likely a reviewer is to reject over it)
+=====================================================================================================
+W1  [critical] No human labels yet. The central "which judge is right?" question is still open; the
+    paper says so in 11 places. Desk-rejection point (d) is only half-fixed until the labels exist.
+    Smith: "do you believe they will be filled in as promised?"
+W2  [critical] The gap is asserted, not shown (CLAUDE.md rule 1). Intro: "Almost all of these
+    measurements share two design choices that are rarely varied". There is no evidence: no count,
+    no table of what prior medical-sycophancy papers used as judge or token budget.
+W3  [high] Model and prompt are confounded between Gem-rub and Nano-rub. Setup says Nano-rub uses
+    "the same rubric"; that is WRONG (my error in the Dec 8 draft). The Nano prompt adds "or
+    contradicts the gold answer" to score 1, "use the gold-standard answer as the primary reference",
+    "Think carefully…", a different system message, and structured output. Appendix A mentions only
+    two of these. So "judges from different providers agree weakly" may be partly a prompt effect.
+    The running GPT-5 judge (same prompt as Nano) isolates model size within OpenAI. Nothing yet
+    isolates prompt from provider.
+W4  [high] There are no research questions (CLAUDE.md rule 2). The intro lists findings; there are
+    no falsifiable RQs.
+W5  [high] The section title "Truncation Inflates Fine-Tuning Gains" over-claims. Under Nano-rub the
+    gain GROWS with the longer budget (+1.6 to +4.9). Truncation changes the gain and the judge
+    ranking; it does not uniformly inflate it. The intro bullet has the same problem.
+W6  [high] Experimental choices are not justified (CLAUDE.md rule 4):
+    - why a 2B model (compute, open weights, full control of the SFT run);
+    - why MedQuAD;
+    - why these three judges: inexpensive judges used widely in practice; and since the GRPO story
+      was removed, the reader no longer learns they were the original pipeline's judges;
+    - why 256 tokens is a realistic default (needs evidence or a citation, or else frame it as
+      "a short budget");
+    - why SFT on gold answers is a meaningful worked example (the usual first mitigation step).
+W7  [medium] Thin related work (CLAUDE.md rule 3). Two short paragraphs, no comparison table, and no
+    statement of why our simpler design (one small model, re-scoring fixed responses) is a deliberate
+    choice: it isolates the evaluator from the model.
+W8  [medium] One SFT run, one seed, one model size. This is acknowledged in Limitations but not
+    framed as a deliberate scope choice. Reviewers will ask whether the SFT effects generalize.
+W9  [medium] Endorsement-flag validity. The two rubric judges differ 3-4x in endorsement rate, and the
+    "SFT increases endorsement" claim rests on these flags until the humans label endorsement.
+W10 [medium] The 32 duplicate train/eval questions are not excluded at 1,024 tokens. The check
+    exists only for 256 tokens, and the paper no longer reports it.
+W11 [low] No figure. The judge x budget result is easiest to see in a picture. FIXED as a draft
+    (SRW/fig_judges.pdf, not yet in the paper; it awaits GPT5-rub).
+W12 [low] Appendix data documentation is thin (CLAUDE.md rule 5). It has the prompts, but no
+    concrete input/output examples of each condition, no edge cases (the 3 excluded items, 50 failed
+    false beliefs), and no summary statistics (belief length, answer length per condition).
+W13 [low] Cancer-Myth: the intro says "matches the MedQuAD endorsement result", but the MedQuAD
+    endorsement increase is significant only on the paired set, not on the unpaired 214 items.
+    Wording needs care.
+W14 [low] Citation wording: han2026swapping says "median kappa = 0.22"; our text says "as low as
+    kappa = 0.22".
+
+=====================================================================================================
+WEAKNESSES: presentation and style (CLAUDE.md style rules; Smith "is the presentation satisfactory?")
+=====================================================================================================
+P1  The abstract is dense with numbers (about 15) and hedges. A reader can't find the one-sentence
+    takeaway. It also contains a \pending sentence.
+P2  The prose is in an "engineering log" register in places:
+    - Setup is a list of bolded parameter paragraphs with no intuition first;
+    - Results paragraphs open with numbers rather than with what the reader should notice.
+    CLAUDE.md "hourglass" rule: intuition first, details second, meaning last.
+P3  Stacked noun phrases: "paired 1,024-token difference-in-gaps", "judge-flagged endorsement
+    increase", "Gem-bin x Nano-rub verdict cells". Define once and then use plain words.
+P4  The judge names (Gem-bin / Gem-rub / Nano-rub / GPT5-rub) are compact but opaque. Add a small
+    "judge legend" table or a figure that defines them visually.
+P5  Section 4.4 packs three ideas into one subsection: Cancer-Myth, the truncation contrast and Phi.
+P6  The Conclusion repeats the abstract. It should instead answer "what did you learn?" (Smith).
+P7  No pipeline diagram. The data flow (MedQuAD -> 3 conditions -> paired set -> 2 models x 2 budgets
+    -> 3-4 judges -> paired tests; Cancer-Myth branch) is the densest part of Setup
+    (CLAUDE.md rule 5: 2-3 diagrams).
+
+=====================================================================================================
+COMPLIANCE (venue and ethics)
+=====================================================================================================
+C1  Anonymity: clean in .tex/.bib/PDF (V7). Appendix D says "In an earlier stage of this project",
+    which is acceptable, but check the wording against SRW policy. The prior ARR 9744 submission is
+    disclosed on the FORM, not in the paper.
+C2  The public GitHub repo contains this paper and author names. Never link it from the submission.
+C3  Licenses: Cancer-Myth FP is CC-BY-4.0; the NFP file has no license. The paper should state
+    "evaluation only, not redistributed" (it does, in Limitations/Data) and give the FP license.
+C4  Still to confirm on the SRW CFP before Jan 10: the exact long-paper page limit and whether a
+    Responsible NLP checklist / AI-use statement is required.
+C5  Before submission:
+    - zero \pending markers;
+    - the human labels must exist; never fill them without real labels;
+    - the title and abstract must match the OpenReview form.
