@@ -85,3 +85,14 @@ Not pushed to the public GitHub repo, on purpose:
   - Correction: a copy of the OLD audit key (NAACL/supplementary/.../annotation_audit/key.json) was pushed by mistake.
     It is now untracked, but it stays in git history and in the already-submitted supplement zip. Effect: it
     only un-blinds the old practice items S001-S005. The new 160 + 40 keys were never committed.
+
+2026-12-08 ~16:45  New paper draft in ACL format: SRW/acl_latex.tex (+ PDF)
+  - Title: "Who Grades the Answer? Judge Choice and Token Budgets in Medical Sycophancy Evaluation"
+  - 1,024 tokens is the main setting. All GRPO material removed (lineage check kept as an appendix method).
+    Cancer-Myth (3 judges), the completed-answers check, kappa at both budgets, and 8 references
+    checked on arXiv were added.
+  - New scripts: analysis/completed_only.py (reproduces 599 / +2.8 / +4.2 / +2.5) and
+    analysis/judge_kappa_budget.py (reproduces 0.77 / 0.24 / 0.28).
+  - Every number is traced to a rescore_outputs/ file in SRW/NUMBERS.md.
+  - 11 red \pending{} markers remain: human-label results (do NOT fill without real labels).
+  - Compiles with latexmk: 8 pages, 0 undefined refs, 0 overfull boxes.

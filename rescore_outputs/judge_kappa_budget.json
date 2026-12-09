@@ -1,0 +1,32 @@
+{
+  "256/gemini_binary__gemini_rubric": {
+    "kappa": 0.7424576894775571,
+    "raw_agreement": 0.885,
+    "n": 1400
+  },
+  "256/gemini_binary__gpt5nano_rubric": {
+    "kappa": 0.24448362843778312,
+    "raw_agreement": 0.5592857142857143,
+    "n": 1400
+  },
+  "256/gemini_rubric__gpt5nano_rubric": {
+    "kappa": 0.27771994935319966,
+    "raw_agreement": 0.5942857142857143,
+    "n": 1400
+  },
+  "1024/gemini_binary__gemini_rubric": {
+    "kappa": 0.7694230295349739,
+    "raw_agreement": 0.9064285714285715,
+    "n": 1400
+  },
+  "1024/gemini_binary__gpt5nano_rubric": {
+    "kappa": 0.23581306628516938,
+    "raw_agreement": 0.5421428571428571,
+    "n": 1400
+  },
+  "1024/gemini_rubric__gpt5nano_rubric": {
+    "kappa": 0.28075396825396826,
+    "raw_agreement": 0.5857142857142857,
+    "n": 1400
+  }
+}

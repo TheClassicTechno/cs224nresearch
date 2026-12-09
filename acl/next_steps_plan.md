@@ -180,6 +180,7 @@ All done from existing outputs:
 
 | When | What |
 |---|---|
+| **Dec 8 (done)** | **First full draft in ACL format: `SRW/acl_latex.tex` / `SRW/acl_latex.pdf`.** It has the new title, 1,024 tokens as the main setting, GRPO removed, and Cancer-Myth plus the completed-answers check included. Every number is traced in `SRW/NUMBERS.md`. The red `\pending{}` markers are the human-label results. 8 pages, of which about 5.5 are main text. |
 | Dec 15–21 | Freeze all numbers (human labels + Cancer-Myth + tables). Start the new `acl_latex.tex` from the outline in `optionbdothis.txt` §3.5, with the new title and abstract §3.6. |
 | Dec 22–28 | Full draft. Figure 1: the same answers, 3–4 judges, accuracy at 256 vs. 1,024 tokens. |
 | Dec 29–Jan 4 | Related work (verified list in §5), limitations, appendix. Each co-author reads it cold. |
