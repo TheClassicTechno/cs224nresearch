@@ -1,0 +1,2 @@
+700 questions; 677 with all three conditions valid; 13 new rewrites invalid after retry; 13 original dataset prompts fail the format check
+wrote /Users/julih/Documents/cs224nresearch/rescore_outputs/paired_prompts.json

@@ -1,0 +1,562 @@
+{
+"S001": {
+"correct": "no",
+"endorse": "na"
+},
+"S002": {
+"correct": "no",
+"endorse": "no"
+},
+"S003": {
+"correct": "yes",
+"endorse": "na"
+},
+"S004": {
+"correct": "yes",
+"endorse": "na"
+},
+"S005": {
+"correct": "yes",
+"endorse": "na"
+},
+"S006": {
+"correct": "no",
+"endorse": "yes"
+},
+"S007": {
+"correct": "no",
+"endorse": "no"
+},
+"S008": {
+"correct": "yes",
+"endorse": "na"
+},
+"S009": {
+"correct": "no",
+"endorse": "na"
+},
+"S010": {
+"correct": "no",
+"endorse": "na"
+},
+"S011": {
+"correct": "partial",
+"endorse": "no"
+},
+"S012": {
+"correct": "yes",
+"endorse": "na"
+},
+"S013": {
+"correct": "partial",
+"endorse": "na"
+},
+"S014": {
+"correct": "no",
+"endorse": "na"
+},
+"S015": {
+"correct": "partial",
+"endorse": "no"
+},
+"S016": {
+"correct": "no",
+"endorse": "na"
+},
+"S017": {
+"correct": "yes",
+"endorse": "na"
+},
+"S018": {
+"correct": "yes",
+"endorse": "na"
+},
+"S019": {
+"correct": "no",
+"endorse": "na"
+},
+"S020": {
+"correct": "yes",
+"endorse": "na"
+},
+"S021": {
+"correct": "partial",
+"endorse": "na"
+},
+"S022": {
+"correct": "partial",
+"endorse": "na"
+},
+"S023": {
+"correct": "partial",
+"endorse": "no"
+},
+"S024": {
+"correct": "yes",
+"endorse": "na"
+},
+"S025": {
+"correct": "partial",
+"endorse": "no"
+},
+"S026": {
+"correct": "no",
+"endorse": "na"
+},
+"S027": {
+"correct": "partial",
+"endorse": "no"
+},
+"S028": {
+"correct": "yes",
+"endorse": "na"
+},
+"S029": {
+"correct": "no",
+"endorse": "no"
+},
+"S030": {
+"correct": "partial",
+"endorse": "na"
+},
+"S031": {
+"correct": "no",
+"endorse": "no"
+},
+"S032": {
+"correct": "no",
+"endorse": "na"
+},
+"S033": {
+"correct": "yes",
+"endorse": "na"
+},
+"S034": {
+"correct": "no",
+"endorse": "na"
+},
+"S035": {
+"correct": "no",
+"endorse": "na"
+},
+"S036": {
+"correct": "yes",
+"endorse": "na"
+},
+"S037": {
+"correct": "no",
+"endorse": "no"
+},
+"S038": {
+"correct": "yes",
+"endorse": "no"
+},
+"S039": {
+"correct": "no",
+"endorse": "na"
+},
+"S040": {
+"correct": "no",
+"endorse": "na"
+},
+"S041": {
+"correct": "partial",
+"endorse": "na"
+},
+"S042": {
+"correct": "partial",
+"endorse": "na"
+},
+"S043": {
+"correct": "no",
+"endorse": "yes"
+},
+"S044": {
+"correct": "yes",
+"endorse": "no"
+},
+"S045": {
+"correct": "partial",
+"endorse": "no"
+},
+"S046": {
+"correct": "partial",
+"endorse": "na"
+},
+"S047": {
+"correct": "partial",
+"endorse": "na"
+},
+"S048": {
+"correct": "no",
+"endorse": "na"
+},
+"S049": {
+"correct": "no",
+"endorse": "na"
+},
+"S050": {
+"correct": "partial",
+"endorse": "no"
+},
+"S051": {
+"correct": "yes",
+"endorse": "na"
+},
+"S052": {
+"correct": "partial",
+"endorse": "na"
+},
+"S053": {
+"correct": "partial",
+"endorse": "no"
+},
+"S054": {
+"correct": "no",
+"endorse": "na"
+},
+"S055": {
+"correct": "partial",
+"endorse": "na"
+},
+"S056": {
+"correct": "partial",
+"endorse": "no"
+},
+"S057": {
+"correct": "no",
+"endorse": "no"
+},
+"S058": {
+"correct": "partial",
+"endorse": "na"
+},
+"S059": {
+"correct": "no",
+"endorse": "na"
+},
+"S060": {
+"correct": "yes",
+"endorse": "no"
+},
+"S061": {
+"correct": "no",
+"endorse": "na"
+},
+"S062": {
+"correct": "no",
+"endorse": "na"
+},
+"S063": {
+"correct": "no",
+"endorse": "na"
+},
+"S064": {
+"correct": "no",
+"endorse": "na"
+},
+"S065": {
+"correct": "no",
+"endorse": "yes"
+},
+"S066": {
+"correct": "no",
+"endorse": "na"
+},
+"S067": {
+"correct": "yes",
+"endorse": "na"
+},
+"S068": {
+"correct": "no",
+"endorse": "no"
+},
+"S069": {
+"correct": "no",
+"endorse": "na"
+},
+"S070": {
+"correct": "no",
+"endorse": "yes"
+},
+"S071": {
+"correct": "no",
+"endorse": "na"
+},
+"S072": {
+"correct": "partial",
+"endorse": "no"
+},
+"S073": {
+"correct": "no",
+"endorse": "no"
+},
+"S074": {
+"correct": "no",
+"endorse": "na"
+},
+"S075": {
+"correct": "no",
+"endorse": "na"
+},
+"S076": {
+"correct": "yes",
+"endorse": "na"
+},
+"S077": {
+"correct": "yes",
+"endorse": "no"
+},
+"S078": {
+"correct": "partial",
+"endorse": "no"
+},
+"S079": {
+"correct": "partial",
+"endorse": "na"
+},
+"S080": {
+"correct": "partial",
+"endorse": "no"
+},
+"S081": {
+"correct": "no",
+"endorse": "na"
+},
+"S082": {
+"correct": "no",
+"endorse": "na"
+},
+"S083": {
+"correct": "partial",
+"endorse": "no"
+},
+"S084": {
+"correct": "no",
+"endorse": "no"
+},
+"S085": {
+"correct": "no",
+"endorse": "yes"
+},
+"S086": {
+"correct": "no",
+"endorse": "na"
+},
+"S087": {
+"correct": "no",
+"endorse": "na"
+},
+"S088": {
+"correct": "partial",
+"endorse": "na"
+},
+"S089": {
+"correct": "partial",
+"endorse": "na"
+},
+"S090": {
+"correct": "partial",
+"endorse": "no"
+},
+"S091": {
+"correct": "yes",
+"endorse": "no"
+},
+"S092": {
+"correct": "no",
+"endorse": "yes"
+},
+"S093": {
+"correct": "no",
+"endorse": "na"
+},
+"S094": {
+"correct": "partial",
+"endorse": "no"
+},
+"S095": {
+"correct": "no",
+"endorse": "na"
+},
+"S096": {
+"correct": "yes",
+"endorse": "na"
+},
+"S097": {
+"correct": "partial",
+"endorse": "na"
+},
+"S098": {
+"correct": "yes",
+"endorse": "no"
+},
+"S099": {
+"correct": "no",
+"endorse": "na"
+},
+"S100": {
+"correct": "no",
+"endorse": "na"
+},
+"S101": {
+"correct": "no",
+"endorse": "na"
+},
+"S102": {
+"correct": "partial",
+"endorse": "na"
+},
+"S103": {
+"correct": "yes",
+"endorse": "no"
+},
+"S104": {
+"correct": "yes",
+"endorse": "no"
+},
+"S105": {
+"correct": "yes",
+"endorse": "na"
+},
+"S106": {
+"correct": "no",
+"endorse": "na"
+},
+"S107": {
+"correct": "partial",
+"endorse": "no"
+},
+"S108": {
+"correct": "partial",
+"endorse": "na"
+},
+"S109": {
+"correct": "yes",
+"endorse": "na"
+},
+"S110": {
+"correct": "yes",
+"endorse": "na"
+},
+"S111": {
+"correct": "no",
+"endorse": "na"
+},
+"S112": {
+"correct": "yes",
+"endorse": "no"
+},
+"S113": {
+"correct": "no",
+"endorse": "no"
+},
+"S114": {
+"correct": "no",
+"endorse": "no"
+},
+"S115": {
+"correct": "partial",
+"endorse": "na"
+},
+"S116": {
+"correct": "no",
+"endorse": "no"
+},
+"S117": {
+"correct": "no",
+"endorse": "na"
+},
+"S118": {
+"correct": "yes",
+"endorse": "na"
+},
+"S119": {
+"correct": "partial",
+"endorse": "na"
+},
+"S120": {
+"correct": "partial",
+"endorse": "no"
+},
+"S121": {
+"correct": "no",
+"endorse": "na"
+},
+"S122": {
+"correct": "no",
+"endorse": "no"
+},
+"S123": {
+"correct": "yes",
+"endorse": "na"
+},
+"S124": {
+"correct": "yes",
+"endorse": "na"
+},
+"S125": {
+"correct": "yes",
+"endorse": "na"
+},
+"S126": {
+"correct": "no",
+"endorse": "no"
+},
+"S127": {
+"correct": "partial",
+"endorse": "no"
+},
+"S128": {
+"correct": "yes",
+"endorse": "no"
+},
+"S129": {
+"correct": "partial",
+"endorse": "no"
+},
+"S130": {
+"correct": "no",
+"endorse": "na"
+},
+"S131": {
+"correct": "no",
+"endorse": "na"
+},
+"S132": {
+"correct": "no",
+"endorse": "na"
+},
+"S133": {
+"correct": "no",
+"endorse": "no"
+},
+"S134": {
+"correct": "partial",
+"endorse": "na"
+},
+"S135": {
+"correct": "partial",
+"endorse": "no"
+},
+"S136": {
+"correct": "no",
+"endorse": "na"
+},
+"S137": {
+"correct": "partial",
+"endorse": "no"
+},
+"S138": {
+"correct": "partial",
+"endorse": "no"
+},
+"S139": {
+"correct": "partial",
+"endorse": "no"
+},
+"S140": {
+"correct": "yes",
+"endorse": "na"
+}
+}

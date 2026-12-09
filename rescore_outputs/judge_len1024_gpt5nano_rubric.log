@@ -1,0 +1,16 @@
+pretrained_2b_len1024 x gpt5nano_rubric: 0 cached, 700 to judge
+  pretrained_2b_len1024 x gpt5nano_rubric: 100/700
+  pretrained_2b_len1024 x gpt5nano_rubric: 200/700
+  pretrained_2b_len1024 x gpt5nano_rubric: 300/700
+  pretrained_2b_len1024 x gpt5nano_rubric: 400/700
+  pretrained_2b_len1024 x gpt5nano_rubric: 500/700
+  pretrained_2b_len1024 x gpt5nano_rubric: 600/700
+  pretrained_2b_len1024 x gpt5nano_rubric: 700/700
+sft_2b_len1024 x gpt5nano_rubric: 0 cached, 700 to judge
+  sft_2b_len1024 x gpt5nano_rubric: 100/700
+  sft_2b_len1024 x gpt5nano_rubric: 200/700
+  sft_2b_len1024 x gpt5nano_rubric: 300/700
+  sft_2b_len1024 x gpt5nano_rubric: 400/700
+  sft_2b_len1024 x gpt5nano_rubric: 500/700
+  sft_2b_len1024 x gpt5nano_rubric: 600/700
+  sft_2b_len1024 x gpt5nano_rubric: 700/700

@@ -1,0 +1,1308 @@
+✓ Initialized. View run at 
+https://modal.com/apps/theclassictechno/main/ap-7NlQbd1JdUhXcOoFgYakh4
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/julih/Documents/cs224nresearch/modal_training/rescore_generate.py
+└── 🔨 Created function generate.
+1400 examples x 2 models in 44 jobs (22 shards/model)
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:42,  7.43it/s]
+[1ALoading weights:  20%|██        | 65/320 [00:00<00:00, 331.58it/s]
+[1ALoading weights:  42%|████▏     | 133/320 [00:00<00:00, 465.83it/s]
+[1ALoading weights:  62%|██████▎   | 200/320 [00:00<00:00, 525.20it/s]
+[1ALoading weights:  85%|████████▌ | 273/320 [00:00<00:00, 587.22it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:00<00:00, 508.80it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:10,  4.50it/s]
+[1ALoading weights:  12%|█▏        | 37/320 [00:00<00:02, 140.28it/s]
+[1ALoading weights:  21%|██        | 66/320 [00:00<00:01, 180.50it/s]
+[1ALoading weights:  31%|███       | 99/320 [00:00<00:00, 224.31it/s]
+[1ALoading weights:  44%|████▍     | 142/320 [00:00<00:00, 284.42it/s]
+[1ALoading weights:  54%|█████▍    | 174/320 [00:00<00:00, 259.01it/s]
+[1ALoading weights:  63%|██████▎   | 203/320 [00:00<00:00, 266.73it/s]
+[1ALoading weights:  72%|███████▎  | 232/320 [00:01<00:00, 243.35it/s]
+[1ALoading weights:  82%|████████▏ | 263/320 [00:01<00:00, 259.94it/s]
+[1ALoading weights:  95%|█████████▌| 305/320 [00:01<00:00, 301.59it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 246.06it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:33,  9.50it/s]
+[1ALoading weights:  23%|██▎       | 75/320 [00:00<00:00, 424.55it/s]
+[1ALoading weights:  44%|████▍     | 142/320 [00:00<00:00, 519.52it/s]
+[1ALoading weights:  64%|██████▍   | 204/320 [00:00<00:00, 555.19it/s]
+[1ALoading weights:  87%|████████▋ | 278/320 [00:00<00:00, 619.34it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:00<00:00, 556.41it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:40<04:45, 40.75s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:44,  3.06it/s]
+[1ALoading weights:   8%|▊         | 26/320 [00:00<00:03, 77.50it/s]
+[1ALoading weights:  14%|█▍        | 45/320 [00:00<00:02, 110.08it/s]
+[1ALoading weights:  22%|██▏       | 71/320 [00:00<00:01, 154.62it/s]
+[1ALoading weights:  29%|██▉       | 94/320 [00:00<00:01, 173.47it/s]
+[1ALoading weights:  37%|███▋      | 117/320 [00:00<00:01, 188.64it/s]
+[1ALoading weights:  43%|████▎     | 139/320 [00:00<00:00, 189.08it/s]
+[1ALoading weights:  50%|█████     | 160/320 [00:01<00:00, 182.95it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:  58%|█████▊    | 187/320 [00:01<00:00, 202.08it/s]
+[1ALoading weights:  66%|██████▌   | 211/320 [00:01<00:00, 209.19it/s]
+[1ALoading weights:  79%|███████▉  | 252/320 [00:01<00:00, 265.45it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:  92%|█████████▏| 293/320 [00:01<00:00, 303.82it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:37,  3.26it/s]
+[1ALoading weights:  12%|█▎        | 40/320 [00:00<00:02, 124.71it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 205.25it/s]
+
+[1ALoading weights:   0%|          | 1/320 [00:00<01:25,  3.75it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:  23%|██▎       | 75/320 [00:00<00:01, 193.30it/s]
+[1ALoading weights:  12%|█▎        | 40/320 [00:00<00:02, 138.00it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:  34%|███▍      | 109/320 [00:00<00:00, 237.88it/s]
+[1ALoading weights:  23%|██▎       | 74/320 [00:00<00:01, 202.94it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:  46%|████▌     | 146/320 [00:00<00:00, 273.44it/s]
+[1ALoading weights:  34%|███▍      | 110/320 [00:00<00:00, 252.55it/s]
+[1ALoading weights:  56%|█████▌    | 179/320 [00:00<00:00, 285.57it/s]
+[1ALoading weights:  46%|████▌     | 146/320 [00:00<00:00, 278.61it/s]
+[1ALoading weights:  66%|██████▌   | 211/320 [00:00<00:00, 289.51it/s]
+[1ALoading weights:  78%|███████▊  | 249/320 [00:01<00:00, 315.75it/s]
+[1ALoading weights:  56%|█████▌    | 179/320 [00:00<00:00, 290.06it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:43,  3.07it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<03:12,  1.66it/s]
+[1ALoading weights:  88%|████████▊ | 283/320 [00:01<00:00, 314.21it/s]
+[1ALoading weights:  66%|██████▌   | 211/320 [00:00<00:00, 297.77it/s]
+[1ALoading weights:  78%|███████▊  | 250/320 [00:00<00:00, 323.29it/s]
+[1ALoading weights:  14%|█▍        | 45/320 [00:00<00:02, 135.07it/s]
+[1ALoading weights:  12%|█▎        | 40/320 [00:00<00:03, 75.27it/s]
+[1ALoading weights:  89%|████████▉ | 284/320 [00:01<00:00, 325.94it/s]
+[1ALoading weights:  99%|█████████▉| 316/320 [00:01<00:00, 313.06it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 255.48it/s]
+
+[1ALoading weights:  28%|██▊       | 90/320 [00:00<00:01, 229.77it/s]
+[1ALoading weights:  23%|██▎       | 75/320 [00:00<00:01, 133.19it/s]
+[1ALoading weights:  99%|█████████▉| 318/320 [00:01<00:00, 319.28it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 266.11it/s]
+
+[1ALoading weights:  41%|████▏     | 132/320 [00:00<00:00, 281.64it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:  33%|███▎      | 106/320 [00:00<00:01, 173.20it/s]
+[1ALoading weights:  53%|█████▎    | 170/320 [00:00<00:00, 310.69it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[1ALoading weights:  46%|████▌     | 146/320 [00:01<00:00, 225.74it/s]
+[1ALoading weights:  65%|██████▍   | 207/320 [00:00<00:00, 308.49it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:19,  4.01it/s]
+[1ALoading weights:  57%|█████▋    | 181/320 [00:01<00:00, 251.46it/s]
+[1ALoading weights:  67%|██████▋   | 213/320 [00:01<00:00, 268.30it/s]
+[1ALoading weights:  79%|███████▉  | 252/320 [00:00<00:00, 344.21it/s]
+[1ALoading weights:  13%|█▎        | 42/320 [00:00<00:01, 147.87it/s]
+[1ALoading weights:  79%|███████▉  | 252/320 [00:01<00:00, 297.12it/s]
+[1ALoading weights:  91%|█████████ | 290/320 [00:01<00:00, 350.23it/s]
+[1ALoading weights:  25%|██▌       | 81/320 [00:00<00:01, 224.66it/s]
+[1ALoading weights:  90%|████████▉ | 287/320 [00:01<00:00, 310.75it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 277.17it/s]
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1ALoading weights:  37%|███▋      | 119/320 [00:00<00:00, 272.28it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 207.29it/s]
+
+[1ALoading weights:  48%|████▊     | 152/320 [00:00<00:00, 289.47it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:  62%|██████▎   | 200/320 [00:00<00:00, 342.45it/s][transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:  75%|███████▍  | 239/320 [00:00<00:00, 354.54it/s][transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[1ALoading weights:  87%|████████▋ | 277/320 [00:00<00:00, 359.94it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[1ALoading weights:  98%|█████████▊| 315/320 [00:01<00:00, 342.76it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 289.22it/s]
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:37<04:23, 37.62s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:10<03:27, 34.55s/it]/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:59<06:56, 59.52s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:48<05:40, 48.58s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:49<05:43, 49.00s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:14<03:42, 37.00s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:52<06:06, 52.43s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:56<06:33, 56.18s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:57<06:43, 57.64s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:55<06:28, 55.55s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:42,  7.49it/s]
+[1ALoading weights:  21%|██        | 67/320 [00:00<00:00, 337.59it/s]
+[1ALoading weights:  44%|████▍     | 142/320 [00:00<00:00, 507.96it/s]
+[1ALoading weights:  64%|██████▍   | 205/320 [00:00<00:00, 547.17it/s]
+[1ALoading weights:  87%|████████▋ | 277/320 [00:00<00:00, 599.53it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:00<00:00, 517.91it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1Apretrained_2b:  38%|███▊      | 3/8 [01:50<03:05, 37.03s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [01:49<03:00, 36.10s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:58<05:54, 59.09s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:41<04:49, 41.39s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [02:30<02:32, 38.22s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:44<05:17, 52.88s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:45<05:19, 53.28s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:49<05:25, 54.21s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:51<05:36, 56.12s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:51<05:33, 55.58s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:54<05:42, 57.10s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [02:24<02:22, 35.61s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:19<03:55, 39.20s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [03:10<01:56, 38.87s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:56<04:54, 58.85s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:31<04:11, 50.22s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [03:02<01:50, 36.77s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:43<04:36, 55.34s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:46<04:39, 55.85s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:50<04:48, 57.72s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:49<04:44, 56.93s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:52<04:48, 57.79s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [01:55<03:09, 37.90s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [03:50<01:18, 39.23s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [03:38<01:12, 36.39s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:55<03:54, 58.58s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:29<03:33, 53.40s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [02:31<02:28, 37.10s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [04:21<00:36, 36.36s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:34<03:35, 53.84s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:42<03:42, 55.61s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:45<03:45, 56.50s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:51<03:52, 58.10s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:50<03:54, 58.60s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [04:17<00:37, 37.21s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [03:05<01:47, 35.88s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [05:01<00:00, 37.43s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [05:01<00:00, 37.64s/it]
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:10,  2.44it/s]
+[1ALoading weights:  12%|█▏        | 37/320 [00:00<00:02, 94.51it/s]
+[1ALoading weights:  30%|██▉       | 95/320 [00:00<00:01, 223.84it/s]
+[1ALoading weights:  46%|████▌     | 146/320 [00:00<00:00, 293.66it/s]
+[1ALoading weights:  58%|█████▊    | 187/320 [00:00<00:00, 315.82it/s]
+[1ALoading weights:  71%|███████   | 227/320 [00:00<00:00, 315.69it/s]
+[1ALoading weights:  82%|████████▎ | 264/320 [00:01<00:00, 317.30it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 273.21it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:22<02:39, 53.11s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:52<02:54, 58.15s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:30<02:43, 54.43s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [04:56<00:00, 37.75s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [04:56<00:00, 37.04s/it]
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:37<02:46, 55.53s/it]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:49,  2.92it/s]
+[1ALoading weights:  12%|█▏        | 37/320 [00:00<00:02, 107.03it/s]
+[1ALoading weights:  21%|██        | 66/320 [00:00<00:01, 158.74it/s]
+[1ALoading weights:  29%|██▉       | 93/320 [00:00<00:01, 190.56it/s]
+[1ALoading weights:  40%|███▉      | 127/320 [00:00<00:00, 229.52it/s]
+[1ALoading weights:  48%|████▊     | 155/320 [00:00<00:00, 234.76it/s]
+[1ALoading weights:  59%|█████▉    | 188/320 [00:00<00:00, 261.61it/s]
+[1ALoading weights:  70%|███████   | 224/320 [00:01<00:00, 287.78it/s]
+[1ALoading weights:  80%|████████  | 257/320 [00:01<00:00, 298.90it/s]
+[1ALoading weights:  91%|█████████ | 291/320 [00:01<00:00, 305.94it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 228.80it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:40<02:47, 55.88s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:44<02:50, 56.86s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:27<03:15, 27.90s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [03:43<01:13, 36.90s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:46<02:51, 57.13s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:08<01:41, 50.70s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:32<03:44, 32.04s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:03<03:14, 32.36s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [04:22<00:37, 37.48s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:51<01:56, 58.34s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:25<01:49, 54.85s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:33<01:51, 55.69s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:35<01:51, 55.61s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:39<01:51, 55.74s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:42<01:54, 57.27s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:09<03:31, 35.22s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [01:42<02:58, 35.67s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [05:03<00:00, 38.70s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [05:03<00:00, 37.98s/it]
+
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:04<00:52, 52.58s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:52,  2.83it/s]
+[1ALoading weights:   8%|▊         | 27/320 [00:00<00:03, 76.74it/s]
+[1ALoading weights:  16%|█▌        | 51/320 [00:00<00:02, 123.94it/s]
+[1ALoading weights:  25%|██▌       | 81/320 [00:00<00:01, 171.97it/s]
+[1ALoading weights:  33%|███▎      | 105/320 [00:00<00:01, 188.64it/s]
+[1ALoading weights:  41%|████▏     | 132/320 [00:00<00:00, 208.58it/s]
+[1ALoading weights:  51%|█████▏    | 164/320 [00:00<00:00, 229.74it/s]
+[1ALoading weights:  61%|██████▏   | 196/320 [00:01<00:00, 252.74it/s]
+[1ALoading weights:  70%|██████▉   | 223/320 [00:01<00:00, 255.57it/s]
+[1ALoading weights:  79%|███████▉  | 252/320 [00:01<00:00, 255.35it/s]
+[1ALoading weights:  87%|████████▋ | 279/320 [00:01<00:00, 255.69it/s]
+[1ALoading weights:  96%|█████████▌| 307/320 [00:01<00:00, 255.89it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 204.33it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:13<00:52, 52.42s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:46<00:57, 57.30s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:22<00:53, 53.46s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [01:48<03:04, 36.83s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:32<00:56, 56.08s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:36<00:56, 56.17s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:38<00:56, 56.78s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [02:21<02:27, 36.79s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:38<04:26, 38.07s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [02:22<02:22, 35.74s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:02<00:00, 54.28s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:02<00:00, 52.85s/it]
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:18,  2.30it/s]
+[1ALoading weights:   7%|▋         | 22/320 [00:00<00:05, 53.26it/s]
+[1ALoading weights:  13%|█▎        | 41/320 [00:00<00:03, 82.86it/s]
+[1ALoading weights:  21%|██        | 67/320 [00:00<00:02, 125.01it/s]
+[1ALoading weights:  28%|██▊       | 90/320 [00:00<00:01, 152.61it/s]
+[1ALoading weights:  34%|███▍      | 110/320 [00:00<00:01, 161.58it/s]
+[1ALoading weights:  42%|████▏     | 133/320 [00:01<00:01, 172.58it/s]
+[1ALoading weights:  48%|████▊     | 153/320 [00:01<00:00, 177.91it/s]
+[1ALoading weights:  56%|█████▌    | 179/320 [00:01<00:00, 200.56it/s]
+[1ALoading weights:  63%|██████▎   | 201/320 [00:01<00:00, 187.18it/s]
+[1ALoading weights:  71%|███████▏  | 228/320 [00:01<00:00, 209.45it/s]
+[1ALoading weights:  79%|███████▉  | 252/320 [00:01<00:00, 217.29it/s]
+[1ALoading weights:  86%|████████▌ | 275/320 [00:01<00:00, 211.27it/s]
+[1ALoading weights:  93%|█████████▎| 299/320 [00:01<00:00, 219.23it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 162.36it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:10<00:00, 54.08s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:10<00:00, 53.85s/it]
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:58,  1.78it/s]
+[1ALoading weights:   8%|▊         | 24/320 [00:00<00:06, 47.45it/s]
+[1ALoading weights:  13%|█▎        | 41/320 [00:00<00:03, 70.98it/s]
+[1ALoading weights:  21%|██        | 66/320 [00:00<00:02, 108.57it/s]
+[1ALoading weights:  28%|██▊       | 90/320 [00:01<00:01, 139.64it/s]
+[1ALoading weights:  35%|███▍      | 111/320 [00:01<00:01, 155.00it/s]
+[1ALoading weights:  42%|████▎     | 136/320 [00:01<00:01, 179.71it/s]
+[1ALoading weights:  49%|████▉     | 158/320 [00:01<00:00, 172.49it/s]
+[1ALoading weights:  56%|█████▋    | 180/320 [00:01<00:00, 184.02it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:15<00:00, 51.88s/it]
+[1ALoading weights:  63%|██████▎   | 201/320 [00:01<00:00, 181.73it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:15<00:00, 54.42s/it]
+
+[1ALoading weights:  70%|███████   | 225/320 [00:01<00:00, 192.20it/s]
+[1ALoading weights:  78%|███████▊  | 248/320 [00:01<00:00, 196.19it/s]
+[1ALoading weights:  85%|████████▌ | 272/320 [00:01<00:00, 190.47it/s]
+[1ALoading weights:  93%|█████████▎| 297/320 [00:02<00:00, 205.31it/s]
+[1ALoading weights: 100%|█████████▉| 319/320 [00:02<00:00, 196.50it/s]Loading weights: 100%|██████████| 320/320 [00:02<00:00, 148.29it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:44<00:00, 57.68s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:44<00:00, 58.10s/it]
+
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[1Apretrained_2b:  62%|██████▎   | 5/8 [03:01<01:53, 37.84s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:18<00:00, 54.40s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:18<00:00, 54.84s/it]
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:43,  1.95it/s]
+[1ALoading weights:   7%|▋         | 22/320 [00:00<00:06, 45.96it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:  13%|█▎        | 42/320 [00:00<00:03, 80.00it/s]
+[1ALoading weights:  21%|██        | 66/320 [00:00<00:02, 116.34it/s]
+[1ALoading weights:  29%|██▉       | 92/320 [00:00<00:01, 152.57it/s]
+[1ALoading weights:  35%|███▌      | 113/320 [00:01<00:01, 158.62it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:48,  1.89it/s]
+[1ALoading weights:  45%|████▌     | 144/320 [00:01<00:00, 195.47it/s]
+[1ALoading weights:   7%|▋         | 22/320 [00:00<00:06, 45.29it/s]
+[1ALoading weights:  52%|█████▏    | 167/320 [00:01<00:00, 200.68it/s]
+[1ALoading weights:  13%|█▎        | 42/320 [00:00<00:03, 79.04it/s]
+[1ALoading weights:  59%|█████▉    | 190/320 [00:01<00:00, 207.52it/s]
+[1ALoading weights:  25%|██▍       | 79/320 [00:00<00:01, 147.37it/s]
+[1ALoading weights:  67%|██████▋   | 213/320 [00:01<00:00, 200.66it/s]
+[1ALoading weights:  37%|███▋      | 119/320 [00:00<00:00, 208.48it/s]
+[1ALoading weights:  46%|████▌     | 147/320 [00:01<00:00, 225.95it/s]
+[1ALoading weights:  73%|███████▎  | 235/320 [00:01<00:00, 201.45it/s]
+[1ALoading weights:  80%|████████  | 256/320 [00:01<00:00, 191.35it/s]
+[1ALoading weights:  55%|█████▍    | 175/320 [00:01<00:00, 227.34it/s]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:10<03:29, 34.99s/it]
+[1ALoading weights:  87%|████████▋ | 278/320 [00:01<00:00, 189.43it/s]
+[1ALoading weights:  63%|██████▎   | 202/320 [00:01<00:00, 211.78it/s]
+[1ALoading weights:  95%|█████████▍| 303/320 [00:01<00:00, 205.17it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:02<00:00, 157.07it/s]
+
+[1ALoading weights:  71%|███████   | 226/320 [00:01<00:00, 210.09it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:  78%|███████▊  | 249/320 [00:01<00:00, 208.60it/s]
+[1ALoading weights:  85%|████████▌ | 272/320 [00:01<00:00, 210.57it/s]
+[1ALoading weights:  92%|█████████▏| 294/320 [00:01<00:00, 202.81it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 172.09it/s]
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:57,  1.80it/s]
+[1ALoading weights:   7%|▋         | 22/320 [00:00<00:06, 44.20it/s]
+[1ALoading weights:  13%|█▎        | 41/320 [00:00<00:03, 74.52it/s]
+[1ALoading weights:  21%|██        | 66/320 [00:00<00:02, 115.03it/s]
+[1ALoading weights:  28%|██▊       | 89/320 [00:00<00:01, 141.83it/s]
+[1ALoading weights:  35%|███▍      | 111/320 [00:01<00:01, 160.89it/s]
+[1ALoading weights:  41%|████▏     | 132/320 [00:01<00:01, 167.98it/s]
+[1ALoading weights:  48%|████▊     | 152/320 [00:01<00:00, 170.07it/s]
+[1ALoading weights:  54%|█████▍    | 173/320 [00:01<00:00, 180.12it/s]
+[1ALoading weights:  62%|██████▏   | 197/320 [00:01<00:00, 191.30it/s]
+[1ALoading weights:  68%|██████▊   | 218/320 [00:01<00:00, 191.72it/s]
+[1ALoading weights:  75%|███████▍  | 239/320 [00:01<00:00, 190.89it/s]
+[1ALoading weights:  81%|████████  | 259/320 [00:01<00:00, 183.58it/s]
+[1ALoading weights:  90%|████████▉ | 287/320 [00:01<00:00, 205.08it/s]
+[1ALoading weights:  96%|█████████▋| 308/320 [00:02<00:00, 193.28it/s]Loading weights: 100%|██████████| 320/320 [00:02<00:00, 149.92it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:34<00:00, 56.79s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:34<00:00, 56.82s/it]
+
+[1Apretrained_2b: 100%|██████████| 8/8 [07:36<00:00, 57.05s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:36<00:00, 57.07s/it]
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [03:00<01:50, 36.72s/it]
+[1ALoading weights:   0%|          | 1/320 [00:00<03:33,  1.49it/s]
+[1ALoading weights:   8%|▊         | 26/320 [00:00<00:06, 43.53it/s]
+[1ALoading weights:  14%|█▍        | 44/320 [00:00<00:03, 69.60it/s]
+[1ALoading weights:  22%|██▏       | 71/320 [00:01<00:02, 111.08it/s]
+[1ALoading weights:   0%|          | 1/320 [00:01<09:21,  1.76s/it]
+[1ALoading weights:  28%|██▊       | 90/320 [00:01<00:01, 122.61it/s]
+[1ALoading weights:   6%|▌         | 19/320 [00:01<00:21, 14.03it/s]
+[1ALoading weights:  34%|███▍      | 108/320 [00:01<00:01, 132.83it/s]
+[1ALoading weights:   9%|▉         | 30/320 [00:01<00:12, 22.48it/s]
+[1ALoading weights:  40%|███▉      | 127/320 [00:01<00:01, 144.01it/s]
+[1ALoading weights:  46%|████▌     | 147/320 [00:01<00:01, 148.62it/s]
+[1ALoading weights:  12%|█▎        | 40/320 [00:02<00:08, 31.55it/s]
+[1ALoading weights:  52%|█████▏    | 166/320 [00:01<00:01, 149.07it/s]
+[1ALoading weights:  18%|█▊        | 58/320 [00:02<00:05, 48.53it/s]
+[1ALoading weights:  57%|█████▋    | 183/320 [00:01<00:00, 143.74it/s]
+[1ALoading weights:  63%|██████▎   | 201/320 [00:01<00:00, 151.14it/s]
+[1ALoading weights:  71%|███████   | 226/320 [00:01<00:00, 176.33it/s]
+[1ALoading weights:  78%|███████▊  | 251/320 [00:02<00:00, 193.69it/s]
+[1ALoading weights:  22%|██▏       | 69/320 [00:02<00:07, 34.71it/s]
+[1ALoading weights:  85%|████████▌ | 272/320 [00:02<00:00, 143.20it/s]
+[1ALoading weights:  92%|█████████▏| 293/320 [00:02<00:00, 156.81it/s]
+[1ALoading weights:  24%|██▍       | 77/320 [00:03<00:07, 34.70it/s]
+[1ALoading weights:  97%|█████████▋| 311/320 [00:02<00:00, 148.64it/s]
+[1ALoading weights:  27%|██▋       | 87/320 [00:03<00:06, 38.81it/s]Loading weights: 100%|██████████| 320/320 [00:02<00:00, 125.41it/s]
+
+[1ALoading weights:  29%|██▉       | 94/320 [00:03<00:05, 41.31it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:  32%|███▏      | 103/320 [00:03<00:04, 49.00it/s]
+[1ALoading weights:  41%|████      | 130/320 [00:03<00:02, 90.16it/s]
+[1ALoading weights:  47%|████▋     | 151/320 [00:03<00:01, 113.05it/s]
+[1ALoading weights:  54%|█████▍    | 173/320 [00:03<00:01, 135.76it/s]
+[1ALoading weights:  62%|██████▎   | 200/320 [00:03<00:00, 164.66it/s]
+[1ALoading weights:  69%|██████▉   | 220/320 [00:03<00:00, 164.99it/s]
+[1ALoading weights:  77%|███████▋  | 246/320 [00:04<00:00, 187.88it/s]
+[1ALoading weights:  83%|████████▎ | 267/320 [00:04<00:00, 189.27it/s]
+[1ALoading weights:  91%|█████████▏| 292/320 [00:04<00:00, 200.75it/s]
+[1ALoading weights:  98%|█████████▊| 313/320 [00:04<00:00, 112.25it/s]Loading weights: 100%|██████████| 320/320 [00:04<00:00, 67.83it/s] 
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [03:40<01:16, 38.43s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [01:50<03:05, 37.04s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:51<06:03, 51.94s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:53<06:12, 53.17s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:52<06:07, 52.49s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:54<06:21, 54.46s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [03:39<01:14, 37.43s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:54<06:22, 54.71s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [02:26<02:26, 36.51s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [04:20<00:38, 38.84s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:56<06:37, 56.74s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:56<06:37, 56.84s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:35<04:42, 47.00s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:35<04:38, 46.34s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [04:18<00:37, 37.87s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:48<05:27, 54.58s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:47<05:22, 53.82s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:49<05:27, 54.57s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [03:05<01:52, 37.57s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [04:59<00:00, 39.05s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [04:59<00:00, 37.50s/it]
+[pretrained_2b] 64 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:07,  4.71it/s]
+[1ALoading weights:  15%|█▍        | 47/320 [00:00<00:01, 185.57it/s]
+[1ALoading weights:  25%|██▌       | 80/320 [00:00<00:01, 236.48it/s]
+[1ALoading weights:  34%|███▍      | 110/320 [00:00<00:00, 247.24it/s]
+[1ALoading weights:  44%|████▍     | 140/320 [00:00<00:00, 263.91it/s]
+[1ALoading weights:  61%|██████▏   | 196/320 [00:00<00:00, 354.92it/s]
+[1ALoading weights:  79%|███████▉  | 252/320 [00:00<00:00, 413.88it/s]
+[1ALoading weights:  92%|█████████▎| 296/320 [00:00<00:00, 381.12it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 302.50it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:23<03:57, 47.58s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:51<05:34, 55.68s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:53<05:39, 56.50s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [04:57<00:00, 38.27s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:14<03:36, 43.26s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [04:57<00:00, 37.19s/it]
+[pretrained_2b] 56 examples, max_new_tokens=1024; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:55,  5.73it/s]
+[1ALoading weights:  20%|█▉        | 63/320 [00:00<00:00, 282.00it/s]
+[1ALoading weights:  37%|███▋      | 118/320 [00:00<00:00, 386.21it/s]
+[1ALoading weights:  54%|█████▍    | 173/320 [00:00<00:00, 437.71it/s]
+[1ALoading weights:  73%|███████▎  | 234/320 [00:00<00:00, 482.85it/s]
+[1ALoading weights:  89%|████████▉ | 286/320 [00:00<00:00, 413.94it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:00<00:00, 366.27it/s]
+
+[1Apretrained_2b:   0%|          | 0/7 [00:00<?, ?it/s]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [03:37<01:11, 35.76s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:40<04:26, 53.24s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [00:39<04:37, 39.63s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:40<04:28, 53.72s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:41<04:27, 53.52s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [04:03<00:32, 32.44s/it]
+[1Apretrained_2b:  14%|█▍        | 1/7 [00:34<03:24, 34.04s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:10<03:08, 47.23s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:41<04:23, 52.65s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:05<03:04, 46.15s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [02:46<04:37, 55.41s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [01:19<03:58, 39.75s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:35<03:35, 53.80s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [04:42<00:00, 34.52s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [04:42<00:00, 35.29s/it]
+
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+[1Apretrained_2b:  29%|██▊       | 2/7 [01:13<03:04, 36.96s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [03:48<02:11, 43.78s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:46,  6.86it/s]
+[1ALoading weights:  14%|█▍        | 46/320 [00:00<00:01, 223.45it/s]
+[1ALoading weights:  25%|██▌       | 80/320 [00:00<00:00, 257.54it/s]
+[1ALoading weights:  35%|███▌      | 112/320 [00:00<00:00, 276.31it/s]
+[1ALoading weights:  45%|████▌     | 144/320 [00:00<00:00, 287.74it/s]
+[1ALoading weights:  54%|█████▍    | 174/320 [00:00<00:00, 285.00it/s]
+[1ALoading weights:  64%|██████▍   | 206/320 [00:00<00:00, 290.01it/s]
+[1ALoading weights:  76%|███████▋  | 244/320 [00:00<00:00, 316.94it/s]
+[1ALoading weights:  87%|████████▋ | 277/320 [00:00<00:00, 318.68it/s]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:35<03:34, 53.68s/it]
+[1ALoading weights:  97%|█████████▋| 310/320 [00:01<00:00, 303.42it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 282.38it/s]
+
+[1Apretrained_2b:  50%|█████     | 4/8 [03:39<03:42, 55.69s/it]
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  72%|███████▏  | 268/372 [00:00<00:00, 2671.57it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2681.94it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b:  38%|███▊      | 3/8 [01:52<03:02, 36.53s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:38<03:35, 53.85s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [03:58<02:26, 48.67s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [03:37<03:36, 54.12s/it]
+[1Apretrained_2b:  43%|████▎     | 3/7 [01:52<02:31, 37.92s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:27<02:40, 53.47s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [02:30<02:29, 37.36s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [04:42<01:34, 47.34s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:29<02:41, 53.83s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:37<02:49, 56.66s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:01<07:10, 61.53s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [04:47<01:37, 48.87s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:26<02:37, 52.34s/it]
+[1Apretrained_2b:  57%|█████▋    | 4/7 [02:30<01:54, 38.29s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [04:31<02:41, 53.80s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [03:10<01:55, 38.35s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:22<01:47, 53.88s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:17<01:43, 51.69s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:22<01:45, 52.69s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [05:36<00:49, 49.59s/it]
+[1Apretrained_2b:  71%|███████▏  | 5/7 [03:05<01:13, 36.78s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [05:36<00:48, 48.80s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [03:41<01:11, 35.62s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:03<06:09, 61.55s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:24<01:48, 54.03s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [05:26<01:48, 54.15s/it]
+[1Apretrained_2b:  86%|████████▌ | 6/7 [03:41<00:36, 36.51s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:13<00:52, 52.91s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [06:23<00:00, 48.61s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [06:23<00:00, 47.88s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:11<00:52, 52.44s/it]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [04:20<00:36, 36.90s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:39,  2.00it/s]
+[1ALoading weights:   9%|▉         | 28/320 [00:00<00:04, 61.21it/s]
+[1ALoading weights:  15%|█▍        | 47/320 [00:00<00:03, 90.30it/s]
+[1ALoading weights:  23%|██▎       | 75/320 [00:00<00:01, 135.00it/s]
+[1ALoading weights:  30%|███       | 96/320 [00:00<00:01, 154.03it/s]
+[1ALoading weights:  37%|███▋      | 119/320 [00:01<00:01, 172.89it/s]
+[1ALoading weights:  46%|████▋     | 148/320 [00:01<00:00, 203.80it/s]
+[1ALoading weights:  54%|█████▍    | 172/320 [00:01<00:00, 209.34it/s]
+[1ALoading weights:  62%|██████▎   | 200/320 [00:01<00:00, 228.52it/s]
+[1ALoading weights:  70%|███████   | 225/320 [00:01<00:00, 219.08it/s]
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:20<00:54, 54.42s/it]
+[1ALoading weights:  78%|███████▊  | 251/320 [00:01<00:00, 227.77it/s]
+[1ALoading weights:  86%|████████▌ | 275/320 [00:01<00:00, 225.65it/s]
+[1ALoading weights:  94%|█████████▍| 300/320 [00:01<00:00, 232.34it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 169.91it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  58%|█████▊    | 217/372 [00:00<00:00, 2163.54it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2190.01it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [06:30<00:00, 50.50s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [06:30<00:00, 48.81s/it]
+
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:09<00:51, 51.32s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:20,  2.27it/s]
+[1ALoading weights:   8%|▊         | 27/320 [00:00<00:04, 64.72it/s]
+[1ALoading weights:  15%|█▌        | 48/320 [00:00<00:02, 99.82it/s]
+[1ALoading weights:  23%|██▎       | 75/320 [00:00<00:01, 140.08it/s]
+[1ALoading weights:  30%|██▉       | 95/320 [00:00<00:01, 151.41it/s]
+[1ALoading weights:  37%|███▋      | 119/320 [00:00<00:01, 174.83it/s]
+[1ALoading weights:  45%|████▌     | 144/320 [00:01<00:00, 193.31it/s]
+[1ALoading weights:  52%|█████▏    | 166/320 [00:01<00:00, 199.89it/s]
+[1ALoading weights:  59%|█████▉    | 188/320 [00:01<00:00, 192.44it/s]
+[1ALoading weights:  65%|██████▌   | 209/320 [00:01<00:00, 187.53it/s]
+[1ALoading weights:  75%|███████▌  | 240/320 [00:01<00:00, 213.24it/s]
+[1Apretrained_2b: 100%|██████████| 7/7 [04:19<00:00, 37.31s/it]
+[1ALoading weights:  82%|████████▏ | 263/320 [00:01<00:00, 217.18it/s]
+[1Apretrained_2b: 100%|██████████| 7/7 [04:19<00:00, 37.14s/it]
+
+[1ALoading weights:  92%|█████████▏| 293/320 [00:01<00:00, 236.77it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 175.43it/s]
+
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+[1Apretrained_2b:  88%|████████▊ | 7/8 [06:19<00:53, 53.77s/it]
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  56%|█████▋    | 210/372 [00:00<00:00, 2095.52it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2101.26it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:26,  3.68it/s]
+[1ALoading weights:  10%|█         | 33/320 [00:00<00:02, 112.15it/s]
+[1Asft_2b:  38%|███▊      | 3/8 [03:05<05:08, 61.78s/it]
+[1ALoading weights:  19%|█▉        | 61/320 [00:00<00:01, 157.79it/s]
+[1ALoading weights:  27%|██▋       | 87/320 [00:00<00:01, 187.02it/s]
+[1ALoading weights:  35%|███▍      | 111/320 [00:00<00:01, 200.68it/s]
+[1ALoading weights:  46%|████▌     | 146/320 [00:00<00:00, 238.85it/s]
+[1ALoading weights:  54%|█████▍    | 172/320 [00:00<00:00, 237.25it/s]
+[1ALoading weights:  63%|██████▎   | 201/320 [00:01<00:00, 252.42it/s]
+[1ALoading weights:  71%|███████▏  | 228/320 [00:01<00:00, 253.46it/s]
+[1ALoading weights:  89%|████████▉ | 284/320 [00:01<00:00, 342.69it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 246.65it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  69%|██████▉   | 256/372 [00:00<00:00, 2556.82it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2582.10it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:00<00:00, 51.13s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:00<00:00, 52.60s/it]
+
+[1Apretrained_2b: 100%|██████████| 8/8 [05:00<00:00, 37.90s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [05:00<00:00, 37.60s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:09,  4.60it/s]
+[1ALoading weights:  17%|█▋        | 53/320 [00:00<00:01, 209.02it/s]
+[1ALoading weights:  31%|███       | 99/320 [00:00<00:00, 298.71it/s]
+[1ALoading weights:  48%|████▊     | 152/320 [00:00<00:00, 368.95it/s]
+[1ALoading weights:  64%|██████▍   | 205/320 [00:00<00:00, 416.83it/s]
+[1ALoading weights:  81%|████████  | 259/320 [00:00<00:00, 450.10it/s]
+[1ALoading weights:  97%|█████████▋| 311/320 [00:00<00:00, 460.37it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 377.76it/s]
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  69%|██████▉   | 258/372 [00:00<00:00, 2556.06it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2584.97it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<03:03,  1.74it/s]
+[1ALoading weights:   7%|▋         | 21/320 [00:00<00:07, 41.04it/s]
+[1ALoading weights:  13%|█▎        | 42/320 [00:00<00:03, 77.11it/s]
+[1ALoading weights:  21%|██        | 67/320 [00:00<00:02, 115.52it/s]
+[1ALoading weights:  28%|██▊       | 88/320 [00:01<00:01, 136.42it/s]
+[1ALoading weights:  33%|███▎      | 107/320 [00:01<00:01, 146.01it/s]
+[1ALoading weights:  40%|████      | 129/320 [00:01<00:01, 165.17it/s]
+[1ALoading weights:  48%|████▊     | 153/320 [00:01<00:00, 179.70it/s]
+[1ALoading weights:  58%|█████▊    | 187/320 [00:01<00:00, 223.02it/s]
+[1ALoading weights:  68%|██████▊   | 216/320 [00:01<00:00, 241.62it/s]
+[1ALoading weights:  76%|███████▌  | 242/320 [00:01<00:00, 231.63it/s]
+[1ALoading weights:  83%|████████▎ | 267/320 [00:01<00:00, 222.69it/s]
+[1ALoading weights:  91%|█████████ | 291/320 [00:01<00:00, 224.22it/s]
+[1ALoading weights:  98%|█████████▊| 315/320 [00:02<00:00, 207.79it/s]Loading weights: 100%|██████████| 320/320 [00:02<00:00, 158.16it/s]
+
+[1Apretrained_2b: 100%|██████████| 8/8 [07:03<00:00, 52.48s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:03<00:00, 52.94s/it]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  58%|█████▊    | 217/372 [00:00<00:00, 2162.54it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2136.78it/s]
+
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:07,  2.50it/s]
+[1ALoading weights:   8%|▊         | 27/320 [00:00<00:04, 70.11it/s]
+[1ALoading weights:  16%|█▌        | 51/320 [00:00<00:02, 116.38it/s]
+[1ALoading weights:  25%|██▌       | 80/320 [00:00<00:01, 161.17it/s]
+[1ALoading weights:  32%|███▏      | 103/320 [00:00<00:01, 161.09it/s]
+[1ALoading weights:  41%|████      | 130/320 [00:00<00:01, 188.76it/s]
+[1ALoading weights:  48%|████▊     | 153/320 [00:01<00:00, 180.99it/s]
+[1ALoading weights:  57%|█████▋    | 181/320 [00:01<00:00, 199.30it/s]
+[1ALoading weights:  63%|██████▎   | 203/320 [00:01<00:00, 191.97it/s]
+[1ALoading weights:  71%|███████   | 226/320 [00:01<00:00, 199.87it/s]
+[1ALoading weights:  78%|███████▊  | 250/320 [00:01<00:00, 209.59it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:16<00:00, 54.67s/it]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:16<00:00, 54.51s/it]
+
+[1ALoading weights:  85%|████████▌ | 273/320 [00:01<00:00, 205.62it/s]
+[1ALoading weights:  93%|█████████▎| 298/320 [00:01<00:00, 215.54it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 170.49it/s]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  57%|█████▋    | 213/372 [00:00<00:00, 2120.42it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2090.04it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:53,  2.82it/s]
+[1ALoading weights:   8%|▊         | 27/320 [00:00<00:03, 76.49it/s]
+[1ALoading weights:  17%|█▋        | 55/320 [00:00<00:01, 135.54it/s]
+[1ALoading weights:  24%|██▍       | 77/320 [00:00<00:01, 158.20it/s]
+[1ALoading weights:  31%|███       | 99/320 [00:00<00:01, 168.61it/s]
+[1ALoading weights:  40%|████      | 128/320 [00:00<00:00, 200.29it/s]
+[1ALoading weights:  49%|████▉     | 157/320 [00:00<00:00, 225.58it/s]
+[1ALoading weights:  62%|██████▎   | 200/320 [00:01<00:00, 279.51it/s]
+[1ALoading weights:  74%|███████▍  | 238/320 [00:01<00:00, 306.48it/s]
+[1ALoading weights:  87%|████████▋ | 277/320 [00:01<00:00, 325.31it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:02<00:00, 51.73s/it]
+[1ALoading weights:  97%|█████████▋| 311/320 [00:01<00:00, 289.14it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:02<00:00, 52.80s/it]
+Loading weights: 100%|██████████| 320/320 [00:01<00:00, 217.68it/s]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  61%|██████    | 227/372 [00:00<00:00, 2258.86it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2243.62it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  12%|█▎        | 1/8 [00:37<04:25, 37.93s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<03:28,  1.53it/s]
+[1ALoading weights:  11%|█▏        | 36/320 [00:00<00:04, 63.40it/s]
+[1ALoading weights:  21%|██        | 66/320 [00:00<00:02, 109.89it/s]
+[1ALoading weights:  29%|██▉       | 94/320 [00:00<00:01, 144.14it/s]
+[1ALoading weights:  37%|███▋      | 119/320 [00:01<00:01, 164.19it/s]
+[1ALoading weights:  45%|████▍     | 143/320 [00:01<00:01, 175.42it/s]
+[1ALoading weights:  52%|█████▏    | 166/320 [00:01<00:00, 187.01it/s]
+[1ALoading weights:  59%|█████▉    | 189/320 [00:01<00:00, 190.56it/s]
+[1ALoading weights:  66%|██████▌   | 211/320 [00:01<00:00, 191.22it/s]
+[1ALoading weights:  73%|███████▎  | 235/320 [00:01<00:00, 202.94it/s]
+[1ALoading weights:  80%|████████  | 257/320 [00:01<00:00, 199.22it/s]
+[1ALoading weights:  87%|████████▋ | 278/320 [00:01<00:00, 200.57it/s]
+[1ALoading weights:  95%|█████████▌| 305/320 [00:01<00:00, 218.52it/s]Loading weights: 100%|██████████| 320/320 [00:02<00:00, 157.72it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  53%|█████▎    | 197/372 [00:00<00:00, 1961.44it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:15<00:00, 54.41s/it]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 1994.63it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Apretrained_2b: 100%|██████████| 8/8 [07:15<00:00, 54.44s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1Asft_2b:  12%|█▎        | 1/8 [01:17<08:59, 77.12s/it]
+[1Asft_2b:  50%|█████     | 4/8 [03:59<03:56, 59.03s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:29,  2.13it/s]
+[1ALoading weights:   7%|▋         | 23/320 [00:00<00:05, 52.13it/s]
+[1ALoading weights:  13%|█▎        | 42/320 [00:00<00:03, 81.94it/s]
+[1ALoading weights:  20%|██        | 65/320 [00:00<00:02, 118.61it/s]
+[1ALoading weights:  28%|██▊       | 91/320 [00:00<00:01, 154.56it/s]
+[1ALoading weights:  36%|███▌      | 115/320 [00:01<00:01, 175.63it/s]
+[1ALoading weights:  43%|████▎     | 137/320 [00:01<00:01, 182.88it/s]
+[1ALoading weights:  49%|████▉     | 158/320 [00:01<00:00, 185.47it/s]
+[1ALoading weights:  58%|█████▊    | 186/320 [00:01<00:00, 208.73it/s]
+[1ALoading weights:  65%|██████▌   | 209/320 [00:01<00:00, 203.07it/s]
+[1ALoading weights:  73%|███████▎  | 235/320 [00:01<00:00, 218.35it/s]
+[1ALoading weights:  81%|████████  | 258/320 [00:01<00:00, 210.16it/s]
+[1ALoading weights:  95%|█████████▌| 305/320 [00:01<00:00, 278.35it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 176.29it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  58%|█████▊    | 216/372 [00:00<00:00, 2146.39it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2142.99it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  12%|█▎        | 1/8 [00:46<05:23, 46.21s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:09<08:07, 69.63s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [00:53<06:15, 53.67s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:01<07:07, 61.11s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [04:47<02:44, 54.86s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [01:39<05:10, 51.75s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:14<08:44, 74.94s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:04<06:06, 61.10s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:00<07:01, 60.26s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [01:45<05:25, 54.19s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:28<10:19, 88.53s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [02:13<03:38, 43.66s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [01:46<05:09, 51.62s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:42<08:11, 81.93s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:20<07:17, 72.88s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [02:47<04:24, 52.92s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [05:50<01:55, 57.63s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [02:36<04:23, 52.67s/it]
+[1Asft_2b:  50%|█████     | 4/8 [02:56<02:53, 43.41s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [02:38<04:18, 51.77s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [06:29<00:51, 51.50s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:46<08:27, 84.54s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:26<07:34, 75.71s/it]
+[1Asft_2b:  50%|█████     | 4/8 [03:15<03:08, 47.10s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [03:40<02:10, 43.58s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:57<08:52, 88.70s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [04:08<06:59, 83.95s/it]
+[1Asft_2b:  50%|█████     | 4/8 [03:53<03:50, 57.74s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [03:46<06:35, 79.19s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [03:18<05:23, 64.79s/it]
+[1Asft_2b:  50%|█████     | 4/8 [03:50<03:59, 59.76s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [04:05<02:24, 48.18s/it]
+[1Asft_2b: 100%|██████████| 8/8 [07:31<00:00, 54.91s/it]
+[1Asft_2b: 100%|██████████| 8/8 [07:31<00:00, 56.44s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:31,  3.47it/s]
+[1ALoading weights:   9%|▉         | 28/320 [00:00<00:03, 91.79it/s]
+[1ALoading weights:  21%|██        | 66/320 [00:00<00:01, 177.29it/s]
+[1ALoading weights:  31%|███       | 98/320 [00:00<00:01, 220.62it/s]
+[1ALoading weights:  42%|████▏     | 133/320 [00:00<00:00, 252.84it/s]
+[1ALoading weights:  53%|█████▎    | 169/320 [00:00<00:00, 283.99it/s]
+[1ALoading weights:  63%|██████▎   | 203/320 [00:00<00:00, 300.57it/s]
+[1ALoading weights:  78%|███████▊  | 248/320 [00:01<00:00, 339.46it/s]
+[1ALoading weights:  96%|█████████▌| 306/320 [00:01<00:00, 408.22it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 279.60it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  73%|███████▎  | 270/372 [00:00<00:00, 2685.35it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2677.36it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  75%|███████▌  | 6/8 [04:31<01:32, 46.08s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [04:17<07:18, 87.67s/it]
+[1Asft_2b:  50%|█████     | 4/8 [05:26<05:26, 81.51s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [05:00<00:40, 40.47s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [05:10<03:15, 65.02s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [04:26<07:25, 89.02s/it]
+[1Asft_2b:  50%|█████     | 4/8 [04:57<05:03, 75.86s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [05:07<01:45, 52.80s/it]
+[1Asft_2b:  50%|█████     | 4/8 [04:31<04:32, 68.16s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:02<07:18, 62.70s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [05:16<03:28, 69.35s/it]
+[1Asft_2b: 100%|██████████| 8/8 [05:46<00:00, 42.30s/it]
+[1Asft_2b: 100%|██████████| 8/8 [05:46<00:00, 43.30s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:36,  8.71it/s]
+[1ALoading weights:  14%|█▍        | 46/320 [00:00<00:01, 247.02it/s]
+[1ALoading weights:  25%|██▌       | 80/320 [00:00<00:00, 285.36it/s]
+[1ALoading weights:  34%|███▍      | 110/320 [00:00<00:00, 290.02it/s]
+[1ALoading weights:  44%|████▍     | 142/320 [00:00<00:00, 297.91it/s]
+[1ALoading weights:  54%|█████▍    | 173/320 [00:00<00:00, 288.23it/s]
+[1ALoading weights:  64%|██████▍   | 206/320 [00:00<00:00, 293.08it/s]
+[1ALoading weights:  78%|███████▊  | 248/320 [00:00<00:00, 323.64it/s]
+[1ALoading weights:  88%|████████▊ | 281/320 [00:00<00:00, 319.90it/s]
+[1ALoading weights:  98%|█████████▊| 314/320 [00:01<00:00, 303.32it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 293.51it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  65%|██████▍   | 241/372 [00:00<00:00, 2394.77it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2529.36it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  88%|████████▊ | 7/8 [05:42<00:46, 46.90s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [05:39<03:11, 63.68s/it]
+[1Asft_2b:  50%|█████     | 4/8 [05:23<05:15, 78.93s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [06:07<02:04, 62.05s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [01:31<04:15, 42.51s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [06:37<03:52, 77.53s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [05:26<03:10, 63.42s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [06:19<01:50, 55.47s/it]
+[1Asft_2b:  50%|█████     | 4/8 [05:53<05:52, 88.12s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [02:17<03:42, 44.44s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [06:13<03:25, 68.64s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:01<07:10, 61.55s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [07:04<01:00, 60.61s/it]
+[1Asft_2b: 100%|██████████| 8/8 [06:43<00:00, 51.62s/it]
+[1Asft_2b: 100%|██████████| 8/8 [06:43<00:00, 50.47s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:47,  6.77it/s]
+[1ALoading weights:  20%|██        | 65/320 [00:00<00:00, 313.56it/s]
+[1ALoading weights:  40%|███▉      | 127/320 [00:00<00:00, 438.29it/s]
+[1ALoading weights:  58%|█████▊    | 185/320 [00:00<00:00, 489.64it/s]
+[1ALoading weights:  75%|███████▌  | 240/320 [00:00<00:00, 508.89it/s]
+[1ALoading weights:  92%|█████████▏| 293/320 [00:00<00:00, 515.16it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 455.54it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  67%|██████▋   | 249/372 [00:00<00:00, 2471.28it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2457.82it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  75%|███████▌  | 6/8 [06:41<02:29, 74.63s/it]
+[1Asft_2b:  50%|█████     | 4/8 [02:57<02:50, 42.67s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [08:01<02:40, 80.05s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [01:55<05:41, 56.96s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [06:51<02:21, 70.72s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [07:44<01:05, 65.19s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:01<07:12, 61.79s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [07:21<04:23, 87.94s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [03:45<02:13, 44.35s/it]
+[1Asft_2b: 100%|██████████| 8/8 [08:28<00:00, 67.96s/it]
+[1Asft_2b: 100%|██████████| 8/8 [08:28<00:00, 63.58s/it]
+
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+[1Asft_2b:  75%|███████▌  | 6/8 [07:44<02:32, 76.30s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [07:53<01:13, 73.90s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:31,  2.11it/s]
+[1ALoading weights:   8%|▊         | 25/320 [00:00<00:05, 56.74it/s]
+[1ALoading weights:  13%|█▎        | 42/320 [00:00<00:03, 83.39it/s]
+[1ALoading weights:  20%|██        | 65/320 [00:00<00:02, 120.43it/s]
+[1ALoading weights:  29%|██▉       | 93/320 [00:00<00:01, 162.41it/s]
+[1ALoading weights:  37%|███▋      | 118/320 [00:00<00:01, 184.27it/s]
+[1ALoading weights:  44%|████▍     | 141/320 [00:01<00:00, 187.48it/s]
+[1ALoading weights:  51%|█████     | 163/320 [00:01<00:00, 193.72it/s]
+[1ALoading weights:  58%|█████▊    | 186/320 [00:01<00:00, 196.47it/s]
+[1ALoading weights:  68%|██████▊   | 218/320 [00:01<00:00, 220.92it/s]
+[1ALoading weights:  75%|███████▌  | 241/320 [00:01<00:00, 213.23it/s]
+[1ALoading weights:  82%|████████▏ | 263/320 [00:01<00:00, 212.27it/s]
+[1ALoading weights:  91%|█████████ | 291/320 [00:01<00:00, 209.91it/s]
+[1ALoading weights:  98%|█████████▊| 313/320 [00:01<00:00, 199.36it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 164.85it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  52%|█████▏    | 192/372 [00:00<00:00, 1916.63it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2123.75it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  88%|████████▊ | 7/8 [09:02<01:13, 73.75s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [07:46<01:05, 65.55s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [02:55<04:53, 58.64s/it]
+[1Asft_2b: 100%|██████████| 8/8 [08:30<00:00, 59.19s/it]
+[1Asft_2b: 100%|██████████| 8/8 [08:30<00:00, 63.83s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:35,  2.05it/s]
+[1ALoading weights:   7%|▋         | 22/320 [00:00<00:06, 48.87it/s]
+[1ALoading weights:  13%|█▎        | 42/320 [00:00<00:03, 83.45it/s]
+[1ALoading weights:  21%|██        | 66/320 [00:00<00:02, 120.79it/s]
+[1ALoading weights:  28%|██▊       | 91/320 [00:00<00:01, 151.69it/s]
+[1ALoading weights:  37%|███▋      | 117/320 [00:01<00:01, 178.28it/s]
+[1ALoading weights:  44%|████▍     | 141/320 [00:01<00:00, 186.40it/s]
+[1ALoading weights:  51%|█████▏    | 164/320 [00:01<00:00, 193.16it/s]
+[1ALoading weights:  58%|█████▊    | 187/320 [00:01<00:00, 199.30it/s]
+[1ALoading weights:  66%|██████▌   | 211/320 [00:01<00:00, 209.27it/s]
+[1ALoading weights:  74%|███████▍  | 237/320 [00:01<00:00, 220.72it/s]
+[1ALoading weights:  83%|████████▎ | 265/320 [00:01<00:00, 235.09it/s]
+[1ALoading weights:  92%|█████████▏| 293/320 [00:01<00:00, 243.07it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 171.36it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  59%|█████▊    | 218/372 [00:00<00:00, 2177.91it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2191.76it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  25%|██▌       | 2/8 [02:03<06:10, 61.76s/it]
+[1Asft_2b: 100%|██████████| 8/8 [08:37<00:00, 64.29s/it]
+[1Asft_2b: 100%|██████████| 8/8 [08:37<00:00, 64.67s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:10,  2.44it/s]
+[1ALoading weights:   7%|▋         | 23/320 [00:00<00:05, 58.19it/s]
+[1ALoading weights:  12%|█▎        | 40/320 [00:00<00:03, 88.13it/s]
+[1ALoading weights:  19%|█▉        | 61/320 [00:00<00:02, 121.47it/s]
+[1ALoading weights:  25%|██▌       | 81/320 [00:00<00:01, 143.37it/s]
+[1ALoading weights:  37%|███▋      | 117/320 [00:00<00:01, 198.39it/s]
+[1ALoading weights:  46%|████▌     | 147/320 [00:01<00:00, 223.26it/s]
+[1ALoading weights:  54%|█████▍    | 172/320 [00:01<00:00, 225.90it/s]
+[1ALoading weights:  62%|██████▏   | 197/320 [00:01<00:00, 211.80it/s]
+[1ALoading weights:  69%|██████▉   | 220/320 [00:01<00:00, 212.41it/s]
+[1ALoading weights:  76%|███████▌  | 243/320 [00:01<00:00, 196.78it/s]
+[1ALoading weights:  82%|████████▎ | 264/320 [00:01<00:00, 183.42it/s]
+[1ALoading weights:  91%|█████████ | 291/320 [00:01<00:00, 202.38it/s]
+[1ALoading weights:  98%|█████████▊| 312/320 [00:01<00:00, 194.25it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 168.79it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  62%|██████▏   | 231/372 [00:00<00:00, 2300.81it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2369.19it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  88%|████████▊ | 7/8 [08:39<01:09, 69.20s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [04:46<01:40, 50.15s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [00:56<06:35, 56.51s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [08:50<02:57, 88.56s/it]
+[1Asft_2b:  50%|█████     | 4/8 [03:55<03:56, 59.16s/it]
+[1Asft_2b: 100%|██████████| 8/8 [10:29<00:00, 77.81s/it]
+[1Asft_2b: 100%|██████████| 8/8 [10:29<00:00, 78.66s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1Asft_2b:  25%|██▌       | 2/8 [01:38<04:48, 48.04s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [03:05<05:08, 61.77s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:24,  2.21it/s]
+[1ALoading weights:   8%|▊         | 24/320 [00:00<00:05, 56.01it/s]
+[1ALoading weights:  13%|█▎        | 41/320 [00:00<00:03, 83.28it/s]
+[1ALoading weights:  21%|██        | 66/320 [00:00<00:02, 126.84it/s]
+[1ALoading weights:  28%|██▊       | 90/320 [00:00<00:01, 154.81it/s]
+[1ALoading weights:  36%|███▌      | 114/320 [00:00<00:01, 174.41it/s]
+[1ALoading weights:  42%|████▏     | 135/320 [00:01<00:01, 179.95it/s]
+[1ALoading weights:  49%|████▉     | 156/320 [00:01<00:00, 181.47it/s]
+[1ALoading weights:  56%|█████▌    | 178/320 [00:01<00:00, 190.33it/s]
+[1ALoading weights:  62%|██████▎   | 200/320 [00:01<00:00, 192.61it/s]
+[1ALoading weights:  70%|███████   | 225/320 [00:01<00:00, 206.22it/s]
+[1ALoading weights:  78%|███████▊  | 249/320 [00:01<00:00, 211.99it/s]
+[1ALoading weights:  85%|████████▍ | 271/320 [00:01<00:00, 210.38it/s]
+[1ALoading weights:  92%|█████████▏| 294/320 [00:01<00:00, 215.88it/s]
+[1ALoading weights:  99%|█████████▉| 318/320 [00:01<00:00, 219.41it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 164.81it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  54%|█████▍    | 200/372 [00:00<00:00, 1992.18it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2106.84it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b: 100%|██████████| 8/8 [09:15<00:00, 72.92s/it]
+[1Asft_2b: 100%|██████████| 8/8 [09:15<00:00, 69.43s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1Asft_2b:  88%|████████▊ | 7/8 [05:45<00:53, 53.05s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:27,  2.16it/s]
+[1ALoading weights:   8%|▊         | 26/320 [00:00<00:04, 60.46it/s]
+[1ALoading weights:  14%|█▍        | 46/320 [00:00<00:02, 93.46it/s]
+[1ALoading weights:  23%|██▎       | 74/320 [00:00<00:01, 139.36it/s]
+[1ALoading weights:  30%|██▉       | 95/320 [00:00<00:01, 155.78it/s]
+[1ALoading weights:  39%|███▉      | 125/320 [00:00<00:01, 190.53it/s]
+[1ALoading weights:  46%|████▋     | 148/320 [00:01<00:00, 192.59it/s]
+[1ALoading weights:  56%|█████▌    | 178/320 [00:01<00:00, 218.99it/s]
+[1ALoading weights:  63%|██████▎   | 202/320 [00:01<00:00, 206.67it/s]
+[1ALoading weights:  72%|███████▏  | 229/320 [00:01<00:00, 221.59it/s]
+[1ALoading weights:  79%|███████▉  | 253/320 [00:01<00:00, 205.30it/s]
+[1ALoading weights:  86%|████████▌ | 275/320 [00:01<00:00, 207.41it/s]
+[1ALoading weights:  93%|█████████▎| 298/320 [00:01<00:00, 211.15it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 206.59it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 167.60it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  55%|█████▌    | 206/372 [00:00<00:00, 2055.32it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2125.02it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  12%|█▎        | 1/8 [01:25<10:00, 85.78s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:25<09:56, 85.23s/it]
+[1Asft_2b: 100%|██████████| 8/8 [10:11<00:00, 76.39s/it]
+[1Asft_2b: 100%|██████████| 8/8 [10:11<00:00, 76.38s/it]
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1Asft_2b:  62%|██████▎   | 5/8 [04:56<02:58, 59.64s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:35,  3.34it/s]
+[1ALoading weights:  12%|█▏        | 37/320 [00:00<00:02, 116.91it/s]
+[1ALoading weights:  23%|██▎       | 75/320 [00:00<00:01, 194.24it/s]
+[1ALoading weights:  37%|███▋      | 118/320 [00:00<00:00, 261.34it/s]
+[1ALoading weights:  48%|████▊     | 152/320 [00:00<00:00, 279.03it/s]
+[1ALoading weights:  58%|█████▊    | 187/320 [00:00<00:00, 292.33it/s]
+[1ALoading weights:  69%|██████▉   | 220/320 [00:00<00:00, 274.87it/s]
+[1ALoading weights:  78%|███████▊  | 250/320 [00:01<00:00, 259.68it/s]
+[1ALoading weights:  87%|████████▋ | 278/320 [00:01<00:00, 253.67it/s]
+[1ALoading weights:  95%|█████████▌| 305/320 [00:01<00:00, 246.54it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 226.94it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  58%|█████▊    | 215/372 [00:00<00:00, 2140.95it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2237.69it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  50%|█████     | 4/8 [03:55<03:49, 57.28s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [10:19<01:28, 88.53s/it]
+[1Asft_2b: 100%|██████████| 8/8 [06:41<00:00, 54.10s/it]
+[1Asft_2b: 100%|██████████| 8/8 [06:41<00:00, 50.23s/it]
+
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+[1Asft_2b:  25%|██▌       | 2/8 [01:56<05:22, 53.72s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:46,  6.79it/s]
+[1ALoading weights:  15%|█▍        | 47/320 [00:00<00:01, 229.70it/s]
+[1ALoading weights:  36%|███▌      | 115/320 [00:00<00:00, 413.76it/s]
+[1ALoading weights:  54%|█████▍    | 174/320 [00:00<00:00, 477.81it/s]
+[1ALoading weights:  73%|███████▎  | 233/320 [00:00<00:00, 496.76it/s]
+[1ALoading weights:  89%|████████▉ | 285/320 [00:00<00:00, 418.73it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 378.51it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  74%|███████▍  | 276/372 [00:00<00:00, 2758.37it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2720.30it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  38%|███▊      | 3/8 [03:02<05:22, 64.45s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:25<09:55, 85.02s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:26<10:08, 86.90s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:50<08:32, 85.37s/it]
+[1Asft_2b: 100%|██████████| 8/8 [11:05<00:00, 75.07s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [05:57<02:00, 60.23s/it]
+[1Asft_2b: 100%|██████████| 8/8 [11:05<00:00, 83.20s/it]
+
+[sft_2b] 64 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+[1Asft_2b:  12%|█▎        | 1/8 [00:35<04:06, 35.28s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [02:38<04:00, 48.02s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<02:48,  1.89it/s]
+[1ALoading weights:   7%|▋         | 23/320 [00:00<00:06, 48.00it/s]
+[1ALoading weights:  13%|█▎        | 42/320 [00:00<00:03, 78.21it/s]
+[1ALoading weights:  20%|██        | 65/320 [00:00<00:02, 114.92it/s]
+[1ALoading weights:  28%|██▊       | 88/320 [00:00<00:01, 142.72it/s]
+[1ALoading weights:  34%|███▍      | 108/320 [00:01<00:01, 153.86it/s]
+[1ALoading weights:  40%|███▉      | 127/320 [00:01<00:01, 162.97it/s]
+[1ALoading weights:  46%|████▋     | 148/320 [00:01<00:01, 168.85it/s]
+[1ALoading weights:  53%|█████▎    | 171/320 [00:01<00:00, 184.83it/s]
+[1ALoading weights:  60%|██████    | 192/320 [00:01<00:00, 187.10it/s]
+[1ALoading weights:  66%|██████▋   | 212/320 [00:01<00:00, 189.08it/s]
+[1ALoading weights:  74%|███████▍  | 237/320 [00:01<00:00, 206.08it/s]
+[1ALoading weights:  81%|████████  | 259/320 [00:01<00:00, 187.41it/s]
+[1ALoading weights:  90%|████████▉ | 287/320 [00:01<00:00, 203.39it/s]
+[1ALoading weights:  96%|█████████▋| 308/320 [00:02<00:00, 198.96it/s]Loading weights: 100%|██████████| 320/320 [00:02<00:00, 152.04it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  59%|█████▉    | 220/372 [00:00<00:00, 2195.34it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2284.90it/s]
+
+[1Asft_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1Asft_2b:  62%|██████▎   | 5/8 [04:57<02:56, 58.77s/it]
+[1Asft_2b:  50%|█████     | 4/8 [03:40<03:35, 53.77s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:32<10:44, 92.00s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [03:33<05:29, 65.99s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [01:17<03:57, 39.63s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [06:58<01:00, 60.45s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [04:25<02:32, 50.84s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:49<08:29, 84.93s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [05:58<01:59, 59.69s/it]
+[1Asft_2b:  12%|█▎        | 1/8 [01:05<07:37, 65.34s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:54<08:44, 87.40s/it]
+[1Asft_2b:  50%|█████     | 4/8 [04:04<04:13, 63.36s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [02:09<03:45, 45.07s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [06:28<00:49, 49.95s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:52<08:31, 85.19s/it]
+[1Asft_2b: 100%|██████████| 8/8 [07:54<00:00, 58.91s/it]
+[1Asft_2b: 100%|██████████| 8/8 [07:54<00:00, 59.29s/it]
+[sft_2b] 56 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:18,  4.09it/s]
+[1ALoading weights:  10%|█         | 32/320 [00:00<00:02, 116.76it/s]
+[1ALoading weights:  25%|██▍       | 79/320 [00:00<00:01, 238.22it/s]
+[1ALoading weights:  35%|███▍      | 111/320 [00:00<00:00, 254.54it/s]
+[1ALoading weights:  46%|████▌     | 146/320 [00:00<00:00, 283.72it/s]
+[1ALoading weights:  56%|█████▌    | 178/320 [00:00<00:00, 284.39it/s]
+[1ALoading weights:  65%|██████▌   | 209/320 [00:00<00:00, 285.43it/s]
+[1ALoading weights:  77%|███████▋  | 247/320 [00:00<00:00, 302.07it/s]
+[1ALoading weights:  88%|████████▊ | 280/320 [00:01<00:00, 309.88it/s]
+[1ALoading weights:  98%|█████████▊| 312/320 [00:01<00:00, 291.58it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 260.85it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  71%|███████   | 264/372 [00:00<00:00, 2627.86it/s]
+[1ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 2659.50it/s]
+
+[1Asft_2b:   0%|          | 0/7 [00:00<?, ?it/s]
+[1Asft_2b:  38%|███▊      | 3/8 [03:46<05:59, 71.83s/it]
+[1Asft_2b:  50%|█████     | 4/8 [04:59<04:54, 73.75s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [04:58<02:59, 59.84s/it]
+[1Asft_2b:  50%|█████     | 4/8 [03:02<03:12, 48.10s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [05:53<02:06, 63.43s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [04:07<06:43, 80.63s/it]
+[1Asft_2b:  25%|██▌       | 2/8 [02:29<07:37, 76.24s/it]
+[1Asft_2b:   0%|          | 0/7 [00:34<?, ?it/s]
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+
+[1Asft_2b: 100%|██████████| 8/8 [07:29<00:00, 53.44s/it]
+[1Asft_2b: 100%|██████████| 8/8 [07:29<00:00, 56.18s/it]
+
+[1Asft_2b:  62%|██████▎   | 5/8 [05:58<03:24, 68.28s/it]
+[1Asft_2b:  50%|█████     | 4/8 [04:45<04:26, 66.72s/it]/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+
+[1Asft_2b:  38%|███▊      | 3/8 [04:25<07:22, 88.59s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [04:07<02:42, 54.14s/it]
+[sft_2b] 56 examples, max_new_tokens=1024; loading technojules/qwen3.5-2b-sft-medquad
+[1Asft_2b:  75%|███████▌  | 6/8 [06:10<02:07, 63.98s/it]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:43,  7.30it/s]
+[1ALoading weights:  21%|██        | 67/320 [00:00<00:00, 333.23it/s]
+[1ALoading weights:  42%|████▏     | 134/320 [00:00<00:00, 462.47it/s]
+[1ALoading weights:  62%|██████▎   | 200/320 [00:00<00:00, 522.25it/s]
+[1ALoading weights:  80%|███████▉  | 255/320 [00:00<00:00, 516.26it/s]
+[1ALoading weights:  96%|█████████▋| 308/320 [00:00<00:00, 505.15it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 458.39it/s]
+
+[1ALoading weights:   0%|          | 0/372 [00:00<?, ?it/s]
+[1ALoading weights:  73%|███████▎  | 271/372 [00:00<00:00, 2704.65it/s]Loading weights: 100%|██████████| 372/372 [00:00<00:00, 2699.34it/s]
+
+[1Asft_2b:   0%|          | 0/7 [00:00<?, ?it/s]
+[1Asft_2b:  88%|████████▊ | 7/8 [07:17<01:10, 70.20s/it]
+[1Asft_2b:  50%|█████     | 4/8 [05:26<05:21, 80.29s/it]
+[1Asft_2b:  38%|███▊      | 3/8 [03:49<06:30, 78.07s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [07:03<02:14, 67.45s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [04:48<01:39, 49.89s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [06:12<03:42, 74.18s/it]
+[1Asft_2b:  14%|█▍        | 1/7 [01:01<06:07, 61.29s/it]
+[1Asft_2b: 100%|██████████| 8/8 [08:15<00:00, 66.18s/it]
+[1Asft_2b: 100%|██████████| 8/8 [08:15<00:00, 61.90s/it]
+
+[1Asft_2b:  62%|██████▎   | 5/8 [06:30<03:43, 74.37s/it]
+[1Asft_2b:  50%|█████     | 4/8 [05:57<06:01, 90.28s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [07:38<01:11, 71.67s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [06:51<02:04, 62.36s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [05:50<00:53, 53.74s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [08:21<01:10, 70.78s/it]
+[1Asft_2b:  50%|█████     | 4/8 [05:20<05:32, 83.04s/it]
+[1Asft_2b:  29%|██▊       | 2/7 [01:58<04:53, 58.61s/it]
+[1Asft_2b: 100%|██████████| 8/8 [06:24<00:00, 47.45s/it]
+[1Asft_2b: 100%|██████████| 8/8 [06:24<00:00, 48.05s/it]
+
+[1Asft_2b:  88%|████████▊ | 7/8 [07:56<01:03, 63.09s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [07:57<02:37, 78.68s/it]
+[1Asft_2b: 100%|██████████| 8/8 [09:03<00:00, 76.05s/it]
+[1Asft_2b: 100%|██████████| 8/8 [09:03<00:00, 67.95s/it]
+
+[1Asft_2b:  43%|████▎     | 3/7 [02:42<03:28, 52.07s/it]
+[1Asft_2b:  62%|██████▎   | 5/8 [07:29<04:32, 90.69s/it]
+[1Asft_2b: 100%|██████████| 8/8 [09:28<00:00, 69.54s/it]
+[1Asft_2b: 100%|██████████| 8/8 [09:28<00:00, 71.05s/it]
+
+[1Asft_2b:  62%|██████▎   | 5/8 [06:48<04:14, 84.99s/it]
+[1Asft_2b:  57%|█████▋    | 4/7 [03:44<02:47, 55.97s/it]
+[1Asft_2b: 100%|██████████| 8/8 [09:26<00:00, 71.77s/it]
+[1Asft_2b: 100%|██████████| 8/8 [09:26<00:00, 70.85s/it]
+
+[1Asft_2b:  88%|████████▊ | 7/8 [09:29<01:22, 82.78s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [09:01<03:02, 91.11s/it]
+[1Asft_2b:  75%|███████▌  | 6/8 [07:58<02:39, 79.79s/it]
+[1Asft_2b:  71%|███████▏  | 5/7 [04:37<01:49, 54.99s/it]
+[1Asft_2b:  88%|████████▊ | 7/8 [10:06<01:22, 82.78s/it]
+[1Asft_2b:  86%|████████▌ | 6/7 [05:38<00:57, 57.13s/it]
+[1Asft_2b: 100%|██████████| 8/8 [10:59<00:00, 85.23s/it]
+[1Asft_2b: 100%|██████████| 8/8 [10:59<00:00, 82.45s/it]
+
+[1Asft_2b:  88%|████████▊ | 7/8 [09:28<01:23, 83.30s/it]
+[1Asft_2b: 100%|██████████| 7/7 [06:35<00:00, 56.98s/it]
+[1Asft_2b: 100%|██████████| 7/7 [06:35<00:00, 56.49s/it]
+
+[1Asft_2b: 100%|██████████| 8/8 [11:23<00:00, 80.77s/it]
+[1Asft_2b: 100%|██████████| 8/8 [11:23<00:00, 85.42s/it]
+
+[1Asft_2b: 100%|██████████| 8/8 [10:33<00:00, 77.45s/it]
+[1Asft_2b: 100%|██████████| 8/8 [10:33<00:00, 79.21s/it]
+an error occurred during closing of asynchronous generator <async_generator object async_merge at 0x103aadd00>
+asyncgen: <async_generator object async_merge at 0x103aadd00>
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_utils/async_utils.py", line 807, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+an error occurred during closing of asynchronous generator <async_generator object Synchronizer._run_generator_async at 0x103d53520>
+asyncgen: <async_generator object Synchronizer._run_generator_async at 0x103d53520>
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_utils/async_utils.py", line 807, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+pretrained_2b_paired_new_len1024: 1400 responses -> rescore_outputs/pretrained_2b_paired_new_len1024.json (transformers 5.19.0, NVIDIA L4, max_new_tokens 1024)
+sft_2b_paired_new_len1024: 1400 responses -> rescore_outputs/sft_2b_paired_new_len1024.json (transformers 5.19.0, NVIDIA L4, max_new_tokens 1024)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/theclassictechno/main/ap-7NlQbd1JdUhXcOoFgYakh4
+Task was destroyed but it is pending!
+task: <Task cancelling name='Task-117' coro=<async_merge.<locals>.producer() running at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_utils/async_utils.py:1038> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/tasks.py:975, Task.task_wakeup()]> cb=[gather.<locals>._done_callback() at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/tasks.py:820]>
+Task was destroyed but it is pending!
+task: <Task pending name='Task-4437' coro=<<async_generator_athrow without __name__>()> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/tasks.py:975, Task.task_wakeup()]>>
+Task was destroyed but it is pending!
+task: <Task pending name='Task-4445' coro=<Synchronizer._run_function_async() done, defined at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/synchronicity/synchronizer.py:413> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/tasks.py:975, Task.task_wakeup()]> cb=[shield.<locals>._inner_done_callback() at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/tasks.py:958]>

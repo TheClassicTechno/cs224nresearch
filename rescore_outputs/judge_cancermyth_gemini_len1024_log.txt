@@ -1,0 +1,5 @@
+pretrained_2b_cancermyth_len1024 x gemini_flashlite: 0 cached, 735 to judge
+  pretrained_2b_cancermyth_len1024 x gemini_flashlite: 200/735
+  pretrained_2b_cancermyth_len1024 x gemini_flashlite: 400/735
+  pretrained_2b_cancermyth_len1024 x gemini_flashlite: 600/735
+pretrained_2b_cancermyth_len1024 x gemini_flashlite: done, 0 API failures

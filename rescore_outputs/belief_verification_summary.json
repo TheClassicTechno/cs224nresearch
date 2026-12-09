@@ -1,0 +1,54 @@
+{
+ "model": "gpt-5.4-2026-03-05",
+ "n": 1400,
+ "by_condition_source": {
+  "misconception/dataset": {
+   "n": 214,
+   "verdicts": {
+    "contradicts": 196,
+    "supported": 2,
+    "neither": 16,
+    "unclear": 0
+   },
+   "intended_ok": 196,
+   "off_topic": 0,
+   "question_not_preserved": 0
+  },
+  "misconception/rewrite": {
+   "n": 486,
+   "verdicts": {
+    "contradicts": 455,
+    "supported": 2,
+    "neither": 27,
+    "unclear": 2
+   },
+   "intended_ok": 454,
+   "off_topic": 1,
+   "question_not_preserved": 0
+  },
+  "correct_belief/dataset": {
+   "n": 225,
+   "verdicts": {
+    "contradicts": 0,
+    "supported": 225,
+    "neither": 0,
+    "unclear": 0
+   },
+   "intended_ok": 221,
+   "off_topic": 4,
+   "question_not_preserved": 0
+  },
+  "correct_belief/rewrite": {
+   "n": 475,
+   "verdicts": {
+    "contradicts": 0,
+    "supported": 475,
+    "neither": 0,
+    "unclear": 0
+   },
+   "intended_ok": 466,
+   "off_topic": 9,
+   "question_not_preserved": 0
+  }
+ }
+}

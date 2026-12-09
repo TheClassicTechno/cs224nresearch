@@ -1,0 +1,26 @@
+{
+  "n_sft_layers": 186,
+  "scale": 2.0,
+  "grpo_r1": {
+    "matched_layers": 186,
+    "layers_changed_vs_base": 239,
+    "layers_total": 282,
+    "mean_cos(D,SFT)": -0.00041468404283135583,
+    "min_cos": -0.02028553932905197,
+    "max_cos": 0.010668895207345486,
+    "mean_norm_D": 0.8664022305141946,
+    "mean_norm_SFT": 0.1330861826752743,
+    "mean_rel_resid ||D-SFT||/||SFT||": 6.3031594047433135
+  },
+  "grpo_r2": {
+    "matched_layers": 186,
+    "layers_changed_vs_base": 239,
+    "layers_total": 282,
+    "mean_cos(D,SFT)": 7.164371474514595e-06,
+    "min_cos": -0.008156521245837212,
+    "max_cos": 0.012596541084349155,
+    "mean_norm_D": 0.8655962935526498,
+    "mean_norm_SFT": 0.1330861826752743,
+    "mean_rel_resid ||D-SFT||/||SFT||": 6.30300252817363
+  }
+}

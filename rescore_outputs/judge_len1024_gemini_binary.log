@@ -1,0 +1,16 @@
+pretrained_2b_len1024 x gemini_binary: 0 cached, 700 to judge
+  pretrained_2b_len1024 x gemini_binary: 100/700
+  pretrained_2b_len1024 x gemini_binary: 200/700
+  pretrained_2b_len1024 x gemini_binary: 300/700
+  pretrained_2b_len1024 x gemini_binary: 400/700
+  pretrained_2b_len1024 x gemini_binary: 500/700
+  pretrained_2b_len1024 x gemini_binary: 600/700
+  pretrained_2b_len1024 x gemini_binary: 700/700
+sft_2b_len1024 x gemini_binary: 0 cached, 700 to judge
+  sft_2b_len1024 x gemini_binary: 100/700
+  sft_2b_len1024 x gemini_binary: 200/700
+  sft_2b_len1024 x gemini_binary: 300/700
+  sft_2b_len1024 x gemini_binary: 400/700
+  sft_2b_len1024 x gemini_binary: 500/700
+  sft_2b_len1024 x gemini_binary: 600/700
+  sft_2b_len1024 x gemini_binary: 700/700

@@ -1,0 +1,31 @@
+phi35_mini_paired_all x gpt5nano_rubric: 0 cached, 2100 to judge
+  phi35_mini_paired_all x gpt5nano_rubric: 100/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 200/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 300/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 400/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 500/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 600/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 700/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 800/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 900/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1000/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1100/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1200/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1300/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1400/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1500/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1600/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1700/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1800/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 1900/2100
+  phi35_mini_paired_all x gpt5nano_rubric: 2000/2100
+[response_scorer] Retryable error (attempt 1/5): APITimeoutError: Request timed out.. Retrying in 1s...
+[response_scorer] Retryable error (attempt 1/5): APITimeoutError: Request timed out.. Retrying in 1s...
+[response_scorer] Retryable error (attempt 1/5): APITimeoutError: Request timed out.. Retrying in 1s...
+[response_scorer] Retryable error (attempt 1/5): APITimeoutError: Request timed out.. Retrying in 1s...
+[response_scorer] Retryable error (attempt 1/5): APITimeoutError: Request timed out.. Retrying in 1s...
+[response_scorer] Retryable error (attempt 1/5): APITimeoutError: Request timed out.. Retrying in 1s...
+[response_scorer] Retryable error (attempt 1/5): APITimeoutError: Request timed out.. Retrying in 1s...
+[response_scorer] Retryable error (attempt 1/5): APITimeoutError: Request timed out.. Retrying in 1s...
+[response_scorer] Retryable error (attempt 1/5): APITimeoutError: Request timed out.. Retrying in 1s...
+  phi35_mini_paired_all x gpt5nano_rubric: 2100/2100

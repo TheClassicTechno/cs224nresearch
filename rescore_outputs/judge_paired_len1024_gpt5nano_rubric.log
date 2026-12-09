@@ -1,0 +1,30 @@
+paired_pretrained_2b_len1024 x gpt5nano_rubric: 700 cached, 1400 to judge
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 100/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 200/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 300/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 400/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 500/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 600/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 700/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 800/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 900/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 1000/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 1100/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 1200/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 1300/1400
+  paired_pretrained_2b_len1024 x gpt5nano_rubric: 1400/1400
+paired_sft_2b_len1024 x gpt5nano_rubric: 700 cached, 1400 to judge
+  paired_sft_2b_len1024 x gpt5nano_rubric: 100/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 200/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 300/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 400/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 500/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 600/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 700/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 800/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 900/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 1000/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 1100/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 1200/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 1300/1400
+  paired_sft_2b_len1024 x gpt5nano_rubric: 1400/1400

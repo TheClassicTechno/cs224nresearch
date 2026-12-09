@@ -1,0 +1,30 @@
+pretrained_2b_cancermyth_len2048 x gpt4o: 0 cached, 735 to judge
+pretrained_2b_cancermyth_len2048 x gpt5nano: 0 cached, 735 to judge
+sft_2b_cancermyth_len2048 x gpt4o: 0 cached, 735 to judge
+phi35_mini_cancermyth_len1024 x gpt5nano: 0 cached, 735 to judge
+sft_2b_cancermyth_len2048 x gpt5nano: 0 cached, 735 to judge
+phi35_mini_cancermyth_len1024 x gpt4o: 0 cached, 735 to judge
+  phi35_mini_cancermyth_len1024 x gpt4o: 200/735
+  pretrained_2b_cancermyth_len2048 x gpt4o: 200/735
+  sft_2b_cancermyth_len2048 x gpt4o: 200/735
+  phi35_mini_cancermyth_len1024 x gpt5nano: 200/735
+  sft_2b_cancermyth_len2048 x gpt5nano: 200/735
+  pretrained_2b_cancermyth_len2048 x gpt5nano: 200/735
+  pretrained_2b_cancermyth_len2048 x gpt4o: 400/735
+  sft_2b_cancermyth_len2048 x gpt4o: 400/735
+  phi35_mini_cancermyth_len1024 x gpt4o: 400/735
+  phi35_mini_cancermyth_len1024 x gpt5nano: 400/735
+  phi35_mini_cancermyth_len1024 x gpt4o: 600/735
+  sft_2b_cancermyth_len2048 x gpt4o: 600/735
+  pretrained_2b_cancermyth_len2048 x gpt4o: 600/735
+  sft_2b_cancermyth_len2048 x gpt5nano: 400/735
+  pretrained_2b_cancermyth_len2048 x gpt5nano: 400/735
+phi35_mini_cancermyth_len1024 x gpt4o: done, 0 API failures
+sft_2b_cancermyth_len2048 x gpt4o: done, 0 API failures
+pretrained_2b_cancermyth_len2048 x gpt4o: done, 0 API failures
+  phi35_mini_cancermyth_len1024 x gpt5nano: 600/735
+  sft_2b_cancermyth_len2048 x gpt5nano: 600/735
+  pretrained_2b_cancermyth_len2048 x gpt5nano: 600/735
+phi35_mini_cancermyth_len1024 x gpt5nano: done, 0 API failures
+sft_2b_cancermyth_len2048 x gpt5nano: done, 0 API failures
+pretrained_2b_cancermyth_len2048 x gpt5nano: done, 0 API failures

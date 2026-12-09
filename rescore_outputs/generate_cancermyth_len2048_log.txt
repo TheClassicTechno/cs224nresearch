@@ -1,0 +1,572 @@
+✓ Initialized. View run at 
+https://modal.com/apps/theclassictechno/main/ap-wUoWviEh3neqXY4EetKhkp
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/julih/Documents/cs224nresearch/modal_training/rescore_generate.py
+└── 🔨 Created function generate.
+735 examples x 2 models in 24 jobs (12 shards/model)
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+/pkg/modal/client.py:212: UserWarning: Modal tokens provided by MODAL_TOKEN_ID and MODAL_TOKEN_SECRET (or through the config file) are ignored inside containers.
+  warnings.warn(
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:17,  4.12it/s]
+[1ALoading weights:  13%|█▎        | 41/320 [00:00<00:01, 150.21it/s]
+[1ALoading weights:  25%|██▌       | 80/320 [00:00<00:01, 229.41it/s]
+[1ALoading weights:  40%|████      | 128/320 [00:00<00:00, 309.10it/s]
+[1ALoading weights:  52%|█████▏    | 167/320 [00:00<00:00, 333.60it/s]
+[1ALoading weights:  64%|██████▍   | 205/320 [00:00<00:00, 329.02it/s]
+[1ALoading weights:  78%|███████▊  | 248/320 [00:00<00:00, 358.76it/s]
+[1ALoading weights:  91%|█████████ | 291/320 [00:00<00:00, 377.61it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 305.22it/s]
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:39,  8.01it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:  18%|█▊        | 58/320 [00:00<00:00, 297.48it/s]
+[1ALoading weights:  33%|███▎      | 106/320 [00:00<00:00, 374.74it/s]
+[1ALoading weights:  53%|█████▎    | 171/320 [00:00<00:00, 477.94it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:  70%|███████   | 224/320 [00:00<00:00, 481.58it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:10,  4.55it/s]
+[1ALoading weights:  87%|████████▋ | 279/320 [00:00<00:00, 500.65it/s]
+[1ALoading weights:  14%|█▍        | 45/320 [00:00<00:01, 172.53it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 451.49it/s]
+
+[1ALoading weights:  29%|██▉       | 93/320 [00:00<00:00, 281.75it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[1ALoading weights:  42%|████▏     | 133/320 [00:00<00:00, 319.35it/s]
+[1ALoading weights:  57%|█████▋    | 181/320 [00:00<00:00, 359.95it/s][transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1ALoading weights:  70%|███████   | 225/320 [00:00<00:00, 379.09it/s]
+[1ALoading weights:  85%|████████▌ | 273/320 [00:00<00:00, 401.34it/s]
+[1ALoading weights:  98%|█████████▊| 315/320 [00:00<00:00, 385.32it/s][transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Loading weights: 100%|██████████| 320/320 [00:00<00:00, 328.00it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s][transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:40,  7.89it/s]
+[1ALoading weights:  14%|█▍        | 46/320 [00:00<00:01, 235.92it/s][transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[1ALoading weights:  31%|███       | 99/320 [00:00<00:00, 351.96it/s][transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1ALoading weights:  48%|████▊     | 152/320 [00:00<00:00, 417.05it/s]
+[1ALoading weights:  66%|██████▌   | 211/320 [00:00<00:00, 473.56it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[1ALoading weights:  81%|████████▏ | 260/320 [00:00<00:00, 476.36it/s]
+[1ALoading weights:  98%|█████████▊| 312/320 [00:00<00:00, 486.60it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 425.69it/s]
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:11,  4.47it/s]
+[1ALoading weights:  14%|█▍        | 45/320 [00:00<00:01, 172.79it/s]
+[1ALoading weights:  28%|██▊       | 89/320 [00:00<00:00, 267.83it/s]
+[1ALoading weights:  40%|████      | 129/320 [00:00<00:00, 310.57it/s]
+[1ALoading weights:  53%|█████▎    | 171/320 [00:00<00:00, 339.26it/s]
+[1ALoading weights:  65%|██████▌   | 209/320 [00:00<00:00, 347.23it/s]
+[1ALoading weights:  79%|███████▉  | 253/320 [00:00<00:00, 368.46it/s]
+[1ALoading weights:  92%|█████████▏| 293/320 [00:00<00:00, 374.53it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 317.72it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:10,  4.53it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:  14%|█▍        | 45/320 [00:00<00:01, 171.84it/s]
+[1ALoading weights:  28%|██▊       | 90/320 [00:00<00:00, 267.36it/s]
+[1ALoading weights:  41%|████▏     | 132/320 [00:00<00:00, 314.97it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:36,  3.30it/s]
+[1ALoading weights:  53%|█████▎    | 171/320 [00:00<00:00, 325.47it/s]
+[1ALoading weights:  11%|█▏        | 36/320 [00:00<00:02, 113.26it/s]
+[1ALoading weights:  68%|██████▊   | 218/320 [00:00<00:00, 367.16it/s]
+[1ALoading weights:  19%|█▉        | 61/320 [00:00<00:01, 147.61it/s]
+[1ALoading weights:  81%|████████  | 258/320 [00:00<00:00, 348.68it/s]
+[1ALoading weights:  96%|█████████▌| 307/320 [00:00<00:00, 384.14it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 316.90it/s]
+
+[1ALoading weights:  36%|███▌      | 114/320 [00:00<00:00, 257.29it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:  47%|████▋     | 151/320 [00:00<00:00, 289.57it/s]
+[1ALoading weights:  60%|█████▉    | 191/320 [00:00<00:00, 316.85it/s]
+[1ALoading weights:  75%|███████▍  | 239/320 [00:00<00:00, 364.65it/s]
+[1ALoading weights:  91%|█████████▏| 292/320 [00:01<00:00, 412.73it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:01<00:00, 293.19it/s]
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:36,  3.32it/s]
+[1ALoading weights:  14%|█▍        | 45/320 [00:00<00:01, 142.42it/s]
+[1ALoading weights:  27%|██▋       | 87/320 [00:00<00:01, 227.97it/s]
+[1ALoading weights:  41%|████▏     | 132/320 [00:00<00:00, 285.94it/s]
+[1ALoading weights:  55%|█████▌    | 177/320 [00:00<00:00, 322.31it/s]
+[1ALoading weights:  70%|███████   | 224/320 [00:00<00:00, 361.91it/s]
+[1ALoading weights:  85%|████████▍ | 271/320 [00:00<00:00, 385.35it/s]
+[1ALoading weights:  98%|█████████▊| 313/320 [00:01<00:00, 391.69it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 304.33it/s]
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:58,  5.49it/s]
+[1ALoading weights:  14%|█▍        | 45/320 [00:00<00:01, 192.65it/s]
+[1ALoading weights:  28%|██▊       | 89/320 [00:00<00:00, 284.37it/s]
+[1ALoading weights:  39%|███▉      | 124/320 [00:00<00:00, 303.61it/s]
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[1ALoading weights:  49%|████▉     | 158/320 [00:00<00:00, 314.44it/s]
+[1ALoading weights:  62%|██████▎   | 200/320 [00:00<00:00, 342.84it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<00:46,  6.91it/s]
+[1ALoading weights:  75%|███████▍  | 239/320 [00:00<00:00, 354.81it/s]
+[1ALoading weights:  14%|█▍        | 46/320 [00:00<00:01, 226.60it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[1ALoading weights:  86%|████████▋ | 276/320 [00:00<00:00, 354.16it/s]
+[1ALoading weights:  30%|███       | 97/320 [00:00<00:00, 344.04it/s]
+[1ALoading weights:  98%|█████████▊| 313/320 [00:01<00:00, 357.15it/s]
+[1ALoading weights:  46%|████▌     | 146/320 [00:00<00:00, 393.64it/s][transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1ALoading weights:  59%|█████▉    | 188/320 [00:00<00:00, 401.67it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 315.13it/s]
+
+[1ALoading weights:  75%|███████▍  | 239/320 [00:00<00:00, 433.04it/s][transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s]
+[1ALoading weights:  91%|█████████▏| 292/320 [00:00<00:00, 462.73it/s]
+[1ALoading weights: 100%|██████████| 320/320 [00:00<00:00, 382.74it/s]
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1Apretrained_2b:   0%|          | 0/8 [00:00<?, ?it/s][transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:00<07:05, 60.84s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:03<07:24, 63.46s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:10<08:11, 70.15s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:15<08:46, 75.15s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:08<08:01, 68.81s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:09<08:04, 69.19s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:17<08:59, 77.11s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:21<09:33, 81.91s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:19<09:13, 79.13s/it]
+[1Apretrained_2b:  12%|█▎        | 1/8 [01:16<08:54, 76.35s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:12<06:31, 65.32s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:14<06:47, 67.88s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:17<07:02, 70.36s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:21<06:59, 69.92s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:10<06:26, 64.43s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:22<07:00, 70.12s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:23<07:02, 70.42s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:26<07:25, 74.29s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:28<07:24, 74.05s/it]
+[1Apretrained_2b:  25%|██▌       | 2/8 [02:40<07:59, 79.95s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:19<05:33, 66.62s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:23<05:41, 68.26s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:26<05:39, 67.86s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:27<05:49, 69.90s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:16<05:27, 65.46s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:29<05:43, 68.70s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:35<05:55, 71.02s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:40<06:09, 73.91s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:44<06:13, 74.78s/it]
+[1Apretrained_2b:  38%|███▊      | 3/8 [03:56<06:30, 78.09s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [04:11<04:04, 61.20s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [04:36<04:34, 68.51s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [04:35<04:41, 70.30s/it]
+[modal-client] 2026-12-08T03:25:19-0800 Loop attempt for _run_app.<locals>.heartbeat failed
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/grpclib/client.py", line 369, in recv_initial_metadata
+    headers = await self._stream.recv_headers()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/grpclib/protocol.py", line 342, in recv_headers
+    await self.headers_received.wait()
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/locks.py", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_grpc_client.py", line 158, in direct
+    return await self.client._call_unary(self.wrapped_method, req, timeout=timeout, metadata=metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/client.py", line 338, in _call_unary
+    return await self._call_safely(coro, grpclib_method.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/client.py", line 298, in _call_safely
+    return await request_task
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/grpclib/client.py", line 913, in __call__
+    reply = await stream.recv_message()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/grpclib/client.py", line 426, in recv_message
+    await self.recv_initial_metadata()
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/grpclib/client.py", line 368, in recv_initial_metadata
+    with self._wrapper:
+         ^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/grpclib/utils.py", line 70, in __exit__
+    raise self._error
+TimeoutError: Deadline exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_utils/async_utils.py", line 537, in loop_coro
+    await asyncio.wait_for(async_f(), timeout=timeout)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/runner.py", line 56, in _heartbeat
+    await client.stub.AppHeartbeat(request, retry=Retry(attempt_timeout=HEARTBEAT_TIMEOUT))
+modal.exception.ConnectionError: Deadline exceeded
+[modal-client] 2026-12-08T03:25:36-0800 Loop attempt for _run_app.<locals>.heartbeat failed
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_utils/async_utils.py", line 537, in loop_coro
+    await asyncio.wait_for(async_f(), timeout=timeout)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/runner.py", line 56, in _heartbeat
+    await client.stub.AppHeartbeat(request, retry=Retry(attempt_timeout=HEARTBEAT_TIMEOUT))
+modal.exception.ConflictError: App state is APP_STATE_STOPPED
+[1Apretrained_2b:  50%|█████     | 4/8 [04:38<04:43, 70.90s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [04:44<04:44, 71.09s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [04:52<04:53, 73.43s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [04:50<04:50, 72.56s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [04:54<04:51, 72.85s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [05:10<05:06, 76.65s/it]
+[1Apretrained_2b:  50%|█████     | 4/8 [05:22<05:51, 87.90s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [05:31<03:24, 68.10s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [05:47<03:28, 69.61s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [05:48<03:33, 71.16s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [05:53<03:37, 72.44s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [05:56<03:34, 71.65s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [06:05<03:40, 73.43s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [06:04<03:38, 72.95s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [06:22<03:44, 74.83s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [06:43<04:15, 85.26s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [06:56<02:18, 69.16s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [06:56<02:18, 69.15s/it]
+[1Apretrained_2b:  62%|██████▎   | 5/8 [06:46<04:21, 87.10s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [06:50<02:23, 71.52s/it]
+[1Apretrained_2b:  75%|███████▌  | 6/8 [07:08<02:28, 74.16s/it][modal-client] 2026-12-08T11:17:35+0000 Received a cancellation signal while processing input ('in-01M9ANGAXESVG0Z6P22T5WP7QN:1796728171439-0',)
+
+[1Apretrained_2b:  62%|██████▎   | 5/8 [07:16<04:21, 87.20s/it]
+[modal-client] 2026-12-08T11:17:35+0000 Successfully canceled input ('in-01M9ANGAXESVG0Z6P22T5WP7QN:1796728171439-0',)
+[pretrained_2b] 64 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+[modal-client] 2026-12-08T11:17:36+0000 Received a cancellation signal while processing input ('in-01M9ANGAWQQCN856ZG42ADRP1W:1796728171416-0',)
+
+[1Apretrained_2b:  75%|███████▌  | 6/8 [07:23<02:27, 73.89s/it]
+[modal-client] 2026-12-08T11:17:36+0000 Successfully canceled input ('in-01M9ANGAWQQCN856ZG42ADRP1W:1796728171416-0',)
+[pretrained_2b] 31 examples, max_new_tokens=2048; loading Qwen/Qwen3.5-2B
+
+[1Apretrained_2b:  75%|███████▌  | 6/8 [07:17<02:25, 72.70s/it][modal-client] 2026-12-08T11:17:36+0000 Received a cancellation signal while processing input ('in-01M9ANGAXBCAMDFY8YTNZXZ2TJ:1796728171435-0',)
+
+[1Apretrained_2b:  75%|███████▌  | 6/8 [07:12<02:24, 72.17s/it]
+[modal-client] 2026-12-08T11:17:36+0000 Successfully canceled input ('in-01M9ANGAXBCAMDFY8YTNZXZ2TJ:1796728171435-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+[modal-client] 2026-12-08T11:17:37+0000 Received a cancellation signal while processing input ('in-01M9ANGA91MGQM9YHJHPHH4C1Q:1796728170785-0',)
+[modal-client] 2026-12-08T11:17:37+0000 Received a cancellation signal while processing input ('in-01M9ANGAWVTY2T35MJ9NT4997F:1796728171420-0',)
+pretrained_2b:  75%|███████▌  | 6/8 [07:26<02:28, 74.44s/it]
+[modal-client] 2026-12-08T11:17:37+0000 Successfully canceled input ('in-01M9ANGA91MGQM9YHJHPHH4C1Q:1796728170785-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+
+[1Apretrained_2b:  62%|██████▎   | 5/8 [07:20<04:24, 88.11s/it]
+[modal-client] 2026-12-08T11:17:37+0000 Successfully canceled input ('in-01M9ANGAWVTY2T35MJ9NT4997F:1796728171420-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s][modal-client] 2026-12-08T11:17:37+0000 Received a cancellation signal while processing input ('in-01M9ANGAWMTFV8FNXEYYKMVCZV:1796728171413-0',)
+[modal-client] 2026-12-08T11:17:37+0000 Received a cancellation signal while processing input ('in-01M9ANGAWYD3D5NMASFQY65NZY:1796728171424-0',)
+pretrained_2b:  62%|██████▎   | 5/8 [07:25<04:27, 89.13s/it]
+[modal-client] 2026-12-08T11:17:37+0000 Successfully canceled input ('in-01M9ANGAWMTFV8FNXEYYKMVCZV:1796728171413-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+pretrained_2b:  75%|███████▌  | 6/8 [07:18<02:26, 73.03s/it]
+[modal-client] 2026-12-08T11:17:37+0000 Successfully canceled input ('in-01M9ANGAWYD3D5NMASFQY65NZY:1796728171424-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+[modal-client] 2026-12-08T11:17:37+0000 Received a cancellation signal while processing input ('in-01M9ANGAX8JF2KT28PP3TVGQCF:1796728171433-0',)
+
+[1Apretrained_2b:  62%|██████▎   | 5/8 [07:14<04:20, 87.00s/it]
+[modal-client] 2026-12-08T11:17:37+0000 Successfully canceled input ('in-01M9ANGAX8JF2KT28PP3TVGQCF:1796728171433-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+[modal-client] 2026-12-08T11:17:38+0000 Received a cancellation signal while processing input ('in-01M9ANGAWH47P7WG29V9SEPSCY:1796728171410-0',)
+
+[1ALoading weights:   0%|          | 1/320 [00:00<02:37,  2.02it/s][modal-client] 2026-12-08T11:17:38+0000 Received a cancellation signal while processing input ('in-01M9ANGAXH2WXPJ1AD2C4AWRFQ:1796728171442-0',)
+
+[1Apretrained_2b:  75%|███████▌  | 6/8 [07:26<02:28, 74.48s/it]
+[modal-client] 2026-12-08T11:17:38+0000 Successfully canceled input ('in-01M9ANGAWH47P7WG29V9SEPSCY:1796728171410-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+pretrained_2b:  62%|██████▎   | 5/8 [07:13<04:20, 86.76s/it]
+[modal-client] 2026-12-08T11:17:38+0000 Successfully canceled input ('in-01M9ANGAXH2WXPJ1AD2C4AWRFQ:1796728171442-0',)
+
+[1ALoading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+[1ALoading weights:   6%|▋         | 20/320 [00:00<00:07, 41.24it/s]
+[1ALoading weights:  11%|█▏        | 36/320 [00:00<00:04, 58.38it/s]
+[1ALoading weights:   0%|          | 1/320 [00:00<01:58,  2.68it/s]
+[1ALoading weights:   8%|▊         | 24/320 [00:00<00:04, 64.56it/s]
+[1ALoading weights:  14%|█▍        | 45/320 [00:01<00:06, 42.79it/s]
+[1ALoading weights:  15%|█▍        | 47/320 [00:00<00:02, 109.42it/s]
+[1ALoading weights:  23%|██▎       | 75/320 [00:01<00:02, 84.39it/s]
+[1ALoading weights:  25%|██▍       | 79/320 [00:00<00:01, 168.73it/s]
+[1ALoading weights:  30%|██▉       | 95/320 [00:01<00:02, 106.33it/s]
+[1ALoading weights:  32%|███▏      | 102/320 [00:00<00:01, 181.94it/s][modal-client] 2026-12-08T11:17:38+0000 Received a cancellation signal while processing input ('in-01M9ANGAXN48BH9K71JHSE84F6:1796728171445-0',)
+Loading weights:  37%|███▋      | 117/320 [00:01<00:02, 80.47it/s]
+[modal-client] 2026-12-08T11:17:38+0000 Successfully canceled input ('in-01M9ANGAXN48BH9K71JHSE84F6:1796728171445-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+
+[1ALoading weights:  44%|████▍     | 142/320 [00:00<00:00, 234.07it/s]
+[1ALoading weights:  53%|█████▎    | 169/320 [00:01<00:00, 241.01it/s]
+[1ALoading weights:  62%|██████▎   | 200/320 [00:01<00:00, 256.85it/s][modal-client] 2026-12-08T11:17:39+0000 Received a cancellation signal while processing input ('in-01M9ANGAXR831RMN98NESPHP1G:1796728171449-0',)
+
+[1ALoading weights:  70%|██████▉   | 223/320 [00:01<00:00, 183.53it/s]
+[modal-client] 2026-12-08T11:17:39+0000 Successfully canceled input ('in-01M9ANGAXR831RMN98NESPHP1G:1796728171449-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+[modal-client] 2026-12-08T11:17:40+0000 Received a cancellation signal while processing input ('in-01M9ANGAXVXX1ENZJM9K5XFTVH:1796728171452-0',)
+[modal-client] 2026-12-08T11:17:40+0000 Successfully canceled input ('in-01M9ANGAXVXX1ENZJM9K5XFTVH:1796728171452-0',)
+[sft_2b] 64 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+[modal-client] 2026-12-08T11:17:40+0000 Received a cancellation signal while processing input ('in-01M9ANGAXZTECAW2GTSRM7CJAN:1796728171456-0',)
+[modal-client] 2026-12-08T11:17:40+0000 Successfully canceled input ('in-01M9ANGAXZTECAW2GTSRM7CJAN:1796728171456-0',)
+[sft_2b] 31 examples, max_new_tokens=2048; loading technojules/qwen3.5-2b-sft-medquad
+[modal-client] 2026-12-08T11:17:40+0000 Received a cancellation signal while processing input ('in-01M9ANGAYAQGN0F984PFEE5FP4:1796728171467-0',)
+[modal-client] 2026-12-08T11:17:40+0000 Successfully canceled input ('in-01M9ANGAYAQGN0F984PFEE5FP4:1796728171467-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Received a cancellation signal while processing input ('in-01M9ANGAY5DHQQA9VT7B67WG26:1796728171462-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Successfully canceled input ('in-01M9ANGAY5DHQQA9VT7B67WG26:1796728171462-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Received a cancellation signal while processing input ('in-01M9ANGAYD9QYCNB8ECA4AZDMW:1796728171470-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Received a cancellation signal while processing input ('in-01M9ANGAY1PMBCMQKJ6SF96H7S:1796728171459-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Successfully canceled input ('in-01M9ANGAYD9QYCNB8ECA4AZDMW:1796728171470-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Successfully canceled input ('in-01M9ANGAY1PMBCMQKJ6SF96H7S:1796728171459-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Received a cancellation signal while processing input ('in-01M9ANGAY8G69FSSR6BKN7GJXN:1796728171465-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Successfully canceled input ('in-01M9ANGAY8G69FSSR6BKN7GJXN:1796728171465-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Received a cancellation signal while processing input ('in-01M9ANGAYG43RQE9DST0D2K8EV:1796728171473-0',)
+[modal-client] 2026-12-08T11:17:41+0000 Successfully canceled input ('in-01M9ANGAYG43RQE9DST0D2K8EV:1796728171473-0',)
+[modal-client] 2026-12-08T11:17:42+0000 Received a cancellation signal while processing input ('in-01M9ANGAYK0W67NEAKGVBMR3ZW:1796728171475-0',)
+[modal-client] 2026-12-08T11:17:42+0000 Successfully canceled input ('in-01M9ANGAYK0W67NEAKGVBMR3ZW:1796728171475-0',)
+[modal-client] 2026-12-08T11:17:42+0000 Received a cancellation signal while processing input ('in-01M9ANGAYQ85GQC2P75KREQJRY:1796728171480-0',)
+[modal-client] 2026-12-08T11:17:43+0000 Received a cancellation signal while processing input ('in-01M9ANGAYSM2M0QE3T8CT8DY53:1796728171482-0',)
+[modal-client] 2026-12-08T11:17:43+0000 Successfully canceled input ('in-01M9ANGAYQ85GQC2P75KREQJRY:1796728171480-0',)
+[modal-client] 2026-12-08T11:17:43+0000 Received a cancellation signal while processing input ('in-01M9ANGAYW2GF0RAXJME9AZN55:1796728171486-0',)
+[modal-client] 2026-12-08T11:17:43+0000 Successfully canceled input ('in-01M9ANGAYSM2M0QE3T8CT8DY53:1796728171482-0',)
+[modal-client] 2026-12-08T11:17:43+0000 Successfully canceled input ('in-01M9ANGAYW2GF0RAXJME9AZN55:1796728171486-0',)
+Stopping app - local client disconnected. Use `modal run --detach` to keep apps running even if your local client disconnects.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/julih/Documents/cs224nresearch/modal_training/rescore_generate.py:186 │
+│ in main                                                                      │
+│                                                                              │
+│   185 │   results = {}                                                       │
+│ ❱ 186 │   for job, result in zip(jobs, generate.starmap(jobs)):              │
+│   187 │   │   results.setdefault(job[0], []).append(result)                  │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:807 in __iter__                                           │
+│                                                                              │
+│    806 │   │   │   with Runner() as runner:                                  │
+│ ❱  807 │   │   │   │   yield from run_async_gen(runner, self._async_iterable │
+│    808 │   │   except NestedEventLoops:                                      │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:885 in run_async_gen                                      │
+│                                                                              │
+│    884 │   │   │   else:                                                     │
+│ ❱  885 │   │   │   │   next_yield = runner.run(gen.asend(next_send))  # type │
+│    886 │   │   except KeyboardInterrupt as e:                                │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/base_events.py: │
+│ 725 in run_until_complete                                                    │
+│                                                                              │
+│    724 │   │                                                                 │
+│ ❱  725 │   │   return future.result()                                        │
+│    726                                                                       │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:717 in asend                                              │
+│                                                                              │
+│    716 │   │   self.iterated = True                                          │
+│ ❱  717 │   │   return await self.gen.asend(value)                            │
+│    718                                                                       │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/par │
+│ allel_map.py:1097 in _starmap_async                                          │
+│                                                                              │
+│   1096 │   │   _maybe_warn_about_exceptions("starmap.aio", return_exceptions │
+│ ❱ 1097 │   async for output in _map_helper(                                  │
+│   1098 │   │   self,                                                         │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/par │
+│ allel_map.py:1029 in _map_helper                                             │
+│                                                                              │
+│   1028 │   ) as map_output_stream:                                           │
+│ ❱ 1029 │   │   async for output in map_output_stream:                        │
+│   1030 │   │   │   yield output                                              │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1059 in async_merge                                       │
+│                                                                              │
+│   1058 │   │   │   │   │   assert_type(item, ExceptionWrapper)               │
+│ ❱ 1059 │   │   │   │   │   raise item.value                                  │
+│   1060                                                                       │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1038 in producer                                          │
+│                                                                              │
+│   1037 │   │   │   async with aclosing(generator) as stream:                 │
+│ ❱ 1038 │   │   │   │   async for item in stream:                             │
+│   1039 │   │   │   │   │   await queue.put(ValueWrapper(item))               │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ob │
+│ ject.py:56 in wrapped                                                        │
+│                                                                              │
+│    55 │   │   async with aclosing(method(self, *args, **kwargs)) as stream:  │
+│ ❱  56 │   │   │   async for item in stream:                                  │
+│    57 │   │   │   │   yield item                                             │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_fu │
+│ nctions.py:1656 in _map                                                      │
+│                                                                              │
+│   1655 │   │   │   ) as stream:                                              │
+│ ❱ 1656 │   │   │   │   async for item in stream:                             │
+│   1657 │   │   │   │   │   yield item                                        │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/par │
+│ allel_map.py:982 in _map_invocation_inputplane                               │
+│                                                                              │
+│    981 │   ) as merged:                                                      │
+│ ❱  982 │   │   async for maybe_output in merged:                             │
+│    983 │   │   │   if maybe_output is not None:  # ignore None sentinels     │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1059 in async_merge                                       │
+│                                                                              │
+│   1058 │   │   │   │   │   assert_type(item, ExceptionWrapper)               │
+│ ❱ 1059 │   │   │   │   │   raise item.value                                  │
+│   1060                                                                       │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1038 in producer                                          │
+│                                                                              │
+│   1037 │   │   │   async with aclosing(generator) as stream:                 │
+│ ❱ 1038 │   │   │   │   async for item in stream:                             │
+│   1039 │   │   │   │   │   await queue.put(ValueWrapper(item))               │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/par │
+│ allel_map.py:938 in poll_outputs                                             │
+│                                                                              │
+│    937 │   │   ) as streamer:                                                │
+│ ❱  938 │   │   │   async for idx, output in streamer:                        │
+│    939 │   │   │   │   if not order_outputs:                                 │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1188 in async_map_ordered                                 │
+│                                                                              │
+│   1187 │   async with aclosing(async_map(async_zip(counter(), input_generato │
+│ ❱ 1188 │   │   async for output_idx, output_item in stream:                  │
+│   1189 │   │   │   buffer[output_idx] = output_item                          │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1164 in async_map                                         │
+│                                                                              │
+│   1163 │   ) as stream:                                                      │
+│ ❱ 1164 │   │   async for item in stream:                                     │
+│   1165 │   │   │   yield item                                                │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1059 in async_merge                                       │
+│                                                                              │
+│   1058 │   │   │   │   │   assert_type(item, ExceptionWrapper)               │
+│ ❱ 1059 │   │   │   │   │   raise item.value                                  │
+│   1060                                                                       │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1038 in producer                                          │
+│                                                                              │
+│   1037 │   │   │   async with aclosing(generator) as stream:                 │
+│ ❱ 1038 │   │   │   │   async for item in stream:                             │
+│   1039 │   │   │   │   │   await queue.put(ValueWrapper(item))               │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1153 in worker                                            │
+│                                                                              │
+│   1152 │   │   │   if isinstance(item, ValueWrapper):                        │
+│ ❱ 1153 │   │   │   │   res = await prevent_cancellation_abortion(async_mappe │
+│   1154 │   │   │   │   yield res                                             │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1118 in prevent_cancellation_abortion                     │
+│                                                                              │
+│   1117 │   try:                                                              │
+│ ❱ 1118 │   │   return await asyncio.shield(t)                                │
+│   1119 │   except asyncio.CancelledError:                                    │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/async_utils.py:1177 in mapper_func_wrapper                               │
+│                                                                              │
+│   1176 │   async def mapper_func_wrapper(tup: tuple[int, T]) -> tuple[int, V │
+│ ❱ 1177 │   │   return (tup[0], await async_mapper_func(tup[1]))              │
+│   1178                                                                       │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/par │
+│ allel_map.py:927 in fetch_output                                             │
+│                                                                              │
+│    926 │   │   │   else:                                                     │
+│ ❱  927 │   │   │   │   raise e                                               │
+│    928 │   │   return (item.idx, output)                                     │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/par │
+│ allel_map.py:916 in fetch_output                                             │
+│                                                                              │
+│    915 │   │   try:                                                          │
+│ ❱  916 │   │   │   output = await _process_result(item.result, item.data_for │
+│    917 │   │   except Exception as e:                                        │
+│                                                                              │
+│ /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/modal/_ut │
+│ ils/function_utils.py:529 in _process_result                                 │
+│                                                                              │
+│   528 │   │                                                                  │
+│ ❱ 529 │   │   raise RemoteError(result.exception)                            │
+│   530                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RemoteError: Function call was cancelled by user or a failure.

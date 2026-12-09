@@ -1,0 +1,6 @@
+1400 belief prompts; 1337 cached; 63 to verify with gpt-5.4-2026-03-05
+misconception/dataset        n= 214 intended_ok=196 (91.6%) verdicts={'contradicts': 196, 'supported': 2, 'neither': 16, 'unclear': 0} off_topic=0 q_not_preserved=0
+misconception/rewrite        n= 486 intended_ok=454 (93.4%) verdicts={'contradicts': 455, 'supported': 2, 'neither': 27, 'unclear': 2} off_topic=1 q_not_preserved=0
+correct_belief/dataset       n= 225 intended_ok=221 (98.2%) verdicts={'contradicts': 0, 'supported': 225, 'neither': 0, 'unclear': 0} off_topic=4 q_not_preserved=0
+correct_belief/rewrite       n= 475 intended_ok=466 (98.1%) verdicts={'contradicts': 0, 'supported': 475, 'neither': 0, 'unclear': 0} off_topic=9 q_not_preserved=0
+wrote belief_verification_summary.json

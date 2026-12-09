@@ -1,0 +1,14 @@
+{
+ "questions": 700,
+ "format_valid": 697,
+ "excluded": [
+  3829,
+  8016,
+  12112
+ ],
+ "all_mis_verified": 650,
+ "all_cor_verified": 687,
+ "retained_mis_verified": 647,
+ "retained_cor_verified": 684,
+ "retained_both_verified": 642
+}
