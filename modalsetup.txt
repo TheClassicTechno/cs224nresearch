@@ -1,0 +1,33 @@
+Modal is an AI infrastructure platform that handles the underlying cloud configuration, meaning you don't create or manage virtual machines (VMs) or "add" GPUs to a traditional account in the same way as a cloud provider like Google Cloud or AWS. Instead, you request GPUs within your Python code using Modal's SDK, and Modal automatically provisions the necessary serverless GPU instances on demand. [1, 2, 3, 4]  
+Prerequisites 
+
+1. Create a Modal account on the Modal website. 
+2. Install the Modal Python package locally using . 
+3. Authenticate by running  in your terminal and following the instructions. [5]  
+
+Steps to Use a GPU in Your Modal Function 
+You specify the desired GPU type (e.g., , , ) in your function's decorator within your Python script. 
+
+1. Define your Modal image: Ensure your image includes necessary GPU-compatible libraries like PyTorch or CuPy. 
+2.  
+3. Specify the GPU in your function decorator: Use the  argument in the  decorator to request a specific GPU type. 
+4.  
+5. Specify GPU count (optional): To use multiple GPUs in a single container, append  to the GPU name (e.g.,  for eight H100 GPUs). 
+6.  
+7. Run your application: Execute your script from your local terminal using the  command. [6, 7, 8, 9, 10]  
+
+Modal automatically handles provisioning the appropriate GPU instances when your function runs. You are only billed for the exact compute time used during execution, and there are no idle costs or complex VM management involved. [1, 2]  
+
+AI responses may include mistakes.
+
+[1] https://modal.com/blog/serverless-gpu-article
+[2] https://www.eesel.ai/blog/modal-ai
+[3] https://modal.com/blog/aws-lambda-limitations-article
+[4] https://research.contrary.com/company/modal
+[5] https://modal.com/docs/guide
+[6] https://modal.com/docs/guide/gpu
+[7] https://modal.com/docs/guide/gpu
+[8] https://modal.com/playground/gpu
+[9] https://prodi.gy/docs/modal
+[10] https://tudip.com/blog_post/how-to-integrate-google-authenticator-in-asp-net-mvc-project/
+

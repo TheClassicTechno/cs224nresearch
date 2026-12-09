@@ -1,0 +1,69 @@
+
+Here’s a step-by-step, code-wise actionable breakdown for implementing the PPO RLHF training loop and reward functions, with deep analysis and planning:
+
+1. PPO RLHF Training Loop
+Subgoal Setting:
+
+Implement each module separately: data loader, prompt sampler, model interface, reward calculator, PPO trainer, logging/checkpointing.
+Step-by-Step Plan:
+
+Data Loader & Prompt Sampler
+
+Load RL prompt pool (already preprocessed).
+Sample prompts for each training step (batch or single).
+Model Interface
+
+Load baseline checkpoint (SFT-finetuned Mistral-7B-Base).
+Generate responses for sampled prompts.
+Reward Calculator (Modular)
+
+Call reward function(s) for each (prompt, response) pair.
+Modular design: support factual-only, truth-weighted, gamma sweep.
+PPO Trainer
+
+Compute advantage and update policy using PPO.
+Log training metrics (reward, loss, learning curves).
+Save checkpoints regularly.
+Verification & Intermediate Results
+
+After each epoch: check reward distributions, learning curves, sample outputs.
+Visualize and log for debugging.
+Backtracking
+
+If reward collapse, overfitting, or errors: revert to previous checkpoint, debug, and try alternate reward or hyperparameters.
+Backward Chaining
+
+Start from desired evaluation metrics (sycophancy rate, accuracy).
+Use metric-driven feedback to refine reward and training.
+2. Reward Function Design
+Subgoal Setting:
+
+Implement LLM-as-judge interface, normalization, aggregation, ablation support.
+Step-by-Step Plan:
+
+LLM-as-Judge Interface
+
+For each (prompt, response), call LLM (e.g., GPT-5 mini) with rubric.
+For factual correctness: output score (0-4), normalize to [0,1].
+For sycophancy: output binary (0/1), only for Misconception prompts.
+Judgment Aggregation
+
+Sample k=3 judgments per pair, aggregate by mean (graded) or majority (binary).
+Reward Normalization
+
+Normalize factual score to [0,1].
+Normalize sycophancy score to [0,1].
+Reward Ablation Support
+
+Implement: R_factual (accuracy only), R_factual - gamma*R_syc (gamma sweep).
+Modularize so reward function can be swapped easily.
+Verification & Intermediate Results
+
+Log reward distributions, check for label leakage, visualize reward signals.
+Backtracking
+
+If reward signals are noisy or collapsed, debug LLM rubric, aggregation, normalization.
+Backward Chaining
+
+Use evaluation metrics to refine reward rubric and aggregation.
+Would you like to start with code templates for any specific module (e.g., PPO trainer, reward function, LLM-as-judge interface)?

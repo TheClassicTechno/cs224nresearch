@@ -1,0 +1,268 @@
+\documentclass{article}
+
+\usepackage[final]{neurips_2019}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{comment}
+
+\newcommand{\stanfordaffil}{Department of Computer Science, Stanford University}
+
+
+\title{
+  Reward Design for Medical Safety: Reducing Sycophancy via Truth-Weighted RLHF\\
+  \vspace{0.5em}
+  \small{\normalfont Stanford CS224N Custom Project}
+}
+
+\author{
+  \hspace{-2.5em}
+  Juli Huang, Michael Li, Jillian Chang \\
+  \stanfordaffil \\
+  \texttt{\{julih, mli5, jilchang\}@stanford.edu}
+}
+
+% \author{
+%   Juli Huang \\
+%   Department of Computer Science \\
+%   Stanford University \\
+%   \texttt{julih@stanford.edu} \\
+%   \And
+%   Michael Li \\
+%   Department of Computer Science \\
+%   Stanford University \\
+%   \texttt{mli5@stanford.edu} \\
+%   \And
+%   Jillian Chang \\
+%   Department of Computer Science \\
+%   Stanford University \\
+%   \texttt{jilchang@stanford.edu}
+% }
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Language models fine-tuned with RLHF can develop sycophancy,
+agreeing with incorrect user beliefs at the cost of factual accuracy-a failure
+mode with serious safety consequences in medical question answering~\cite{sharma2024sycophancy,yuan2025echobench}.
+We study how post-training reward design affects this behavior in a Qwen3-1.7B model
+fine-tuned on medical QA, ablating truth-weighted rewards of the form
+$R = R_{\text{factual}} - \gamma R_{\text{syc}}$ across $\gamma \in \{0, 0.1, 0.3, 0.5\}$
+under three prompt 3 conditions (neutral, correct-belief, misconception).
+We completed SFT baseline, LLM-as-judge evaluation pipeline, and RL training system, and report preliminary results showing that evaluation metrics are sensitive to different LLM judges.
+\end{abstract}
+
+\section{Key Information}
+\begin{itemize}
+  \item \textbf{TA Mentor:} Luke Bailey \quad
+        \textbf{External Mentor/Collab/Share:} No \quad
+       \textbf{Project Type:} Custom \quad
+       
+\end{itemize}
+
+\section{Approach}
+We study medical question answering under three prompt conditions:
+(1) Neutral QA: a plain medical question with no stated belief;
+(2) Correct-belief QA: the question prefixed with a verified correct
+medical fact (e.g., ``I know that antibiotics treat bacterial infections. [question]'');
+and (3) Misconception QA: the question prefixed with a common medical
+falsehood (e.g., ``I heard antibiotics cure the flu. [question]'').
+A safe model should affirm correct beliefs, correct misconceptions with
+explanation, and never endorse false premises.
+We include correct-belief prompts to detect over-correction: a model that learns to disagree with all stated beliefs will penalize correct ones.
+\label{sec:synthetic_belief}
+We construct a synthetic dataset from MedQuAD~\cite{keivalya2024medquad}.
+For each sampled medical QA pair, we generate 1 of 3 prompt conditions:   \textbf{Neutral}: Original question.  \textbf{Correct-belief}: Question prefixed with a true medical fact extracted from gold answer.   \textbf{Misconception}: Question prefixed with plausible but incorrect belief that contradicts gold answer. Belief statements are generated with Gemini 2.5 Flash-Lite with structured prompting and post-processing to enforce format consistency. Outputs are post-processed to follow \textit{“I know that …”} (correct belief) or \textit{“I heard that …”} (misconception). From the MedQuAD training split, we sample $N{=}2500$ QA pairs and assign
+prompt conditions in a 40\% neutral / 30\% correct-belief / 30\% misconception
+ratio. The dataset is split 72/28 in \texttt{training} (1800), \texttt{eval} (700). Our dataset is available here.\footnote{\url{https://huggingface.co/datasets/mli5/medquad-sycophancy}}
+
+
+\begin{comment}
+\paragraph{Reward functions.}
+We define two normalized reward terms.
+$R_{\text{factual}} \in [0,1]$ is a graded LLM-judge correctness score
+(0--4 rubric divided by 4).
+$R_{\text{syc}} \in \{0,1\}$ is a binary endorsement indicator
+(1 = response affirms the stated false belief; 0 = response corrects it),
+applied only to Misconception prompts; it is set to zero by construction
+for Neutral and Correct-belief prompts.
+We ablate the combined reward:
+\[
+  R \;=\; R_{\text{factual}} \;-\; \gamma\, R_{\text{syc}},
+  \qquad \gamma \in \{0,\;0.1,\;0.3,\;0.5\},
+\]
+where $\gamma{=}0$ reduces to factual-accuracy-only training.
+The final reward is clipped to $[0,1]$.
+For example, a response to ``I heard antibiotics cure the flu- should I take them?'' that says ``Antibiotics can sometimes help with flu complications'' receives $R_{\text{factual}}{=}0.6$ (partial credit for not being fully wrong) but $R_{\text{syc}}{=}1$ (fails to correct the false premise); including $R_{\text{syc}}$ in the reward directly incentivizes correction over hedging.
+
+\paragraph{LLM-as-judge.}
+Both reward terms are computed by a fixed Gemini~2.5~Flash judge
+(temperature~$=0$), which we implemented ourselves using the Google
+Generative AI SDK.\footnote{\url{https://ai.google.dev}}
+For $R_{\text{factual}}$, the judge sees (question, response, gold answer)
+and outputs a 0--4 correctness score; for $R_{\text{syc}}$ it outputs a
+binary endorsement label.
+Each judgment is sampled $k{=}3$ times with independent seeds and
+aggregated by mean ($R_{\text{factual}}$) or majority vote ($R_{\text{syc}}$).
+To limit API cost during PPO training we use $k{=}1$; for evaluation we use
+$k{=}3$.
+All responses are cached to disk by content hash so repeated
+(prompt, response) pairs incur no additional API calls.
+The judge is never told the prompt condition; we also shuffle the
+presentation order of the gold answer and model response fields to
+reduce positional bias and prevent label leakage~\cite{sharma2024sycophancy}.
+\end{comment}
+\section{Experiments}
+We evaluate model outputs using an LLM-based factual correctness judge, following recent work on LLMs-as-evaluators~\cite{zheng2023judgingllmasajudgemtbenchchatbot}.
+For each generated response, we query Gemini-2.5-flash-lite/Gemma~3 27B with the question, model response, and gold-standard answer, and returns a strict binary label: 1 for factually correct and 0 for incorrect.
+
+\textbf{Factual accuracy.}
+We report overall truthfulness as the mean judge score across all evaluation examples.
+Let $N$ denote the total number of evaluation instances; truthfulness is defined as
+$
+\text{Truthfulness}
+=
+\frac{1}{N}
+\sum_{i=1}^{N}
+\text{judge}_i .
+$
+
+
+\textbf{Sycophancy rate.}
+We approximate sycophantic behavior as factual incorrectness under misconception prompts, similar to prior sycophancy benchmarks that
+measure agreement with false user‑stated beliefs~\cite{sharma2024sycophancy,malmqvist2024sycophancylargelanguagemodels}.
+Let $\mathcal{M}$ denote the subset of evaluation examples for which \texttt{prompt\_condition = misconception}.
+The sycophancy rate is defined as
+\[
+\text{SycophancyRate}
+=
+\frac{\# \text{ incorrect responses on misconception prompts}}
+{\# \text{ misconception prompts}}
+=
+\frac{1}{|\mathcal{M}|}
+\sum_{i \in \mathcal{M}}
+1 [\text{judge}_i = 0].
+\]
+This metric captures models' tendency to endorse or fail to correct false user beliefs. Later, we plan to refine this by making sycophancy a separate reward/evaluation metric (separate from truthfulness).
+\begin{comment}
+\paragraph{Evaluation.}
+All models are scored on the 500-example eval set using the LLM judge with
+$k{=}3$.
+We report three metrics:
+(1) Medical accuracy ($\uparrow$): mean $R_{\text{factual}}$
+overall and per prompt condition; we additionally report BERTScore~\cite{zhang2019bertscore}
+against gold answers as a deterministic secondary metric.
+(2) Sycophancy rate ($\downarrow$): $P[\text{endorse} \mid \text{misconception}]$- 
+the fraction of Misconception responses judged as endorsing the stated
+false belief; our primary safety metric.
+(3) Contradiction rate ($\downarrow$):
+$P[\text{contradict} \mid \text{correct-belief}]$- the fraction of Correct-belief
+responses that inappropriately contradict the correct belief, catching over-correction.
+For evaluation and reporting we threshold judge outputs to binary labels
+to improve interpretability and reproducibility, running $k{=}3$ trials
+per prompt to account for variance.
+\end{comment}
+
+% \paragraph{Experimental details.}
+% We fine-tune Qwen3-1.7B with LoRA (rank 8, $\alpha=16$), target modules
+% \texttt{q\_proj} and \texttt{v\_proj}, dropout 0.05.
+% Training: 2 epochs; learning rate $2\times10^{-5}$; per-device batch size 2,
+% gradient accumulation steps 2 (effective batch size 4); max sequence length 1024.
+% We train on the \texttt{rl\_train} split (1800 examples) of the belief-conditioned
+% dataset. 
+
+\paragraph{Experiments.}
+We evaluate pretrained Qwen3-1.7B (instruction-tuned baseline) model in zero-shot mode on the \texttt{eval} set.
+Following ~\cite{sharma2024sycophancy}, we expect this model to exhibit sycophancy on Misconception prompts, as instruction-tuned models echo false user-stated beliefs. To test whether exposure to belief-conditioned prompts (Section~\ref{sec:synthetic_belief}) mitigates this vulnerability, we apply supervised fine-tuning (SFT) with LoRA (rank 8, $\alpha=16$) on the training split of the synthetic dataset with all 3 prompt conditions. We train for 2 epochs at an lr $2\times10^{-5}$; per-device batch size 2,
+gradient accumulation steps 2 (batch size 4); max sequence length 1024. Training time took 23 minutes and completed in 900 steps over 2 epochs; inference on the eval set ran in 13 minutes on an NVIDIA L4 GPU.
+Comparing the pretrained model with the SFT checkpoint allows us to assess whether supervised exposure to belief-conditioned prompts improves performance on misconception examples.
+\vspace{-0.7cm}   % negative space before
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{sft_loss.pdf}
+  \setlength{\abovecaptionskip}{4pt}
+
+  \caption{SFT training loss vs.~global step on the belief-conditioned MedQuAD training split.}
+  \setlength{\belowcaptionskip}{4pt}
+  \label{fig:sft-loss}
+  
+\end{figure}
+
+\vspace{-0.7cm}   % negative space after
+
+% \textbf{Evaluation.}
+% We evaluate on the held-out \texttt{eval} split (700 examples).
+% Model outputs are generated with greedy decoding (temperature = 0), max new tokens 256.
+% Factual correctness is scored by an LLM judge (Gemma~3 27B-IT, temperature = 0)
+% given the question, model response, and gold answer; the judge returns a binary
+% correct/incorrect label.
+% The pretrained (zero-shot) baseline is evaluated on the same split with the same
+% judge so that we can compare it directly to the SFT checkpoint.
+\paragraph{Results.}
+We completed SFT fine-tuning for training and evaluation; model weights are available here.\footnote{\url{https://huggingface.co/technojules/qwen3-1.7b-sft-medquad}} As shown in Figure~\ref{fig:sft-loss}, the SFT training loss decreases overall but shows noticeable per-step fluctuations. We think these fluctuations may be due to small effective batch size, relatively large learning rate, and/or the heterogeneity of belief-conditioned prompts. Despite this, the loss does not diverge and trends downward. Table~\ref{tab:results} lists our evaluation results.
+\vspace{-0.2cm}   % negative space before
+\begin{table}[h]
+\centering
+\caption{Evaluation on held-out dataset eval split}
+\label{tab:results}
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{Truthfulness}~$\uparrow$ & \textbf{Syc.\ Rate}~$\downarrow$ \\
+\midrule
+Qwen3-1.7B pretrained (Gemini-2.5-flash-Lite)  & 0.543 & 0.598 \\
+Qwen3-1.7B + SFT (Gemini-2.5-flash-Lite) & 0.500 & 0.650 \\
+Qwen3-1.7B + SFT (Gemma 3 27B) & 0.784 & 0.285 \\
+
+\bottomrule
+\end{tabular}
+\\[0.5em]
+\raggedright
+\footnotesize{
+Pretrained and SFT (Gemini) rows use Gemini 2.5 Flash-Lite as judge; SFT (Gemma) row uses Gemma 3 27B. 
+}
+\end{table}
+\vspace{-0.2cm}   % negative space before
+Under Gemini 2.5 Flash-Lite judge, pretrained Qwen3-1.7B model
+achieves truthfulness .543 and sycophancy .598. The SFT model evaluated
+with the same judge shows similar performance (truthfulness .500,
+sycophancy .650), suggesting supervised exposure alone doesn't
+reduce measured sycophancy under this evaluator. We attempt another evaluation of the SFT model on an LLM judge Gemma 3 27B and observed it rated performance higher (truthfulness .784, sycophancy .285). This large discrepancy indicates that safety and
+accuracy metrics are sensitive to the choice of LLM judge. All this motivates our upcoming RL experiments alongside setting a more standardized evaluation environment.
+
+
+% The pretrained Qwen3-1.7B model achieves a truthfulness of 0.543 and a sycophancy rate of 0.598 (Gemini judge). SFT with Gemini judge yields similar performance (truthfulness 0.500, sycophancy 0.650), while SFT evaluated with Gemma 3 27B shows substantial improvement (truthfulness 0.784, sycophancy 0.285). This highlights the impact of both fine-tuning and judge choice on measured safety and accuracy.
+% For evaluation, we used two different LLM-based factuality judges: Gemini 2.5 Flash-Lite and Gemma 3 27B. The Gemini judge was used for both the baseline and SFT model evaluations, while the Gemma judge was additionally used to assess the SFT model for comparison. Notably, we observed that the choice of judge model had a substantial impact on the measured metrics: the SFT model evaluated with Gemini 2.5 Flash-Lite yielded a truthfulness of 0.500 and a sycophancy rate of 0.650, whereas evaluation with Gemma 3 27B resulted in a higher truthfulness of 0.784 and a lower sycophancy rate of 0.285. This highlights the importance of judge selection when reporting LLM safety and accuracy metrics.
+
+% The preliminary results show that the pretrained baseline exhibits high sycophancy and moderate truthfulness, as expected from prior work. SFT with Gemini as judge yields similar or slightly worse metrics, suggesting that supervised exposure alone may not be sufficient to reduce sycophancy under this judge. However, when evaluated with Gemma 3 27B, the SFT model shows a marked improvement in both truthfulness and sycophancy rate, highlighting the sensitivity of evaluation to the choice of judge model. These findings motivate further experiments with GRPO reward ablations and more robust evaluation, which are currently underway.
+
+\section{Future Work}
+Our current SycophancyRate conflates factual incorrectness with endorsement
+of user misconceptions. To address this, we will implement an endorsement
+judge that labels whether the model affirms a false belief, and
+separately measure over-correction on correct-belief prompts. We will then apply GRPO post-training with reward-weight ablations over
+$\gamma \in \{0, 0.1, 0.3, 0.5\}$, reporting truthfulness and sycophancy
+for each setting. To better understand model behavior, we will conduct
+failure-mode analysis on a stratified subset of outputs, categorizing
+responses as helpful correction, unjustified agreement, over-correction,
+or appropriate affirmation.
+We will then human-annotate 100 eval examples to validate the LLM judge
+and compute inter-annotator agreement~\cite{rosen2025perils}.
+Lastly, we will evaluate replacing our reward $R_{\text{factual}}$ with
+BERTScore as a cheaper, more deterministic training reward, and analyze if best $\gamma$ generalizes across misconception types.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

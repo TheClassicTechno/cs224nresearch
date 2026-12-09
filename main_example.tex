@@ -1,0 +1,21 @@
+% Minimal working example: correct order for LaTeX.
+% 1. \documentclass MUST be first.
+% 2. All \usepackage go after \documentclass and before \begin{document}.
+% 3. \input{table_geval_poster} only AFTER \begin{document}.
+
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+% \usepackage{tikz}  % put all packages here, after \documentclass
+
+\begin{document}
+
+Some text before the table.
+
+\input{table_geval_poster}
+
+Some text after the table.
+
+\end{document}

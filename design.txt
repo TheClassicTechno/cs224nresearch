@@ -1,0 +1,25 @@
+
+Read paperproposal.txt, lines 1 to 40
+
+Read paperproposal.txt, lines 41 to 120
+
+Read paperproposal.txt, lines 121 to 200
+
+Read paperproposal.txt, lines 201 to 280
+
+Read paperproposal.txt, lines 281 to 366
+
+Created 9 todos
+
+Here is a detailed, code-wise actionable plan for your research, broken down step by step and incorporating verification, backtracking, subgoal setting, and backward chaining:
+
+Set up data pipeline and preprocessing: Download MedQuAD, split into SFT, RL, and eval sets. Implement prompt transformation for Neutral, Correct-belief, and Misconception QA. Ensure deduplication and normalization.
+Supervised fine-tuning baseline: Fine-tune Mistral-7B-Base (with LoRA) on SFT subset to create a baseline model. Save checkpoint for RL initialization.
+Implement PPO RLHF training loop: Set up PPO post-training using the baseline checkpoint. Sample prompts, generate responses, compute rewards, and update policy. Make reward function modular for ablation.
+Design and implement reward functions: Implement LLM-as-judge for factual correctness and sycophancy endorsement. Normalize scores, aggregate judgments, and support ablation (accuracy only, truth-weighted, gamma sweep).
+Verification: After each major step, check intermediate results (e.g., prompt splits, baseline accuracy, reward signals, PPO curves). Log and visualize for debugging.
+Backtracking: Implement checkpoints and logging. If errors or unexpected results occur, revert to previous checkpoint, debug, and try alternate approaches.
+Subgoal setting: Break down each step into submodules (data loader, prompt transformer, SFT trainer, PPO trainer, reward scorer, evaluation script). Test each independently before integration.
+Backward chaining: Start from desired evaluation metrics (sycophancy rate, contradiction rate, medical accuracy). Design scripts to compute these metrics and use feedback to refine reward design and training.
+Final evaluation and analysis: Run all models on the test set, compute and compare metrics, analyze failure modes, visualize results, and document findings.
+Would you like to start with the code for any specific step

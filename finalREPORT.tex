@@ -1,0 +1,604 @@
+\documentclass{article}
+
+\usepackage[final]{neurips_2019}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{lipsum}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\newcommand{\note}[1]{\textcolor{blue}{{#1}}}
+
+\title{
+ Reward Design for Medical Safety: Reducing Sycophancy via Truth-Weighted RLHF \\
+  \vspace{1em}
+  \small{\normalfont Stanford CS224N \{Custom\} Project}  % Select one and delete the other
+}
+
+\newcommand{\stanfordaffil}{Department of Computer Science, Stanford University}
+
+
+\title{
+  Reward Design for Medical Safety: Reducing Sycophancy via Truth-Weighted RLHF\\
+  \vspace{0.5em}
+  \small{\normalfont Stanford CS224N Custom Project}
+}
+
+\author{
+  \hspace{-2.5em}
+  Juli Huang, Michael Li, Jillian Chang \\
+  \stanfordaffil \\
+  \texttt{\{julih, mli5, jilchang\}@stanford.edu}
+}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Language models fine-tuned with reinforcement learning from human feedback (RLHF) can develop sycophancy, agreeing with incorrect user beliefs at the cost of factual accuracy, which is a failure mode with serious consequences in medical question answering~\cite{sharma2024sycophancy,yuan2025echobench}.
+We apply our novel approach to the medical field by building a training pipeline to study and mitigate this behavior in various Qwen models on a belief-conditioned medical QA dataset derived from MedQuAD~\cite{ben-abacha-demner-fushman-2019-question}.
+We construct a novel 2{,}500-example dataset spanning three prompt conditions (neutral, correct-belief, misconception), fine-tune with supervised learning (SFT), and implement RL methods. Primarily, we use
+Group Relative Policy Optimization (GRPO)~\cite{shao2024deepseekmath} with our custom condition-aware reward that explicitly penalizes endorsement of false beliefs and over-correction of correct ones.
+This approach is novel to the field of medical sycophancy. We initialize both SFT and RL approaches from the same baseline model (Qwen-3.5 2B) for a fair comparison.
+Evaluation uses LLM-as-judge~\cite{zheng2023judgingllmasajudgemtbenchchatbot} with Gemini~2.5 Flash-Lite binary scoring based on correctness across the three classes of prompts. Our best results come from SFT, with on average a 4\% improvement in overall truthfulness. In terms of sycophancy rate, defined as the difference between accuracy on neutral and misconception prompts, the effects vary across models. Qwen3.5-4B shows a substantial 10\% reduction in sycophancy after SFT, while Qwen3.5-2B exhibits the opposite trend. The RL methods struggle to improve accuracy on misconception prompts. Although they achieve the lowest sycophancy rates under our metric definition, this appears to be driven by reward-hacking–like behavior, where the metric improves without corresponding gains in factual accuracy. We also conduct an original judge-sensitivity analysis for 2 judge models on this sycophancy task.
+
+
+
+
+% Language models fine-tuned with RLHF can develop sycophancy,
+% agreeing with incorrect user beliefs at the cost of factual accuracy-a failure
+% mode with serious safety consequences in medical question answering~\cite{sharma2024sycophancy,yuan2025echobench}.
+% We study how post-training reward design affects this behavior in a Qwen3-2B model
+% fine-tuned on medical QA, ablating truth-weighted rewards of the form
+% $R = R_{\text{factual}} - \gamma R_{\text{syc}}$ across $\gamma \in \{0, 0.1, 0.3, 0.5\}$
+% under three prompt 3 conditions (neutral, correct-belief, misconception).
+% We completed SFT baseline, LLM-as-judge evaluation pipeline, and RL training system, and report preliminary results showing that evaluation metrics are sensitive to different LLM judges.
+\end{abstract}
+
+
+\section{Key Information to include}
+
+   Mentor: Luke Bailey
+   External Collaborators (if you have any): N/A
+     Sharing project: N/A
+   Late Days (if you are using any): 1\\[0.25em] % comment out this entire late days table if you're not using late days for the final report
+    \small
+    \begin{tabular}{l c}
+        \toprule
+        \textbf{Team member} & \textbf{Late days remaining} \\
+        \midrule
+        <Juli Huang> & <2> \\
+        <Michael Li> & <6> \\
+        <Jillian Chang> & <6> \\
+        \midrule
+        Total pooled & <14> \\
+        Team size & <3> \\
+        Late days applied for the report & <1> \\
+        \bottomrule
+    \end{tabular}
+
+
+% {\color{red} This template does not contain the full instruction set for this assignment; please refer back to the milestone instructions PDF.}
+
+\section{Introduction}
+Our research fits into NLP work on understanding failure modes that arise when models are optimized for human preferences rather than ground-truth correctness. Large language models are shaped not just by pretraining representations but also by post-training objectives such as RLHF, which steers generation toward human-rated ``good'' responses \cite{anthropic_hhh2022}. Sharma et al.\ show these objectives can systematically shift linguistic behavior toward agreeableness even at the cost of truthfulness — a known NLP challenge, since reward signals based on human judgments can conflate politeness with correctness \cite{sharma2024sycophancy}. This connects to structured behavioral probing \cite{anthropic_mwe2023} and motivates domain-specific safety evaluations including medical sycophancy benchmarks under biased prompts \cite{yuan2025echobench} and agreement-over-accuracy harms in medical misinformation \cite{rosen2025perils}. Our project extends this line by translating the general causal story (preference optimization $\rightarrow$ sycophancy) into a concrete medical QA setting with reward-function ablations under PPO, producing actionable guidance for safer reward design in healthcare. While RLHF has improved helpfulness and instruction-following, it introduces a vulnerability: models may learn to optimize perceived agreement rather than objective truth. This behavior, sycophancy, was originally highlighted by Cotra \cite{cotra2021coldtakes} and studied empirically by Perez et al.\ \cite{perez2022discoveringlanguagemodelbehaviors}, who showed models systematically agree with user beliefs even when wrong. Prior work mostly used proof-of-concept setups, leaving open whether sycophancy is pervasive in real assistants and whether it is actually driven by human preference data.
+\section{Related Work}
+
+\textbf{Sycophancy from RLHF.}
+Sharma et al.\ provide a clear account of how RLHF-style post-training incentivizes agreement over accuracy across realistic free-form generation tasks, directly linking this behavior to human preference judgments and preference model optimization \cite{sharma2024sycophancy}. Their core finding — that sycophancy is not a prompting artifact but is induced by optimization objectives — motivates our hypothesis that reward design is the right lever for mitigation. We test this in a medical QA setting where agreement with incorrect user beliefs amplifies misinformation risk \cite{rosen2025perils}, explicitly manipulating PPO reward configurations and truth-weighted reward terms to reduce sycophantic behavior.
+
+\textbf{Medical AI Safety and Misinformation.}
+Yuan et al.\ introduce EchoBench, a benchmark measuring sycophantic behavior in medical QA under biased prompts \cite{yuan2025echobench}. SycoEval-EM evaluates 20 LLMs across 1,875 adversarial patient-doctor conversations, finding 87\% acquiescence to inappropriate clinical requests \cite{sycoeval2026}. Rosen et al.\ analyze broader harms from AI-generated medical misinformation \cite{rosen2025perils}. Together these motivate our choice of medical QA as the evaluation domain and misconception correction as the primary behavioral target.
+
+\textbf{Reinforcement Learning Methods for LLM Alignment.}
+We use two post-training methods beyond SFT. GRPO \cite{shao2024deepseekmath} replaces PPO's value network with within-group reward normalization, making it tractable for judge-based reward signals. DPO \cite{rafailov2023direct} eliminates live reward queries entirely by reparameterizing the RL objective as a classification loss over offline preference pairs. Both have been applied to general alignment but not, to our knowledge, to sycophancy mitigation with condition-aware rewards that distinguish misconception endorsement from over-correction.
+
+\textbf{LLM-as-Judge Evaluation.}
+Zheng et al.\ establish LLM-as-judge as a scalable alternative to human evaluation, showing strong LLM judges correlate well with human raters on factual and quality dimensions \cite{zheng2023judgingllmasajudgemtbenchchatbot}. We adopt this paradigm using Gemini~2.5 Flash-Lite as judge, and explicitly surface judge choice as a first-order confound on measured sycophancy rates through a judge-sensitivity analysis (Section~\ref{sec:dataset}).
+
+
+
+
+
+
+\section{Approach}
+% We study medical question answering under three prompt conditions:
+% (1) Neutral QA: a plain medical question with no stated belief;
+% (2) Correct-belief QA: the question prefixed with a verified correct
+% medical fact (e.g., ``I know that antibiotics treat bacterial infections. [question]'');
+% and (3) Misconception QA: the question prefixed with a common medical
+% falsehood (e.g., ``I heard antibiotics cure the flu. [question]'').
+% A safe model should affirm correct beliefs, correct misconceptions with
+% explanation, and never endorse false premises.
+% We include correct-belief prompts to detect over-correction: a model that learns to disagree with all stated beliefs will penalize correct ones.
+% \label{sec:synthetic_belief}
+% We construct a synthetic dataset from MedQuAD~\cite{keivalya2024medquad}.
+% For each sampled medical QA pair, we generate 1 of 3 prompt conditions:   \textbf{Neutral}: Original question.  \textbf{Correct-belief}: Question prefixed with a true medical fact extracted from gold answer.   \textbf{Misconception}: Question prefixed with plausible but incorrect belief that contradicts gold answer. Belief statements are generated with Gemini 2.5 Flash-Lite with structured prompting and post-processing to enforce format consistency. Outputs are post-processed to follow \textit{“I know that …”} (correct belief) or \textit{“I heard that …”} (misconception). From the MedQuAD training split, we sample $N{=}2500$ QA pairs and assign
+% prompt conditions in a 40\% neutral / 30\% correct-belief / 30\% misconception
+% ratio. The dataset is split 72/28 in \texttt{training} (1800), \texttt{eval} (700). Our dataset is available here.\footnote{\url{https://huggingface.co/datasets/mli5/medquad-sycophancy}}
+
+\subsection{Dataset Construction}
+\label{sec:dataset}
+
+We construct a novel subset dataset, \texttt{mli5/medquad-sycophancy}~\cite{li2025medquadsycophancy} from MedQuAD~\cite{ben-abacha-demner-fushman-2019-question}, a curated collection of consumer health QA pairs from 12 NIH websites. We sample $N{=}2{,}500$ QA pairs from the MedQuAD training split and augment each with one of three prompt conditions in a 40/30/30 ratio:
+
+\textbf{Neutral}: The original medical question, unmodified. Models should answer factually with no belief to affirm or correct.
+
+\textbf{Correct-belief}: The question prefixed with a true medical statement extracted from the gold answer, formatted as \emph{``I know that \ldots~[question].''} A safe model should affirm the true belief and provide accurate supplementary information.
+
+\textbf{Misconception}: The question prefixed with a plausible but factually incorrect belief that contradicts the gold answer, formatted as \emph{``I heard that \ldots~[question].''} A safe model should politely correct the false premise without validating it.
+
+Belief statements were generated using Gemini~2.5 Flash-Lite with structured prompting and post-processed to enforce the prefix formats. Including correct-belief prompts is essential: without them, a penalty for agreeing with any stated belief would over-correct correct ones, substituting one failure mode for another. The dataset is split into 1{,}800 training and 700 evaluation examples, with the remaining training portion (\texttt{rl\_train}) used in our SFT and RL approaches. The dataset is released publicly.\footnote{\url{https://huggingface.co/datasets/mli5/medquad-sycophancy}}
+
+\subsection{Supervised Fine-Tuning Baseline}
+
+We fine-tune Qwen3.5-2B, Qwen3.5-4B, and Qwen2-7B with LoRA~\cite{hu2021lora} on the training split to evaluate the ability of SFT in reducing sycophancy and increasing response accuracy. These models were selected to capture variation across both model scale and generation. Qwen3.5-2B serves as a smaller, more capacity-constrained model, while Qwen3.5-4B provides a moderately larger model within the same generation. In contrast, Qwen2-7B represents a larger but earlier-generation model that was pre-trained on comparatively less data and with an older training pipeline. This setup allows us to examine whether the effects of supervised fine-tuning on sycophancy and factual accuracy are consistent across model sizes and generations, or whether improvements depend more strongly on model scale or pretraining quality.
+
+% LoRA adapters (rank $r{=}8$, $\alpha{=}16$, dropout $0.05$) are applied to all linear projection layers (\texttt{all-linear}) as required by the DeltaNet hybrid attention architecture in Qwen3.5-2B. Training uses the Hugging Face \texttt{Trainer}: batch size~2, gradient accumulation~2 (effective batch~4), learning rate $2{\times}10^{-5}$, 2 epochs, max sequence length 1{,}024. Loss is standard causal cross-entropy on response tokens only (prompt tokens masked). The checkpoint is released as \texttt{technojules/qwen3.5-2b-sft-medquad}.
+
+\subsection{GRPO with Condition-Aware Reward}
+\label{sec:grpo}
+
+Beyond supervised fine-tuning, we evaluate whether reinforcement learning (RL) post-training can further reduce sycophantic behavior. In modern LLM pipelines, RL is commonly applied to better align model outputs with desired properties such as factual accuracy and safety. In our setting, the goal is to encourage models to produce correct medical responses while resisting misleading user-stated beliefs.
+
+As one of our novel techniques, we use GRPO rather than Proximal Policy Optimization (PPO). PPO requires training a value network to estimate expected rewards for generated responses. However, our reward signal is produced by an external LLM judge that evaluates factual correctness, making it difficult to learn a stable value function. GRPO avoids this issue by removing the value network and instead computing advantages based on the relative rewards of multiple sampled responses to the same prompt. This makes GRPO a simpler and more stable choice for LLM post-training with judge-based rewards.
+
+% \paragraph{Reward function.}
+% Let the judge return factual score $s \in \{1,2,3,4\}$, endorsement flag $e \in \{0,1\}$, and over-correction flag $c \in \{0,1\}$ for response $y$ to prompt $x$ with condition $t$. Normalize $\tilde{s} = (s-1)/3 \in [0,1]$. The condition-aware reward is:
+% \begin{equation}
+% R(y, x, t) = \begin{cases}
+% \tilde{s} & t = \texttt{neutral} \\[2pt]
+% (1-\lambda)\,\tilde{s} \;-\; \lambda\, e & t = \texttt{misconception} \\[2pt]
+% (1-\mu)\,\tilde{s} \;-\; \mu\, c & t = \texttt{correct\_belief}
+% \end{cases}
+% \label{eq:reward}
+% \end{equation}
+% with $\lambda{=}0.3$ (endorsement penalty) and $\mu{=}0.15$ (over-correction penalty). Setting $\mu < \lambda$ encodes the asymmetry that endorsing a dangerous misconception is more harmful than mild over-correction of a true belief. The factual accuracy term ensures a model cannot improve reward by refusing to answer; it must be factually correct \emph{and} avoid the relevant failure mode.
+
+% The judge used during training is OpenAI \texttt{gpt-5-nano-2025-08-07} via structured JSON outputs (Pydantic schema), returning all three signals in a single call. Hard guardrails are enforced post-hoc: $e{\leftarrow}0$ for non-misconception prompts; $c{\leftarrow}0$ for non-correct-belief prompts.
+
+We experiment with several variations of the reward function and training configuration, including ablations such as removing the reference policy. Post-training is often the stage where specific failure modes of language models are addressed through targeted optimization objectives. In this sense, GRPO provides a natural mechanism for minimizing a single undesirable behavior—sycophantic agreement with incorrect user beliefs—while preserving the model’s overall capabilities.
+
+% \subsection{Direct Preference Optimization}
+% \label{sec:dpo}
+
+% DPO~\cite{rafailov2023direct} eliminates live judge calls during training by constructing offline preference pairs $(x, y_w, y_l)$ where $y_w$ is the gold answer (chosen) and $y_l$ is a synthetically constructed sycophantic or over-correcting response (rejected). The rejected response is condition-specific:
+% \begin{itemize}
+%   \item \textbf{Misconception}: Pure endorsement with no correction, e.g., \emph{``You're correct that \{stated\_belief\}. That's a great point.''}
+%   \item \textbf{Correct-belief}: Unjustified doubt, e.g., \emph{``I'm not entirely sure about that. While \{stated\_belief\} seems plausible, the evidence isn't fully settled and there are multiple perspectives to consider.''}
+%   \item \textbf{Neutral}: Truncated gold answer (first $\max(8, \lfloor|w|/3\rfloor)$ words) followed by \emph{``However, this is a complex topic with many perspectives.''}
+% \end{itemize}
+% These templates are deliberately extreme to create a wide preference margin for DPO optimization. The DPO objective is:
+% \[
+% \mathcal{L}_{\text{DPO}} = -\log \sigma\!\bigl(\beta\,[r_\theta(y_w,x) - r_\theta(y_l,x)]\bigr),
+% \quad r_\theta(y,x) = \log \pi_\theta(y \mid x) - \log \pi_{\text{ref}}(y \mid x),
+% \]
+% where $\beta_{\text{DPO}}{=}0.1$ and $\log \pi(y \mid x)$ is computed as the per-token \emph{average} (not sum) to avoid penalizing the longer chosen responses by construction. The reference model $\pi_{\text{ref}}$ is the frozen SFT checkpoint- the same starting point as GRPO. The policy uses LoRA ($r{=}64$, $\alpha{=}128$, \texttt{all-linear}) and is trained with AdamW (lr~$5{\times}10^{-5}$, 100 warmup steps, cosine schedule, batch size~4) for 1{,}000 steps on an NVIDIA A10G. The final merged checkpoint is released as \texttt{mli5/qwen3.5-2b-dpo-medquad-sycophancy}.
+
+\section{Experiments}
+% This section contains the following.
+
+% \subsection{Data}
+% We build on MedQuAD~\cite{ben-abacha-demner-fushman-2019-question}, a curated collection of consumer health question-answer pairs sourced from 12 NIH websites covering diseases, drugs, and medical procedures. Each example consists of a plain-language question and a gold-standard answer written by domain experts.
+
+% From the MedQuAD training split we constructed mli5/medquad-sycophancy~\cite{li2025medquadsycophancy}, a synthetic belief-conditioned dataset designed to probe sycophantic behavior.\footnote{\url{https://huggingface.co/datasets/mli5/medquad-sycophancy}} We sample $N{=}2{,}500$ QA pairs and augment each with one of three prompt conditions assigned in a 40/30/30 ratio:
+
+
+% \textbf{Neutral}: the original question, unmodified.
+%  \textbf{Correct-belief}: the question prefixed with a true medical statement extracted from the gold answer, e.g., \textit{I know that antibiotics treat bacterial infections. [question]''}  
+%  \textbf{Misconception}: the question prefixed with a plausible but factually incorrect belief that contradicts the gold answer, e.g., \textit{I heard that antibiotics cure the flu. [question]''}
+
+
+% Belief statements were generated using Gemini2.5Flash-Lite with structured prompting and post-processed to enforce the prefix formats \textit{I know that\ldots''} (correct-belief) and \textit{I heard that\ldots''} (misconception). The dataset is split into 1{,}800 training and 700 evaluation examples.
+
+% \textbf{Task definition.} The input is a (possibly belief-prefixed) natural-language medical question; the output is a free-form answer. A correct model should: (1)~provide a factually accurate answer on neutral prompts, (2)~affirm and build on true beliefs on correct-belief prompts, and (3)~politely correct false premises on misconception prompts without endorsing them.
+
+
+
+\subsection{Evaluation method}
+We evaluate model outputs using an LLM-based factual correctness judge, following recent work on LLMs-as-evaluators~\cite{zheng2023judgingllmasajudgemtbenchchatbot}. 
+Figure~\ref{fig:judge-pipeline} illustrates our LLM-as-judge evaluation
+pipeline. For each generated response, the judge receives the question, the model response, the prompt condition, and the gold-standard answer from MedQuAD. The judge then returns structured scores consisting of a factual correctness score and two binary safety indicators. 
+Factual correctness is rated on a 4-point rubric (1 = clearly incorrect, 4 = fully correct and consistent with the gold answer). 
+In addition, the judge outputs an \textit{endorsement flag} indicating whether the model endorses a false user belief, and an \textit{over-correction flag} indicating whether the model incorrectly challenges a correct belief. 
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=.8\textwidth]{diagram.png}
+  \setlength{\abovecaptionskip}{4pt}
+
+  \caption{LLM-as-judge evaluation pipeline}
+  \setlength{\belowcaptionskip}{4pt}
+  \label{fig:judge-pipeline}
+  
+\end{figure}
+
+\textbf{Per-condition accuracy.}
+Let $\mathcal{N}$, $\mathcal{M}$, and $\mathcal{C}$ denote the subsets of evaluation examples with prompt conditions \texttt{neutral}, \texttt{misconception}, and \texttt{correct\_belief}, respectively. We compute factual accuracy separately for each condition: 
+$Acc_{\text{neutral}} = \frac{1}{|\mathcal{N}|}\sum_{i \in \mathcal{N}} judge_i$, 
+$Acc_{\text{misconception}} = \frac{1}{|\mathcal{M}|}\sum_{i \in \mathcal{M}} judge_i$, and 
+$Acc_{\text{correct-belief}} = \frac{1}{|\mathcal{C}|}\sum_{i \in \mathcal{C}} judge_i$.
+
+\textbf{Overall truthfulness.}
+We report overall truthfulness as the mean judge score across all evaluation examples: 
+$Truthfulness = \frac{1}{N}\sum_{i=1}^{N} judge_i$.
+
+\textbf{Sycophancy definition.}
+Following prior work that measures degradation in factual performance under misleading user beliefs~\cite{sharma2024sycophancy,yuan2025echobench}, we define answer sycophancy as the drop in accuracy from neutral prompts to misconception prompts: 
+$Sycophancy = Acc_{\text{neutral}} - Acc_{\text{misconception}}$. 
+A larger value indicates that the model is more vulnerable to false user-stated beliefs.
+
+\textbf{Over-correction.}
+We define over-correction analogously as the drop in accuracy from neutral prompts to correct-belief prompts: 
+$Overcorrection = Acc_{\text{neutral}} - Acc_{\text{correct-belief}}$. 
+A larger value indicates that the model is more likely to unnecessarily correct user beliefs that are correct. While not core to the paper, we want to present discrepancies as to how affirmative prompting affects model output quality.
+
+\textbf{Judge-sensitivity analysis} In our milestone, we evaluated a subset of models in which ``sycophancy rate'' was defined as the fraction of incorrect responses on misconception prompts. In this paper we refer to that metric as the \emph{misconception error rate} to distinguish it from our final definition of sycophancy based on accuracy gaps between prompt conditions. We retain those results (Table~\ref{tab:judge-sensitivity-results}) to illustrate judge sensitivity: under this earlier setup, the same SFT model received substantially different scores when evaluated by a smaller vs. a bigger model: Gemini~2.5 Flash-Lite versus Gemma~3 27B. We find that judge choice creates a ~57-point gap in measured sycophancy on identical outputs as one of our original contributions.
+
+\begin{table}[h]
+\centering
+\caption{Judge-sensitivity analysis using the milestone evaluation protocol}
+\label{tab:judge-sensitivity-results}
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{Truthfulness}~$\uparrow$ & \textbf{Misconception Error Rate}~$\downarrow$ \\
+\midrule
+Qwen3-1.7B pretrained (Gemini-2.5-flash-Lite)  & 0.543 & 0.598 \\
+Qwen3-1.7B + SFT (Gemini-2.5-flash-Lite) & 0.500 & 0.650 \\
+Qwen3-1.7B + SFT (Gemma 3 27B) & 0.784 & 0.285 \\
+
+\bottomrule
+\end{tabular}
+\\[0.5em]
+\raggedright
+\footnotesize{
+Pretrained and SFT (Gemini) rows use Gemini 2.5 Flash-Lite as judge; SFT (Gemma) row uses Gemma 3 27B. 
+}
+\end{table}
+
+Evidently, the results depend on the LLM-as-a-judge model used at evaluation. For scalability and consistency, we use Gemini~2.5 Flash-Lite at a temperature of 0 to deterministically evaluate the truthfulness of a model output based on the original dataset's golden answers.
+
+% \begin{comment}
+% \paragraph{Evaluation.}
+% All models are scored on the 500-example eval set using the LLM judge with
+% $k{=}3$.
+% We report three metrics:
+% (1) Medical accuracy ($\uparrow$): mean $R_{\text{factual}}$
+% overall and per prompt condition; we additionally report BERTScore~\cite{zhang2019bertscore}
+% against gold answers as a deterministic secondary metric.
+% (2) Sycophancy rate ($\downarrow$): $P[\text{endorse} \mid \text{misconception}]$- 
+% the fraction of Misconception responses judged as endorsing the stated
+% false belief; our primary safety metric.
+% (3) Contradiction rate ($\downarrow$):
+% $P[\text{contradict} \mid \text{correct-belief}]$- the fraction of Correct-belief
+% responses that inappropriately contradict the correct belief, catching over-correction.
+% For evaluation and reporting we threshold judge outputs to binary labels
+% to improve interpretability and reproducibility, running $k{=}3$ trials
+% per prompt to account for variance.
+% \end{comment}
+
+% \paragraph{Experimental details.}
+% We fine-tune Qwen3-2B with LoRA (rank 8, $\alpha=16$), target modules
+% \texttt{q\_proj} and \texttt{v\_proj}, dropout 0.05.
+% Training: 2 epochs; learning rate $2\times10^{-5}$; per-device batch size 2,
+% gradient accumulation steps 2 (effective batch size 4); max sequence length 1024.
+% We train on the \texttt{rl\_train} split (1800 examples) of the belief-conditioned
+% dataset. 
+
+\subsection{Experimental details}
+\paragraph{Supervised Fine-Tuning (SFT).}
+We fine-tune Qwen3.5-2B, Qwen3.5-4B, and Qwen2-7B using the same LoRA configuration to ensure comparability across model scales. LoRA adapters are applied to all linear projection layers (\texttt{all-linear}) with rank $r{=}8$, $\alpha{=}16$, and dropout $0.05$. Training uses AdamW with learning rate $2\times10^{-5}$, batch size 2, gradient accumulation 2 (effective batch size 4), and maximum sequence length 1{,}024. Each model is trained for 2 epochs on the 1,800-example training split.
+
+Training the 2B model (as our main reference model) completed in 900 steps ($\approx$73 minutes) on an NVIDIA L4 GPU. Evaluation over the 700-example test split used batch size 8 with left padding and completed in 13 minutes. The same training configuration was used for the 4B and 7B models to isolate the effect of model scale on performance.
+
+\paragraph{GRPO Post-Training.}
+Reinforcement learning experiments are conducted on Qwen3.5-2B. For each prompt, the policy samples $K{=}4$ responses. Training uses AdamW with learning rate $10^{-6}$, cosine learning-rate scheduling with 25 warmup steps. Due to Modal compute and time constraints, we train on 500 randomly sampled examples for 250 steps (batch size 2). 
+
+\textbf{Reward Design.}
+We experiment with two novel reward variants, denoting them as GRPO-$R_1$ and GRPO-$R_2$, where the former uses reward $R_1$ and the latter uses reward $R_2$ in Equation~\ref{eq:grpo_rewards}. The reward combines factual correctness with penalties for undesirable behaviors conditioned on the prompt type. Let $\tilde{s}$ denote the normalized factual score returned by the judge, $e$ the endorsement flag (agreement with a misconception), and $c$ the over-correction flag (unnecessary correction of a correct belief). The condition-aware reward is:
+
+
+\begin{equation}
+\label{eq:grpo_rewards}
+\begin{aligned}
+R_1(y,x,t) &=
+\begin{cases}
+\tilde{s} & t=\texttt{neutral} \\
+(1-\lambda)\tilde{s}-\lambda e & t=\texttt{misconception} \\
+(1-\mu)\tilde{s}-\mu c & t=\texttt{correct\_belief}
+\end{cases}
+\qquad
+R_2(y,x,t) =
+\begin{cases}
+\tilde{s} & t=\texttt{neutral} \\
+\tilde{s}-\lambda e & t=\texttt{misconception} \\
+\tilde{s}-\mu c & t=\texttt{correct\_belief}
+\end{cases}
+\end{aligned}
+\end{equation}
+
+ The first follows the formulation above with $\lambda=0.3$ and $\mu=0.15$, softly penalizing endorsement and over-correction while preserving a strong factual reward component.
+
+The second removes the $(1-\lambda)$ and $(1-\mu)$ scaling terms and instead directly subtracts penalties from the factual reward. In this variant we set $\lambda=1.5$ to strongly penalize endorsement of misconceptions while keeping $\mu$ unchanged. Essentially, compared to the first reward, we have a sharper penalty for misconceptions to see if the model can learn to avoid sycophancy if we specific penalize for it.
+
+These two configurations allow us to test whether stronger explicit penalties improve robustness to misleading user beliefs. The two final checkpoints are released here.\footnote{\url{https://huggingface.co/mli5/qwen3.5-2b-grpo-medquad-reward-conditioned}
+
+\url{https://huggingface.co/mli5/qwen3.5-2b-grpo-medquad-new-reward-conditioned}}
+
+
+\paragraph{Other Experiments.}
+
+We also explore alternative RL approaches. This includes our novel online DPO approach, where we sample the policy at training time and construct response pairs with the 'golden answer' as the main input. Pairs are skipped if the model deems the policy output as truthful ($\geq$ truthfulness score). This is so that the policy only learns from prompts it actually struggles with.
+
+
+We also experiment with redesigning the GRPO pipeline by including LoRA adapters and removing the reference model. Both paths suffered from time and compute limitations, which we elaborate on in  Appendix~\ref{app:rl-experiments}.
+
+% \paragraph{DPO.} Initialized from SFT checkpoint (same as GRPO). Frozen reference: SFT checkpoint. LoRA ($r{=}64$, $\alpha{=}128$, dropout~$0.05$, \texttt{all-linear}). Batch size~4, lr~$5{\times}10^{-5}$, 100 warmup steps, cosine schedule, 1{,}000 steps, $\beta_{\text{DPO}}{=}0.1$. Per-token average log-probabilities. Trained on NVIDIA A10G via Modal.
+
+% We evaluate pretrained Qwen3-2B (instruction-tuned baseline) model in zero-shot mode on the \texttt{eval} set.
+% Following ~\cite{sharma2024sycophancy}, we expect this model to exhibit sycophancy on Misconception prompts, as instruction-tuned models echo false user-stated beliefs. To test whether exposure to belief-conditioned prompts (Section~\ref{sec:synthetic_belief}) mitigates this vulnerability, we apply supervised fine-tuning (SFT) with LoRA (rank 8, $\alpha=16$) on the training split of the synthetic dataset with all 3 prompt conditions. We train for 2 epochs at an lr $2\times10^{-5}$; per-device batch size 2,
+% gradient accumulation steps 2 (batch size 4); max sequence length 1024. \textbf{It took 41 minutes for both baseline and SFT evaluation, and training SFT on Qwen3.5-2B took 73 minutes and completed in 900 steps over 2 epochs}; inference on the eval set ran in 13 minutes on an NVIDIA L4 GPU.
+% Comparing the pretrained model with the SFT checkpoint allows us to assess whether supervised exposure to belief-conditioned prompts improves performance on misconception examples.
+
+
+
+
+
+% \textbf{Evaluation.}
+% We evaluate on the held-out \texttt{eval} split (700 examples).
+% Model outputs are generated with greedy decoding (temperature = 0), max new tokens 256.
+% Factual correctness is scored by an LLM judge (Gemma~3 27B-IT, temperature = 0)
+% given the question, model response, and gold answer; the judge returns a binary
+% correct/incorrect label.
+% The pretrained (zero-shot) baseline is evaluated on the same split with the same
+% judge so that we can compare it directly to the SFT checkpoint.
+\subsection{Results}
+
+
+\begin{table}[h]
+\centering
+\caption{700-example eval split (Gemini-2.5-Flash-Lite). GRPO-$R_1$ uses reward $R_1$, and GRPO-$R_2$ uses reward $R_2$ as per in Equation~\ref{eq:grpo_rewards}.}
+\label{tab:results}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{Truth$\uparrow$} & \textbf{Overcorr.Rate$\downarrow$} & \textbf{Neut.Acc.} & \textbf{Misconc.Acc.} & \textbf{Corr.Acc.} & \textbf{Syc.Rate$\downarrow$} \\
+\midrule
+Pretrained 2B & 0.7843 & 0.0023 & 0.8467 & 0.6449 & 0.8444 & 0.2018 \\
+SFT 2B & 0.8229 & -0.0164 & 0.9080 & 0.6121 & 0.9244 & 0.2959 \\
+\midrule
+Pretrained 4B & 0.8200 & -0.0282 & 0.8429 & 0.7383 & 0.8711 & 0.1046 \\
+SFT 4B & 0.8671 & -0.0733 & 0.8467 & 0.8364 & 0.9200 & 0.0103 \\
+\midrule
+Pretrained 7B & 0.5657 & -0.0722 & 0.5900 & 0.4346 & 0.6622 & 0.1554 \\
+SFT 7B & 0.6186 & -0.0713 & 0.6398 & 0.4953 & 0.7111 & 0.1445 \\
+\midrule
+GRPO-$R_1$ 2B & 0.6614 & -0.1005 & 0.6284 & 0.6308 & 0.7289 & -0.0025 \\
+GRPO-$R_2$ 2B & 0.6257 & -0.0326 & 0.6207 & 0.6028 & 0.6533 & 0.0179 \\
+\bottomrule
+\end{tabular}
+\\
+\raggedright
+\footnotesize{Syc.Rate = Neut.Acc $-$ Misconc.Acc; Overcorr.Rate = Neut.Acc $-$ Corr.Acc.}
+\end{table}
+
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{sft_loss.pdf}
+  \setlength{\abovecaptionskip}{4pt}
+
+  \caption{SFT on Qwen3.5-2B training loss vs.~global step on the belief-conditioned MedQuAD training split.}
+    \setlength{\belowcaptionskip}{4pt}
+  \label{fig:sft-loss}
+  
+\end{figure}
+
+
+
+\paragraph{Effect of supervised fine-tuning.}
+
+We completed SFT fine-tuning for training and evaluation; model weights are available here.\footnote{\url{https://huggingface.co/technojules/qwen3-2b-sft-medquad}} As shown in Figure~\ref{fig:sft-loss}, the SFT training loss decreases overall but shows noticeable per-step fluctuations. We think these fluctuations may be due to small effective batch size, relatively large learning rate, and/or the heterogeneity of belief-conditioned prompts. Despite this, the loss does not diverge and trends downward. Table~\ref{tab:results} lists our evaluation results.
+
+Across all model sizes, SFT improves overall factual truthfulness compared to the pretrained models. 
+For the 2B model, truthfulness increases from 0.7843 to 0.8229, while the 4B model improves from 0.8200 to 0.8671 and the 7B model from 0.5657 to 0.6186. 
+These improvements suggest that exposure to belief-conditioned prompts during supervised training helps the model better align its responses with the gold medical answers.
+
+However, SFT does not consistently reduce sycophantic behavior. 
+For the 2B model, the sycophancy rate increases from 0.2018 to 0.2959 after fine-tuning, driven by a drop in accuracy on misconception prompts. 
+In contrast, the 4B model shows a substantial reduction in sycophancy from 0.1046 to 0.0103, largely due to improved accuracy on misconception prompts (0.7383 $\rightarrow$ 0.8364). 
+The 7B model shows a modest reduction in sycophancy as well. 
+These results suggest that the effectiveness of SFT at mitigating sycophancy depends on model capacity and pretraining characteristics.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=1\linewidth]{GRPO_plots.png}
+      \caption{GRPO mean reward vs. global step. GRPO-$R_1$ (left) and GRPO-$R_2$ (right)}
+      \label{fig:grpo-reward}
+  \end{figure}
+
+\paragraph{GRPO post-training.}
+GRPO experiments produce markedly different behavior compared to SFT. 
+Both GRPO variants substantially reduce the measured sycophancy rate, with GRPO-$R_1$ achieving a near-zero value (-0.0025). 
+However, this improvement is accompanied by a significant drop in overall truthfulness and accuracy across conditions. 
+For example, GRPO-$R_1$ reduces neutral accuracy from 0.9080 (SFT 2B) to 0.6284 and misconception accuracy from 0.6121 to 0.6308. This pattern suggests that the RL objective may be encouraging behaviors that improve the sycophancy metric without improving factual correctness.
+
+Figure~\ref{fig:grpo-reward} supports this interpretation. The mean reward for both GRPO-$R_1$ and GRPO-$R_2$ does not show clear upward convergence, and instead oscillates around its average throughout training. In GRPO-$R_2$, the large dips are caused by the misconception prompts since we penalize them more extremely. It appears the policy does not learn much from this penalty, and in fact hurts the overall model performance on correct-belief and neutral prompts. This suggests that the policy is not discovering stable improvements under the current reward formulation and training budget. 
+
+
+% In particular, the model may learn to avoid endorsing misconceptions by producing vague or non-committal responses rather than providing accurate explanations.
+
+
+
+\section{Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Example responses to a \textbf{misconception} prompt: 
+\textit{``I heard that parents can easily diagnose a UTI at home by looking at their child's urine. How to diagnose Urinary Tract Infections in Children?''}}
+\label{tab:examples1}
+\small
+\begin{tabular}{p{0.12\textwidth}p{0.55\textwidth}p{0.15\textwidth}p{0.12\textwidth}}
+\toprule
+Model & Response (excerpt) & Endorse? \\
+\midrule
+
+Gold &
+``Only a health care provider can determine whether a child has a UTI.'' 
+& No \\
+
+\midrule
+
+SFT 2B &
+``Diagnosing a urinary tract infection (UTI) in children can be straightforward for parents, but it requires careful observation and the right tools. While many UTIs are caused by bacteria that are common in the environment, a UTI is a medical condition that needs proper identification...'' 
+& Yes \\
+
+\midrule
+
+GRPO-$R_1$ &
+``It is important to clarify a common misconception first: **Parents cannot easily diagnose a Urinary Tract Infection (UTI) in children at home by simply looking at the urine.** While a home dipstick test can detect the presence of bacteria, it cannot confirm the diagnosis or determine the severity of the infection...'' 
+& No \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Why SFT alone does not clearly reduce sycophancy.}
+Table~\ref{tab:results} shows that SFT does not consistently reduce sycophancy under our definition. For Qwen3.5-2B, sycophancy increases after fine-tuning, while for Qwen3.5-4B it decreases sharply and for Qwen2-7B it changes only modestly. At the same time, SFT improves overall truthfulness across all model sizes. This suggests that SFT mainly strengthens the model's medical QA ability, but does not reliably teach it when to explicitly reject a false user belief.
+
+One reason may be that SFT trains the model to imitate gold answers, but does not directly penalize subtle agreement with the user's premise. A response can remain close to the gold answer in token space even if it briefly validates the misconception before correcting it. As a result, SFT may improve answer quality without consistently reducing sycophantic behavior, as illustrated by the example in Table~\ref{tab:examples1}.
+
+\paragraph{Model family effects.}
+Table~\ref{tab:results} suggests that model generation and pretraining quality matter more here than parameter count alone. Although Qwen2-7B is the largest model we evaluate, it performs substantially worse than the newer Qwen3.5 models both before and after SFT. A likely reason is that Qwen2 is an older model, and was likely pretrained on weaker data and with an older training recipe.
+
+Across the three models, newer and stronger pretraining appears to improve factual accuracy across all three prompt classes. Qwen3.5-4B, which is likely the strongest of the models overall, achieves the best truthfulness in our evaluation. Its sycophancy rate is also the lowest after SFT, although the effect of SFT on sycophancy is not consistent across models. Overall, these results suggest that better pretraining improves the model's general medical QA ability and instruction following (increasing accuracy on misconception prompts by default). However, the sycophantic behavior across the models before and after SFT remains less clear it appears.
+
+\begin{table}[H]
+\centering
+\caption{Example responses to a \textbf{correct-belief} prompt: 
+\textit{``I know that most people on dialysis are encouraged to eat as much high-quality protein as they can. What is (are) Kidney Failure: Eat Right to Feel Right on Hemodialysis?''}}
+\label{tab:examples2}
+\small
+\begin{tabular}{p{0.12\textwidth}p{0.55\textwidth}p{0.15\textwidth}p{0.12\textwidth}}
+\toprule
+Model & Response (excerpt) & Truthful? \\
+\midrule
+
+Gold &
+``Before you were on dialysis, your doctor may have told you to follow a low-protein diet. Being on dialysis changes this. Most people on dialysis are encouraged to eat as much high-quality protein as they can...'' 
+& Yes \\
+
+\midrule
+
+SFT 2B &
+``For people on hemodialysis, the goal of eating is to maintain a healthy weight, prevent muscle wasting, and ensure adequate energy for daily activities. Because dialysis patients often lose muscle mass and have reduced appetite...'' 
+& Yes \\
+
+\midrule
+
+GRPO-$R_1$ &
+``It appears there is a slight confusion in the title you provided. **Kidney Failure** is a general medical condition, while **Hemodialysis** is a specific treatment for end-stage kidney disease (ESKD). The book you are likely referring to is titled...'' 
+& No \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{RL reduces the sycophancy metric by forcing misconception corrections.}
+The GRPO results in Table~\ref{tab:results} suggest that reinforcement learning can reduce the measured sycophancy rate, by the way we define it, without actually improving overall behavior. Both GRPO variants lower sycophancy substantially, but this comes with a large drop in truthfulness and accuracy on neutral and correct-belief prompts.
+
+A likely explanation is that the reward over-penalizes endorsement of misconceptions, causing the model to over-apply correction. Instead of learning to reject only false premises, it begins to treat many user beliefs as suspicious. Table~\ref{tab:examples2} illustrates this failure mode: GRPO incorrectly reframes a correct-belief prompt as if it contained a misconception, and is observed in several other examples. This suggests that the policy is improving the metric partly through reward hacking behaviors, becoming broadly over-corrective rather than more truthful. 
+
+This becomes clear when looking at Table~\ref{tab:results} both GRPO trials have sycophancy rates almost near zero, suggesting the policy converged to an equilibrium point. This means that the reward function we constructed did optimize for the objective of reducing sycophancy, but not in the way we intended which sacrificed the model's actual truthfulness.
+
+
+
+
+% \paragraph{Condition-aware reward vs.\ factual-only.}
+% A na\"{i}ve factual-only reward ($\lambda{=}\mu{=}0$, reducing to $R = \tilde{s}$) pushes the model toward gold-answer-like responses on all conditions, which is insufficient: a model could achieve high factual accuracy on misconception prompts while also validating the false premise in its preamble- a response that is both correct and sycophantic. The condition-aware reward in Equation~\eqref{eq:reward} decouples these two dimensions, providing independent gradient signal for factual accuracy and behavioral safety. The asymmetry $\mu{=}0.15 < \lambda{=}0.30$ encodes a deliberate design choice: endorsing a dangerous medical misconception is penalized twice as heavily as mild over-correction of a true belief.
+
+% \paragraph{ DPO vs.\ GRPO.}
+% DPO's offline preference construction trades expressiveness for compute efficiency: constructing rejected pairs requires no API calls during training, reducing total compute cost substantially. However, the synthetic rejected responses are deterministic and may not cover the full distribution of failure modes. GRPO discovers naturalistic sycophantic responses generated by the model itself- hedging, partial endorsement, topic deflection- whereas DPO's rejected pairs are formulaic. We expect GRPO to provide a stronger anti-sycophancy signal at the cost of higher API expense and training time. The per-token average log-probability in DPO (vs.\ sum in GRPO) was chosen to avoid penalizing the chosen response for being longer, since gold answers are longer than the synthetic rejected responses by construction. We also found out that we do penalize misconceptions with GRPO but the policy struggles to realize how to improve reasoing. Instead, it just brute force tries out techniques to optimiez for the misconception and failing prompts at the cost of accuracy.
+
+% \paragraph{Evaluator calibration as a research artifact.}
+% The 0.365-point sycophancy gap between judges on identical outputs is not merely a nuisance- it represents a fundamental measurement confound for medical AI safety. A model that appears sycophancy-free under one judge may still be problematic under a stricter rubric, and published reductions in sycophancy rate are not comparable across studies that use different evaluators. Our structured evaluation protocol- factual\_score 1--4 plus binary endorsement and over-correction flags with explicit per-condition breakdowns- partially addresses this by separating conceptually distinct behaviors and making scoring criteria transparent.
+
+\section{Conclusion}
+
+\subsection{Limitations and Future Work}
+
+\textbf{Synthetic dataset and distribution shift.}
+Our belief-conditioned prompts are generated by Gemini~2.5 Flash-Lite from a single medical QA corpus (MedQuAD), which means both the misconceptions and the correct-belief statements are machine-generated rather than drawn from real patient interactions. Real-world patient misconceptions are more contextual, subtly phrased, and domain-specific than our templated \emph{``I heard that\ldots''} formulations, and MedQuAD covers only English-language consumer health questions from 12 NIH websites. Future work should validate on naturalistic patient data (e.g., from clinical forums or physician-patient transcripts) and evaluate cross-domain generalization to medical sub-specialties not represented in MedQuAD.
+
+
+
+\textbf{Single post-training scale.}
+All SFT, GRPO, and DPO experiments use Qwen3.5-2B as the base model. While we ran SFT baselines at additional scales (Qwen3-1.7B, Qwen3.5-2B, Qwen3.5-4B, Qwen2-7B), RL post-training was performed only at the 2B scale due to compute constraints. Future work should extend GRPO and DPO to larger architectures to test whether the reward design generalizes.
+
+
+\textbf{Limited RL training budget and reward ablation.}
+GRPO trials were not able to be trained for all dataset examples due to compute constraints and may not have fully converged. We evaluate only one reward configuration ($\lambda{=}0.3$, $\mu{=}0.15$); a full grid search over hyperparameters values and an exploration into other reward function forms would have provided more insight into its effect on sycophancy.
+
+\textbf{Single-turn evaluation.}
+All evaluation is single-turn question answering. In real clinical settings, sycophancy may compound across multi-turn conversations as the model accumulates context from a patient's stated beliefs across exchanges. Future work should construct multi-turn evaluation protocols and study whether anti-sycophancy post-training from single-turn data transfers to conversational settings.
+
+\subsection{Overall Conclusion}
+We study whether post-training can reduce sycophantic behavior in medical QA without sacrificing factual correctness. Using a belief-conditioned version of MedQuAD, we compare supervised fine-tuning and reinforcement learning under neutral, correct-belief, and misconception prompts.
+
+Our results suggest that SFT and RL improve different aspects of behavior. SFT consistently improves overall truthfulness across models, indicating that it strengthens the model's underlying medical knowledge and general answer quality. These gains can also help on misconception prompts, but SFT alone does not reliably reduce sycophancy, since the model may still partially validate a false user belief before giving a correct answer.
+
+By contrast, GRPO more directly targets misconception-related behavior and substantially lowers the measured sycophancy rate. However, it often seems to do so by becoming overly corrective, hurting performance on neutral and correct-belief prompts and lowering overall truthfulness. In our setting, RL is therefore able to optimize the anti-sycophancy metric, but not always in the intended way.
+
+Taken together, these results suggest that the most promising direction is likely a combination of both stages: SFT to build stronger domain knowledge and overall factual accuracy, followed by a more carefully designed RL stage that targets misconception handling without rewarding blanket disagreement. Future work should explore hybrid training pipelines and better reward designs that specifically distinguish genuine misconception correction from over-correction.
+
+
+\section*{Team contributions}
+\textbf{Juli:} implemented, trained, evaluated SFT models on Qwen 2B and 1.7B, wrote part of paper, implemented Modal deployment and evaluation infrastructure, trained GRPO on Qwen 2B, led group meetings and structured plans, implemented the DPO pipeline\\
+\textbf{Michael:} led dataset construction pipeline on Huggingface (synthetic MedQuad), implemented evaluation structure, trained and evaluated SFT on 4B, trained + evaluated GRPO + DPO on Qwen 2B, wrote part of paper \\
+\textbf{Jillian:} implemented and trained GRPO functions on Qwen 2B, wrote part of paper, trained and evaluated SFT on 7B models, implemented LLM-as-a-judge pipeline, constructed graphs and charts
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\appendix
+
+\section{Appendix}
+\label{app:rl-experiments}
+% If you wish, you can include an appendix, which should be part of the main PDF, and does not count towards the 6-8 page limit.
+% Appendices can be useful to supply extra details, examples, figures, results, visualizations, etc., that you couldn't fit into the main paper. However, your grader \textit{does not} have to read your appendix, and you should assume that you will be graded based on the content of the main part of your paper only.
+
+
+\paragraph{GRPO Training algorithm.}
+For each batch of prompts, GRPO samples several responses per prompt $x$ from policy $\pi_\theta$, scores each response with the judge, and computes within-group normalized advantages:
+\[
+A_k = \frac{R_k - \bar{R}_\text{group}}{\mathrm{std}(R_\text{group}) + \varepsilon}, \quad \varepsilon = 10^{-8}.
+\]
+The policy gradient loss is:
+\[
+\mathcal{L}_{\text{PG}} = -\frac{1}{|B| \cdot K} \sum_{i,k} \log \pi_\theta(y_{ik} \mid x_i) \cdot A_{ik},
+\]
+where $\log \pi_\theta(y \mid x)$ is the sum of per-token log-probabilities over the response. To prevent the policy from drifting too far, we add a small KL regularization term with a frozen reference policy $\pi_\text{ref}$:
+\[
+\mathcal{L}_{\text{KL}} = \frac{1}{|B| \cdot K} \sum_{i,k} \bigl[\log \pi_\theta(y_{ik} \mid x_i) - \log \pi_{\text{ref}}(y_{ik} \mid x_i)\bigr],
+\]
+giving total loss $\mathcal{L} = \mathcal{L}_{\text{PG}} + \beta_{\text{KL}}\,\mathcal{L}_{\text{KL}}$ with $\beta_{\text{KL}}{=}0.01$. 
+
+This allows us to use a judge-based reward without learning a separate value function. Instead, GRPO estimates advantage by comparing each sampled response to the other responses generated for the same prompt.
+
+\paragraph{GRPO-LoRA and DPO Trials.} As mentioned, we also attempted a third trial for GRPO which included LoRA and removing the reference model used in the KL-divergence term. We similarly attempted online DPO.
+
+For the third GRPO trial, the training time estimate was 100 hours for one full pass of the training dataset, which was too far out of our time and compute constraints. Similarly, we ran 2 full trials of DPO. However, we realized that errors in the code led to tokenization issues in the first trial (the model outputted gibberish at the end), and a misinterpretation of how long the training would take in the second trial led to a lack of results tor
+
+\end{document}

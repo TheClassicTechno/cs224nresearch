@@ -1,0 +1,32 @@
+% G-Eval results by difficulty — white table for poster.
+%
+% REQUIRED: Use this file ONLY after \begin{document} in your main.tex.
+% REQUIRED: Your main.tex preamble must have: \usepackage{booktabs}
+%
+% Correct main.tex order:
+%   \documentclass{article}
+%   \usepackage{booktabs}
+%   \usepackage{...}   % other packages
+%   \begin{document}
+%   \input{table_geval_poster}   % or paste the table here
+%   \end{document}
+%
+\begin{table}[h]
+\centering
+\caption{G-Eval Results by Difficulty}
+\label{tab:geval}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Difficulty} & \textbf{N} & \textbf{Avg score} & \textbf{Pass \%} \\
+\midrule
+Quick ($\leq$200 chars) & 7  & 0.725 & 71.4 \\
+Long ($>$200 chars)     & 43 & 0.728 & 86.0 \\
+All                    & 50 & 0.727 & 84.0 \\
+\bottomrule
+\end{tabular}
+\\[0.5em]
+\raggedright
+\footnotesize
+G-Eval threshold = 0.5; score in [0,1].
+\end{table}

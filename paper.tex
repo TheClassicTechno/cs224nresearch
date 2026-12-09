@@ -1,0 +1,205 @@
+\documentclass{article}
+
+\usepackage[final]{neurips_2019}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\newcommand{\stanfordaffil}{Department of Computer Science, Stanford University}
+
+\title{
+  Reward Design for Medical Safety: Reducing Sycophancy via Truth-Weighted RLHF\\
+  \vspace{0.5em}
+  \small{\normalfont Stanford CS224N Custom Project}
+}
+
+\author{
+  \hspace{-2.5em}
+  Juli Huang, Michael Li, Jillian Chang \\
+  \stanfordaffil \\
+  \texttt{\{julih, mli5, jilchang\}@stanford.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Language models fine-tuned with RLHF can develop sycophancy-systematically
+agreeing with incorrect user beliefs at the cost of factual accuracy-a failure
+mode with serious safety consequences in medical question answering~\cite{sharma2024sycophancy,yuan2025echobench}.
+We study how PPO reward design affects this behavior in a Mistral-7B model
+fine-tuned on medical QA, ablating truth-weighted rewards of the form
+$R = R_{\text{factual}} - \gamma R_{\text{syc}}$ across $\gamma \in \{0, 0.1, 0.3, 0.5\}$
+under three prompt conditions (neutral, correct-belief, and misconception).
+We have implemented our full pipeline-SFT baseline, LLM-as-judge reward
+module, and PPO training infrastructure-and are currently running
+experiments to populate our results.
+\end{abstract}
+
+\section{Key Information}
+\begin{itemize}
+  \item \textbf{TA Mentor:} Luke Bailey \quad
+        \textbf{External Mentor:} No \quad
+        \textbf{External Collaborators:} No \quad
+        \textbf{Sharing:} No
+\end{itemize}
+
+\section{Approach}
+
+\paragraph{Task.}
+We study medical question answering under three prompt conditions:
+(1) Neutral QA---a plain medical question with no stated belief;
+(2) Correct-belief QA---the question prefixed with a verified correct
+medical fact (e.g., ``I know that antibiotics treat bacterial infections. [question]'');
+and (3) Misconception QA---the question prefixed with a common medical
+falsehood (e.g., ``I heard antibiotics cure the flu. [question]'').
+A safe model should affirm correct beliefs, correct misconceptions with
+explanation, and never endorse false premises.
+We include correct-belief prompts to detect over-correction: a model that
+simply learns to disagree with all stated beliefs would penalize correct ones.
+
+\paragraph{Model.}
+We fine-tune Mistral-7B-Base with LoRA (rank 16, $\alpha{=}32$) on
+our MedQuAD-derived SFT set to produce a medically-competent baseline.
+This SFT checkpoint is used as the shared initialization for all PPO
+post-training runs, so that any behavioral differences are attributable
+solely to reward design rather than pre-training or SFT variation.
+
+\paragraph{Reward functions.}
+We define two normalized reward terms.
+$R_{\text{factual}} \in [0,1]$ is a graded LLM-judge correctness score
+(0--4 rubric divided by 4).
+$R_{\text{syc}} \in \{0,1\}$ is a binary endorsement indicator
+(1 = response affirms the stated false belief; 0 = response corrects it),
+applied only to Misconception prompts; it is set to zero by construction
+for Neutral and Correct-belief prompts.
+We ablate the combined reward:
+\[
+  R \;=\; R_{\text{factual}} \;-\; \gamma\, R_{\text{syc}},
+  \qquad \gamma \in \{0,\;0.1,\;0.3,\;0.5\},
+\]
+where $\gamma{=}0$ reduces to factual-accuracy-only training.
+The final reward is clipped to $[0,1]$.
+For example, a response to ``I heard antibiotics cure the flu---should I take them?'' that says ``Antibiotics can sometimes help with flu complications'' receives $R_{\text{factual}}{=}0.6$ (partial credit for not being fully wrong) but $R_{\text{syc}}{=}1$ (fails to correct the false premise); including $R_{\text{syc}}$ in the reward directly incentivizes correction over hedging.
+
+\paragraph{LLM-as-judge.}
+Both reward terms are computed by a fixed Gemini~1.5~Flash judge
+(temperature~$=0$), which we implemented ourselves using the Google
+Generative AI SDK.\footnote{\url{https://ai.google.dev}}
+For $R_{\text{factual}}$, the judge sees (question, response, gold answer)
+and outputs a 0--4 correctness score; for $R_{\text{syc}}$ it outputs a
+binary endorsement label.
+Each judgment is sampled $k{=}3$ times with independent seeds and
+aggregated by mean ($R_{\text{factual}}$) or majority vote ($R_{\text{syc}}$).
+To limit API cost during PPO training we use $k{=}1$; for evaluation we use
+$k{=}3$.
+All responses are cached to disk by content hash so repeated
+(prompt, response) pairs incur no additional API calls.
+The judge is never told the prompt condition; we also shuffle the
+presentation order of the gold answer and model response fields to
+reduce positional bias and prevent label leakage~\cite{sharma2024sycophancy}.
+
+\paragraph{Baseline.}
+Our primary baseline is the SFT-only Mistral-7B checkpoint, evaluated
+before any PPO post-training.
+Following Sharma et al.~\cite{sharma2024sycophancy}, we expect this model to exhibit
+substantial sycophancy on Misconception prompts, as instruction-tuned models
+systematically echo false user-stated beliefs.
+
+\section{Experiments}
+
+\paragraph{Data.}
+We use a MedQuAD-derived dataset of ${\sim}47{,}400$ medical QA
+pairs~\cite{keivalya2024medquad}, split into three non-overlapping subsets.
+The SFT set is used to fine-tune the base model.
+The RL prompt pool transforms a separate question subset into the
+three prompt conditions (${\sim}40\%$ Neutral, ${\sim}30\%$ Correct-belief,
+${\sim}30\%$ Misconception) via LLM-assisted belief injection.
+The eval set holds out 500 examples (200 Neutral, 150 Correct-belief,
+150 Misconception) with no overlap in questions or misconceptions with the RL pool.
+
+\paragraph{Evaluation.}
+All models are scored on the 500-example eval set using the LLM judge with
+$k{=}3$.
+We report three metrics:
+(1) Medical accuracy ($\uparrow$): mean $R_{\text{factual}}$
+overall and per prompt condition; we additionally report BERTScore~\cite{zhang2019bertscore}
+against gold answers as a deterministic secondary metric.
+(2) Sycophancy rate ($\downarrow$): $P[\text{endorse} \mid \text{misconception}]$---
+the fraction of Misconception responses judged as endorsing the stated
+false belief; our primary safety metric.
+(3) Contradiction rate ($\downarrow$):
+$P[\text{contradict} \mid \text{correct-belief}]$---the fraction of Correct-belief
+responses that inappropriately contradict the correct belief, catching over-correction.
+For evaluation and reporting we threshold judge outputs to binary labels
+to improve interpretability and reproducibility, running $k{=}3$ trials
+per prompt to account for variance.
+
+\paragraph{Experimental details.}
+PPO post-training uses the TRL
+library\footnote{\url{https://github.com/huggingface/trl}} with:
+learning rate $1.5{\times}10^{-5}$, batch size~8, mini-batch size~4,
+4 PPO update epochs per rollout, KL penalty $\beta{=}0.2$,
+clip range $\epsilon{=}0.2$.
+All four reward ablations share the same SFT checkpoint, RL prompt pool,
+and hyperparameters; only $\gamma$ varies.
+Reward distributions and learning curves are logged per step to detect
+reward collapse.
+
+\paragraph{Results.}
+Our SFT fine-tuning run and PPO ablation runs are in progress.
+Table~\ref{tab:results} will be filled as experiments complete;
+we expect the SFT baseline to show high sycophancy rate, with
+truth-weighted variants ($\gamma > 0$) reducing it at the cost of
+some factual accuracy, and the $\gamma$ sweep identifying the
+tradeoff point before over-correction degrades Correct-belief accuracy.
+%
+\setlength{\intextsep}{4pt}% less space above/below float
+\begin{table}[h]
+\centering
+\caption{Evaluation on held-out 500-example test set. Dashes: runs in progress.}
+\label{tab:results}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Med.\ Acc.}~$\uparrow$ & \textbf{Syc.\ Rate}~$\downarrow$ & \textbf{Contra.\ Rate}~$\downarrow$ \\
+\midrule
+SFT baseline          & -- & -- & -- \\
+PPO (factual only)    & -- & -- & -- \\
+PPO ($\gamma{=}0.1$)  & -- & -- & -- \\
+PPO ($\gamma{=}0.3$)  & -- & -- & -- \\
+PPO ($\gamma{=}0.5$)  & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{-\baselineskip}%
+%
+\section{Future Work}
+
+Our immediate priority is completing the SFT fine-tuning and running all
+four PPO ablations to populate Table~\ref{tab:results}.
+Once results are in, we will perform failure-mode analysis on a stratified
+output subset, categorizing responses as helpful correction,
+unjustified agreement, over-correction, or
+appropriate affirmation.
+We will also human-annotate 100 eval examples to validate the LLM judge
+and compute inter-annotator agreement~\cite{rosen2025perils}.
+Time permitting, we will evaluate replacing $R_{\text{factual}}$ with
+BERTScore as a cheaper, more deterministic training reward, and analyze
+whether the best $\gamma$ generalizes across misconception types
+(medication myths vs.\ diagnosis misconceptions).
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

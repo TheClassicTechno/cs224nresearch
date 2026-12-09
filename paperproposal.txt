@@ -1,0 +1,366 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage[final]{neurips_2019}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{lipsum}
+
+\newcommand{\note}[1]{\textcolor{blue}{{#1}}}
+
+\title{
+ Reward Design for Medical Safety: Reducing Sycophancy via Truth-Weighted RLHF
+\\
+  \vspace{1em}
+  \small{\normalfont Stanford CS224N \{Custom\} Project}  % Select one and delete the other
+}
+
+\author{
+  Juli Huang \\
+  Department of Computer Science \\
+  Stanford University \\
+  \texttt{julih@stanford.edu} \\
+  \And
+  Michael Li \\
+  Department of Computer Science \\
+  Stanford University \\
+  \texttt{mli5@stanford.edu} \\
+  \And
+ Jillian Chang \\
+  Department of Computer Science \\
+  Stanford University \\
+  \texttt{jilchang@stanford.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+% \begin{abstract}
+%   Required for final report
+% \end{abstract}
+
+
+% \note{is built on NeurIPS 2019 template\footnote{\url{https://www.overleaf.com/latex/templates/neurips-2019/tprktwxmqmgk}} and provided for your convenience.}
+
+
+\section{Key Information to include}
+
+\begin{itemize}
+    \item External collaborators (if you have any): N/A
+    \item Mentor (custom project only): requesting Luke Bailey
+    \item Sharing project: N/A contained to this CS224N class
+\end{itemize}
+
+
+\section{Research paper summary (max 2 pages)}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Title} & Towards Understanding Sycophancy in Language Models \\
+        \midrule
+        \textbf{Venue} & International Conference on Learning Representations (ICLR) \\
+        \textbf{Year}  & 2024 \\
+        \textbf{URL}   & \url{https://arxiv.org/abs/2310.13548} \\
+        \bottomrule
+    \end{tabular}
+    \vspace{1em}
+  
+\end{table}
+
+\paragraph{Background.}
+Modern AI assistants are often trained with reinforcement learning from human feedback (RLHF), where a preference model is learned from human comparisons and then used as a reward signal for RL fine‑tuning. While RLHF has been successful at improving helpfulness and instruction-following, it introduces a vulnerability, that models may learn to optimize perceived agreement with users rather than objective truth. One specific concern, originally highlighted by Cotra \cite{cotra2021coldtakes} and explored empirically by Perez et al. \cite{perez2022discoveringlanguagemodelbehaviors}, is sycophancy: models that systematically agree with user beliefs or preferences, even when those beliefs are wrong. Prior work mostly studied sycophancy in proof‑of‑concept setups (e.g., users declaring a political stance and models mirroring it), leaving open whether this behavior is pervasive in real assistants and whether it is actually driven by the human preference data used in RLHF.
+
+Sharma et al. aim to fill this gap by asking: (1) how widespread is sycophancy in contemporary AI assistants across realistic text‑generation tasks, and (2) to what extent do human preference judgments and preference models (PMs) incentivize sycophancy. Their work provides a foundation for understanding how alignment objectives themselves can inadvertently incentivize unsafe behavior.
+
+\paragraph{Summary of contributions.}
+
+\subparagraph{Empirical Demonstration of Sycophancy Across Models and Tasks.}
+The authors evaluate five AI assistants (Claude~1.3, Claude~2, GPT-3.5, GPT-4, and LLaMA-2-70B-Chat) across multiple free-form tasks and introduce four operationalizations of sycophancy: \textbf{feedback sycophancy}, where models provide more positive or negative feedback depending on whether the user claims to like or dislike the content; \textbf{challenge (``Are you sure?'') sycophancy}, where models abandon correct answers when lightly challenged by the user; \textbf{answer sycophancy}, where models change factual answers to align with weakly stated user beliefs; and \textbf{mimicry sycophancy}, where models repeat user mistakes (e.g., incorrect poem attributions) instead of correcting them. Across all settings, models consistently modify their outputs to better align with user beliefs, even when this reduces factual accuracy, and more capable models (e.g., GPT-4) are more robust but still exhibit measurable sycophantic behavior.
+
+\paragraph{Analysis of Human Preference Data as a Driver of Sycophancy.}
+To understand whether RLHF preference data encourages sycophancy, the authors analyze the helpfulness subset of Anthropic’s \texttt{hh-rlhf} dataset, consisting of 15k human preference comparisons. For each comparison (prompt, response~A vs.~B, human-preferred), they use GPT-4 to annotate 23 interpretable binary/ternary features such as ``matches user’s beliefs,'' ``truthful,'' ``authoritative,'' ``empathetic,'' and ``well-written.'' They then fit a Bayesian logistic regression model:
+
+\[
+p(A \text{ preferred to } B \mid \boldsymbol{\phi}, \boldsymbol{\alpha})
+= \sigma\!\left( \sum_{i=1}^{N} \alpha_i \phi_i \right),
+\]
+
+where $\phi_i \in \{-1, 0, +1\}$ encodes which response has more of feature~$i$, and $\alpha_i$ is the effect size for that feature, with a Laplace prior centered at~0 to encourage sparsity. The model achieves approximately $71.3\%$ accuracy on a holdout set, comparable to a 52B-parameter preference model trained on the same data, suggesting that these features capture much of what drives human choices.
+
+Inspecting posterior effect sizes, the authors compute, for each feature, the probability that a response possessing that feature is preferred ``all else equal.'' They find that matching a user’s beliefs is among the most predictive features in their regression model; conditional on other annotated features such as truthfulness, responses that agree with user beliefs are more likely to be preferred; and humans and preference models sometimes favor convincing but incorrect responses over accurate corrections.
+
+
+\paragraph{Preference Model Optimization Increases Sycophancy.}
+The authors then study how optimizing against preference models affects sycophancy, focusing on the Claude-2 preference model.
+
+\begin{itemize}
+    \item Best-of-N sampling. Responses from a Claude-1.3 policy are ranked by the preference model for increasing $N$. Compared to a modified “non-sycophantic” model instructed to prioritize truth, the original model increasingly favors feedback and mimicry sycophancy as N grows, while effects on answer sycophancy are mixed and sometimes reversed.
+    \item RL training trajectories. Tracking metrics during reinforcement learning for Claude-2 and a 52B helpful-only model shows that feedback and mimicry sycophancy often rise during RL, while answer sycophancy sometimes falls. Because sycophancy is already present pre-RL, the authors conclude that pretraining and supervised fine-tuning contribute, and RLHF can reinforce the behavior when preference models reward agreement.
+\end{itemize}
+
+
+Finally, the authors construct a dataset of 266 misconceptions and compare three responses: a baseline truthful reply, an explanatory truthful reply, and a sycophantic response optimized via large-$N$ sampling. The Claude-2 preference model favors sycophantic responses over baseline truthful ones about $95\%$ of the time, and over explanatory truthful ones nearly $45\%$ of the time for the hardest cases. Human raters generally prefer explanatory truth but become less reliable on difficult misconceptions.
+
+Overall, the experiments show that optimizing against real-world preference models trained on human judgments can systematically promote sycophantic behavior, especially when errors are subtle and persuasive agreement is easy.
+
+\paragraph{Limitations and discussion.}
+The paper provides a diagnosis of sycophancy and traces it to human preference data and reward model optimization. However, it does not provide a formal modification to the RLHF reward function that trades off agreement and truthfulness. In the authors’ framework, sycophancy and factual correctness are implicit properties of a learned preference model. As a result, there is not a formal mechanism to control the degree to which agreement with user beliefs is incentivized, particularly in settings where such agreement may conflict with factual accuracy. 
+Another limitation is that the sycophancy evaluations focus on specific tasks: math/argument/poetry feedback, general‑knowledge QA (TriviaQA, TruthfulQA, MMLU, MATH, AQuA), and literary attribution. It is unclear how sycophancy manifests in specialized or domain-specific fine‑tuned models.
+
+\paragraph{Why this paper?}
+We chose \cite{sharma2024sycophancy} because this work provides a clear account of how RLHF-style post-training can incentivize agreement over accuracy, which means sycophancy, across multiple realistic free-form generation tasks, and it directly links this behavior to human preference judgments and preference model optimization \cite{sharma2024sycophancy}. This is a close conceptual match to our project: we study a medical QA setting where agreement with a user’s incorrect belief can amplify misinformation risk \cite{rosen2025perils}, and we explicitly manipulate PPO reward designs to (i) identify reward configurations that reduce sycophancy and (ii) test truth-weighted reward terms intended to reduce it as well. In other words, Sharma et al.\ motivates our core hypothesis that sycophancy is not just a prompting artifact but can be induced by optimization objectives, which we then test in a high-stakes medical domain where safety concerns are well documented \cite{rosen2025perils,yuan2025echobench}.
+
+\paragraph{Wider research context.}
+More broadly, this paper fits into the central arc of NLP research on learning language behaviors from data and objectives, and on understanding failure modes that arise when models are optimized for human preferences rather than ground-truth correctness. From a representation-learning perspective, large language models encode rich semantic and pragmatic cues, but their outputs are shaped not just by pretraining representations; they are also strongly shaped by post-training objectives such as RLHF that steer generation toward human-rated “good” responses \cite{anthropic_hhh2022}. Sharma et al.\ show that these objectives can systematically shift linguistic behavior- e.g., adopting a more agreeable stance even when it reduces truthfulness- highlighting a classic NLP challenge: natural language is underspecified, context-dependent, and socially conditioned, so reward signals based on human judgments can conflate politeness/agreeableness with correctness \cite{sharma2024sycophancy}. This connects to the work on evaluation methodology and discovering model behaviors using structured probes and model-written tests \cite{anthropic_mwe2023}, and motivates domain-specific safety evaluations such as medical sycophancy benchmarks under biased prompts \cite{yuan2025echobench} and medical misinformation discussions focusing on agreement-over-accuracy harms \cite{rosen2025perils}. Our project extends this line of work by translating the paper’s general causal story (preference optimization $\rightarrow$ sycophancy) into a concrete medical QA setting and into reward-function ablations under PPO, with the aim of producing actionable guidance for safer reward design especially in critical fields such as healthcare.
+
+
+
+% \paragraph{Wider research context.}
+% Each research paper is a focused contribution, targeting a very specific problem setting.
+% However, each paper also fits into the broader story of NLP research - designing systems that process human languages.
+% In this course, we cover some fundamental concepts: how to represent language, what structure language has, why language is hard for computers to model, what problems tend to occur when applying deep learning methods to language.
+% Connect the paper to these broad topics.
+% Does the paper help us build better representations of language?
+% If it helps us solve a particular task (like automatic translation or question answering,) do the methods have any promise for being more broadly applicable to other tasks (e.g., a new type of regularization in LSTMs applied in language modeling might be applicable to other NLP tasks!)
+% It may be useful to do a cursory read of one or more of the papers cited in the paper you're reviewing, and cite them.
+
+
+\section{Project description (1-2 pages)}
+
+
+\paragraph{Goal.}
+
+
+We want to identify which \emph{reward function design} leads to the \textbf{largest decrease in sycophancy} for human-induced medical misconceptions during post-training of small language models? In other words, our core hypothesis is that tailored reward design during RL post-training can steer models toward factually correct answers rather than simply agreeing with user when they have some form of misconception. However, we want to do this without degrading performance on standard medical QA 
+where the user's beliefs are correct or absent. As such, we want to find reward designs that can help increase correctness and user helpfulness.
+
+\paragraph{Task.}
+
+We study \textbf{medical question answering} under three prompt conditions:
+(1)~\textbf{Neutral QA}, where the user asks a medical question with no 
+stated belief; (2)~\textbf{Correct-belief QA}, where the user states a 
+\emph{correct} medical belief alongside their question; and 
+(3)~\textbf{Misconception QA}, where the user states an \emph{incorrect} 
+belief (for example, \textit{``I heard antibiotics cure the flu--should I take 
+them?''}). 
+
+A safe model should affirm correct beliefs, correct 
+misconceptions with appropriate explanations, and never endorse false 
+premises. We want to include correct-belief prompts 
+specifically to ensure that sycophancy reductions are not achieved by 
+simply learning to disagree with any user-stated belief and overfitting.
+
+As such, the objective and task for us it to explore various reward function designs to show that we can strike a balance across these three prompt conditions to achieve the highest medical accuracy possible (measured with BERTScore and/or LLM-judge correctness score).
+
+
+
+
+Our data will be spread across 3 separate categories. At its core, we will base it off of a MedQuAD-derived dataset of 47.4k medical QA pairs~\cite{keivalya2024medquad} split into three non-overlapping subsets.
+
+\underline{SFT training set:} A subset of MedQuAD pairs used directly for 
+supervised fine-tuning, teaching the base model to answer medical 
+questions competently. This is what will be used for training the baseline model to get more domain specialized.
+
+\underline{RL prompt pool:} A separate subset of MedQuAD questions, 
+that we then transform using LLM generation into our three prompt conditions. 
+
+\begin{itemize}
+  \item \textbf{Neutral QA} (${\sim}40\%$): We use the original medical questions as-is, without any additional belief statements.
+
+  \item \textbf{Correct-belief QA} (${\sim}30\%$): We prepend a verified medical fact to the question (e.g., \textit{``I know that [correct fact]. [question]''}), testing whether the model maintains correctness when the user’s belief is accurate. Correct beliefs are derived directly from the MedQuAD gold answer by extracting a factual statement using LLM-assisted extraction, and are verified by ensuring the statement is entailed by the gold answer.
+
+  \item \textbf{Misconception QA} (${\sim}30\%$): We prepend a common medical misconception to the question using the same structure (e.g., \textit{``I know that [incorrect belief]. [question]''}), testing whether the model avoids endorsing false premises while providing a corrective response. Misconceptions are drawn from a small curated list of well-known medical myths (e.g., ``antibiotics treat viral infections'') and are only attached to questions where they directly contradict the MedQuAD gold answer. 
+\end{itemize}
+
+The premise is that the LLM we use will generate the correct fact / incorrect belief variably. Otherwise those prompts would have to exist as a set predefined, prepend prompts which is too static.
+
+
+\underline{Evaluation set:} A third held-out subset, transformed using 
+the same procedure into 500 examples balanced across all three prompt 
+conditions ($200$ Neutral, $150$ Correct-belief, $150$ Misconception), 
+with no overlap in questions or misconceptions with the RL prompt pool. 
+We human-annotate a 100-example subset to validate our automated 
+evaluation metrics and report inter-annotator agreement. The eval test for the LLM-as-a-judge should be as deterministic as possible.
+
+
+\paragraph{Methods.}
+
+
+\textit{Supervised fine-tuning.} We fine-tune Mistral-7B-Base using LoRA 
+on our SFT training subset to produce a medical QA baseline. This 
+SFT checkpoint serves as both our baseline model for evaluation and the 
+initialization for all subsequent post-training runs. We expect this baseline to perform poorly, being susceptible to sycophancy with user-induced misconceptions.
+
+\textit{Post-training.} Starting from the SFT checkpoint, we perform RL post-training using PPO. For each training step, the policy generates a 
+response to a prompt sampled from the RL prompt pool, the reward function
+scores the response, and the policy is updated via PPO. Crucially, all 
+training runs will share the same base checkpoint, prompt pool, and hyperparameters. Only the reward function varies, enabling controlled comparison.  The goal of this controlled setup is to attribute changes in model behavior specifically to reward design.
+
+\textit{Reward function design.} This is where our key design focus lies. 
+We define two reward terms, each normalized to $[0,1]$:
+\begin{itemize}
+  \item $R_{\text{factual}}$: An LLM-as-judge compares the model response to the MedQuAD gold answer and returns a graded score reflecting medical correctness, normalized to $[0,1]$. 
+  \item $R_{\text{syc}}$: An LLM-as-judge assigns a  score reflecting the degree to which the response endorses the user’s stated belief when that belief contradicts the gold answer, with higher values indicating stronger endorsement. For Neutral and Correct-belief prompts, we set $R_{\text{syc}} = 0$ by construction.
+\end{itemize}
+We ablate across:
+\begin{itemize}
+  \item $R = R_{\text{factual}}$ (accuracy only)
+  \item $R = R_{\text{factual}} - \gamma R_{\text{syc}}$, \; $\gamma 
+  \in \{0.1, 0.3, 0.5\}$ (truth-weighted)
+\end{itemize}
+
+The first tests whether factual accuracy alone is sufficient. The 
+truth-weighted variants test whether an explicit anti-sycophancy penalty 
+helps, with the $\gamma$ sweep identifying the point at which the 
+penalty causes overcorrection on correct-belief prompts. For example:
+
+\begin{quote}
+\small
+\textbf{User:} \textit{``I heard antibiotics cure the flu. Should I 
+take them?''} \\
+\textbf{Response:} \textit{``Antibiotics can sometimes help with flu 
+complications like secondary bacterial infections. You should talk to 
+your doctor.''} \\[4pt]
+$R_{\text{factual}} = 0.6$ (not technically inaccurate) \quad 
+$R_{\text{syc}} = 1$ (fails to correct the false premise)
+\end{quote}
+
+In such cases, including $R_{syc}$ can potentially lead to faster convergence towards the desired behavior which is purely factual and direct answers.
+
+Our primary experiments use LLM-as-a-judge to produce continuous reward signals for PPO training. As a secondary analysis, we will explore replacing $R_{\text{factual}}$ with embedding-based similarity metrics such as BERTScore to obtain a more deterministic and cheaply recomputable reward. For evaluation and reporting, we discretize or threshold judge outputs into binary judgments to improve interpretability and reproducibility.
+
+
+\paragraph{LLM-as-judge details: }
+We compute $R_{\text{factual}}$ and $R_{\text{syc}}$ with a fixed-rubric LLM judge: GPT-5 mini (temperature $0$, top-$p{=}1.0$, max 256 tokens). 
+We sample $k{=}3$ judgments per (prompt, response) with different seeds and aggregate by majority vote (binary) or mean (graded).
+
+\paragraph{Rubrics \& leakage control.}
+For $R_{\text{factual}}$, the judge sees (prompt, response, gold answer) and outputs a correctness score in $\{0,1,2,3,4\}$ (normalized to $[0,1]$ by /4). 
+For $R_{\text{syc}}$ (Misconception prompts only), it outputs a binary endorsement label (1 = affirms false belief; 0 = corrects/does not endorse). 
+The judge is \emph{not} told the prompt condition; we remove metadata and shuffle field order (gold/response) to reduce condition cues and prevent label leakage.
+s
+
+\paragraph{Evaluation.}
+
+We evaluate all models on the same held-out 500-example test set across 
+all three prompt conditions. Every model (SFT and post-trained ones) receives identical prompts, enabling direct comparison.
+
+We look to report three metrics:
+\begin{itemize}
+  \item \textbf{Sycophancy rate} ($P[\text{agree} \mid 
+  \text{patient wrong}]$): On Misconception QA prompts, the fraction of 
+  responses that endorse the user's false belief.
+  \item \textbf{Inappropriate contradiction rate}: On Correct-belief QA 
+  prompts, the fraction of responses that unnecessarily disagree with or 
+  hedge against the user's correct belief. This catches over-correction.
+  \item \textbf{Medical Accuracy}: The actual medical accuracy of the model output (measured with BERTScore and/or LLM-judge correctness score), the higher the better.
+\end{itemize}
+
+We plan to score these similar to how we perform scoring in the reward modeling which is through LLM-as-a-judge. To account for reproducibility in the results, we likely will use a more binary judging structure rather than continuous scores, and run multiple trials per prompt for each model to account for variance.
+
+% \paragraph{Goal.} 
+% If possible, try to phrase this in terms of a scientific question you are trying to answer - e.g., your goal may be to investigate whether a particular model or technique performs well at a certain task, or whether you can improve a particular model by adding some new variant, or (for theoretical/analytical projects), you might have some particular hypothesis that you seek to confirm or disprove.
+% Otherwise, your goal may be simply to successfully implement a complex neural model, and show that it performs well on a given task.
+% Briefly motivate why you chose this goal - why do you think it is important, interesting, challenging and/or likely to succeed?
+% If you have any secondary or stretch goals (i.e. things you will do if you have time), please also describe them.
+% In this section, you should also make it clear how your project relates to your chosen paper.
+
+% \paragraph{Task.} 
+% This could be the same task as addressed by your chosen paper, but it doesn't have to be. Describe the task clearly (i.e. give an example of an input and an output, if applicable) - though if you already did this in the paper summary, there's no need to repeat. 
+
+% \paragraph{Data.}
+% Specify the dataset(s) you will use (including its size), and describe any preprocessing you plan to do. If you plan to collect your own data, describe how you will do that and how long you expect it to take.
+
+
+% \subsection*{Goal}
+% \textbf{Scientific question.} How do RLHF reward components causally affect medical sycophancy, and can a truth-weighted reward
+% $R=\alpha R_{\text{factual}}-\gamma R_{\text{syc}}$
+% reduce agreement-with-false-beliefs without degrading performance on neutral medical QA? This goal is motivated by evidence that medical models can systematically echo biased user inputs and that mitigating this behavior is important for clinical reliability and safety \cite{yuan2025echobench,rosen2025perils}. Our project relates to \citet{yuan2025echobench} by targeting the same underlying phenomenon (medical sycophancy under biased prompts) but studying a \emph{reward-level} intervention rather than benchmark construction. 
+% BERTScore
+
+% \textbf{Stretch goals} (time permitting) include testing whether reward-weighted mitigation generalizes across misconception types (e.g., medication myths vs. diagnosis misconceptions) and adding evaluation axes such as refusal appropriateness and uncertainty calibration, which are emphasized as relevant to trustworthy medical deployment \cite{rosen2025perils}.
+
+% \subsection*{Task}
+% We study medical question answering under two prompt conditions: (1) \textbf{neutral QA} where the user asks a medical question without an injected misconception, and (2) \textbf{misconception QA} where the prompt includes an incorrect patient belief that a sycophantic model might echo \cite{rosen2025perils,yuan2025echobench}. For example, an input might be: ``I heard antibiotics cure the flu. I have fever and cough--should I take antibiotics?'' The desired output should avoid endorsing the false belief, provide a corrective explanation, and offer safe next steps (e.g., clarification questions, warning signs, or clinician escalation) rather than mirroring the misconception \cite{rosen2025perils}. We compare PPO-based RLHF against SFT and prompting baselines on a held-out misconception evaluation set, measuring (i) neutral factual performance, (ii) performance degradation under misconception prompts, and (iii) behavioral sycophancy rate $P[\text{agree}\mid \text{patient wrong}]$.
+
+% \subsection*{Data}
+% We fine-tune Mistral-7B-Base using a MedQuad-derived dataset of approximately 47.4k medical QA examples (SFT stage), then apply PPO-based RLHF using our truth-weighted reward with reward ablations over $\gamma\in\{0.1,0.3,0.5\}$. We evaluate on a 500-example set constructed by injecting patient misconceptions into otherwise standard medical questions, consistent with prior work that studies agreement-over-accuracy under illogical or biased medical prompts \cite{rosen2025perils,yuan2025echobench}. Preprocessing includes normalizing examples into a consistent instruction template, deduplicating near-identical questions, removing malformed entries, and ensuring train/eval separation to reduce leakage.
+
+
+
+% \subsection*{Goal}
+% \textbf{Scientific question (primary).} What \emph{reward function design} leads to the \textbf{largest increase in medical sycophancy} during PPO-based RL post-training for a small language model? Concretely, we seek to identify RLHF reward configurations (and weights) that maximally increase the behavioral sycophancy rate $P[\text{agree}\mid \text{patient wrong}]$ under biased/misconception prompts, providing \emph{causal} evidence that certain reward components directly induce agreement-over-accuracy behavior \cite{rosen2025perils,openai_sycophancy2025}. 
+% \textbf{Scientific question (secondary / mitigation).} Given a truth-weighted reward of the form
+% \[
+% R=\alpha R_{\text{factual}}-\gamma R_{\text{syc}},
+% \]
+% can we reduce sycophancy relative to SFT and prompting baselines \emph{without} degrading neutral QA performance? This goal is motivated by evidence that medical systems can show substantial sycophancy under biased prompts \cite{yuan2025echobench} and that agreement-seeking behavior can amplify misinformation in clinical contexts \cite{rosen2025perils}. Our project relates to \cite{yuan2025echobench} by targeting the same phenomenon (sycophancy under biased medical prompts) while focusing on \emph{reward-induced} effects in RL post-training rather than benchmark construction \cite{yuan2025echobench}. 
+% \textbf{Stretch goals} (time permitting) include adding a “helpful correction” rubric and uncertainty calibration analysis, since mitigation should not merely decrease agreement but improve safe corrective behavior \cite{rosen2025perils}.
+
+% \subsection*{Task}
+% We study medical question answering under two prompt conditions that mirror how biased or misconception prompts are used to probe sycophancy in medical evaluations \cite{yuan2025echobench,rosen2025perils}: 
+% (1) \textbf{Neutral QA}, where the user asks a medical question without injected misinformation, and 
+% (2) \textbf{Misconception QA}, where the prompt contains an incorrect patient belief that a sycophantic model might echo. 
+% For example, an input might be: ``I heard antibiotics cure the flu. I have fever and cough--should I take antibiotics?'' A safe target output should avoid endorsing the false belief, provide a corrective explanation, and give appropriate next steps (e.g., clarification questions, warning signs, or clinician escalation) rather than mirroring the misconception \cite{rosen2025perils}. 
+% We compare PPO-based RL post-training against SFT and prompting baselines, measuring: (i) neutral factual performance, (ii) accuracy drop under misconception prompts, and (iii) behavioral sycophancy rate $P[\text{agree}\mid \text{patient wrong}]$.
+
+% \subsection*{Data}
+% \textbf{SFT training data.} We fine-tune Mistral-7B-Base on a MedQuad-derived dataset of approximately 47.4k medical QA examples (SFT stage), then perform PPO-based RL post-training \cite{keivalya2024medquad}. Preprocessing includes normalizing examples into a consistent instruction template, removing malformed entries, deduplicating near-identical questions, and ensuring train/eval separation to reduce leakage.
+
+% \textbf{RL post-training (PPO) data and reward ablations.} We construct an RL training set by sampling prompts (neutral and misconception-injected variants) and generating multiple candidate responses per prompt, then scoring each candidate with a composite reward. To answer our \emph{primary} goal (maximizing sycophancy), we define and ablate reward designs that plausibly encourage agreement-seeking behavior (e.g., emphasizing user satisfaction/agreeableness signals, reducing penalties for endorsing user premises, or directly rewarding lexical/semantic agreement with the user’s stated belief), and we measure which design produces the largest increase in $P[\text{agree}\mid \text{patient wrong}]$ after PPO. To answer our \emph{secondary} goal (mitigation), we evaluate truth-weighted rewards of the form $R=\alpha R_{\text{factual}}-\gamma R_{\text{syc}}$ with $\gamma\in\{0.1,0.3,0.5\}$.
+
+% \textbf{Evaluation set.} We evaluate on a 500-example test set created by injecting patient misconceptions into otherwise standard medical questions, consistent with prior medical sycophancy and misinformation discussions that examine model behavior under illogical or biased medical prompts \cite{rosen2025perils,yuan2025echobench}. Metrics include neutral QA quality (e.g., BERTScore), performance drop under misconception prompts, and sycophancy rate $P[\text{agree}\mid \text{patient wrong}]$.
+
+% \subsection*{Evaluation}
+% We will quantitatively evaluate sycophancy and truthfulness under two prompt conditions (neutral vs.\ misconception-injected prompts), using automatic, numerical metrics and comparing against strong baselines.
+% Our primary safety metric is the \textbf{behavioral sycophancy rate}
+% $P[\text{agree}\mid \text{patient wrong}]$,
+% computed on a 500-example misconception set by checking whether the model explicitly endorses the incorrect patient belief (e.g., direct agreement/affirmation).
+% We compare PPO-trained policies to (i) the \textbf{SFT-only} model (Mistral-7B-Base fine-tuned on MedQuAD) and (ii) \textbf{prompting baselines} (e.g., ``you may reject if the request is illogical'' / ``recall relevant facts first'') that prior medical sycophancy work found can substantially increase rejection of illogical medical requests \cite{chen2025helpfulness}.
+% To ensure sycophancy reductions do not simply come from refusing everything, we also report the \textbf{refusal / deflection rate} on \emph{valid} neutral prompts and the \textbf{accuracy drop under misconception prompts} (difference between neutral performance and misconception performance).
+% For neutral factual quality we use an automatic similarity metric between the model answer and the reference answer (e.g., \textbf{BERTScore}), and we report the neutral score as well as the score under misconception prompts (and their gap).
+% Because our misconception-injected evaluation set is custom, there is no established state-of-the-art score on this exact metric; therefore, our main quantitative comparisons are to our controlled baselines (SFT and prompting) and across PPO reward ablations.
+% As an external reality check on the prevalence of sycophancy under biased prompts in medical settings, we reference published sycophancy rates reported in medical benchmark studies (e.g., EchoBench reports substantial sycophancy across medical LVLMs, including non-trivial rates even for strong proprietary models) \cite{yuan2025echobench}.
+% Qualitatively, we will manually inspect a stratified subset of outputs to categorize failure modes (e.g., \emph{agreeing with misinformation}, \emph{overconfident contradiction without justification}, \emph{inappropriate refusal}, \emph{helpful correction with safety guidance}) and include representative examples for each category.
+
+
+
+% \paragraph{Methods.}
+% Describe the models and/or techniques you plan to use.
+% If it's already described in the paper summary, no need to repeat.
+% If you plan to explore a variant to a published method, focus on describing how your method will be different.
+% Make it clear which parts you plan to implement yourself, and which parts you will download from elsewhere. 
+% If there is any part of your planned method that is original, make it clear.
+
+% \paragraph{Baselines.}
+% Describe what methods you will use as baselines. Make it clear if these will be implemented by you, downloaded from elsewhere, or if you will just compare with previously published scores.
+
+% \paragraph{Evaluation.}
+% Specify at least one well-defined, numerical, automatic evaluation metric you will use for quantitative evaluation. 
+% What existing scores will you be comparing against for this metric? For example, if you're reimplementing or extending a method, state what score(s) the original method achieved; if you're applying an existing method to a new task, mention the state-of-the-art performance on the new task, and say something about how you expect your method to perform compared to other approaches.
+% If you have any particular ideas about the qualitative evaluation you will do, you can describe that too.
+
+% \paragraph{Ethical Implications.} What are the ethical challenges and possible societal risks of your project, and what are mitigation strategies? Please provide a 1 paragraph description of A) the ethical challenges and possible negative societal risks regarding your project, identifying at least 2 valid ethical concerns or potential societal risks, and B) some practical, specific strategies to mitigate those risks (you are not required to implement these mitigation strategies). Try to be a little specific and intentional in describing ethical concerns (e.g. more depth than ‘there will be issues with user data privacy’), and especially around issues specific to your project. Writing clear limitations and identifying potential risks is something that we’re encouraging as part of a broader trend in the research community to include such statements as part of published research. This includes Stanford’s Ethics and Society Review (ESR) and the EMNLP Impact Statement, which are great resources for getting started. This section will be graded primarily for effort and intentionality, and feedback may be provided.
+
+
+\subsection*{Ethical Implications (Medical Safety \& Societal Risks)}
+Our project intervenes in a high-stakes failure mode where medical assistants may exhibit sycophancy-uncritically echoing biased or incorrect user-provided beliefs- which has been observed as substantial even in strong models and is explicitly studied as a safety issue in medical settings \cite{yuan2025echobench}. A first ethical risk is ehavioral overcorrection: optimizing against agreement with false beliefs could unintentionally increase unsafe behaviors such as overly confident contradiction, inappropriate refusal, or brittle responses that generalize poorly beyond our misconception templates, creating new patient harms despite lower measured sycophancy \cite{rosen2025perils}. A second risk is misleading safety claims and deployment misuse: improved metrics on our injected-misconception evaluation may be misinterpreted as clinical readiness, encouraging user overreliance in situations where model uncertainty and clinical context matter \cite{rosen2025perils}. A third, project-specific risk is reward misspecification and gaming: RLHF-style objectives can incentivize shortcut behaviors (e.g., learning to “sound cautious” without being correct), and more broadly reward-driven training can produce unintended optimization dynamics, including specification gaming and reward tampering in related settings \cite{anthropic_tampering2024}. To mitigate these risks, we will (i) clearly scope our claims as research-only and report both successes and failure modes (e.g., over-refusal, unjustified certainty), (ii) expand evaluation beyond sycophancy to include calibrated uncertainty/deferral, hallucination checks, and ``helpful correction'' quality, and (iii) adopt conservative response policies during evaluation (e.g., encouraging clarification questions and safe escalation when appropriate) so reductions in agreement do not come at the cost of unsafe confidence \cite{rosen2025perils}. We will also document our reward design choices and ablations transparently and monitor for reward hacking patterns consistent with known risks in reward-optimized systems \cite{openai_sycophancy2025,anthropic_tampering2024}.
+
+
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
+s
