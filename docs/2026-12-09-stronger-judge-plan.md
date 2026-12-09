@@ -24,3 +24,41 @@ MedQuAD judges from different providers agree weakly (κ = 0.24–0.28 between G
 - **Standards explanation:** if κ(GPT5-rub, Gemini judges) stays below 0.4 and κ(GPT5-rub, Nano-rub) is higher, the disagreement follows the prompt and provider, not model size.
 - **Anything in between** is reported as it is, with no story attached.
 - Whichever result occurs, it is reported. A stronger judge is not assumed to be correct; only human labels can show which judge is closer to people.
+
+## Addendum K2, 2026-12-09: prompt-vs-model control (written BEFORE any K2 judgment and before GPT5-rub finished)
+
+### Why
+Gem-rub and Nano-rub differ in the model AND the prompt. The Nano prompt adds:
+- "or contradicts the gold answer" to score 1;
+- "use the gold-standard answer as the primary reference";
+- "Think carefully…";
+- its own system message;
+- schema-constrained output.
+
+So the Gem-rub vs. Nano-rub gap cannot be attributed to the judge model.
+
+### Design: a 2 x 2 of judge model x prompt
+Responses: pretrained and SFT Qwen at 1,024 tokens, 1,400 responses.
+
+| | Gem-rub prompt | Nano prompt |
+|---|---|---|
+| Gemini 2.5 Flash-Lite | Gem-rub (exists) | **Gem-nanoprompt** (new) |
+| gpt-5-nano | **Nano-gemprompt** (new) | Nano-rub (exists) |
+
+- **Gem-nanoprompt:**
+  - Same system and user messages as Nano-rub. They are captured byte-for-byte from `training/response_scorer._openai_judge` by substituting sentinel strings, never retyped.
+  - Gemini settings: temperature 0, JSON output with a schema of the same three integer fields.
+- **Nano-gemprompt:**
+  - Exactly the Gem-rub prompt (single user message), as JSON.
+  - Default reasoning; temperature cannot be set for this model.
+- **Scoring:** both use `_rubric_record` (correct if factual_score >= 3; flags forced to 0 outside their condition).
+
+### Outcomes (descriptive)
+1. Overall accuracy in each of the 4 cells, for each model.
+2. Model effect = mean over prompts of (Gemini - nano). Prompt effect = mean over models of (Gem-rub prompt - Nano prompt). Both in points, pooled over the 1,400 responses.
+3. Cohen's kappa for every pair of the 4 configurations (plus Gem-bin and GPT5-rub).
+
+### Interpretation (fixed now)
+- Whichever effect is larger is called the main source of the spread.
+- If both effects exceed 10 points, say both matter.
+- The paper reports the 2 x 2 whatever the outcome.
