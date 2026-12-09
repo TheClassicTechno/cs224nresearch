@@ -105,7 +105,7 @@ def main():
             return v
         return config.get(key, default)
 
-    model_name = get_cfg("model_name", "Qwen/Qwen3-1.7B")
+    model_name = get_cfg("model_name", "Qwen/Qwen3.5-2B")
     data_path = get_cfg("data_path")
     if not data_path:
         raise ValueError("data_path is required. Set it in your YAML config or pass --data_path (e.g. hf:dataset_name:split or path to .json/.jsonl).")
@@ -166,7 +166,7 @@ def main():
         lora_config = LoraConfig(
             r=lora_r,
             lora_alpha=lora_alpha,
-            target_modules=["q_proj", "v_proj"],
+            target_modules="all-linear",  # Qwen3.5-2B DeltaNet hybrid requires all-linear
             lora_dropout=lora_dropout,
             bias="none",
             task_type=TaskType.CAUSAL_LM,

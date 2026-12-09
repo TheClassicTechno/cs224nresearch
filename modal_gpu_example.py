@@ -4,7 +4,7 @@ import modal
 image = modal.Image.debian_slim().pip_install("torch", "transformers")
 
 
-@modal.function(image=image, gpu="A100")
+@modal.function(image=image, gpu="L4")
 def run_on_gpu():
     import torch
     print("CUDA available:", torch.cuda.is_available())
