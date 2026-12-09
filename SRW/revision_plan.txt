@@ -59,6 +59,7 @@ F3  [DONE 2026-12-09, SRW/fig_cancermyth.pdf; D5 -> dumbbell] A Cancer-Myth dot 
 PART 3: SECTION-BY-SECTION REWRITE (one per step; stop for approval after each)
 =====================================================================================================
 Step 1  Abstract + Introduction. Fixes P1, W2, W4, W5, W6 (motivation part), W13.
+  STATUS: NEEDS-APPROVAL (drafted 2026-12-09).
   - Paragraph 1: the problem in plain English, and why a wrong measurement matters (a mitigation
     can look like it works when it doesn't, or the reverse; patient safety).
   - Paragraph 2: the gap, PROVEN with K4 numbers: "k of n studies use a single LLM judge…".
@@ -135,3 +136,4 @@ STATUS LOG
 - 2026-12-09: audit and plan written. K1 running; F1 draft done. Waiting for D1-D6 before Step 1.
 - 2026-12-09: Juli approved D1-D4; D5 -> dumbbell; D6 -> not run (reason given).
 - 2026-12-09: K1-K5, F1 and F3 done. Next: Step 1 (Abstract + Introduction), then stop for approval.
+- 2026-12-09: Step 1 drafted (Abstract + Intro); waiting for Juli's approval before Step 2.
