@@ -1,0 +1,97 @@
+OpenReview
+.net
+Search articles, authors and reviews...
+Notificationsunread
+Activity
+Tasks
+Juli Huang 
+back arrowBack to the profile of Juli Huang
+When Anti-Sycophancy Gains Disappear: Auditing Reward Optimization and Evaluation in Medical Question Answering
+Download PDF
+Jillian Chang, Juli Huang, Michael Li 
+12 Oct 2026 (modified: 09 Nov 2026)
+ACL ARR 2026 October Desk Rejected Submission
+Program Chairs, Senior Area Chairs, Area Chairs, Reviewers, Authors
+Revisions
+BibTeX
+CC BY 4.0
+Responsible NLP Checklist: 
+ Submitted 
+Keywords: LLM evaluation, sycophancy, supervised fine-tuning, medical question answering, reproducibility, LLM-as-a-judge
+Service Contributor:  Xiaobing Yu
+TL;DR: We audit medical sycophancy mitigation and find that SFT improves handling of correct beliefs while increasing judge-flagged endorsement of false ones, with measured effects sensitive to evaluator choice.
+Abstract:
+Sycophancy, agreeing with a user's false belief at the expense of accuracy, is harmful in medical question answering. In an earlier version of this study, GRPO with an anti-sycophancy reward appeared to close the sycophancy gap of an SFT model. We audit it by regenerating responses from four Qwen3.5-2B checkpoints, scoring them with three LLM judges, and auditing 160 responses with a blinded third model. The original conclusion does not hold. Weight analysis finds no detectable SFT update in the published GRPO checkpoints, and the original comparison mixed judge prompts. With one judge for every checkpoint, we detect no reliable GRPO effect. Judge choice shifts accuracy by up to 43 points, largely through how strictly partly correct answers are graded, and 88–98% of answers are cut off at the 256-token budget. With 1,024 tokens, most of SFT's accuracy gain disappears. On a paired set posing each question under all three belief conditions, SFT widens the within-question accuracy drop caused by a stated false belief at 256 tokens (+5.5 to +9.8 points), but at 1,024 tokens significantly under only one judge. Its judge-flagged endorsement increase persists at both budgets. We release our audit code and recommend evaluation controls.
+
+Paper Type: Long
+Research Area: Interpretability and Analysis of Models for NLP
+Research Area Keywords: evaluation methodologies, reproducibility, metrics
+Contribution Types: Data analysis
+Reassignment Request Area Chair: This is not a resubmission
+Reassignment Request Reviewers: This is not a resubmission
+Preprint: yes
+Preprint Status: We are considering releasing a non-anonymous preprint in the next two months (i.e., during the reviewing process).
+Preferred Venue: NAACL
+Visa Needs: no
+Country Of Origin: US
+Consent To Share Data: yes
+Consent To Share Submission Details: On behalf of all authors, we agree to the terms above to share our submission details.
+Author Submission Checklist: yes
+Association For Computational Linguistics - Blind Submission License Agreement: On behalf of all authors, I agree
+Submission Number: 9744
+Filter by reply type...
+Filter by author...
+Search keywords...
+
+Sort: Newest First
+2 / 2 replies shown
+Submission Desk Rejected by Program Chairs
+Desk Rejectionby Program Chairs09 Nov 2026, 15:12Program Chairs, Senior Area Chairs, Area Chairs, Reviewers, Authors
+Desk Reject Type: Overall_level
+Desk Reject Comments: Dear Authors,
+
+This paper is being desk rejected because the content indicates the paper does not match the quality needed for the *ACL conference. The assessment has been made or validated by reviewers, the Senior Area Chair and the EiCs/Program Chairs. We do not accept a resubmittion of this paper, unless a major revision is made.
+
+Yours Sincerely,
+ARR Editors
+Decision: This paper should be desk rejected
+Responsible NLP Checklist by Authors
+Responsible NLP Checklistby Authors (Michael Li, Jillian Chang, Juli Huang)13 Oct 2026, 01:45 (modified: 27 Oct 2026, 00:27)October, Authors, Reviewers, Area Chairs, Senior Area ChairsRevisions
+A1 Potential Risks: Yes
+A1 Elaboration: Ethics Statement (page 9). We discuss the risks of medical misinformation, inaccurate or fabricated medical details in model-generated responses, and potentially misleading evaluation outcomes. We clarify that the models are research artifacts not intended for clinical use, and that the dataset contains no patient data. The Limitations section also discusses the absence of human or clinical validation.
+B Use Or Create Scientific Artifacts: Yes
+B1 Cite Creators Of Artifacts: Yes
+B1 Elaboration: MedQuAD, Qwen, and training methods are cited
+B2 Discuss The License For Artifacts: N/A
+B3 Data Contains Personally Identifying Info: N/A
+B4 Data Contains Offensive Content: Yes
+B4 Elaboration: The Ethics Statement discusses misinformation in released synthetic medical misconceptions
+B5 Documentation Of Artifacts: Yes
+B5 Elaboration: Sections 3–4, Limitations, and appendices
+B6 Statistics For Data: Yes
+B6 Elaboration: Section 3 provides counts and training/evaluation splits
+C Computational Experiments: Yes
+C1 Model Size And Budget: No
+C1 Elaboration: Qwen3.5-2B and NVIDIA L4 are documented, but no complete computational budget is reported
+C2 Experimental Setup And Hyperparameters: Yes
+C2 Elaboration: Section 3 and appendices describe SFT, GRPO, prompts, judges, and decoding
+C3 Descriptive Statistics: Yes
+C3 Elaboration: Confidence intervals, bootstrap tests, McNemar tests, Holm correction
+C4 Parameters For Packages: Yes
+C4 Elaboration: Section 3 and appendices document configurations, including Transformers 5.19.0
+D Human Subjects Including Annotators: No
+E Substantive Ai Assistance In Research Or Writing: Yes
+E1 Information About Substantive Ai Assistance: Yes
+E1 Elaboration: Ethics Statement (page 9, lines 765–768). Generative AI assistants were used for research coding support and manuscript editing. The authors verified the reported numerical results against the released analysis outputs and retain responsibility for the final manuscript and its conclusions.
+About OpenReview
+Contact
+FAQ
+Hosting a Venue
+Sponsors
+Terms of Use / Privacy Policy
+All Venues
+Donate
+News
+OpenReview is a long-term project to advance science through improved peer review with legal nonprofit status. We gratefully acknowledge the support of the OpenReview Sponsors. © 2026 OpenReview
+
+When Anti-Sycophancy Gains Disappear: Auditing Reward Optimization and Evaluation in Medical Question Answering | OpenReview

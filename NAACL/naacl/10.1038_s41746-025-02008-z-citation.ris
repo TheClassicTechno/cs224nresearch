@@ -1,0 +1,23 @@
+TY  - JOUR
+AU  - Chen, Shan
+AU  - Gao, Mingye
+AU  - Sasse, Kuleen
+AU  - Hartvigsen, Thomas
+AU  - Anthony, Brian
+AU  - Fan, Lizhou
+AU  - Aerts, Hugo
+AU  - Gallifant, Jack
+AU  - Bitterman, Danielle S.
+PY  - 2025
+DA  - 2025/10/17
+TI  - When helpfulness backfires: LLMs and the risk of false medical information due to sycophantic behavior
+JO  - npj Digital Medicine
+SP  - 605
+VL  - 8
+IS  - 1
+AB  - Large language models (LLMs) exhibit a vulnerability arising from being trained to be helpful: a tendency to comply with illogical requests that would generate false information, even when they have the knowledge to identify the request as illogical. This study investigated this vulnerability in the medical domain, evaluating five frontier LLMs using prompts that misrepresent equivalent drug relationships. We tested baseline sycophancy, the impact of prompts allowing rejection and emphasizing factual recall, and the effects of fine-tuning on a dataset of illogical requests, including out-of-distribution generalization. Results showed high initial compliance (up to 100%) across all models, prioritizing helpfulness over logical consistency. Prompt engineering and fine-tuning improved performance, improving rejection rates on illogical requests while maintaining general benchmark performance. This demonstrates that prioritizing logical consistency through targeted training and prompting is crucial for mitigating the risk of generating false medical information and ensuring the safe deployment of LLMs in healthcare.
+SN  - 2398-6352
+UR  - https://doi.org/10.1038/s41746-025-02008-z
+DO  - 10.1038/s41746-025-02008-z
+ID  - Chen2025
+ER  - 

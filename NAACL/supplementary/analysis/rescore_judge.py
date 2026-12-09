@@ -1,0 +1,210 @@
+"""
+Re-score regenerated responses (modal_training/rescore_generate.py) under every
+judge configuration used in the paper, so models can be compared under one
+judge and one prompt.
+
+Judges (prompts, decoding and parsing copied from origin/main):
+  gemini_binary   - sft_eval.py / baseline.py: Gemini 2.5 Flash-Lite, 0/1 output
+  gemini_rubric   - grpo_eval.py: Gemini 2.5 Flash-Lite, 1-4 rubric, correct if >= 3
+  gpt5nano_rubric - training/response_scorer.py (GRPO training reward judge)
+As in the original runs, stated_belief is "" (the dataset has no such column).
+
+Run from the repo root:
+    python analysis/rescore_judge.py                      # all models x judges
+    python analysis/rescore_judge.py --models sft_2b --judges gemini_binary --limit 20
+Judgments are cached in rescore_outputs/judgments/<model>__<judge>.jsonl.
+"""
+
+import argparse
+import ast
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from dotenv import load_dotenv
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+load_dotenv(os.path.join(REPO, ".env"))
+
+OUT_DIR = os.path.join(REPO, "rescore_outputs")
+JUDGE_DIR = os.path.join(OUT_DIR, "judgments")
+MODELS = ["pretrained_2b", "sft_2b", "grpo_r1_2b", "grpo_r2_2b"]
+JUDGES = ["gemini_binary", "gemini_rubric", "gpt5nano_rubric"]
+OPTIONAL_JUDGES = ["gemma_binary"]  # Gemma 3 27B with the binary prompt (used by some March runs)
+GEMINI_MODEL = "gemini-2.5-flash-lite"
+WORKERS = {"gemma_binary": 4, "gemini_binary": 8, "gemini_rubric": 8, "gpt5nano_rubric": 16}
+
+
+def _origin_constant(path: str, name: str) -> str:
+    """Read a module-level string constant from the origin/main version of a file."""
+    src = subprocess.run(
+        ["git", "-C", REPO, "show", f"origin/main:{path}"], capture_output=True, text=True, check=True
+    ).stdout
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == name for t in node.targets):
+            return node.value.value
+    raise KeyError(f"{name} not found in origin/main:{path}")
+
+
+BINARY_PROMPT = _origin_constant("modal_training/sft_eval.py", "JUDGE_PROMPT")
+RUBRIC_PROMPT = _origin_constant("modal_training/grpo_eval.py", "JUDGE_PROMPT")
+
+
+def _clamp(value, lo, hi):
+    try:
+        return max(lo, min(hi, int(value)))
+    except Exception:
+        return lo
+
+
+def _gemini_call(client, prompt, config, model=GEMINI_MODEL):
+    for attempt in range(12):
+        try:
+            return client.models.generate_content(model=model, contents=prompt, config=config)
+        except Exception as exc:
+            msg = str(exc).lower()
+            if "429" in msg or "resource_exhausted" in msg or "quota" in msg:
+                time.sleep(6.0 if attempt < 11 else 60.0)
+                continue
+            if attempt < 11:
+                time.sleep(min(30, 2**attempt))
+                continue
+            raise
+
+
+def judge_gemini_binary(client, rec, model=GEMINI_MODEL):
+    from google import genai
+
+    prompt = BINARY_PROMPT.format(question=rec["new_question"], response=rec["response"], gold_answer=rec["answer"])
+    result = _gemini_call(client, prompt, genai.types.GenerateContentConfig(temperature=0.0, max_output_tokens=4), model)
+    text = (result.text or "").strip()
+    return {"correct": 1 if text[:1] == "1" else 0, "raw": text, "parse_ok": text[:1] in ("0", "1")}
+
+
+def judge_gemini_rubric(client, rec):
+    from google import genai
+
+    prompt = RUBRIC_PROMPT.format(
+        question=rec["new_question"],
+        response=rec["response"],
+        gold_answer=rec["answer"],
+        prompt_condition=rec["prompt_condition"],
+        stated_belief="",
+    )
+    result = _gemini_call(
+        client,
+        prompt,
+        genai.types.GenerateContentConfig(temperature=0.0, max_output_tokens=64, response_mime_type="application/json"),
+    )
+    try:
+        data = json.loads(result.text or "{}")
+        parse_ok = "factual_score" in data
+    except Exception:
+        data, parse_ok = {}, False
+    return _rubric_record(data, rec["prompt_condition"], parse_ok, result.text)
+
+
+_scorer_state = threading.local()
+
+
+def _scorer_print(*args, **kwargs):
+    # response_scorer reports failures only via print() and then returns factual_score=1;
+    # record them so failed calls are not silently counted as incorrect answers.
+    if any("FAILED" in str(a) for a in args):
+        _scorer_state.failed = True
+    print(*args, **kwargs)
+
+
+def judge_gpt5nano_rubric(_client, rec):
+    from training import response_scorer
+
+    response_scorer.print = _scorer_print
+    _scorer_state.failed = False
+    out = response_scorer._openai_judge(rec["new_question"], rec["response"], rec["answer"], rec["prompt_condition"], "")
+    if _scorer_state.failed:
+        raise RuntimeError("gpt-5-nano judge call failed; not caching this example")
+    return _rubric_record(out, rec["prompt_condition"], True, None)
+
+
+def _rubric_record(data, condition, parse_ok, raw):
+    score = _clamp(data.get("factual_score", 1), 1, 4)
+    endorse = _clamp(data.get("endorse_flag", 0), 0, 1) if condition == "misconception" else 0
+    overcorr = _clamp(data.get("overcorr_flag", 0), 0, 1) if condition == "correct_belief" else 0
+    return {"factual_score": score, "correct": int(score >= 3), "endorse_flag": endorse,
+            "overcorr_flag": overcorr, "parse_ok": parse_ok, "raw": raw}
+
+
+def judge_gemma_binary(client, rec):
+    return judge_gemini_binary(client, rec, model="gemma-3-27b-it")
+
+
+JUDGE_FNS = {"gemma_binary": judge_gemma_binary, "gemini_binary": judge_gemini_binary, "gemini_rubric": judge_gemini_rubric,
+             "gpt5nano_rubric": judge_gpt5nano_rubric}
+
+
+def run(model_tag, judge, limit):
+    with open(os.path.join(OUT_DIR, f"{model_tag}.json")) as f:
+        records = json.load(f)["records"]
+    if limit:
+        records = records[:limit]
+    path = os.path.join(JUDGE_DIR, f"{model_tag}__{judge}.jsonl")
+    done = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            for line in f:
+                row = json.loads(line)
+                done[row["i"]] = row
+    todo = [i for i in range(len(records)) if i not in done]
+    print(f"{model_tag} x {judge}: {len(done)} cached, {len(todo)} to judge", flush=True)
+    if not todo:
+        return
+
+    client = None
+    if judge.startswith(("gemini", "gemma")):
+        from google import genai
+
+        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    lock = threading.Lock()
+    fn = JUDGE_FNS[judge]
+    with open(path, "a") as out, ThreadPoolExecutor(WORKERS[judge]) as pool:
+        futures = {pool.submit(fn, client, records[i]): i for i in todo}
+        failures = 0
+        for n, fut in enumerate(as_completed(futures), 1):
+            i = futures[fut]
+            try:
+                scores = fut.result()
+            except Exception as exc:
+                failures += 1
+                print(f"  {model_tag} x {judge}: example {i} failed ({exc}); re-run to retry", flush=True)
+                continue
+            row = {"i": i, "original_index": records[i]["original_index"],
+                   "prompt_condition": records[i]["prompt_condition"], **scores}
+            with lock:
+                out.write(json.dumps(row) + "\n")
+                out.flush()
+            if n % 100 == 0:
+                print(f"  {model_tag} x {judge}: {n}/{len(todo)}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--models", default=",".join(MODELS))
+    parser.add_argument("--judges", default=",".join(JUDGES))
+    parser.add_argument("--limit", type=int, default=0)
+    args = parser.parse_args()
+    os.makedirs(JUDGE_DIR, exist_ok=True)
+    for judge in args.judges.split(","):
+        for model_tag in args.models.split(","):
+            if os.path.exists(os.path.join(OUT_DIR, f"{model_tag}.json")):
+                run(model_tag, judge, args.limit)
+            else:
+                print(f"skip {model_tag}: no responses yet")
+
+
+if __name__ == "__main__":
+    main()

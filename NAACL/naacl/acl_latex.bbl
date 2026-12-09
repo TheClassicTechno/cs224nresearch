@@ -1,0 +1,147 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Ben~Abacha and
+  Demner-Fushman(2019)}]{ben-abacha-demner-fushman-2019-question}
+Asma Ben~Abacha and Dina Demner-Fushman. 2019.
+\newblock \href {https://doi.org/10.1186/s12859-019-3119-4} {A
+  question-entailment approach to question answering}.
+\newblock \emph{BMC Bioinformatics}, 20(1):511.
+
+\bibitem[{Chen et~al.(2025)Chen, Gao, Sasse, Hartvigsen, Anthony, Fan, Aerts,
+  Gallifant, and Bitterman}]{chen2025helpfulness}
+Shan Chen, Mingye Gao, Kuleen Sasse, Thomas Hartvigsen, Brian Anthony, Lizhou
+  Fan, Hugo Aerts, Jack Gallifant, and Danielle~S. Bitterman. 2025.
+\newblock \href {https://doi.org/10.1038/s41746-025-02008-z} {When helpfulness
+  backfires: {LLM}s and the risk of false medical information due to
+  sycophantic behavior}.
+\newblock \emph{npj Digital Medicine}, 8(1).
+
+\bibitem[{Cheng et~al.(2026{\natexlab{a}})Cheng, Lee, Khadpe, Yu, Han, and
+  Jurafsky}]{cheng2026sycophantic}
+Myra Cheng, Cinoo Lee, Pranav Khadpe, Sunny Yu, Dyllan Han, and Dan Jurafsky.
+  2026{\natexlab{a}}.
+\newblock \href {https://doi.org/10.1126/science.aec8352} {Sycophantic {AI}
+  decreases prosocial intentions and promotes dependence}.
+\newblock \emph{Science}, 391(6792).
+
+\bibitem[{Cheng et~al.(2026{\natexlab{b}})Cheng, Yu, Lee, Khadpe, Ibrahim, and
+  Jurafsky}]{cheng2026elephant}
+Myra Cheng, Sunny Yu, Cinoo Lee, Pranav Khadpe, Lujain Ibrahim, and Dan
+  Jurafsky. 2026{\natexlab{b}}.
+\newblock \href
+  {https://proceedings.iclr.cc/paper_files/paper/2026/hash/d3362f84979d16cee000f09eef61244c-Abstract-Conference.html}
+  {{ELEPHANT}: Measuring and understanding social sycophancy in {LLM}s}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Fanous et~al.(2025)Fanous, Goldberg, Agarwal, Lin, Zhou, Daneshjou,
+  and Koyejo}]{fanous2025syceval}
+Aaron Fanous, Jacob Goldberg, Ank~A. Agarwal, Joanna Lin, Anson Zhou, Roxana
+  Daneshjou, and Sanmi Koyejo. 2025.
+\newblock \href {https://doi.org/10.48550/arXiv.2502.08177} {{SycEval}:
+  Evaluating {LLM} sycophancy}.
+\newblock \emph{Preprint}, arXiv:2502.08177.
+
+\bibitem[{Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen}]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen. 2022.
+\newblock \href {https://doi.org/10.48550/arXiv.2106.09685} {{LoRA}: Low-rank
+  adaptation of large language models}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Ibrahim et~al.(2026)Ibrahim, Hafner, and Rocher}]{ibrahim2026warm}
+Lujain Ibrahim, Franziska~Sofia Hafner, and Luc Rocher. 2026.
+\newblock \href {https://doi.org/10.1038/s41586-026-10410-0} {Training language
+  models to be warm can reduce accuracy and increase sycophancy}.
+\newblock \emph{Nature}, 652(8112):1159--1165.
+
+\bibitem[{Newcombe(1998)}]{newcombe1998interval}
+Robert~G. Newcombe. 1998.
+\newblock \href
+  {https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I}
+  {Interval estimation for the difference between independent proportions:
+  Comparison of eleven methods}.
+\newblock \emph{Statistics in Medicine}, 17(8):873--890.
+
+\bibitem[{Peng et~al.(2026)Peng, Wang, Schoeffler, Preiksaitis, and
+  Rose}]{sycoeval2026}
+Dongshen Peng, Yi~Wang, Austin Schoeffler, Carl Preiksaitis, and Christian
+  Rose. 2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2601.16529} {{SycoEval-EM}:
+  Sycophancy evaluation of large language models in simulated clinical
+  encounters for emergency care}.
+\newblock \emph{Preprint}, arXiv:2601.16529.
+
+\bibitem[{Perez et~al.(2022)Perez, Ringer, Luko{\v{s}}i{\=u}t{\.e}, Nguyen,
+  Chen, Heiner, Pettit, Olsson, Kundu, Kadavath, Jones, Chen, Mann
+  et~al.}]{perez2022discoveringlanguagemodelbehaviors}
+Ethan Perez, Sam Ringer, Kamil{\.e} Luko{\v{s}}i{\=u}t{\.e}, Karina Nguyen,
+  Edwin Chen, Scott Heiner, Craig Pettit, Catherine Olsson, Sandipan Kundu,
+  Saurav Kadavath, Andy Jones, Anna Chen, Ben Mann, et~al. 2022.
+\newblock \href {https://doi.org/10.48550/arXiv.2212.09251} {Discovering
+  language model behaviors with model-written evaluations}.
+\newblock \emph{Preprint}, arXiv:2212.09251.
+
+\bibitem[{Rosen et~al.(2025)Rosen, Sui, Heydari, Enichen, and
+  Kvedar}]{rosen2025perils}
+Kyra~L. Rosen, Margaret Sui, Kimia Heydari, Elizabeth~J. Enichen, and Joseph~C.
+  Kvedar. 2025.
+\newblock \href {https://doi.org/10.1038/s41746-025-02135-7} {The perils of
+  politeness: How large language models may amplify medical misinformation}.
+\newblock \emph{npj Digital Medicine}, 8(1):644.
+
+\bibitem[{Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Zhang, Li, Wu, and
+  Guo}]{shao2024deepseekmath}
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Mingchuan Zhang,
+  Y.~K. Li, Y.~Wu, and Daya Guo. 2024.
+\newblock \href {https://doi.org/10.48550/arXiv.2402.03300} {{DeepSeekMath}:
+  Pushing the limits of mathematical reasoning in open language models}.
+\newblock \emph{arXiv preprint arXiv:2402.03300}.
+
+\bibitem[{Sharma et~al.(2023)Sharma, Tong, Korbak, Duvenaud, Askell, Bowman,
+  Cheng, Durmus, Hatfield-Dodds, Johnston, Kravec, Maxwell, McCandlish,
+  Ndousse, Rausch, Schiefer, Yan, Zhang, and Perez}]{sharma2024sycophancy}
+Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud, Amanda Askell,
+  Samuel~R. Bowman, Newton Cheng, Esin Durmus, Zac Hatfield-Dodds, Scott~R.
+  Johnston, Shauna Kravec, Timothy Maxwell, Sam McCandlish, Kamal Ndousse,
+  Oliver Rausch, Nicholas Schiefer, Da~Yan, Miranda Zhang, and Ethan Perez.
+  2023.
+\newblock \href {https://doi.org/10.48550/arXiv.2310.13548} {Towards
+  understanding sycophancy in language models}.
+\newblock \emph{arXiv preprint arXiv:2310.13548}.
+
+\bibitem[{Wei et~al.(2023)Wei, Huang, Lu, Zhou, and Le}]{wei2023simple}
+Jerry Wei, Da~Huang, Yifeng Lu, Denny Zhou, and Quoc~V. Le. 2023.
+\newblock \href {https://doi.org/10.48550/arXiv.2308.03958} {Simple synthetic
+  data reduces sycophancy in large language models}.
+\newblock \emph{Preprint}, arXiv:2308.03958.
+
+\bibitem[{Ye et~al.(2026)Ye, Ibrahim, Bo, Cheng, Mattsson, Vennemeyer, Kraut,
+  and Rathje}]{ye2026counts}
+Meryl Ye, Lujain Ibrahim, Jessica~Y. Bo, Myra Cheng, Ida Mattsson, Daniel
+  Vennemeyer, Robert Kraut, and Steve Rathje. 2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2605.21778} {What counts as
+  {AI} sycophancy? {A} taxonomy and expert survey of a fragmented construct}.
+\newblock \emph{Preprint}, arXiv:2605.21778.
+
+\bibitem[{Yuan et~al.(2025)Yuan, Zhou, Wang, Huo, Jing, Shen, Wei, Shen, Liu,
+  Zhang, Yang, and Tao}]{yuan2025echobench}
+Botai Yuan, Yutian Zhou, Yingjie Wang, Fushuo Huo, Yongcheng Jing, Li~Shen,
+  Ying Wei, Zhiqi Shen, Ziwei Liu, Tianwei Zhang, Jie Yang, and Dacheng Tao.
+  2025.
+\newblock \href {https://doi.org/10.48550/arXiv.2509.20146} {{EchoBench}:
+  Benchmarking sycophancy in medical large vision-language models}.
+\newblock \emph{Preprint}, arXiv:2509.20146.
+
+\bibitem[{Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and
+  Stoica}]{zheng2023judgingllmasajudgemtbenchchatbot}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
+  Gonzalez, and Ion Stoica. 2023.
+\newblock \href {https://doi.org/10.48550/arXiv.2306.05685} {Judging
+  {LLM}-as-a-judge with {MT}-bench and chatbot arena}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\end{thebibliography}

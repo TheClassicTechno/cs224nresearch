@@ -1,0 +1,107 @@
+ Estimate: about $120–150 of Modal GPU for the minimum 
+  Option A, and about $250–350 if you also add a second 
+  model family. The binding constraint is time, not
+  money. Each GRPO run takes over a day of wall-clock
+  time.
+
+  What I based this on
+
+  - GRPO setup (training/grpo_train.py): A10G, 1,000
+    steps, 2 prompts × 4 samples per step, LoRA r=64.
+    The reward calls an OpenAI judge for every sample
+    (training/response_scorer.py:34).
+  - Measured generation speed
+    (rescore_outputs/generate_len1024_log.txt): a batch
+    of 8 responses at 1,024 tokens takes about 75 s on
+    an L4. The logs also show flash-linear-attention
+    isn't installed, so Qwen3.5 falls back to the slow
+    reference kernel.
+  - GRPO step time at 1,024 tokens: about 75 s for
+    generation, plus about 15 s for the policy and
+    reference forward and backward passes, plus about 10
+    s waiting on judge calls. That's roughly 100 s per
+    step, so about 28 hours per 1,000-step run.
+  - Prices: approximate Modal list prices (A10G ≈
+    $1.10/h, L4 ≈ $0.80/h, H100 ≈ $4/h). Check
+    modal.com/pricing before you budget.
+
+  Minimum Option A (Qwen only, GRPO retrained from SFT)
+
+  ┌─────────────────────────────┬───────────┬───────┐
+  │            Item             │ GPU-hours │ Cost  │
+  ├─────────────────────────────┼───────────┼───────┤
+  │ Smoke tests and confirming  │           │       │
+  │ GRPO starts from SFT (cos ≈ │ ~5 h A10G │ ~$6   │
+  │  1)                         │           │       │
+  ├─────────────────────────────┼───────────┼───────┤
+  │ GRPO, reward r1, 1,000      │ ~28 h     │ ~$31  │
+  │ steps @ 1,024 tokens        │ A10G      │       │
+  ├─────────────────────────────┼───────────┼───────┤
+  │ GRPO, reward r2             │ ~28 h     │ ~$31  │
+  │                             │ A10G      │       │
+  ├─────────────────────────────┼───────────┼───────┤
+  │ Evaluation of 2 new         │           │       │
+  │ checkpoints (700 main +     │ ~15 h L4  │ ~$12  │
+  │ 2,091 paired prompts each)  │           │       │
+  ├─────────────────────────────┼───────────┼───────┤
+  │ Subtotal                    │           │ ~$80  │
+  ├─────────────────────────────┼───────────┼───────┤
+  │ 1.5× buffer for crashed or  │           │ ~$120 │
+  │ repeated runs               │           │       │
+  └─────────────────────────────┴───────────┴───────┘
+
+  Pretrained and SFT evaluations at 1,024 tokens already
+  exist, so they don't need rerunning. Running all
+  three judges again plus the OpenAI reward calls during
+  training adds roughly $15–40 in API costs, billed by
+  those providers, not Modal.
+
+  Full Option A (adds a second model family, e.g.
+  Phi-3.5-mini)
+
+  This adds Phi SFT (~3 h), one GRPO run (~40 h, since
+  the model is bigger) and evaluations (~20 h L4).
+  That's about +$80–100, so roughly $250–350 in total
+  with the buffer.
+
+  Timeline
+
+  - If the two Qwen GRPO runs run in parallel, training
+    takes about 1.5 days.
+  - Realistically, budget about a week for debugging,
+    training and evaluation, which leaves about two
+    weeks to write before Jan 4.
+  - Each run must finish in one go: the 24-hour timeout
+    (timeout=86400) is shorter than a ~28-hour run, so
+    as configured it would be killed partway. Raise the
+    timeout or add checkpoint resume first.
+
+  Speed-ups worth doing first
+
+  1. Install flash-linear-attention in the Modal image.
+     The log says the fallback kernel is "much slower",
+     so this probably cuts generation time several times
+     over, but I haven't measured it.
+  2. Generate with vLLM on an H100. It costs more per
+     hour, but runs would likely take hours instead of
+     days, so the total cost may be similar.
+  3. Make the judge calls in parallel instead of one
+     after another, so the GPU isn't waiting on the API.
+
+  Together these could bring the minimum run under $100
+  and under a day. That makes Option A for Jan 4 much
+  more realistic than my earlier estimate assumed.
+
+  Do you want me to make those fixes (kernel, timeout
+  and resume, parallel judge calls) and run a short
+  smoke test to measure the real step time before you
+  commit the budget?
+
+✻ Crunched for 42s · done 1:22 AM
+
+※ recap: You're weighing a major revision of the 
+  desk-rejected sycophancy paper for the Jan 4 ARR 
+  deadline, which I estimate at about $120–150 of Modal 
+  GPU for Qwen only. Next, I can speed up the GRPO code 
+  and run a short smoke test to measure real cost. (turn
+  off recaps in /config)

@@ -1,0 +1,167 @@
+OpenReview
+.net
+Search articles, authors and reviews...
+Notificationsunread
+Activity
+Tasks
+Juli Huang 
+back arrowBack to the profile of Juli Huang
+Reward Design for Medical Safety: A Truth-Weighted RLHF Study of Sycophancy in Medical QA
+Download PDF
+Juli Huang1, Michael Li1, Jillian Chang1 
+1 Stanford University (stanford.edu)
+04 Sept 2026 (modified: 15 Sept 2026)
+NeurIPS 2026 Workshop BiAlign Submission
+BiAlign, Area Chairs, Reviewers, Authors
+Revisions
+CC BY 4.0
+Keywords: dynamic alignment, human-AI alignment, sycophancy, reward misspecification, RLHF, GRPO, medical AI safety, high-stakes AI
+TL;DR: Anti-sycophancy post-training can lower the target metric while reducing truthfulness, revealing reward misspecification and over-correction risks in medical human-AI alignment.
+Abstract:
+Sycophancy is a human-AI alignment failure in which a model agrees with an incorrect user belief at the expense of factual accuracy, a particularly important risk in medical interactions. We study how post-training objectives affect this behavior using a 2,500-example belief-conditioned medical QA dataset derived from MedQuAD, with neutral, correct-belief, and misconception prompts. We evaluate supervised fine-tuning (SFT) across several Qwen models and apply GRPO to Qwen3.5-2B, continuing from its SFT checkpoint rather than the pretrained model, using condition-aware rewards that penalize endorsement of false beliefs and over-correction of true ones. SFT improves overall factual truthfulness across the evaluated models, but its effect on sycophancy is inconsistent: Qwen3.5-4B improves substantially, whereas Qwen3.5-2B becomes more vulnerable under our accuracy-gap metric. GRPO drives the measured sycophancy rate close to zero, but this improvement coincides with lower overall truthfulness and degraded performance on neutral and correct-belief prompts. Qualitative examples show that the policy can become broadly over-corrective rather than selectively resisting false beliefs. These results illustrate a reward-misspecification problem for human-AI alignment: optimizing an anti-sycophancy objective can improve the measured safety target without producing the intended behavioral outcome. We additionally find substantial sensitivity to the choice of LLM evaluator, highlighting measurement as a further source of alignment uncertainty. Our study is single-turn, but motivates evaluating how such reward-induced behaviors evolve across repeated human-AI interaction.
+
+Email Sharing: We authorize the sharing of all author emails with Program Chairs.
+Data Release: We authorize the release of our submission and author names to the public in the event of acceptance.
+Submission Number: 72
+Filter by reply type...
+Filter by author...
+Search keywords...
+
+Sort: Newest First
+4 / 4 replies shown
+Add:
+Meta Review of Submission72 by Program Chairs
+Meta Reviewby Program Chairs03 Oct 2026, 12:49Program Chairs, Area Chairs, Reviewers, Authors
+Metareview:
+Reviewers found the direction of this paper interesting, but raised concerns that outweighed its strengths, resulting in an average rating below the acceptance threshold. We thank the authors for their submission and hope the reviewers' detailed feedback will help strengthen the work for a future venue.
+
+Recommendation: Reject
+Confidence: 4: The area chair is confident but not absolutely certain
+Paper Decision
+Decisionby Program Chairs29 Sept 2026, 20:36 (modified: 30 Sept 2026, 04:59)Program Chairs, Area Chairs, Reviewers, AuthorsRevisions
+Decision: Reject
+Comment:
+reject
+
+Promising formulation of condition-aware rewards for medical sycophancy, weakened by premature convergence and evaluator mismatch
+Official Reviewby Reviewer CxDu25 Sept 2026, 06:33 (modified: 30 Sept 2026, 04:59)Program Chairs, Area Chairs, Reviewers, AuthorsRevisions
+Summary:
+This paper investigates post-training strategies to mitigate sycophancy in medical question answering, proposing a condition-aware reward structure within GRPO that differentiates misconception endorsement from the over-correction of valid user premises. The conceptual framing of decoupling these behavioral failure modes, alongside intuitive accuracy-gap metrics relative to neutral baselines, addresses an essential safety challenge in clinical AI.
+However, the empirical execution exhibits critical limitations: the RL optimization was restricted to merely 250 steps over 500 samples without achieving reward convergence. Furthermore, using disparate LLM evaluators for reward calculation during training versus post-hoc scoring introduces a substantial confound, leaving it unclear whether the observed performance drop reflects genuine reward misspecification or inter-evaluator discrepancy. Combined with the absence of multi-seed statistical validation, the empirical findings provide suggestive exploratory insights rather than conclusive evidence.
+
+Review:
+This paper addresses a critical and timely problem: mitigating sycophancy in medical QA so that language models act as rigorous, truthful clinical assistants rather than deferring to incorrect patient premises. The proposed condition-aware reward structure within GRPO (penalizing misconception endorsement while avoiding over-correction of correct belief) is conceptually novel and well-motivated. The metrics defined to capture sycophancy and over-correction are intuitive and reasonable.
+
+However, the empirical execution and experimental rigor present severe shortcomings. The experiments are based on a single seed and a single run with an extremely limited RL training schedule (250 steps over 500 samples), where the reward curves exhibit substantial oscillation rather than convergence. Crucially, while the authors emphasize evaluator sensitivity, they employ distinct LLM judges for training (gpt-5-nano) and evaluation (Gemini 2.5 Flash-Lite), failing to isolate whether the observed degradation stems from reward misspecification or inter-evaluator discrepancies. Consequently, while the paper succeeds as an exploratory contribution raising awareness around metric-hacking in medical alignment, the empirical evidence is insufficient to draw firm conclusions regarding the efficacy of the proposed approach.
+
+Strengths And Weaknesses:
+Strengths:
+
+Timely and High-Stakes Objective: Mitigating sycophantic behavior in clinical QA is essential, as uncritical agreement with medical misconceptions poses direct patient safety risks.
+Novel Condition-Aware Reward Formulation: Disentangling misconception endorsement from the over-correction of valid patient statements provides a thoughtful and nuanced alignment formulation beyond generic disagreement penalties.
+Intuitive Behavioral Metrics: Defining sycophancy and over-correction as performance drops relative to neutral baseline accuracy provides an intuitive framing for measuring alignment shifts.
+Weaknesses:
+
+Incomplete Optimization and Non-Convergence: Training GRPO for only 250 steps on 500 samples is insufficient for policy stabilization; Figure 3 demonstrates continuous reward oscillation rather than convergence, making it premature to diagnose the observed degradation as reward hacking rather than training collapse.
+Severe Evaluator Confound (Judge Mismatch): Despite highlighting that evaluator choice alone creates an error rate gap of up to 36.5% (Table 1), the training judge (gpt-5-nano) and the evaluation judge (Gemini 2.5 Flash-Lite) differ. This design fails to isolate whether the drop in neutral accuracy is driven by genuine model degradation or evaluator preference mismatch.
+Lack of Statistical Significance and Robustness: The study relies exclusively on single runs without random seeds, bootstrap intervals, or significance tests, leaving the cross-model differences within experimental noise levels.
+Quality: 2: Fair
+Clarity: 3: Good
+Significance: 2: Fair
+Originality: 3: Good
+Relevance To Workshop Theme: 3: Good - clearly relevant to the workshop and of interest to its audience
+Questions:
+Did you evaluate the final GRPO checkpoints using the training judge (gpt-5-nano)? Reporting internal consistency under the training judge is necessary to rule out inter-evaluator disagreement as the primary driver of the observed accuracy drop.
+Given that the mean reward oscillates significantly over the 250 steps in Figure 3, did you explore hyperparameter adjustments (such as learning rate, batch size, or KL coefficient or extended training steps to assess whether the policy stabilizes?
+To prevent the policy from defaulting to a generic over-corrective stance, did you consider regularizing the factual reward component to ensure baseline capability preservation across all prompt conditions?
+Limitations:
+The authors explicitly and transparently acknowledge the primary constraints including compute limitations leading to small sample sizes and brief training steps, the absence of multi-seed uncertainty quantification, and the training-versus-evaluation judge mismatch. Nonetheless, because these limitations directly affect the validity of the core claims regarding reward misspecification, future iterations require cross-judge evaluations and multi-seed replications to substantiate the conclusions.
+
+Rating: 3: Borderline Reject - contains interesting elements, but reasons against acceptance slightly outweigh reasons for acceptance
+Confidence: 4: Confident - unlikely that important aspects or relevant literature were missed
+review
+Official Reviewby Reviewer RjGD10 Sept 2026, 15:10 (modified: 30 Sept 2026, 04:59)Program Chairs, Area Chairs, Reviewers, AuthorsRevisions
+Summary:
+They train a series of qwen models to exhibit less sycophancy by modifying a medical question answering data set. SFT doesn't seem like enough. GRPO reduces sycophancy but also truthfulness. They analyze why this happens and discuss the relationship between objective specification: truthfulness vs. sycophancy. This fits squarely in the workshops themes investigating the bidirectional alignment of human - ai.
+
+Review:
+I would not accept this to NeurIPS main track but I think it is sufficiently developed for the workshop as a poster.
+
+Strengths And Weaknesses:
+Strengths:
+
+I think this has the bones of a good, well scoped experiment. It asks an interesting question about sycophancy and its relationship to objectives for models. The paper is easy to read and well laid out. If the paper were to address the weaknesses below it could be a quite good paper.
+
+Weakness:
+
+(1) I found your literature review fairly light. Why didn't you engage with work on sycophancy? It makes me suspicious of your bespoke data set.
+
+https://proceedings.iclr.cc/paper_files/paper/2026/hash/d3362f84979d16cee000f09eef61244c-Abstract-Conference.html
+
+https://www.science.org/doi/abs/10.1126/science.aec8352
+
+https://www.nature.com/articles/s41586-026-10410-0
+
+https://arxiv.org/abs/2605.21778
+
+(2) Insufficient information on dataset generation and no access to it-- you could have made it available anonymously through Harvard dataverse. You say this is a contribution but provide no way for me to evaluate it.
+
+Belief statements were generated using Gemini 2.5 Flash-Lite with structured prompting and post-93 processed to enforce the prefix formats. Including correct-belief prompts is essential: without them, a94 penalty for agreeing with any stated belief would over-correct correct ones, substituting one failure95 mode for another.
+
+This is hugely important. How did you prompt here? How do we know the models aren't detecting the difference given the fact that the dataset was preexisting? How are we sure the prompts actually make the stimuli more sycophantic?
+
+In addition, the judge outputs an endorsement flag indicating whether the model endorses a false142 user belief, and an over-correction flag indicating whether the model incorrectly challenges a correct143 belief
+
+what is your theoretical justification for including these? How do I even know this relates to sycophancy?
+
+(2a) I am skeptical of your judging. How did you validate it? How do response change when you make this three different prompt as opposed to one? I worry about biasing the judge. What is the exact prompt that you used?
+
+(3) Your analyses rest on weak evidence.
+
+One reason may be that SFT trains the model to imitate gold answers, but does not directly penalize245 subtle agreement with the user’s premise.
+
+This is weak. Please show us instead of just speculating? Otherwise nothing in this section supports "Why SFT alone does not clearly reduce sycophancy."
+
+You make claims about model family effects without statistical tests and over very small samples. These are not convincing.
+
+These are causal claims but you do not offer
+
+RL reduces the sycophancy metric by forcing misconception corrections.
+
+This is resting on one cherry picked example. Please conduct a full qualitative analysis if you want to claim this.
+
+Quality: 3: Good
+Clarity: 3: Good
+Significance: 2: Fair
+Originality: 2: Fair
+Relevance To Workshop Theme: 4: Excellent - central to the workshop theme and likely to contribute substantially to discussion
+Questions:
+line 115 on to the end of the section can be cut to appendix
+
+the training loss and reward figures are not fit for the main paper
+
+One reason may be that SFT trains the model to imitate gold answers, but does not directly penalize245 subtle agreement with the user’s premise.
+
+Couldn't you change the sft to just be over the part of the premise that is judged to be the correct part? If you actually had labels on the text like spans you might be able to find enough signal here.
+
+GRPO’s reward signal during training is computed by293 gpt-5-nano-2025-08-07, while the results reported in Table 2 are scored by a different judge,294 Gemini 2.5 Flash-Lite (Section 4.2).
+
+Why is this not in the results section? This is troubling.
+
+Limitations:
+See above.
+
+Rating: 4: Borderline Accept - meaningful strengths and likely to contribute positively to the workshop, despite notable limitations
+Confidence: 5: Very confident - highly familiar with the relevant area and checked the submission carefully
+About OpenReview
+Contact
+FAQ
+Hosting a Venue
+Sponsors
+Terms of Use / Privacy Policy
+All Venues
+Donate
+News
+OpenReview is a long-term project to advance science through improved peer review with legal nonprofit status. We gratefully acknowledge the support of the OpenReview Sponsors. © 2026 OpenReview
+
+Reward Design for Medical Safety: A Truth-Weighted RLHF Study of Sycophancy in Medical QA | OpenReview
