@@ -129,3 +129,12 @@ Not pushed to the public GitHub repo, on purpose:
     3 of 7 don't state max tokens. (Chen et al. excluded: full text not accessible.)
   - K5 data card: lengths, question types, verification counts, 3 seeded examples, edge cases.
   - Everything is logged in SRW/computations.txt.
+
+2026-12-09 ~04:20  K1 (GPT-5 judge) and K2 (2x2 judge model x prompt) DONE, 0 failures
+  - GPT-5 with the Nano prompt agrees with Nano-rub (kappa .63) but not with the Gemini judges
+    (.19 / .24). Pre-registered reading: the disagreement follows the provider, not model size.
+    GPT-5 is the strictest judge (21.0% / 27.6%); the 4-judge spread is 53 / 48 pts.
+  - 2x2: model effect +38.1 pts vs. prompt effect +0.9 pts. The judge MODEL drives the spread,
+    not the prompt wording, so my "same rubric" wording error did not create the result.
+  - Under GPT-5, SFT's gain is +6.6 (p=.0004) and endorsement rises +11.7 (p=.0005).
+  - Figure 1 re-rendered with 4 judges; Cancer-Myth dumbbell (F3) done.

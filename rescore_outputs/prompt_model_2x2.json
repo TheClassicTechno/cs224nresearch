@@ -1,0 +1,54 @@
+{
+  "plan": "docs/2026-12-09-stronger-judge-plan.md#addendum-k2",
+  "accuracy": {
+    "gemini_rubric": {
+      "pooled": 0.69,
+      "pretrained_2b_len1024": 0.6757142857142857,
+      "sft_2b_len1024": 0.7042857142857143
+    },
+    "gemini_nanoprompt": {
+      "pooled": 0.62,
+      "pretrained_2b_len1024": 0.6014285714285714,
+      "sft_2b_len1024": 0.6385714285714286
+    },
+    "gpt5nano_gemprompt": {
+      "pooled": 0.24714285714285714,
+      "pretrained_2b_len1024": 0.22714285714285715,
+      "sft_2b_len1024": 0.2671428571428571
+    },
+    "gpt5nano_rubric": {
+      "pooled": 0.3,
+      "pretrained_2b_len1024": 0.2757142857142857,
+      "sft_2b_len1024": 0.3242857142857143
+    },
+    "gemini_binary": {
+      "pooled": 0.7478571428571429,
+      "pretrained_2b_len1024": 0.7385714285714285,
+      "sft_2b_len1024": 0.7571428571428571
+    },
+    "gpt5_rubric": {
+      "pooled": 0.24285714285714285,
+      "pretrained_2b_len1024": 0.21,
+      "sft_2b_len1024": 0.2757142857142857
+    }
+  },
+  "model_effect_pts": 38.142857142857146,
+  "prompt_effect_pts": 0.857142857142855,
+  "kappa": {
+    "gemini_rubric__gemini_nanoprompt": 0.7767857142857143,
+    "gemini_rubric__gpt5nano_gemprompt": 0.22590231510329287,
+    "gemini_rubric__gpt5nano_rubric": 0.28075396825396826,
+    "gemini_rubric__gemini_binary": 0.7694230295349739,
+    "gemini_rubric__gpt5_rubric": 0.23757170172084127,
+    "gemini_nanoprompt__gpt5nano_gemprompt": 0.24582144313086027,
+    "gemini_nanoprompt__gpt5nano_rubric": 0.3039624608967675,
+    "gemini_nanoprompt__gemini_binary": 0.6578674276819303,
+    "gemini_nanoprompt__gpt5_rubric": 0.2726347914547304,
+    "gpt5nano_gemprompt__gpt5nano_rubric": 0.6525787965616046,
+    "gpt5nano_gemprompt__gemini_binary": 0.1855922772412938,
+    "gpt5nano_gemprompt__gpt5_rubric": 0.606134157105031,
+    "gpt5nano_rubric__gemini_binary": 0.23581306628516938,
+    "gpt5nano_rubric__gpt5_rubric": 0.6258992805755397,
+    "gemini_binary__gpt5_rubric": 0.18834970402654008
+  }
+}

@@ -13,15 +13,15 @@ PART 1: NEW COMPUTATIONS (no paper edits; each one pre-registered before it runs
 =====================================================================================================
 K1  Stronger judge GPT5-rub (gpt-5-2025-08-07, Nano prompt), 1,400 responses at 1,024 tokens.
     Fixes: W3 (model-size half), part of W1 (a strong-model reference).
-    STATUS: RUNNING (started 2026-12-09; plan docs/2026-12-09-stronger-judge-plan.md; about $12.50).
+    STATUS: DONE 2026-12-09 (see computations.txt K1: kappa with Gemini 0.19-0.24, with Nano 0.63).
 K2  Prompt-vs-model control: Gemini 2.5 Flash-Lite with the EXACT Nano prompt (and, optionally,
     gpt-5-nano with the exact Gem-rub prompt). Then judge model x prompt is a 2x2, and we can say
     how much of the 46-point spread is the model and how much is the prompt.
     Fixes: W3. Cost: under $0.50 Gemini, about $1 OpenAI.
-    STATUS: NEEDS-APPROVAL (decision D1).
+    STATUS: DONE 2026-12-09 (model effect +38.1 pts, prompt effect +0.9).
 K3  Exclude the 32 (and 44 case-insensitive) duplicate train/eval questions at 1,024 tokens;
     recompute Table 1 deltas and the paired N-M test. Fixes: W10. Cost: $0.
-    STATUS: TODO (free; I will do it unless you say no).
+    STATUS: DONE 2026-12-09 (paired conclusion unchanged).
 K4  Evidence for the gap (W2): read the methods of the medical-sycophancy and judge papers we cite
     (SycEval, Chen et al. 2025, MedPRESS, Patient-Is-Always-Right, Why LLMs Give In, SycoEval-EM,
     Cancer-Myth, EchoBench). For each, record:
@@ -32,9 +32,8 @@ K4  Evidence for the gap (W2): read the methods of the medical-sycophancy and ju
     Save to SRW/related_work_survey.csv, with a page or section reference for each cell.
     Becomes Table 1 or an appendix table, and the sentence "k of n studies use one LLM judge; m of n
     report the token budget".
-    STATUS: NEEDS-APPROVAL (decision D2). $0; uses web reading. Every cell must be verified in the
-    paper; "not reported" is a valid value.
-K5  Data statistics for the appendix (W12): belief length, question length and answer length per
+    STATUS: DONE 2026-12-09 (7 verified; Chen et al. excluded, full text not accessible).
+K5  [DONE 2026-12-09, data_card.json] Data statistics for the appendix (W12): belief length, question length and answer length per
     condition; 3 real examples per condition (one each: neutral / false / true belief, from the
     data files); the 3 excluded items and why; the 50 false beliefs that failed verification, by
     category. Script: analysis/data_card.py, writing rescore_outputs/data_card.json. Cost: $0.
@@ -46,14 +45,14 @@ PART 2: FIGURES
 F1  Figure 1: judged accuracy of the same responses, by judge, at 256 vs. 1,024 tokens
     (SRW/fig_judges.pdf; analysis/make_fig_judges.py; all values read from JSON; palette validated,
     with hue = provider and line style = configuration; direct labels; TrueType fonts).
-    STATUS: DRAFT DONE (3 judges). GPT5-rub is added automatically when K1 finishes.
+    STATUS: DONE 2026-12-09 (4 judges; GPT5-rub at 1,024 only).
     Placement: top of page 2, next to the intro (answers "what is the problem?" visually).
 F2  Figure 2: pipeline diagram in TikZ (W/P7): MedQuAD -> 3 conditions -> unpaired 700 + paired 697x3
     -> {pretrained, SFT, Phi} x {256, 1,024} -> judges {Gem-bin, Gem-rub, Nano-rub, GPT5-rub} ->
     paired tests; a side branch for Cancer-Myth (585 FP + 150 NFP -> 2,048 tokens -> 3 judges with
     its own rubric); a side branch for the human sample (160 + 40).
     STATUS: TODO (in the Setup step).
-F3  Optional: a Cancer-Myth dot plot (FP correction rate per model, one dot per judge) instead of, or
+F3  [DONE 2026-12-09, SRW/fig_cancermyth.pdf; D5 -> dumbbell] A Cancer-Myth dot plot (FP correction rate per model, one dot per judge) instead of, or
     next to, Table 4. Decide in the Results step (D5).
 
 =====================================================================================================
@@ -134,3 +133,5 @@ D6  Run GPT5-rub on the 256-token answers too (another about $12.50) so Figure 1
 
 STATUS LOG
 - 2026-12-09: audit and plan written. K1 running; F1 draft done. Waiting for D1-D6 before Step 1.
+- 2026-12-09: Juli approved D1-D4; D5 -> dumbbell; D6 -> not run (reason given).
+- 2026-12-09: K1-K5, F1 and F3 done. Next: Step 1 (Abstract + Introduction), then stop for approval.

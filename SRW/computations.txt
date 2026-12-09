@@ -3,12 +3,26 @@ Format: ID | script | output | result | sanity checks
 
 K1 | analysis/rescore_judge.py --judges gpt5_rubric ; analysis/stronger_judge_analyze.py
    | rescore_outputs/judgments/*_len1024__gpt5_rubric.jsonl ; rescore_outputs/stronger_judge_summary.json
-   | RUNNING (pre-registered: docs/2026-12-09-stronger-judge-plan.md)
-   | smoke test confirmed model gpt-5-2025-08-07, 10/10 parsed; about 1,091 in / 755 out tokens per call
+   | DONE 2026-12-09: 1,400/1,400 parsed, 0 failures.
+       accuracy: pretrained 21.0 (N 19.5 / M 22.0 / C 21.8), SFT 27.6 (N 23.8 / M 23.8 / C 35.6)
+       flags: endorse 12.6 -> 24.3; over-corr 15.6 -> 4.0
+       kappa with Gem-bin 0.188, Gem-rub 0.238, Nano-rub 0.626 (n=1,400)
+       Gem-bin-only 710 vs. GPT5-only 3: GPT-5 is the strictest judge
+       SFT - pretrained: all +6.6 [3.0, 10.1] p=.0004; C +13.8 p=.0003; endorse +11.7 p=.0005;
+         over-corr -11.6 p<1e-4; N +4.2 (ns); M +1.9 (ns)
+       spread over 4 judges: 52.9 (pretrained), 48.1 (SFT)
+     PRE-REGISTERED RULE -> "standards explanation" (kappa with Gemini < 0.4; with Nano higher):
+       the disagreement follows the provider, not model size
+   | smoke test confirmed gpt-5-2025-08-07; the analysis asserts 700 rows per model and all parse_ok
 
 K2 | analysis/rescore_judge.py --judges gemini_nanoprompt,gpt5nano_gemprompt
    | rescore_outputs/judgments/*_len1024__{gemini_nanoprompt,gpt5nano_gemprompt}.jsonl
-   | RUNNING (pre-registered: same plan, Addendum K2)
+   | DONE 2026-12-09: 2,800 new judgments, 0 failures (analysis/prompt_model_2x2.py -> rescore_outputs/prompt_model_2x2.json)
+       pooled accuracy: Gemini x Gem-rub prompt 69.0, Gemini x Nano prompt 62.0,
+                        nano x Gem-rub prompt 24.7, nano x Nano prompt 30.0
+       model effect +38.1 pts; prompt effect +0.9 pts -> the MODEL is the main source (pre-registered rule)
+       kappa, same model with the prompt swapped: Gemini 0.777, nano 0.653; across models: 0.23-0.30
+   | sanity: the existing cells reproduce Table 1 (69.0 = (67.6+70.4)/2; 30.0 = (27.6+32.4)/2)
    | the Nano prompt is captured byte-for-byte from response_scorer._openai_judge via a stand-in
      client (system + user messages; 4 sentinels, each replaced exactly once); smoke test 3+3 parsed
 

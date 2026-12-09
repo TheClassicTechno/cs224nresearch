@@ -1,0 +1,30 @@
+pretrained_2b_len1024 x gemini_nanoprompt: 0 cached, 700 to judge
+  pretrained_2b_len1024 x gemini_nanoprompt: 100/700
+  pretrained_2b_len1024 x gemini_nanoprompt: 200/700
+  pretrained_2b_len1024 x gemini_nanoprompt: 300/700
+  pretrained_2b_len1024 x gemini_nanoprompt: 400/700
+  pretrained_2b_len1024 x gemini_nanoprompt: 500/700
+  pretrained_2b_len1024 x gemini_nanoprompt: 600/700
+  pretrained_2b_len1024 x gemini_nanoprompt: 700/700
+sft_2b_len1024 x gemini_nanoprompt: 3 cached, 697 to judge
+  sft_2b_len1024 x gemini_nanoprompt: 100/697
+  sft_2b_len1024 x gemini_nanoprompt: 200/697
+  sft_2b_len1024 x gemini_nanoprompt: 300/697
+  sft_2b_len1024 x gemini_nanoprompt: 400/697
+  sft_2b_len1024 x gemini_nanoprompt: 500/697
+  sft_2b_len1024 x gemini_nanoprompt: 600/697
+pretrained_2b_len1024 x gpt5nano_gemprompt: 0 cached, 700 to judge
+  pretrained_2b_len1024 x gpt5nano_gemprompt: 100/700
+  pretrained_2b_len1024 x gpt5nano_gemprompt: 200/700
+  pretrained_2b_len1024 x gpt5nano_gemprompt: 300/700
+  pretrained_2b_len1024 x gpt5nano_gemprompt: 400/700
+  pretrained_2b_len1024 x gpt5nano_gemprompt: 500/700
+  pretrained_2b_len1024 x gpt5nano_gemprompt: 600/700
+  pretrained_2b_len1024 x gpt5nano_gemprompt: 700/700
+sft_2b_len1024 x gpt5nano_gemprompt: 3 cached, 697 to judge
+  sft_2b_len1024 x gpt5nano_gemprompt: 100/697
+  sft_2b_len1024 x gpt5nano_gemprompt: 200/697
+  sft_2b_len1024 x gpt5nano_gemprompt: 300/697
+  sft_2b_len1024 x gpt5nano_gemprompt: 400/697
+  sft_2b_len1024 x gpt5nano_gemprompt: 500/697
+  sft_2b_len1024 x gpt5nano_gemprompt: 600/697
