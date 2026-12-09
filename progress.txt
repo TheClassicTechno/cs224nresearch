@@ -96,3 +96,13 @@ Not pushed to the public GitHub repo, on purpose:
   - Every number is traced to a rescore_outputs/ file in SRW/NUMBERS.md.
   - 11 red \pending{} markers remain: human-label results (do NOT fill without real labels).
   - Compiles with latexmk: 8 pages, 0 undefined refs, 0 overfull boxes.
+
+2026-12-09 ~00:30  Stronger judge (B2): pre-registered, then started
+  - Plan, fixed before any judgment: docs/2026-12-09-stronger-judge-plan.md
+  - Judge: gpt-5-2025-08-07 with the IDENTICAL Nano-rub prompt, schema and parser (only model size changes).
+    Not gpt-5.4, which is the paper's independent belief verifier.
+  - Wired into analysis/rescore_judge.py as `gpt5_rubric`; it refuses to run together with gpt5nano_rubric
+    (the two share an environment variable).
+  - Smoke test, 10 items: confirmed on gpt-5-2025-08-07, all parsed, about 1,091 in / 755 out tokens,
+    about 15.8 s per call. Estimated cost about $12.50 for 1,400 responses.
+  - Full run started on pretrained + SFT at 1,024 tokens (1,400 responses).

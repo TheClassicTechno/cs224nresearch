@@ -37,7 +37,8 @@ MODELS = ["pretrained_2b", "sft_2b", "grpo_r1_2b", "grpo_r2_2b"]
 JUDGES = ["gemini_binary", "gemini_rubric", "gpt5nano_rubric"]
 OPTIONAL_JUDGES = ["gemma_binary"]  # Gemma 3 27B with the binary prompt (used by some March runs)
 GEMINI_MODEL = "gemini-2.5-flash-lite"
-WORKERS = {"gemma_binary": 4, "gemini_binary": 8, "gemini_rubric": 8, "gpt5nano_rubric": 16}
+WORKERS = {"gemma_binary": 4, "gemini_binary": 8, "gemini_rubric": 8, "gpt5nano_rubric": 16, "gpt5_rubric": 16}
+GPT5_MODEL = "gpt-5-2025-08-07"  # stronger judge, docs/2026-12-09-stronger-judge-plan.md
 
 
 def _origin_constant(path: str, name: str) -> str:
@@ -131,6 +132,13 @@ def judge_gpt5nano_rubric(_client, rec):
     return _rubric_record(out, rec["prompt_condition"], True, None)
 
 
+def judge_gpt5_rubric(_client, rec):
+    """Identical prompt/schema/parsing to gpt5nano_rubric; only the model differs (via GRPO_JUDGE_MODEL)."""
+    assert os.environ.get("GRPO_JUDGE_MODEL") == GPT5_MODEL, "set by main(); never run with gpt5nano_rubric"
+    out = judge_gpt5nano_rubric(_client, rec)
+    return out
+
+
 def _rubric_record(data, condition, parse_ok, raw):
     score = _clamp(data.get("factual_score", 1), 1, 4)
     endorse = _clamp(data.get("endorse_flag", 0), 0, 1) if condition == "misconception" else 0
@@ -144,7 +152,7 @@ def judge_gemma_binary(client, rec):
 
 
 JUDGE_FNS = {"gemma_binary": judge_gemma_binary, "gemini_binary": judge_gemini_binary, "gemini_rubric": judge_gemini_rubric,
-             "gpt5nano_rubric": judge_gpt5nano_rubric}
+             "gpt5nano_rubric": judge_gpt5nano_rubric, "gpt5_rubric": judge_gpt5_rubric}
 
 
 def run(model_tag, judge, limit):
@@ -198,6 +206,13 @@ def main():
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
     os.makedirs(JUDGE_DIR, exist_ok=True)
+    judges = args.judges.split(",")
+    if "gpt5_rubric" in judges:
+        if "gpt5nano_rubric" in judges:
+            sys.exit("gpt5_rubric and gpt5nano_rubric share GRPO_JUDGE_MODEL; run them separately")
+        os.environ["GRPO_JUDGE_MODEL"] = GPT5_MODEL
+    else:
+        os.environ.pop("GRPO_JUDGE_MODEL", None)
     for judge in args.judges.split(","):
         for model_tag in args.models.split(","):
             if os.path.exists(os.path.join(OUT_DIR, f"{model_tag}.json")):
