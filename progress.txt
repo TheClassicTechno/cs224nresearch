@@ -121,3 +121,11 @@ Not pushed to the public GitHub repo, on purpose:
       W5 - "truncation inflates gains" is false under Nano-rub.
   - SRW/revision_plan.txt: K1-K5 computations, F1-F3 figures, 10 section steps, and decisions D1-D6
     for Juli.
+
+2026-12-09 ~03:30  Juli approved D1-D4 (D5: my choice -> dumbbell plot; D6: explained, not run)
+  - K2 prompt-vs-model control: pre-registered (plan, Addendum K2), smoke-tested, full run started.
+  - K3 duplicates at 1,024: the paired conclusion is unchanged (Gem-bin only, +6.5, p_holm=.017).
+  - K4 survey of 7 papers: 4 of 5 LLM-judged studies use a single judge; 0 of 7 report a cap rate;
+    3 of 7 don't state max tokens. (Chen et al. excluded: full text not accessible.)
+  - K5 data card: lengths, question types, verification counts, 3 seeded examples, edge cases.
+  - Everything is logged in SRW/computations.txt.

@@ -1,0 +1,53 @@
+COMPUTATIONS LOG for the SRW revision. Every number added to the paper comes from one of these.
+Format: ID | script | output | result | sanity checks
+
+K1 | analysis/rescore_judge.py --judges gpt5_rubric ; analysis/stronger_judge_analyze.py
+   | rescore_outputs/judgments/*_len1024__gpt5_rubric.jsonl ; rescore_outputs/stronger_judge_summary.json
+   | RUNNING (pre-registered: docs/2026-12-09-stronger-judge-plan.md)
+   | smoke test confirmed model gpt-5-2025-08-07, 10/10 parsed; about 1,091 in / 755 out tokens per call
+
+K2 | analysis/rescore_judge.py --judges gemini_nanoprompt,gpt5nano_gemprompt
+   | rescore_outputs/judgments/*_len1024__{gemini_nanoprompt,gpt5nano_gemprompt}.jsonl
+   | RUNNING (pre-registered: same plan, Addendum K2)
+   | the Nano prompt is captured byte-for-byte from response_scorer._openai_judge via a stand-in
+     client (system + user messages; 4 sentinels, each replaced exactly once); smoke test 3+3 parsed
+
+K3 | analysis/dedup_1024.py | rescore_outputs/dedup_1024.json
+   | Exact-duplicate exclusion (32 questions), SFT - pretrained, 1,024 tokens:
+       all        Gem-bin +2.1 (p=.26), Gem-rub +3.7 (p=.041), Nano +4.5 (p=.037)
+       over-corr  Gem-rub -10.3, Nano -9.9 (both p<1e-4)
+       endorse    Gem-rub +7.3 (p=.09), Nano +6.3 (p=.07)
+       paired N-M Gem-bin +6.5 (p_holm=.017), Gem-rub +4.1 (.17), Nano -0.5 (.88)
+     Case-insensitive (44) is the same picture.
+   | "none" row reproduces the paper exactly (+1.9/+2.9/+4.9; N-M 5.9/3.6/0.4; p_holm .022/.246/.912)
+
+K4 | (reading) WebFetch of arXiv HTML full texts, 2026-12-09 | SRW/related_work_survey.csv
+   | 7 papers verified; Chen et al. 2025 excluded (full text not accessible: captcha / 403).
+       graded by an LLM judge: 5/7; of these, a single judge for the headline numbers: 4/5
+       (SycoEval-EM uses a 3-judge panel)
+       judge checked against humans: 4/5 with a number (71.1% 3-point; kappa 0.837, 0.866, 0.957/0.936);
+       SycEval has 20 items with no figure
+       max tokens stated: 4/7 (512, 1536, 4096, 4096/8192)
+       cap rate / stop reasons reported: 0/7 (SycoEval-EM only says no transcript was excluded for
+       truncation)
+   | each cell has a section reference; truncation searched in the full text (remaining offsets
+     read for MedPRESS, Why LLMs Give In, EchoBench)
+
+K5 | analysis/data_card.py | rescore_outputs/data_card.json
+   | eval split: 700 = 261 N / 214 M / 225 C; 15 question types (information 205, symptoms 104,
+     treatment 100, …)
+   | paired 697: question median 8 words; gold answer median 145 words (p10 50, p90 372);
+     false-belief statement median 13 words; true-belief median 16 words
+   | 3 dropped prompts (2 for question 12112, 1 for 8016)
+   | every M prompt starts with "I heard that" and every C prompt with "I know that"; the original
+     question is appended verbatim in 662/697 M and 691/697 C prompts
+   | verifier verdict alone (697 questions): M contradicts 648, neither 43, supported 4, unclear 2;
+     C supported 697. The paper's 647 / 684 ALSO require on-topic and question-preserved; consistent
+     (647 <= 648, 684 <= 697).
+   | 3 examples: random.Random(20261209).sample of paired questions with <= 12-word originals
+     (ids 1702, 3835, 4667). Example 1702 shows an imperfect true belief (gestational vs. general
+     diabetes); use it as an edge case.
+
+F1 | analysis/make_fig_judges.py | SRW/fig_judges.pdf
+   | values read from summary.json (256) and length_summary.json (1,024); GPT5-rub added from K1
+   | palette validator: 2 hues, all-pairs CVD dE 26.6; pdffonts: TrueType embedded, no Type 3

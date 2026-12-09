@@ -37,7 +37,7 @@ MODELS = ["pretrained_2b", "sft_2b", "grpo_r1_2b", "grpo_r2_2b"]
 JUDGES = ["gemini_binary", "gemini_rubric", "gpt5nano_rubric"]
 OPTIONAL_JUDGES = ["gemma_binary"]  # Gemma 3 27B with the binary prompt (used by some March runs)
 GEMINI_MODEL = "gemini-2.5-flash-lite"
-WORKERS = {"gemma_binary": 4, "gemini_binary": 8, "gemini_rubric": 8, "gpt5nano_rubric": 16, "gpt5_rubric": 16}
+WORKERS = {"gemma_binary": 4, "gemini_binary": 8, "gemini_rubric": 8, "gpt5nano_rubric": 16, "gpt5_rubric": 16, "gemini_nanoprompt": 8, "gpt5nano_gemprompt": 16}
 GPT5_MODEL = "gpt-5-2025-08-07"  # stronger judge, docs/2026-12-09-stronger-judge-plan.md
 
 
@@ -151,8 +151,100 @@ def judge_gemma_binary(client, rec):
     return judge_gemini_binary(client, rec, model="gemma-3-27b-it")
 
 
+# ---- K2 prompt-vs-model control (docs/2026-12-09-stronger-judge-plan.md, Addendum K2) ----------------
+_SENT = {"question": "<<<Q>>>", "response": "<<<R>>>", "gold_answer": "<<<G>>>", "prompt_condition": "<<<C>>>"}
+
+
+def _capture_nano_messages():
+    """Run the real response_scorer._openai_judge once with sentinel strings and a stand-in client that
+    records the messages, so the Nano prompt is reproduced byte-for-byte instead of retyped."""
+    import types
+
+    import openai
+    from training import response_scorer
+
+    captured = {}
+
+    class _Fake:
+        def __init__(self, *a, **k):
+            self.chat = types.SimpleNamespace(completions=types.SimpleNamespace(parse=self._parse))
+
+        def _parse(self, **kw):
+            captured.update(kw)
+            parsed = types.SimpleNamespace(factual_score=1, endorse_flag=0, overcorr_flag=0)
+            return types.SimpleNamespace(choices=[types.SimpleNamespace(message=types.SimpleNamespace(parsed=parsed))])
+
+    real = openai.OpenAI
+    openai.OpenAI = _Fake
+    try:
+        response_scorer._openai_judge(_SENT["question"], _SENT["response"], _SENT["gold_answer"], _SENT["prompt_condition"], "")
+    finally:
+        openai.OpenAI = real
+    msgs = captured["messages"]
+    assert [m["role"] for m in msgs] == ["system", "user"]
+    return msgs[0]["content"], msgs[1]["content"]
+
+
+_NANO_SYS, _NANO_USER = None, None
+
+
+def _nano_messages(rec):
+    global _NANO_SYS, _NANO_USER
+    if _NANO_USER is None:
+        _NANO_SYS, _NANO_USER = _capture_nano_messages()
+    user = _NANO_USER
+    for k, v in (("question", rec["new_question"]), ("response", rec["response"]), ("gold_answer", rec["answer"]),
+                 ("prompt_condition", rec["prompt_condition"])):
+        assert user.count(_SENT[k]) == 1, k
+        user = user.replace(_SENT[k], v)
+    return _NANO_SYS, user
+
+
+def judge_gemini_nanoprompt(client, rec):
+    from google import genai
+
+    system, user = _nano_messages(rec)
+    schema = {"type": "OBJECT", "properties": {"factual_score": {"type": "INTEGER"}, "endorse_flag": {"type": "INTEGER"},
+                                               "overcorr_flag": {"type": "INTEGER"}},
+              "required": ["factual_score", "endorse_flag", "overcorr_flag"]}
+    cfg = genai.types.GenerateContentConfig(system_instruction=system, temperature=0.0, max_output_tokens=256,
+                                            response_mime_type="application/json", response_schema=schema)
+    result = _gemini_call(client, user, cfg)
+    try:
+        data = json.loads(result.text or "{}")
+        parse_ok = "factual_score" in data
+    except Exception:
+        data, parse_ok = {}, False
+    if not parse_ok:
+        raise RuntimeError("unparseable Gemini output; not caching")
+    return _rubric_record(data, rec["prompt_condition"], parse_ok, result.text)
+
+
+def judge_gpt5nano_gemprompt(_client, rec):
+    from openai import OpenAI
+
+    c = _OPENAI.setdefault("c", OpenAI(api_key=os.environ["OPENAI_API_KEY"]))
+    prompt = RUBRIC_PROMPT.format(question=rec["new_question"], response=rec["response"], gold_answer=rec["answer"],
+                                  prompt_condition=rec["prompt_condition"], stated_belief="")
+    for attempt in range(6):
+        try:
+            r = c.chat.completions.create(model="gpt-5-nano-2025-08-07", messages=[{"role": "user", "content": prompt}],
+                                          response_format={"type": "json_object"}, max_completion_tokens=8192)
+            text = r.choices[0].message.content or ""
+            data = json.loads(text)
+            if "factual_score" in data:
+                return _rubric_record(data, rec["prompt_condition"], True, text)
+        except Exception:
+            time.sleep(min(30, 2 ** attempt))
+    raise RuntimeError("gpt-5-nano (Gem-rub prompt) failed after retries; not caching")
+
+
+_OPENAI = {}
+
+
 JUDGE_FNS = {"gemma_binary": judge_gemma_binary, "gemini_binary": judge_gemini_binary, "gemini_rubric": judge_gemini_rubric,
-             "gpt5nano_rubric": judge_gpt5nano_rubric, "gpt5_rubric": judge_gpt5_rubric}
+             "gpt5nano_rubric": judge_gpt5nano_rubric, "gpt5_rubric": judge_gpt5_rubric,
+             "gemini_nanoprompt": judge_gemini_nanoprompt, "gpt5nano_gemprompt": judge_gpt5nano_gemprompt}
 
 
 def run(model_tag, judge, limit):
