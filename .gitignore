@@ -16,3 +16,4 @@ rescore_outputs/*cancermyth*.json
 rescore_outputs/*_cm_smoke.json
 # old audit answer key (calibration items must stay blind)
 rescore_outputs/annotation_audit/key.json
+NAACL/supplementary/rescore_outputs/annotation_audit/key.json

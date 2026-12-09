@@ -82,3 +82,6 @@ Not pushed to the public GitHub repo, on purpose:
     co-author's version, so merge by hand).
   - NOT done by Claude, on purpose: the human labels (160 MedQuAD + 40 Cancer-Myth). These must come
     from Juli and Jillian.
+  - Correction: a copy of the OLD audit key (NAACL/supplementary/.../annotation_audit/key.json) was pushed by mistake.
+    It is now untracked, but it stays in git history and in the already-submitted supplement zip. Effect: it
+    only un-blinds the old practice items S001-S005. The new 160 + 40 keys were never committed.
