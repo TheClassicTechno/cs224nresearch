@@ -11,3 +11,8 @@ data/cancer_myth_prompts.json
 rescore_outputs/cancer_myth_human/KEY_do_not_open.json
 rescore_outputs/cancer_myth_human/adjudicated.json
 rescore_outputs/cancer_myth_human/results.json
+# Cancer-Myth responses contain the unlicensed NFP question text
+rescore_outputs/*cancermyth*.json
+rescore_outputs/*_cm_smoke.json
+# old audit answer key (calibration items must stay blind)
+rescore_outputs/annotation_audit/key.json

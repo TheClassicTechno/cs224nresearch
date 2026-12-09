@@ -74,3 +74,11 @@ Not pushed to the public GitHub repo, on purpose:
   - Scoring tested on random labels in a scratch copy (kappa ~ 0; adjudication path OK). Real sheets are blank.
   - acl/next_steps_plan.md section 2 updated with the steps 1 and 2 results.
   - Next: Juli and Jillian label it (about 2-3 h each), ideally Dec 17-18 after the 160 MedQuAD items.
+
+2026-12-08 ~13:10  Pushed the rest of the repo, after a secret scan
+  - Scanned for OpenAI / Gemini / HF / W&B / Modal key patterns: none found. .env.example has placeholders only.
+  - Still excluded (.gitignore): .env, both annotation keys, Cancer-Myth raw data, prompts and responses
+    (unlicensed NFP text), modal_training/sft_eval.py.local (Juli's edits; these conflict with the
+    co-author's version, so merge by hand).
+  - NOT done by Claude, on purpose: the human labels (160 MedQuAD + 40 Cancer-Myth). These must come
+    from Juli and Jillian.
