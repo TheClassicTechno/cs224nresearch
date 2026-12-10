@@ -96,10 +96,11 @@ Step 3  Setup. Fixes W3 (wording), W6, P2, P3, P4, F2.
     example).
   - Figure 2.
 Step 4  Results 4.1 (judges). Fixes W1 (placeholders kept), W3 (K1 + K2 results), F1.
-  STATUS: NEEDS-APPROVAL (drafted 2026-12-10).
+  STATUS: DONE 2026-12-10 (approved by Juli).
   - Lead with Figure 1. Report GPT5-rub accuracy and kappa, and interpret them ONLY by the
     pre-registered rules in docs/2026-12-09-stronger-judge-plan.md.
 Step 5  Results 4.2 (truncation). Fixes W5.
+  STATUS: NEEDS-APPROVAL (drafted 2026-12-10).
   - Retitle (proposal: "The Token Budget Changes Which Fine-Tuning Gains Look Significant").
   - Explain WHY the pretrained model gains more: its median answer is 752 vs. 440 tokens, so it is
     capped more.
@@ -143,3 +144,4 @@ STATUS LOG
 - 2026-12-09: Step 1 approved. Step 2 drafted (Related Work + survey table); waiting for approval.
 - 2026-12-09: Step 2 approved. Step 3 drafted (Setup + Figure 2 + judge table); waiting for approval.
 - 2026-12-10: Step 3 approved. Step 4 drafted (Results 4.1 + GPT5-rub + 2x2); waiting for approval.
+- 2026-12-10: Step 4 approved. Step 5 drafted (Results 4.2 retitled, mechanism first); waiting for approval.

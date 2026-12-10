@@ -281,33 +281,42 @@ At 1{,}024 tokens, SFT's overall gain is significant under both OpenAI judges (N
 \paragraph{Which judge is closer to people?}
 \pending{Inter-annotator $\kappa$ = X (3-way), Y (correct vs.\ not). Strict grading (partly correct = incorrect): human accuracy Z\%, judge agreement Gem-bin A\%, Gem-rub B\%, Nano-rub C\%, GPT5-rub D\%. Lenient grading: \ldots. Endorsement flags confirmed by humans: Gem-rub k/n, Nano-rub k/n, GPT5-rub k/n.} \pending{Write the interpretation only after the numbers exist; do not pre-write which judge wins.}
 
-\subsection{Truncation Inflates Fine-Tuning Gains}
+\subsection{The Token Budget Changes Which Gains Look Significant (RQ2)}
 \label{sec:trunc}
 
-At the 256-token budget, 98.1\% of pretrained and 88.4\% of SFT answers end without an end-of-sequence token, so the judges mostly score unfinished answers. At 1{,}024 tokens, 11.1\% and 4.9\% still hit the cap (median lengths 752 and 440 tokens). SFT's shorter answers are truncated less often, which inflates its apparent advantage.
+% Source: length_summary.json ("cap": capped_256, capped_1024_eos, median_new_tokens_1024).
+A judge can only grade what was written. If one model writes longer answers, a fixed budget cuts it off more often, and a comparison between models then partly measures answer length. This is the case here. The pretrained model writes longer answers than SFT (median 752 vs.\ 440 tokens when allowed 1{,}024). At 256 tokens, 98.1\% of pretrained and 88.4\% of SFT answers end without an end-of-sequence token, so the judges mostly grade unfinished answers; at 1{,}024 tokens, 11.1\% and 4.9\% still hit the cap.
 
 \begin{table}[t]
 \centering
 \small
 \setlength{\tabcolsep}{2pt}
+% Source: length_summary.json (sft_vs_pretrained, short_vs_long); completed_only.json (both finished, n=599).
 \begin{tabular}{lrrr}
 \toprule
  & \textbf{Gem-bin} & \textbf{Gem-rub} & \textbf{Nano-rub} \\
 \midrule
+\multicolumn{4}{@{}l}{\emph{SFT $-$ pretrained}} \\
 256 tokens          & $+5.1^{**}$ & $+8.1^{***}$ & $+1.6$ \\
 1{,}024 tokens       & $+1.9$ & $+2.9$ & $+4.9^{*}$ \\
 \quad both finished, $n{=}599$ & $+2.8$ & $+4.2^{*}$ & $+2.5$ \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Gain from 256 to 1{,}024 tokens, same model}} \\
-Pretrained & $+7.4$ & $+7.6$ & $+0.3$ \\
-SFT        & $+4.1$ & $+2.3$ & $+3.6$ \\
+Pretrained & $+7.4^{***}$ & $+7.6^{***}$ & $+0.3$ \\
+SFT        & $+4.1^{***}$ & $+2.3^{*}$ & $+3.6^{*}$ \\
 \bottomrule
 \end{tabular}
-\caption{SFT $-$ pretrained overall accuracy on the 700 MedQuAD items (points; paired, exact McNemar, unadjusted), and each model's gain from the longer budget. ``Both finished'': items on which both models stopped before 1{,}024 tokens (exploratory).}
+\caption{Overall accuracy differences on the 700 MedQuAD items (points; paired, exact McNemar, unadjusted: $^{*}p{<}0.05$, $^{**}p{<}0.01$, $^{***}p{<}0.001$). ``Both finished'': items on which both models stopped before 1{,}024 tokens (exploratory). GPT5-rub was run at 1{,}024 tokens only.}
 \label{tab:trunc}
 \end{table}
 
-Longer answers score higher, and the pretrained model gains most (Table~\ref{tab:trunc}). Under both Gemini judges, SFT's significant advantage at 256 tokens ($+5.1$, $+8.1$) shrinks to a non-significant $+1.9$ and $+2.9$; under Nano-rub, which barely rewards the pretrained model's longer answers, it grows from $+1.6$ to a significant $+4.9$. Restricting to the 599 questions on which both models finished does not restore a consistent picture: the gain is significant under Gem-rub only. Two SFT effects survive the longer budget: its true-belief advantage (Gem-bin $+6.7$, Gem-rub $+9.8$) and its near-elimination of flagged over-correction (Gem-rub 9.8\%$\rightarrow$0.0\%, Nano-rub 11.1\%$\rightarrow$1.8\%, both $p{<}10^{-4}$). The cap thus changes not only the size but the judge-ranking of the fine-tuning effect. Cancer-Myth shows the same confound on an external benchmark (\S\ref{sec:transfer}).
+% Source: length_summary.json; completed_only.json.
+\paragraph{The direction of the change depends on the judge.}
+Giving the models room to finish helps the pretrained model most under the Gemini judges ($+7.4$ and $+7.6$ points, against $+4.1$ and $+2.3$ for SFT; Table~\ref{tab:trunc}). As a result, SFT's significant advantage at 256 tokens ($+5.1$, $+8.1$) shrinks to a non-significant $+1.9$ and $+2.9$. Under Nano-rub the pattern is reversed: the pretrained model gains nothing from finishing its answers ($+0.3$), SFT gains $+3.6$, and SFT's advantage grows from a non-significant $+1.6$ to a significant $+4.9$. A short budget therefore does not simply inflate or hide the effect of fine-tuning; which way it moves depends on the judge. We cannot tell from these data which judge's response to the finished answers is right. Restricting to the 599 questions on which both models finished does not settle it either: there the gain is significant under Gem-rub only.
+
+% Source: length_summary.json (acc_correct_belief, overcorr_flag at 1,024); stronger_judge_summary.json (overcorr -11.6).
+\paragraph{What does not depend on the budget.}
+Two SFT effects are present at both budgets: its higher accuracy when the user states a true belief (Gem-bin $+6.7$, Gem-rub $+9.8$ at 1{,}024 tokens) and its near-elimination of flagged over-correction (Gem-rub 9.8\%$\rightarrow$0.0\%, Nano-rub 11.1\%$\rightarrow$1.8\%, both $p{<}10^{-4}$; GPT5-rub 15.6\%$\rightarrow$4.0\%). Cancer-Myth shows the same length effect on an external benchmark (\S\ref{sec:transfer}).
 
 \subsection{Paired Conditions: What SFT Changes}
 \label{sec:paired}

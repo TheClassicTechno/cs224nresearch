@@ -206,3 +206,17 @@ Not pushed to the public GitHub repo, on purpose:
     files (634 vs 7, total 641) because NUMBERS.md listed it as "computed in session".
   - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11, main text ends on page 8
     (Step 7 moves the Cancer-Myth table to the appendix to free space).
+
+2026-12-10  SRW rewrite Step 4 APPROVED by Juli.
+2026-12-10  SRW rewrite Step 5 (Results 4.2, token budget; RQ2) drafted -- NEEDS APPROVAL
+  - W5 FIXED: retitled "The Token Budget Changes Which Gains Look Significant (RQ2)" (was "Truncation
+    Inflates Fine-Tuning Gains"); text says the budget does not simply inflate or hide the effect --
+    its direction depends on the judge.
+  - Mechanism explained first (hourglass): the pretrained model writes longer answers (median 752 vs 440
+    tokens at 1,024), so it is cut off more (98.1% vs 88.4% at 256; 11.1% vs 4.9% at 1,024).
+  - Table 5: significance stars added to the 256->1,024 gain rows from length_summary.json short_vs_long
+    (pre Gem-bin/Gem-rub p<1e-6, Nano p=.94; SFT p=.00011/.048/.041); caption notes GPT5-rub is 1,024 only.
+  - Added GPT5-rub over-correction 15.6% -> 4.0% to the budget-robust effects.
+  - States plainly that these data cannot tell which judge's response to finished answers is right.
+  - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11; main text ends on page 8.
+  - Noted for Step 8: the Conclusion still says "46 points" and "inflates"; fixed there.
