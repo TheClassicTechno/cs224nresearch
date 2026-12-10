@@ -51,7 +51,7 @@ F2  Figure 2: pipeline diagram in TikZ (W/P7): MedQuAD -> 3 conditions -> unpair
     -> {pretrained, SFT, Phi} x {256, 1,024} -> judges {Gem-bin, Gem-rub, Nano-rub, GPT5-rub} ->
     paired tests; a side branch for Cancer-Myth (585 FP + 150 NFP -> 2,048 tokens -> 3 judges with
     its own rubric); a side branch for the human sample (160 + 40).
-    STATUS: TODO (in the Setup step).
+    STATUS: DONE 2026-12-09 (TikZ in acl_latex.tex, Figure 2).
 F3  [DONE 2026-12-09, SRW/fig_cancermyth.pdf; D5 -> dumbbell] A Cancer-Myth dot plot (FP correction rate per model, one dot per judge) instead of, or
     next to, Table 4. Decide in the Results step (D5).
 
@@ -74,7 +74,7 @@ Step 1  Abstract + Introduction. Fixes P1, W2, W4, W5, W6 (motivation part), W13
   - Abstract: at most about 6 numbers; one takeaway sentence; the \pending sentence kept until the
     human labels exist.
 Step 2  Related Work. Fixes W7, W14.
-  STATUS: NEEDS-APPROVAL (drafted 2026-12-09).
+  STATUS: DONE 2026-12-09 (approved by Juli).
   - Three themes:
       (a) measuring sycophancy, general and medical;
       (b) LLM-as-judge validity, general and clinical, including Philipp et al. 2607.01103 and the
@@ -86,6 +86,7 @@ Step 2  Related Work. Fixes W7, W14.
     studies use.
   - Fix the han2026swapping wording ("median kappa 0.22").
 Step 3  Setup. Fixes W3 (wording), W6, P2, P3, P4, F2.
+  STATUS: NEEDS-APPROVAL (drafted 2026-12-09).
   - Hourglass: start with what we vary and why (judge, budget, condition), then the details.
   - Correct the rubric description: Nano/GPT5 use the Nano variant. List ALL differences in
     Appendix A (Gem-rub vs. Nano prompt; system message; structured output).
@@ -139,3 +140,4 @@ STATUS LOG
 - 2026-12-09: K1-K5, F1 and F3 done. Next: Step 1 (Abstract + Introduction), then stop for approval.
 - 2026-12-09: Step 1 drafted (Abstract + Intro); waiting for Juli's approval before Step 2.
 - 2026-12-09: Step 1 approved. Step 2 drafted (Related Work + survey table); waiting for approval.
+- 2026-12-09: Step 2 approved. Step 3 drafted (Setup + Figure 2 + judge table); waiting for approval.

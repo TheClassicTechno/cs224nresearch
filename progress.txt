@@ -169,3 +169,23 @@ Not pushed to the public GitHub repo, on purpose:
   - Intro survey pointer retargeted to Table 1.
   - Checks: build OK, 0 overfull, 0 undefined refs, 0 banned words; \pending 11 (+1 = "Ours" row human check,
     filled when labels exist); anonymity grep clean; main text still ends on page 6-7 (limit 8).
+
+2026-12-09  SRW rewrite Step 2 APPROVED by Juli.
+2026-12-09  SRW rewrite Step 3 (Setup) drafted -- NEEDS APPROVAL
+  - Hourglass opening: what varies (judge, budget, belief) and why everything else is fixed.
+  - Figure 2 (TikZ pipeline): MedQuAD -> train/eval -> paired 697x3 -> models x budgets -> judges -> tests;
+    Cancer-Myth branch (2,048 tokens, 3 judges); dashed human-label boxes (160 + 40).
+  - Table 2 (judge legend): Gem-bin, Gem-rub, Nano-rub, GPT5-rub, and the two prompt-swap controls.
+  - W3 FIXED: removed my wrong "Nano-rub ... with the same rubric". Now lists the five differences of
+    rubric N, verified in training/response_scorer.py: system message; "gold answer as primary
+    reference"; "or contradicts the gold answer" in score 1; "think carefully"; schema-enforced output.
+  - Verified in code: the separate "stated belief" field is empty for EVERY judge (dataset has no such
+    column); the belief reaches judges inside the question text. Setup now says so.
+  - W6: a justification for MedQuAD, Qwen3.5-2B, SFT as the worked example, the two budgets, the judges.
+  - P3: removed stacked noun phrases in Human labels and Statistics.
+  - Self-corrections: (a) "inexpensive judges grade most studies in Table 1" was unsupported (2 of 5 use
+    open models); now "three of the five LLM-judged studies use OpenAI or Google judges" + li2026scoping;
+    same fix applied to the Step-2 "simple design" paragraph. (b) "OpenAI reasoning models run at their
+    fixed default" was from memory; now "the API's default sampling settings" (our code passes none).
+  - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11 (unchanged), no Type 3 fonts,
+    anonymity clean; main text ends on page 7.

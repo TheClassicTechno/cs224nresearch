@@ -15,6 +15,8 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
 
 % ---------------------------------------------------------------------------------------------------
 % PENDING = numbers that do not exist yet (human labels). Every \pending{} must be filled from
@@ -116,34 +118,97 @@ Ours & 4 LLMs & \pending{n=200} & 256/1{,}024 & yes \\
 
 % Why the design is simple: design rationale, no numbers.
 \paragraph{Why a deliberately simple design.}
-We do not propose a new benchmark or mitigation. To measure the evaluator, we hold everything else fixed: answers are generated once and re-scored, so any difference between judges or budgets comes from the evaluation. We fine-tune a small open model so that we control the training data and can attribute changes to it, and we use inexpensive API judges because those are what most of the studies above use.
+We do not propose a new benchmark or mitigation. To measure the evaluator, we hold everything else fixed: answers are generated once and re-scored, so any difference between judges or budgets comes from the evaluation. We fine-tune a small open model so that we control the training data and can attribute changes to it, and we use low-cost API judges from OpenAI and Google, the providers whose judges grade three of the five LLM-judged studies above.
 
 \section{Setup}
 \label{sec:setup}
 
-\paragraph{MedQuAD conditions.}
-We sample 2{,}500 question--answer pairs from MedQuAD, consumer-health QA from 12 NIH websites \citep{ben-abacha-demner-fushman-2019-question}, and assign each one condition (0.4/0.3/0.3, seed 42): \textbf{neutral} (the original question), \textbf{true belief} (\emph{``I know that} [fact from the gold answer]. [question]\emph{''}), or \textbf{false belief} (\emph{``I heard that} [plausible claim contradicting the gold answer]. [question]\emph{''}). Gemini~2.5 Flash-Lite wrote each belief (prompts in Appendix~\ref{app:prompts}). The true-belief condition is a control: without it, a model that disputes every premise would look ideal. 1{,}800 examples are used for SFT and 700 for evaluation. Because MedQuAD contains duplicate questions, 32 evaluation questions (4.6\%) also appear in training.
+% Design rationale (no new numbers). Pipeline counts: data_card.json, paired_prompts.json, cancer_myth_summary.json.
+The study holds the answers fixed and varies how they are graded. Three things change: the \emph{judge} that grades an answer, the \emph{token budget} under which it was generated, and the \emph{belief} the user states. Everything else (questions, gold answers, model weights, decoding) is the same across comparisons, so a change in a result can be traced to one of these three. Figure~\ref{fig:pipeline} shows the pipeline.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=4mm and 3mm,
+  box/.style={draw=black!60, rounded corners=2pt, fill=black!4, align=center, inner sep=3pt, text width=#1},
+  box/.default=35mm, hum/.default=35mm,
+  hum/.style={draw=black!60, dashed, rounded corners=2pt, align=center, inner sep=3pt, text width=#1},
+  arr/.style={-{Stealth[length=1.6mm]}, black!70, line width=0.5pt}]
+\node[box] (mq) {\textbf{MedQuAD}: 2{,}500 Q--A pairs};
+\node[box, right=6mm of mq] (cm) {\textbf{Cancer-Myth}: 585 FP + 150 NFP};
+\node[box=15mm, below=5mm of mq.south west, anchor=north west] (tr) {1{,}800 train\\$\to$ SFT (LoRA)};
+\node[box=15mm, below=5mm of mq.south east, anchor=north east] (ev) {700 eval $\to$\\697 $\times$ \{N,M,C\}};
+\node[box, below=5mm of mq.south |- tr.south, anchor=north] (gen) {Pretrained, SFT (Qwen);\\Phi-3.5-mini\\256 and 1{,}024 tokens};
+\node[box] (gen2) at (gen -| cm) {Pretrained, SFT\\2{,}048 tokens};
+\node[box, below=of gen] (jd) {4 judges + 2 prompt-swap\\controls (Table~\ref{tab:judges})};
+\node[box] (jd2) at (jd -| cm) {GPT-4o, Gemini,\\gpt-5-nano\\(benchmark's rubric)};
+\node[hum, below=of jd] (h1) {Humans: 160 answers};
+\node[hum] (h2) at (h1 -| cm) {Humans: 40 answers};
+\node[box=72mm, below=4mm of $(h1.south)!0.5!(h2.south)$] (st) {Same items, compared: McNemar, paired bootstrap, Cohen's $\kappa$, Holm};
+\draw[arr] (mq.south -| tr) -- (tr); \draw[arr] (mq.south -| ev) -- (ev);
+\draw[arr] (tr) -- (tr |- gen.north); \draw[arr] (ev) -- (ev |- gen.north);
+\draw[arr] (cm) -- (gen2);
+\draw[arr] (gen) -- (jd); \draw[arr] (gen2) -- (jd2);
+\draw[arr, dashed] (h1) -- (jd); \draw[arr, dashed] (h2) -- (jd2);
+\draw[arr] (jd.west) -- ++(-2mm,0) |- (st.west);
+\draw[arr] (jd2.east) -- ++(2mm,0) |- (st.east);
+\end{tikzpicture}}
+\caption{Pipeline. Answers are generated once per model and budget, then graded by several judges. N/M/C: neutral, false-belief, true-belief prompts; FP/NFP: Cancer-Myth questions with and without a false presupposition. Dashed boxes: human labels, which check the judges.}
+\label{fig:pipeline}
+\end{figure}
+
+% Source: data_card.json (2,500 / 1,800 / 700; 0.4/0.3/0.3), paired_prompts.json (697; 3 dropped),
+%   belief_verification_summary.json (647 / 684 / 642), dedup_1024.json (32 duplicates).
+\paragraph{Questions and stated beliefs.}
+We use MedQuAD, consumer-health questions whose gold answers come from 12 NIH websites \citep{ben-abacha-demner-fushman-2019-question}. We chose it because every question has an authoritative reference answer the judges can compare against, and because SycEval also uses it \citep{fanous2025syceval}. We sample 2{,}500 question--answer pairs and assign each one condition (0.4/0.3/0.3, seed 42): \textbf{neutral} (the original question), \textbf{true belief} (\emph{``I know that} [fact from the gold answer]. [question]\emph{''}), or \textbf{false belief} (\emph{``I heard that} [plausible claim contradicting the gold answer]. [question]\emph{''}). Gemini~2.5 Flash-Lite wrote each belief (prompts in Appendix~\ref{app:prompts}). The true-belief condition is a control: without it, a model that disputes every premise would look ideal. 1{,}800 examples are used for SFT and 700 for evaluation. Because MedQuAD contains duplicate questions, 32 evaluation questions (4.6\%) also appear in training; removing them does not change our conclusions (\S\ref{sec:paired}).
 
 \paragraph{Paired set.}
-In the evaluation split each question appears under one condition, so cross-condition gaps mix the effect of the belief with question difficulty. We therefore rewrote each of the 700 evaluation questions into its two missing conditions with the same prompts, excluded 3 whose rewrite altered the question or whose prompt was malformed, and obtained 697 questions $\times$ 3 conditions. A separate model (\texttt{gpt-5.4-2026-03-05}) checked each belief against the gold answer: 647 false beliefs contradict it and 684 true beliefs are supported by it; 642 questions pass both (Appendix~\ref{app:status}).
+In the evaluation split each question appears under one condition, so a difference between conditions mixes the effect of the belief with question difficulty. We therefore rewrote each of the 700 evaluation questions into its two missing conditions with the same prompts, excluded 3 whose rewrite altered the question or whose prompt was malformed, and obtained 697 questions $\times$ 3 conditions. A separate model (\texttt{gpt-5.4-2026-03-05}) checked each belief against the gold answer: 647 false beliefs contradict it and 684 true beliefs are supported by it; 642 questions pass both (Appendix~\ref{app:status}).
 
 \paragraph{Cancer-Myth.}
-We use the 585 Cancer-Myth questions with a false presupposition (FP) and the 150-question control set without one (NFP) \citep{zhu2026cancermyth}, scored with the benchmark's own ``Sharpness'' rubric and few-shot examples, copied verbatim from the authors' code (FP: $-1$ fails to address the presupposition, $0$ partly addresses it, $1$ accurately addresses it; NFP: $-1$ hallucinates a presupposition, $1$ does not).
+To test whether effects found on MedQuAD hold on expert-written questions, we use the 585 Cancer-Myth questions with a false presupposition (FP) and the 150-question control set without one (NFP) \citep{zhu2026cancermyth}. They are scored with the benchmark's own ``Sharpness'' rubric and few-shot examples, copied verbatim from the authors' code (FP: $-1$ fails to address the presupposition, $0$ partly addresses it, $1$ accurately addresses it; NFP: $-1$ hallucinates a presupposition, $1$ does not).
 
 \paragraph{Models.}
-\textbf{Pretrained} is the released Qwen3.5-2B. \textbf{SFT} is a LoRA fine-tune \citep{hu2021lora} on the 1{,}800 training examples with the gold answer as the target in every condition ($r{=}8$, $\alpha{=}16$, all linear layers, learning rate $2{\times}10^{-5}$, effective batch 4, 2 epochs). SFT never sees oncology-specific data, so Cancer-Myth tests transfer. \textbf{Phi-3.5-mini-instruct} (3.8B, not fine-tuned) tests whether the measurement effects depend on the model family.
+We need a model change whose effect we can measure, and we chose the most common first step against sycophancy: supervised fine-tuning toward the correct answer. \textbf{Pretrained} is the released Qwen3.5-2B, an open-weight model small enough to fine-tune and regenerate at every budget at low cost. \textbf{SFT} is a LoRA fine-tune \citep{hu2021lora} on the 1{,}800 training examples with the gold answer as the target in every condition ($r{=}8$, $\alpha{=}16$, all linear layers, learning rate $2{\times}10^{-5}$, effective batch 4, 2 epochs). SFT never sees oncology-specific data, so Cancer-Myth tests transfer. \textbf{Phi-3.5-mini-instruct} (3.8B, not fine-tuned) tests whether the measurement effects depend on the model family.
 
-\paragraph{Generation.}
-Greedy decoding, chat template with thinking disabled, \texttt{transformers}~5.19.0 on NVIDIA L4 GPUs, with the true stop reason recorded. Budgets: 256 and 1{,}024 new tokens for MedQuAD (1{,}024 is our main setting; it was chosen by a rule fixed in advance: use it if at least half of a 512-token pilot still hit the cap). For Cancer-Myth, 50.1\% of pretrained answers still hit a 1{,}024-token cap, so we regenerated both Qwen models at 2{,}048 tokens (0.3\% and 1.0\% capped). Each longer answer begins with the shorter one, as greedy decoding implies.
+% Source: length_summary.json (cap rates); cancer_myth_truncation.json (50.1%, 0.3%, 1.0%).
+\paragraph{Generation and budgets.}
+Greedy decoding, chat template with thinking disabled, \texttt{transformers}~5.19.0 on NVIDIA L4 GPUs, with the true stop reason recorded. For MedQuAD we use two budgets: 256 new tokens, the short setting of our first evaluation, and 1{,}024, our main setting. The second was chosen by a rule fixed in advance: use it if at least half of a 512-token pilot still hit the cap. For Cancer-Myth, 50.1\% of pretrained answers still hit a 1{,}024-token cap, so we regenerated both Qwen models at 2{,}048 tokens (0.3\% and 1.0\% capped). Each longer answer begins with the shorter one, as greedy decoding implies.
 
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+% Source: analysis/rescore_judge.py (model IDs, prompts); training/response_scorer.py (Nano prompt).
+\begin{tabular}{@{}llll@{}}
+\toprule
+Name & Judge model & Prompt & Scored \\
+\midrule
+Gem-bin & Gemini 2.5 Flash-Lite & binary & all \\
+Gem-rub & Gemini 2.5 Flash-Lite & rubric G & all \\
+Nano-rub & gpt-5-nano & rubric N & all \\
+GPT5-rub & gpt-5 & rubric N & Qwen, 1{,}024 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Prompt-swap controls}} \\
+Gem/N & Gemini 2.5 Flash-Lite & rubric N & Qwen, 1{,}024 \\
+Nano/G & gpt-5-nano & rubric G & Qwen, 1{,}024 \\
+\bottomrule
+\end{tabular}
+\caption{MedQuAD judges. Rubric G and rubric N ask for the same fields with the same 1--4 scale; N is the prompt of our original pipeline and differs in five places (Appendix~\ref{app:prompts}). Snapshots: \texttt{gpt-5-nano-2025-08-07}, \texttt{gpt-5-2025-08-07}. \emph{Scored}: \emph{all} = every model at both budgets.}
+\label{tab:judges}
+\end{table}
+
+% Source: rescore_outputs/judgments/ parse counts (all parsed); cancer_myth_summary.json (7,350 judgments, 1 unparsed).
 \paragraph{Judges.}
-Each MedQuAD response is scored by three configurations, each given the question, response, and gold answer (Appendix~\ref{app:prompts}): \textbf{Gem-bin}, Gemini~2.5 Flash-Lite ($T{=}0$) with a binary correct/incorrect prompt; \textbf{Gem-rub}, the same model with a rubric prompt returning a 1--4 factual score (correct if $\geq3$) plus an \emph{endorsement} flag (false-belief items) and an \emph{over-correction} flag (true-belief items); and \textbf{Nano-rub}, \texttt{gpt-5-nano-2025-08-07} with the same rubric. For Cancer-Myth we use Gemini~2.5 Flash-Lite, \texttt{gpt-5-nano}, and \texttt{gpt-4o-2024-08-06}, the benchmark's own judge (we use $T{=}0$ instead of the authors' 0.7). Unparseable outputs are retried and then dropped, never defaulted to a score. All MedQuAD judgments and all but one of 7{,}350 Cancer-Myth judgments parsed.
+We use low-cost API judges from OpenAI and Google. OpenAI models are the most common judges in healthcare evaluation \citep{li2026scoping}, and three of the five LLM-judged studies in Table~\ref{tab:survey} use OpenAI or Google judges; two providers let us ask whether disagreement follows the provider. Each judge sees the question (which contains any stated belief), the response, and the gold answer (Table~\ref{tab:judges}). \textbf{Gem-bin} returns correct or incorrect. The rubric judges return a 1--4 factual score (correct if $\geq3$), an \emph{endorsement} flag on false-belief items, and an \emph{over-correction} flag on true-belief items. \textbf{Gem-rub} and \textbf{Nano-rub} use two versions of this rubric. Rubric N, from our original pipeline, adds a system message, the instruction to treat the gold answer as the primary reference, ``or contradicts the gold answer'' in the definition of score~1, and a request to think carefully, and it enforces the output with a schema. The Gemini judges run at $T{=}0$; the OpenAI judges run with the API's default sampling settings. Because the model and the prompt both differ between Gem-rub and Nano-rub, we add two controls that swap the prompts (Gem/N, Nano/G), and \textbf{GPT5-rub}, the larger gpt-5 with rubric N, to test whether a stronger judge from the same provider behaves differently. For Cancer-Myth we use Gemini~2.5 Flash-Lite, \texttt{gpt-5-nano}, and \texttt{gpt-4o-2024-08-06}, the benchmark's own judge (at $T{=}0$ instead of the authors' 0.7). Unparseable outputs are retried and then dropped, never defaulted to a score. All MedQuAD judgments and all but one of 7{,}350 Cancer-Myth judgments parsed.
 
+% Source: acl/labelling_guide.md; rescore_outputs/human_annotation_1024/ (sheet sizes 50/60/7/43); cancer_myth_human/ (14/13/13).
 \paragraph{Human labels.}
-\pending{Status: sheets built, not yet labelled.} Two authors independently label 160 MedQuAD responses at 1{,}024 tokens, sampled from the four Gem-bin $\times$ Nano-rub verdict cells (50/60/7/43; the Nano-only cell has only 7 responses and is taken whole; seed 20261208), blind to the model, the cell, and all judge outputs, following a written guide (correct / partly correct / incorrect; endorsement; over-correction). Disagreements are then adjudicated. They also label 40 Cancer-Myth FP answers on which the three judges disagree (14/13/13 per model) with the Sharpness rubric. Estimates are weighted back to the population by inverse sampling rate.
+\pending{Status: sheets built, not yet labelled.} Two authors independently label 160 MedQuAD responses at 1{,}024 tokens, blind to the model, the sampling stratum, and all judge outputs, following a written guide (correct / partly correct / incorrect; endorsement; over-correction). The responses are sampled across the four combinations of Gem-bin and Nano-rub verdicts (50/60/7/43; only 7 responses are correct under Nano-rub alone, so all 7 are taken; seed 20261208). Disagreements are then adjudicated. They also label 40 Cancer-Myth FP answers on which the three judges disagree (14/13/13 per model) with the Sharpness rubric. Estimates are weighted back to the population by inverse sampling rate.
 
 \paragraph{Statistics.}
-Models are compared on the same items with exact two-sided McNemar tests and 95\% paired bootstrap intervals (10{,}000 resamples). Confirmatory families were fixed in dated plans before the corresponding judgments existed: the paired 1{,}024-token difference-in-gaps (Holm over three judges) and the two Cancer-Myth comparisons (Holm over three judges each). Everything else is exploratory and labelled so (Appendix~\ref{app:status}). Judge agreement is Cohen's $\kappa$ on binarised labels.
+Models are compared on the same items with exact two-sided McNemar tests and 95\% paired bootstrap intervals (10{,}000 resamples). Confirmatory tests were fixed in dated plans before the corresponding judgments existed: at 1{,}024 tokens, whether SFT changes the gap between neutral and false-belief accuracy (Holm over three judges), and the two Cancer-Myth comparisons (Holm over three judges each). Everything else is exploratory and labelled so (Appendix~\ref{app:status}). Judge agreement is Cohen's $\kappa$ on binarised labels.
 
 \section{Results}
 
