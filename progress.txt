@@ -153,3 +153,19 @@ Not pushed to the public GitHub repo, on purpose:
   - Checks: build OK, 0 overfull, 0 undefined refs, 0 banned words, \pending count 10 = 10 before,
     anonymity grep clean, 9 pages total (main text + appendix; page limit checked in Step 10).
   - Survey pointer goes to Sec. 2 for now; Step 2 adds the survey table and retargets it.
+
+2026-12-09  SRW rewrite Step 1 APPROVED by Juli.
+2026-12-09  SRW rewrite Step 2 (Related Work) drafted -- NEEDS APPROVAL
+  - Three themes: measuring sycophancy (general + medical); validity of LLM judges (general + clinical);
+    sensitivity of the evaluation protocol. Plus "Why a deliberately simple design".
+  - New Table 1 (tab:survey) built from SRW/related_work_survey.csv: 7 studies + ours; Chen et al. omitted
+    (full text inaccessible), stated in the caption.
+  - New citations verified via the arXiv API abstracts (2026-12-09): li2026scoping (2605.25273, 134 studies,
+    OpenAI judges most common, alignment varies across tasks); philipp2026german (2607.01103, 9 LLM raters,
+    4 of 5 models favour their own answers).
+  - W14 fixed: han2026swapping now "median kappa 0.22 with the human vote" (was "as low as").
+  - Fixed an error in the approved Step 1 intro: "agreement 0.84-0.96 where reported" ignored Cancer-Myth's
+    71.1% (3-point); now "kappa 0.84-0.96 in three studies, 71% exact agreement in a fourth".
+  - Intro survey pointer retargeted to Table 1.
+  - Checks: build OK, 0 overfull, 0 undefined refs, 0 banned words; \pending 11 (+1 = "Ours" row human check,
+    filled when labels exist); anonymity grep clean; main text still ends on page 6-7 (limit 8).

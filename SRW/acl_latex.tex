@@ -46,7 +46,7 @@ Studies of sycophancy in medical question answering usually grade answers with a
 Patients often bring a belief to their question: \emph{``I heard that antibiotics cure the flu. How is influenza treated?''} A sycophantic model accepts the premise and answers inside it. In medicine this failure has concrete costs. Models comply with illogical drug-equivalence requests \citep{chen2025helpfulness}, adopt patients' wrong self-diagnoses \citep{manoranjan2026patient}, give in under patient pressure \citep{joy2026medpress,ping2026giveIn}, and seldom correct false presuppositions in real cancer questions \citep{zhu2026cancermyth}. A growing literature therefore measures medical sycophancy and tests ways to reduce it.
 
 % Source: SRW/related_work_survey.csv (7 studies verified 2026-12-09; Chen et al. excluded: full text not accessible).
-Those measurements rest on two choices that are rarely examined. The first is the \emph{grader}. Of seven recent medical-sycophancy studies whose methods we checked, five grade free-text answers with an LLM judge, and four of these rely on a single judge for their headline numbers (\S\ref{sec:related}). Their checks mostly ask whether that judge matches a small human sample (agreement 0.84--0.96 where reported); one study re-scores with a second judge, and none compares judges from different providers on the same answers. The second is the \emph{token budget}. Three of the seven do not state one, and none reports how many answers reach it. If either choice can move the result, then a mitigation can look effective under one setup and useless under another, and readers have no way to tell which.
+Those measurements rest on two choices that are rarely examined. The first is the \emph{grader}. Of seven recent medical-sycophancy studies whose methods we checked, five grade free-text answers with an LLM judge, and four of these rely on a single judge for their headline numbers (Table~\ref{tab:survey}). Their checks mostly ask whether that judge matches a small human sample ($\kappa$ 0.84--0.96 in three studies, 71\% exact agreement in a fourth); one study re-scores with a second judge, and none compares judges from different providers on the same answers. The second is the \emph{token budget}. Three of the seven do not state one, and none reports how many answers reach it. If either choice can move the result, then a mitigation can look effective under one setup and useless under another, and readers have no way to tell which.
 
 \begin{figure}[t]
   \centering
@@ -78,11 +78,45 @@ These findings do not show that any one judge is wrong; they show that a single 
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Sycophancy and medical sycophancy.}
+% Source: claims checked against each paper's abstract or full text (2026-12-08/09); SRW/audit.txt V-log.
+\paragraph{Measuring sycophancy, in general and in medicine.}
 LLMs tailor answers to a user's stated views \citep{perez2022discoveringlanguagemodelbehaviors}, a behaviour traced to human preference data \citep{sharma2024sycophancy}; synthetic data in which the answer is independent of the user's opinion reduces it \citep{wei2023simple}. SycEval measures progressive and regressive sycophancy, including on MedQuAD \citep{fanous2025syceval}. Medical studies cover drug-equivalence requests \citep{chen2025helpfulness}, multi-turn patient pressure \citep{joy2026medpress}, graded patient beliefs about a diagnosis \citep{manoranjan2026patient}, conversational factors \citep{ping2026giveIn}, simulated emergency encounters \citep{sycoeval2026}, and vision-language models \citep{yuan2025echobench}. \citet{ping2026giveIn} find sycophancy about three times more common when a user challenges an answer already given than when the false claim is in the opening question; our design is of the second kind and so likely understates it. Cancer-Myth \citep{zhu2026cancermyth} is the closest benchmark: physician-verified patient questions with false presuppositions, plus a control set without them, on which a mitigation prompt raised correction to 80\% but misidentified presuppositions in 41\% of control questions. That trade-off is the one our true-belief condition measures.
 
-\paragraph{LLM judges.}
-LLM judges agree reasonably with humans on general chat \citep{zheng2023judgingllmasajudgemtbenchchatbot} but favour style over substance \citep{feuer2025style}. Prompt wording alone moves safety-benchmark rates by up to 24.2 points \citep{zhang2026sensitive}, swapping the judge provider changes system rankings and judge--human agreement can be as low as $\kappa{=}0.22$ \citep{han2026swapping}, and judges in a panel make correlated errors \citep{kohli2026nine}. We show the same instability in medical sycophancy, where it decides which effects of fine-tuning are reported. We found little prior work on how the generation cap confounds judged accuracy.
+% Source: li2026scoping and philipp2026german abstracts (arXiv API, 2026-12-09).
+\paragraph{How valid are LLM judges?}
+LLM judges agree reasonably with humans on general chat \citep{zheng2023judgingllmasajudgemtbenchchatbot} but favour style over substance \citep{feuer2025style}. In healthcare, a scoping review of 134 studies finds OpenAI models the most common judges and reports that alignment with experts, where measured, varies substantially across tasks \citep{li2026scoping}. On German clinical questions, the strongest of nine LLM raters approached physician agreement, but four of five models rated their own answers more favourably than raters from other families did \citep{philipp2026german}. Both validate judges against people. We ask a different question: whether two reasonable judges, applied to the same answers, lead to the same conclusion about a model change.
+
+% Source: zhang2026sensitive, han2026swapping, kohli2026nine abstracts; SRW/related_work_survey.csv.
+\paragraph{Sensitivity of the evaluation protocol.}
+Prompt wording alone moves safety-benchmark rates by up to 24.2 points \citep{zhang2026sensitive}. Across 4{,}000 Chatbot Arena battles, five judges from three providers had a median $\kappa$ of 0.22 with the human vote, and system rankings did not survive a change of judge \citep{han2026swapping}. Judges in a panel also make correlated errors \citep{kohli2026nine}. Table~\ref{tab:survey} shows how these risks meet current medical-sycophancy practice: most studies use one LLM judge, and none reports how many answers reached the generation cap. We found little prior work on how that cap confounds judged accuracy.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+% Source: SRW/related_work_survey.csv (one row per study; section references in the CSV).
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Study & Grader & Human check & Max tok. & Cap \\
+\midrule
+SycEval & 1 LLM & 20 items$^a$ & -- & no \\
+Cancer-Myth & 1 LLM & 71\%$^b$ & -- & no \\
+MedPRESS & 1 LLM$^c$ & $\kappa$ .84 & 512 & no \\
+Patient\ldots & embed. & -- & 1{,}536 & no \\
+Why LLMs\ldots & 1 LLM & $\kappa$ .87 & 4{,}096 & no \\
+SycoEval-EM & 3 LLMs & $\kappa$ .96/.94 & 4{,}096 & part$^d$ \\
+EchoBench & match & -- & -- & no \\
+\midrule
+Ours & 4 LLMs & \pending{n=200} & 256/1{,}024 & yes \\
+\bottomrule
+\end{tabular}
+\caption{How seven medical-sycophancy studies grade answers. \emph{Human check}: agreement of the grader with human labels; \emph{Max tok.}: generation budget stated (-- = not stated); \emph{Cap}: whether the share of answers that hit the budget is reported. $^a$No agreement figure. $^b$Exact agreement on a 3-point scale, 76 items. $^c$Plus a second-judge re-run as a check. $^d$States that no transcript was excluded for truncation. A further study \citep{chen2025helpfulness} is omitted: we could not access its full text.}
+\label{tab:survey}
+\end{table}
+
+% Why the design is simple: design rationale, no numbers.
+\paragraph{Why a deliberately simple design.}
+We do not propose a new benchmark or mitigation. To measure the evaluator, we hold everything else fixed: answers are generated once and re-scored, so any difference between judges or budgets comes from the evaluation. We fine-tune a small open model so that we control the training data and can attribute changes to it, and we use inexpensive API judges because those are what most of the studies above use.
 
 \section{Setup}
 \label{sec:setup}
