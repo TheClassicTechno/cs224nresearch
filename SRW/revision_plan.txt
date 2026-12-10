@@ -37,7 +37,7 @@ K5  [DONE 2026-12-09, data_card.json] Data statistics for the appendix (W12): be
     condition; 3 real examples per condition (one each: neutral / false / true belief, from the
     data files); the 3 excluded items and why; the 50 false beliefs that failed verification, by
     category. Script: analysis/data_card.py, writing rescore_outputs/data_card.json. Cost: $0.
-    STATUS: TODO.
+    STATUS: DONE 2026-12-09 (rescore_outputs/data_card.json).
 
 =====================================================================================================
 PART 2: FIGURES
