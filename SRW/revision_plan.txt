@@ -86,7 +86,7 @@ Step 2  Related Work. Fixes W7, W14.
     studies use.
   - Fix the han2026swapping wording ("median kappa 0.22").
 Step 3  Setup. Fixes W3 (wording), W6, P2, P3, P4, F2.
-  STATUS: NEEDS-APPROVAL (drafted 2026-12-09).
+  STATUS: DONE 2026-12-10 (approved by Juli).
   - Hourglass: start with what we vary and why (judge, budget, condition), then the details.
   - Correct the rubric description: Nano/GPT5 use the Nano variant. List ALL differences in
     Appendix A (Gem-rub vs. Nano prompt; system message; structured output).
@@ -96,6 +96,7 @@ Step 3  Setup. Fixes W3 (wording), W6, P2, P3, P4, F2.
     example).
   - Figure 2.
 Step 4  Results 4.1 (judges). Fixes W1 (placeholders kept), W3 (K1 + K2 results), F1.
+  STATUS: NEEDS-APPROVAL (drafted 2026-12-10).
   - Lead with Figure 1. Report GPT5-rub accuracy and kappa, and interpret them ONLY by the
     pre-registered rules in docs/2026-12-09-stronger-judge-plan.md.
 Step 5  Results 4.2 (truncation). Fixes W5.
@@ -141,3 +142,4 @@ STATUS LOG
 - 2026-12-09: Step 1 drafted (Abstract + Intro); waiting for Juli's approval before Step 2.
 - 2026-12-09: Step 1 approved. Step 2 drafted (Related Work + survey table); waiting for approval.
 - 2026-12-09: Step 2 approved. Step 3 drafted (Setup + Figure 2 + judge table); waiting for approval.
+- 2026-12-10: Step 3 approved. Step 4 drafted (Results 4.1 + GPT5-rub + 2x2); waiting for approval.

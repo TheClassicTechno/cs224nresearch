@@ -189,3 +189,20 @@ Not pushed to the public GitHub repo, on purpose:
     fixed default" was from memory; now "the API's default sampling settings" (our code passes none).
   - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11 (unchanged), no Type 3 fonts,
     anonymity clean; main text ends on page 7.
+
+2026-12-10  SRW rewrite Step 3 APPROVED by Juli.
+2026-12-10  SRW rewrite Step 4 (Results 4.1, judges; RQ1) drafted -- NEEDS APPROVAL
+  - Table 3 (tab:main) now has a GPT5-rub block (stronger_judge_summary.json): pre 21.0, SFT 27.6, delta +6.6***;
+    true belief +13.8***, endorse +11.7***, over-corr -11.6***.
+  - New paragraph "The split follows the provider, not judge size or prompt", interpreted ONLY by the rules
+    in docs/2026-12-09-stronger-judge-plan.md: K1 -> standards explanation (kappa 0.19/0.24 vs Gemini,
+    0.63 vs Nano; 710 vs 3); K2 -> the model is the main source (prompt swap 7.0 / 5.3 pts in opposite
+    directions; model swap 32.0-44.3; same-model kappa 0.78 / 0.65 vs cross-model 0.23-0.30).
+    States explicitly that a stricter judge is not necessarily more accurate.
+  - New Table 4 (tab:2x2): judge model x prompt.
+  - "Judge decides whether fine-tuning helps": both OpenAI judges significant, neither Gemini judge.
+  - Human-label placeholder extended to GPT5-rub (no outcome pre-written).
+  - Re-verified: kappas vs judge_kappa_budget.json; the 634-of-641 asymmetry recomputed from the judgment
+    files (634 vs 7, total 641) because NUMBERS.md listed it as "computed in session".
+  - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11, main text ends on page 8
+    (Step 7 moves the Cancer-Myth table to the appendix to free space).
