@@ -108,9 +108,10 @@ Step 6  Results 4.3 (paired). Fixes W9, W10 (K3 numbers), P3.
   STATUS: DONE 2026-12-11 (approved by Juli).
 Step 7  Results 4.4: split into "External benchmark: Cancer-Myth" and "A second model family".
         Fixes P5, W13, F3.
-  STATUS: NEEDS-APPROVAL (drafted 2026-12-11).
+  STATUS: DONE 2026-12-11 (approved by Juli).
 Step 8  Recommendations, Conclusion, Limitations, Ethics. Fixes P6, W8 (frame the scope as a
         choice), C3.
+  STATUS: NEEDS-APPROVAL (drafted 2026-12-11).
   - Conclusion answers "what did we learn?" in 3-4 sentences.
 Step 9  Appendix. Fixes W12 (K5 data card: examples, edge cases, statistics), W3 (full prompt diff).
 Step 10 Final verification pass (its own step):
@@ -149,3 +150,4 @@ STATUS LOG
 - 2026-12-10: Step 4 approved. Step 5 drafted (Results 4.2 retitled, mechanism first); waiting for approval.
 - 2026-12-11: Step 5 approved. Step 6 drafted (paired results + duplicate check); waiting for approval.
 - 2026-12-11: Step 6 approved. Step 7 drafted (Cancer-Myth + Phi split, Figure 3); waiting for approval.
+- 2026-12-11: Step 7 approved. Step 8 drafted (Recs, Conclusion, Limitations, Ethics); waiting for approval.

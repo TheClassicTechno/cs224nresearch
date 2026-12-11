@@ -250,3 +250,20 @@ Not pushed to the public GitHub repo, on purpose:
     recomputed "750 of 1,755 same score" from the judgment files (750, 42.7%) without opening the
     annotation key.
   - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11; Conclusion ends on page 8.
+
+2026-12-11  SRW rewrite Step 7 APPROVED by Juli.
+2026-12-11  SRW rewrite Step 8 (Recommendations, Conclusion, Limitations, Ethics) drafted -- NEEDS APPROVAL
+  - P6 FIXED: Conclusion now answers "what did we learn?" (judge model sets the level, 53 pts; budget can
+    reverse the verdict; what survived is narrower). Removed the stale "46 points" and "inflates".
+  - Recommendation (1): a larger same-provider judge is not a substitute (K1).
+  - W8: Limitations frame one SFT run as a deliberate worked example for a measurement question.
+  - Limitations, new and honest: only an OpenAI larger judge was tested (no larger Gemini); the prompt
+    swap does not swap decoding settings; endorsement flags unverified; duplicates excluded -> unchanged.
+  - C3: license stated (Cancer-Myth FP CC-BY-4.0; control set unlicensed -> evaluation only, not
+    redistributed).
+  - REMOVED from Ethics: "many answers that a lenient judge accepts contain fabricated details". Its only
+    possible source is annotation_audit_results.json, whose annotator is Claude (a model), not humans.
+    A model-made finding cannot be stated as fact in the paper.
+  - Self-correction: draft Conclusion said the longer budget "erased" the Gemini gain; it became
+    non-significant (+1.9/+2.9). Reworded.
+  - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11; Conclusion ends on page 8.
