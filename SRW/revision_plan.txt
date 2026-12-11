@@ -105,9 +105,10 @@ Step 5  Results 4.2 (truncation). Fixes W5.
   - Explain WHY the pretrained model gains more: its median answer is 752 vs. 440 tokens, so it is
     capped more.
 Step 6  Results 4.3 (paired). Fixes W9, W10 (K3 numbers), P3.
-  STATUS: NEEDS-APPROVAL (drafted 2026-12-11).
+  STATUS: DONE 2026-12-11 (approved by Juli).
 Step 7  Results 4.4: split into "External benchmark: Cancer-Myth" and "A second model family".
         Fixes P5, W13, F3.
+  STATUS: NEEDS-APPROVAL (drafted 2026-12-11).
 Step 8  Recommendations, Conclusion, Limitations, Ethics. Fixes P6, W8 (frame the scope as a
         choice), C3.
   - Conclusion answers "what did we learn?" in 3-4 sentences.
@@ -147,3 +148,4 @@ STATUS LOG
 - 2026-12-10: Step 3 approved. Step 4 drafted (Results 4.1 + GPT5-rub + 2x2); waiting for approval.
 - 2026-12-10: Step 4 approved. Step 5 drafted (Results 4.2 retitled, mechanism first); waiting for approval.
 - 2026-12-11: Step 5 approved. Step 6 drafted (paired results + duplicate check); waiting for approval.
+- 2026-12-11: Step 6 approved. Step 7 drafted (Cancer-Myth + Phi split, Figure 3); waiting for approval.

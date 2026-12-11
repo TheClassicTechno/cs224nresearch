@@ -234,3 +234,19 @@ Not pushed to the public GitHub repo, on purpose:
         1.1); text now says "no N-M estimate".
     (b) "judges differ by a factor of 3-4 in endorsement rate": actual ratios 2.7-3.9; text now "2.7-3.9".
   - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11; main text still ends on page 8.
+
+2026-12-11  SRW rewrite Step 6 APPROVED by Juli.
+2026-12-11  SRW rewrite Step 7 (Results 4.4 split) drafted -- NEEDS APPROVAL
+  - P5 FIXED: 4.4 "An Expert-Verified Benchmark: Cancer-Myth (RQ3)" (confirmatory result, judge-specific
+    level, exploratory budget contrast) and new 4.5 "A Second Model Family" (Phi).
+  - F3 placed: Figure 3 = SRW/fig_cancermyth.pdf (dumbbell); Cancer-Myth rate table moved to new
+    Appendix "Cancer-Myth Rates" (app:cm).
+  - W13 FIXED: "matches the MedQuAD endorsement result" -> "points the same way as the rise in flagged
+    endorsement on MedQuAD (4.3)" (that effect is labelled uncertain).
+  - My error fixed: old text said gpt-5-nano is "again the most lenient"; on MedQuAD it is one of the
+    strictest. Now: "the reverse of its role on MedQuAD, so strictness is not a fixed property of a judge".
+  - Added Phi provider split from phi_replication.json (kappa Gemini pair 0.73 vs 0.36-0.39 with Nano).
+  - Re-verified all Cancer-Myth numbers vs cancer_myth_summary.json / cancer_myth_truncation.json;
+    recomputed "750 of 1,755 same score" from the judgment files (750, 42.7%) without opening the
+    annotation key.
+  - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11; Conclusion ends on page 8.

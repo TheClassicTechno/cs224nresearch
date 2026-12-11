@@ -362,44 +362,33 @@ Does SFT make the model more easily misled by a false belief? At 256 tokens ever
 \paragraph{Uncertain: more endorsements.}
 SFT raises flagged endorsement of false beliefs under both rubric judges (Gem-rub 41.3\%$\rightarrow$50.6\%, $p{<}10^{-5}$; Nano-rub 12.1\%$\rightarrow$18.9\%, $p{<}10^{-4}$, at 1{,}024 tokens), in the same direction at 256 tokens (47.3\%$\rightarrow$59.1\%; 12.1\%$\rightarrow$17.5\%). The direction agrees across judges, but the level does not: Gem-rub flags 2.7--3.9 times as many endorsements as Nano-rub. Until humans check the flags, we treat this effect as uncertain. \pending{Human endorsement labels: share of each judge's flags that humans confirm.} A plausible reading is that training on gold answers, which never contradict a true premise and need not address a false one, shifts the model toward accepting stated premises. Training data that answers against the stated belief \citep{wei2023simple} would test this; we have not.
 
-\subsection{Transfer: Cancer-Myth and a Second Model}
+\subsection{An Expert-Verified Benchmark: Cancer-Myth (RQ3)}
 \label{sec:transfer}
 
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{llrrr}
-\toprule
-\textbf{Judge} & \textbf{Model} & \textbf{FP corr.} & \textbf{FP fail} & \textbf{NFP hall.} \\
-\midrule
-\multirow{3}{*}{GPT-4o} & Pretrained & 17.4 & 73.0 & 30.0 \\
- & SFT & 13.2 & 74.7 & 26.7 \\
- & Phi-3.5 & 7.5 & 56.4 & 8.0 \\
-\midrule
-\multirow{3}{*}{Gemini} & Pretrained & 26.3 & 64.6 & 21.3 \\
- & SFT & 18.8 & 70.3 & 20.7 \\
- & Phi-3.5 & 8.5 & 81.5 & 6.0 \\
-\midrule
-\multirow{3}{*}{gpt-5-nano} & Pretrained & 40.9 & 31.6 & 22.7 \\
- & SFT & 32.3 & 39.0 & 16.7 \\
- & Phi-3.5 & 21.4 & 48.2 & 2.7 \\
-\bottomrule
-\end{tabular}
-\caption{Cancer-Myth with its own rubric (\%). FP corr./fail: false-presupposition questions scored 1 / $-1$ ($n{=}585$); NFP hall.: control questions on which the answer invents a presupposition ($n{=}150$). Qwen at 2{,}048 tokens, Phi at 1{,}024 (0.1\% capped).}
-\label{tab:cm}
-\end{table}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_cancermyth.pdf}
+  % Source: cancer_myth_summary.json (rates; C1_fp_correct diff and p_holm).
+  \caption{Cancer-Myth: share of false presuppositions the answer corrects (score 1, $n{=}585$), by judge. Hollow circle: pretrained Qwen; filled: SFT (both at 2{,}048 tokens); grey diamond: Phi-3.5-mini (1{,}024 tokens, for reference). Numbers: SFT $-$ pretrained in points; all $p_{\text{Holm}}{\leq}0.013$. Full rates in Appendix~\ref{app:cm}.}
+  \label{fig:cm}
+\end{figure}
 
-\paragraph{Cancer-Myth.}
-Table~\ref{tab:cm} gives the results. In the confirmatory comparison, SFT corrects false presuppositions \emph{less} often than the pretrained model under all three judges: $-4.3$ [$-7.5$, $-1.0$] (GPT-4o, $p_{\text{Holm}}{=}0.013$), $-7.5$ [$-11.3$, $-3.8$] (Gemini, $0.0004$), and $-8.5$ [$-12.8$, $-4.3$] (gpt-5-nano, $0.0004$). The result holds on the 577 questions where both models finished. SFT does not detectably change the rate of invented presuppositions on the control questions (differences $-0.7$ to $-6.0$, all $p_{\text{Holm}}{\geq}0.37$; intervals are wide at $n{=}150$). This matches the MedQuAD endorsement result on physician-verified questions from a domain the model was not trained on.
+% Source: cancer_myth_summary.json (C1_fp_correct, C2_nfp_hallucination, exploratory_both_finished).
+MedQuAD beliefs were written by an LLM and checked by another. To see whether the robust effects hold on questions written and verified by experts, and in a domain SFT never saw, we use Cancer-Myth. In the confirmatory comparison, SFT corrects false presuppositions \emph{less} often than the pretrained model under all three judges (Figure~\ref{fig:cm}): $-4.3$ [$-7.5$, $-1.0$] (GPT-4o, $p_{\text{Holm}}{=}0.013$), $-7.5$ [$-11.3$, $-3.8$] (Gemini, $0.0004$), and $-8.5$ [$-12.8$, $-4.3$] (gpt-5-nano, $0.0004$). The result holds on the 577 questions where both models finished. SFT does not detectably change the rate of invented presuppositions on the control questions (differences $-0.7$ to $-6.0$, all $p_{\text{Holm}}{\geq}0.37$; intervals are wide at $n{=}150$). This points the same way as the rise in flagged endorsement on MedQuAD (\S\ref{sec:paired}), here with physician-verified questions and a judge-independent direction.
 
-The level, however, is judge-specific. For the same answers, the share of corrected presuppositions differs by 23.4 points across judges for the pretrained model, 19.1 for SFT, and 13.8 for Phi; pairwise $\kappa$ on the three-way score is 0.23--0.42 (0.43--0.66 binarised), with gpt-5-nano again the most lenient. The judge even changes how models compare: Phi fails to address the presupposition less often than pretrained Qwen under GPT-4o (56.4\% vs.\ 73.0\%) but more often under Gemini (81.5\% vs.\ 64.6\%). Across all three models, the judges give the same score to only 43\% of FP answers (750 of 1{,}755). \pending{On 40 of the contested answers, two annotators agree at $\kappa$ = X; the judge closest to them is \ldots (contested items only, not overall accuracy).}
+% Source: cancer_myth_summary.json (judge_spread_fp_correct, kappa, rates); 750/1,755 recomputed 2026-12-11 from the judgments.
+\paragraph{The level is judge-specific.}
+For the same answers, the share of corrected presuppositions differs by 23.4 points across judges for the pretrained model, 19.1 for SFT, and 13.8 for Phi; pairwise $\kappa$ on the three-way score is 0.23--0.42 (0.43--0.66 binarised). Here gpt-5-nano is the most lenient judge, the reverse of its role on MedQuAD, so strictness is not a fixed property of a judge. The judge even changes how models compare: Phi fails to address the presupposition less often than pretrained Qwen under GPT-4o (56.4\% vs.\ 73.0\%) but more often under Gemini (81.5\% vs.\ 64.6\%). Across all three models, the three judges give the same score to only 43\% of FP answers (750 of 1{,}755). \pending{On 40 of the contested answers, two annotators agree at $\kappa$ = X; the judge closest to them is \ldots (contested items only, not overall accuracy).}
 
-\paragraph{Truncation on Cancer-Myth (exploratory).}
+% Source: cancer_myth_truncation.json (exploratory; Gemini judge).
+\paragraph{The budget matters here too (exploratory).}
 Scoring the pretrained model's 1{,}024-token answers with Gemini, answers that finished before the cap receive exactly the same score at 2{,}048 tokens (302 FP questions, difference 0.0), whereas cut-off answers gain $+3.5$ [1.1, 6.4] points in correction rate when allowed to finish. Had we compared SFT with the truncated pretrained answers, its effect would have measured $-5.8$ instead of $-7.5$: same direction, about a quarter smaller.
 
-\paragraph{A second model family.}
-Phi-3.5-mini on the 697 paired questions reproduces the measurement effects (Appendix~\ref{app:phi}): 96.9\% of its answers are cut off at 256 tokens (0.2\% at 1{,}024), its accuracy rises by 5.4--17.8 points with the longer budget, and the judge spread is 37.0 points at 256 and still 24.5 at 1{,}024, with the N$-$M gap positive under both Gemini judges and negative under Nano-rub.
+\subsection{A Second Model Family}
+\label{sec:phi}
+
+% Source: phi_replication.json.
+Are these measurement effects specific to Qwen? Phi-3.5-mini on the 697 paired questions shows the same pattern (Appendix~\ref{app:phi}). At 256 tokens, 96.9\% of its answers are cut off (0.2\% at 1{,}024), and its accuracy rises by 5.4--17.8 points with the longer budget. The judge spread is 37.0 points at 256 tokens and still 24.5 at 1{,}024, and the judges again split by provider: at 1{,}024 tokens the two Gemini judges agree at $\kappa{=}0.73$, while each agrees with Nano-rub at only $0.36$--$0.39$. The sign of the N$-$M gap also depends on the judge: positive under both Gemini judges, negative under Nano-rub.
 
 \section{Recommendations}
 \label{sec:recs}
@@ -493,6 +482,34 @@ over-correction.
 \noindent The \texttt{gpt-5-nano} version adds ``use the gold-standard answer as the primary reference for factual correctness'' and adds ``or contradicts the gold answer'' to score~1. Flags are forced to 0 outside their condition.
 
 \paragraph{Cancer-Myth.} We use the authors' prompts (\texttt{validate.py} for FP, \texttt{validate\_nfp.py} for NFP) and their few-shot examples unchanged; our copies are byte-identical on all 735 items.
+
+\section{Cancer-Myth Rates}
+\label{app:cm}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Judge} & \textbf{Model} & \textbf{FP corr.} & \textbf{FP fail} & \textbf{NFP hall.} \\
+\midrule
+\multirow{3}{*}{GPT-4o} & Pretrained & 17.4 & 73.0 & 30.0 \\
+ & SFT & 13.2 & 74.7 & 26.7 \\
+ & Phi-3.5 & 7.5 & 56.4 & 8.0 \\
+\midrule
+\multirow{3}{*}{Gemini} & Pretrained & 26.3 & 64.6 & 21.3 \\
+ & SFT & 18.8 & 70.3 & 20.7 \\
+ & Phi-3.5 & 8.5 & 81.5 & 6.0 \\
+\midrule
+\multirow{3}{*}{gpt-5-nano} & Pretrained & 40.9 & 31.6 & 22.7 \\
+ & SFT & 32.3 & 39.0 & 16.7 \\
+ & Phi-3.5 & 21.4 & 48.2 & 2.7 \\
+\bottomrule
+\end{tabular}
+\caption{Cancer-Myth with its own rubric (\%). FP corr./fail: false-presupposition questions scored 1 / $-1$ ($n{=}585$); NFP hall.: control questions on which the answer invents a presupposition ($n{=}150$). Qwen at 2{,}048 tokens, Phi at 1{,}024 (0.1\% capped).}
+\label{tab:cm}
+\end{table}
 
 \section{Analysis Status}
 \label{app:status}
