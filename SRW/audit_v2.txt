@@ -1,0 +1,98 @@
+AUDIT v2 of SRW/acl_latex.tex (after revision Steps 1-10 + the Chen survey addition), 2026-12-11.
+Standards: acl/CLAUDE.md (rules 1-5 + style) and Smith, "The Task of the Referee" (acl/berkeleyresearchpaperreviewstandards.txt).
+Earlier audit: SRW/audit.txt (W1-W14; all fixed except W1 = human labels).
+
+=====================================================================================================
+VERDICT (Smith section 5: category, then the venue's bar)
+=====================================================================================================
+Category today: 3, "minor, but positive contribution to knowledge", and only once the human labels exist.
+  - NAACL 2027 SRW (the target): NOT submittable today. 10 \pending placeholders remain and 0 of the 400
+    human-label cells are filled (checked 2026-12-11: 0/160 MedQuAD rows, 0/40 Cancer-Myth rows, both
+    annotators). With the labels in, it is a clean, careful student paper with a clear question,
+    pre-registered tests and traced numbers. That fits the SRW bar well; I would expect it to be competitive.
+  - ACL / NAACL main conference: NO, not as it stands. The reasons are in N2-N5 below: one fine-tuning run of
+    one 2B model; small, cheap judges; a larger judge tested on one provider only; and a general phenomenon
+    (judge swaps change conclusions) that Han & Kim 2026 and Zhang 2026 already show outside medicine.
+    A reviewer would likely call it a solid measurement note, not a main-track contribution. Findings or
+    a workshop (GEM, BioNLP) becomes realistic only with N1-N3 fixed.
+
+=====================================================================================================
+SCORECARD against acl/CLAUDE.md
+=====================================================================================================
+Rule 1, gap and consequence: PASS. The problem is stated in paragraph 1 with patient-safety stakes. The
+        gap is proven from the 8-study survey (6 LLM-graded, 5 single judge, 0 report cap rates).
+        Residual: novelty relative to Han & Kim / Zhang is implied, not stated (N5).
+Rule 2, RQs: PASS. Three falsifiable questions, each ending in "?", each answered in its own section.
+Rule 3, related work: MOSTLY PASS. It is thematic (3 themes), has a comparison table and justifies the
+        simple design. Gap: it does not compare against alternative evaluation designs (reference-based
+        metrics, judge ensembles/juries, human-evaluation protocols) beyond Kohli 2026 (N7).
+Rule 4, choices and citations: PASS. Every choice is justified; all 20 citations resolve and their claims
+        were checked against the source (final_checks.txt).
+Rule 5, figures and appendix: PASS. 3 figures (judges, TikZ pipeline, Cancer-Myth dumbbell); data card
+        with generation prompts, examples, an edge case, statistics and exclusions.
+Style: PASS on banned words and hourglass openings. Residual: Results prose repeats table numbers, and the
+        intro's "Our answers" block is list-shaped (N8, cosmetic).
+
+=====================================================================================================
+SMITH'S QUESTIONS
+=====================================================================================================
+What is the author trying to do? Clear by the end of page 1. PASS.
+Is the goal significant / is the problem real? Yes: medical sycophancy studies rely on one judge and an
+  unreported budget (survey). Moderate significance.
+Is it new? Partly. "Swapping the judge changes the conclusion" is known in general (Han & Kim 2026; Zhang
+  2026). What is new: medical sycophancy specifically, the budget x judge interaction (the direction of
+  a fine-tuning effect flips), the model-vs-prompt decomposition, and transfer to an expert benchmark.
+  The paper should say this in one explicit sentence (N5).
+Is the method valid? Mostly; threats in N1-N4.
+Is the execution correct? Every number is traced to a script output; tests are pre-registered where
+  claimed; confidence intervals throughout. PASS.
+Are the right conclusions drawn? Mostly; three sentences overreach (N6).
+Is the presentation satisfactory? Yes. Clean build, readable figures, no typos found.
+What did you learn? "A single judge at a single budget cannot settle a medical-sycophancy result, and
+  over-correction reduction is the one SFT effect that survives everything." That is a real takeaway.
+
+=====================================================================================================
+REMAINING WEAKNESSES (ranked)
+=====================================================================================================
+N1 [BLOCKER] No human labels (0/400 cells). Without them the paper cannot say which judge is closer to
+   people, so RQ1 ends at "judges disagree". A reviewer will call this incomplete. Also the endorsement
+   effect stays "uncertain".
+N2 [HIGH] The larger-judge test is one-sided. Only OpenAI got a larger judge (gpt-5). Gemini 2.5
+   Flash-Lite is a small, low-cost Gemini model, so "the split follows the provider, not judge size"
+   is shown only on the OpenAI side. The abstract generalises from one model: "a larger judge sides with
+   its own provider". Fix: run a larger Gemini model on the same 1,400 responses (pre-register first), or
+   soften the wording to "the one larger judge we tested".
+N3 [HIGH for main / MEDIUM for SRW] One SFT run, one seed, one 2B model. RQ3's "robust" effects rest on
+   one run. This is framed as a deliberate worked example (Limitations), which is enough for the SRW but
+   not for a main venue. Fix (optional): a second SFT seed, or a fine-tuned second model.
+N4 [MEDIUM] Is 256 tokens realistic? The surveyed studies use 512-8,192. A reviewer may call 256 a straw
+   man. The stronger budget evidence is already in the paper: 5-11% still capped at 1,024 on MedQuAD,
+   and 50.1% capped at 1,024 on Cancer-Myth, which changes the SFT effect from -7.5 to -5.8. Fix: lead RQ2
+   with those, and present 256 as the extreme case; optionally add a 512-token run (matches two surveyed
+   studies; needs GPU and judge spend).
+N5 [MEDIUM] Novelty is not stated against Han & Kim 2026 and Zhang 2026. Add one sentence in the intro
+   (text only).
+N6 [MEDIUM] Overreaching sentences (text only):
+   - Abstract: "the judge model, not the prompt wording, drives this split". Only two prompts were tested,
+     and the prompt effect was 5-7 points per model. Better: "the judge model matters far more than the
+     wording of the two prompts we tested".
+   - Abstract and 4.1: "a larger judge sides with its own provider". This is n = 1 larger judge (see N2).
+   - 4.4: "strictness is not a fixed property of a judge". This is one judge, two tasks with different
+     rubrics. Better: "nano's relative strictness reversed between the two tasks".
+N7 [LOW] Related work does not discuss alternative evaluation designs (judge ensembles/juries, reference
+   metrics). Add only citations verified against the source.
+N8 [LOW] Results prose repeats table values; the intro answer block is list-shaped. Cosmetic.
+N9 [PROCESS] acl/next_steps_plan.md is stale: dates, table numbers, the stronger judge still "optional",
+   labelling timeline (Dec 9-16) not met.
+
+=====================================================================================================
+PROPOSED PLAN (needs approval; one step at a time, as before)
+=====================================================================================================
+A  Humans (Juli + Jillian): label 160 + 40 now. Then I run the scoring, fill the 10 placeholders from
+   results.json only, and interpret them by the pre-registered rules. This is the only must-do for the SRW.
+B  Text fixes N5 + N6 (no new numbers): the abstract, the intro novelty sentence, 4.1 and 4.4 wording.
+C  [decision] Larger Gemini judge on the 1,400 responses, pre-registered like K1 (N2). The cost depends on
+   the model; check current pricing before running.
+D  [decision] 512-token generation + judging (N4). Optional; more spend.
+E  [decision] Second SFT seed (N3). Optional; needed only for a main-venue version.
+F  Update acl/next_steps_plan.md (N9).

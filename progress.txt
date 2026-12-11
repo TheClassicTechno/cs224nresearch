@@ -313,3 +313,11 @@ Not pushed to the public GitHub repo, on purpose:
     "three of the five use OpenAI or Google judges" undercounted it. Now "four of the six ... (one of them
     the open-weight GPT-OSS-120B)".
   - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, 10 \pending placeholders; main text ends page 8.
+
+2026-12-11  Re-audit against acl/CLAUDE.md + Smith referee standards -> SRW/audit_v2.txt
+  - Verdict: NAACL SRW: not submittable until the human labels exist (0/160 and 0/40 label cells filled,
+    both annotators, checked today); with labels, a competitive SRW paper (Smith category 3).
+    ACL/NAACL main: not yet (one SFT run of a 2B model, small judges, one-sided larger-judge test, novelty
+    vs Han & Kim / Zhang not stated).
+  - CLAUDE.md rules 1, 2, 4, 5 pass; rule 3 mostly (no alternative evaluation designs discussed).
+  - New weaknesses N1-N9; plan A-F awaiting Juli's decisions (C, D, E need spend).
