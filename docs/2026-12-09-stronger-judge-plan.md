@@ -62,3 +62,31 @@ Responses: pretrained and SFT Qwen at 1,024 tokens, 1,400 responses.
 - Whichever effect is larger is called the main source of the spread.
 - If both effects exceed 10 points, say both matter.
 - The paper reports the 2 x 2 whatever the outcome.
+
+## Addendum C, 2026-12-11: larger Gemini judge (audit v2 item N2). Written BEFORE any judgment from this judge existed.
+
+### Why
+GPT5-rub tested judge size on the OpenAI side only. Gemini 2.5 Flash-Lite is a small, low-cost model, so "the split follows the provider, not size" is untested on the Google side.
+
+### Design (mirror of K1)
+- **Judge:** `gemini-2.5-pro` (call it **GemPro-rub**).
+  - It is the same 2.5 generation as Gem-rub's `gemini-2.5-flash-lite`, so only size changes, not version. A Gemini 3.x model would confound size with version.
+  - It gets exactly the Gem-rub prompt (`RUBRIC_PROMPT` in `analysis/rescore_judge.py`), JSON output, temperature 0, and the same parsing (`_rubric_record`).
+  - The one necessary difference: 2.5 Pro always thinks, and thinking cannot be switched off. So `max_output_tokens` is raised from 64 to 8,192, so that thinking does not cut off the JSON. This is the counterpart of GPT5-rub running with default reasoning.
+- **Responses:** pretrained and SFT Qwen3.5-2B at 1,024 tokens, 700 each (1,400), the same set as K1/K2.
+- **Failures:** retried and never cached as a score. Any failure after retries is reported.
+- **Cost guard:** a 6-item smoke test first; measure tokens from `usage_metadata`. Run the full set only if the estimate fits the remaining Gemini credit.
+
+### Outcomes (descriptive; no new confirmatory test)
+1. GemPro-rub accuracy for each model and condition, plus flag rates.
+2. Cohen's κ (binarised) between GemPro-rub and each of Gem-bin, Gem-rub, Nano-rub and GPT5-rub, pooled over the 1,400.
+3. SFT − pretrained under GemPro-rub (exact McNemar, paired bootstrap 95% CI). Exploratory.
+4. Spread across all 5 judges.
+
+### Interpretation rules (fixed now)
+- **Capacity on the Google side:** κ(GemPro-rub, Nano-rub) ≥ 0.6 and κ(GemPro-rub, Gem-rub) < 0.4.
+  - Then the Gemini side of the split is largely a small-model effect, and the paper must say so (and revise "the split follows the provider").
+- **Provider on both sides:** κ(GemPro-rub, Nano-rub) < 0.4 and κ(GemPro-rub, GPT5-rub) < 0.4, while κ(GemPro-rub, Gem-rub) is higher.
+  - Then the disagreement follows the provider on both sides, and the Limitations sentence "the Google side rests on one small model" can be removed.
+- **Anything in between** is reported as it is, with no story attached.
+- A larger judge is not assumed to be correct. Only human labels can say which judge is closer to people.
