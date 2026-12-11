@@ -5,7 +5,7 @@ Checked 2026-12-08; table and section numbers updated and new rows added 2026-12
 | Paper location | Numbers | Source file | Script |
 |---|---|---|---|
 | Abstract, §1 RQ answers | 53; κ ≤ 0.30 / 0.61–0.78; 5–7 vs. 32–44 pts; 88–98 %; +5.1→+1.9, +8.1→+2.9, +1.6→+4.9; −4.3…−8.5 | rows below (stronger_judge_summary, prompt_model_2x2, length_summary, cancer_myth_summary) | — |
-| §1 gap, Table 1 (survey) | 5/7 LLM judge, 4/5 single judge, 3/7 no budget, 0/7 cap rate; κ .84/.87/.96/.94, 71 % | `SRW/related_work_survey.csv` | reading log, `SRW/computations.txt` K4 |
+| §1 gap, Table 1 (survey), §2/§3 provider counts | 6/8 LLM judge, 5/6 single judge, 3/8 no budget, 0/8 cap rate, 4/6 OpenAI/Google; κ .84/.87/.96/.94, 71 %, 98 % | `SRW/related_work_survey.csv` → `rescore_outputs/survey_counts.json` | `analysis/survey_counts.py` |
 | Figure 1 | all points | `summary.json` (256), `length_summary.json` (1,024), `stronger_judge_summary.json` | `analysis/make_fig_judges.py` |
 | Table 2 (judges), App. A prompt differences | model IDs, five differences, 8,192 tokens | `analysis/rescore_judge.py`, `training/response_scorer.py` | — (code) |
 | §3 Models | r 8, α 16, LR 2e-5, batch 2×2, 2 epochs | `modal_training/2bmodelSFT.py` | — (code) |

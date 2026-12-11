@@ -155,3 +155,4 @@ STATUS LOG
 - 2026-12-11: Step 7 approved. Step 8 drafted (Recs, Conclusion, Limitations, Ethics); waiting for approval.
 - 2026-12-11: Step 8 approved. Step 9 drafted (prompt diff + data card); waiting for approval.
 - 2026-12-11: Step 9 approved. Step 10 done (final_checks.txt). Paper text complete except the human-label placeholders.
+- 2026-12-11: Optional item done: Chen et al. added to the survey (8 studies) from the PMC full text.

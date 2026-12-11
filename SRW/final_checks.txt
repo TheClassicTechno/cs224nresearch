@@ -43,6 +43,8 @@ HUMAN LABELS (C5) -- BLOCKED on Juli and Jillian
 TITLE / ABSTRACT vs. OPENREVIEW (C5)
   - The abstract was rewritten in Step 1; Juli must paste the new abstract (and check the title) into the
     OpenReview form before submitting.
-OPTIONAL
-  - Chen et al. 2025 has an open-access PMC version (PMC12534679 per earlier notes). If its full text can
-    be read, it could be added to the Table 1 survey instead of being omitted.
+OPTIONAL -> DONE 2026-12-11
+  - Chen et al. 2025 added to the Table 1 survey from its full text (PMC12534679) and supplement.
+    Survey now 8 studies; counts scripted (analysis/survey_counts.py). Intro, Table 1, Sec. 2 design
+    paragraph and Sec. 3 Judges updated. Also corrected: GPT-OSS-120B (Why LLMs Give In) is an OpenAI model,
+    so OpenAI/Google judges grade 4 of the 6 LLM-judged studies (Step 3 text had said 3 of 5).

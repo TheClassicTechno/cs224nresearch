@@ -46,6 +46,12 @@ K4 | (reading) WebFetch of arXiv HTML full texts, 2026-12-09 | SRW/related_work_
        truncation)
    | each cell has a section reference; truncation searched in the full text (remaining offsets
      read for MedPRESS, Why LLMs Give In, EchoBench)
+   | UPDATE 2026-12-11: Chen et al. 2025 ADDED. Full text read via NCBI efetch (PMC12534679, DOI matches) and
+     its 11-page supplementary PDF. Single LLM judge (Claude 3.5 Sonnet); 2 humans on 50 outputs, 98% raw
+     agreement; 512 output tokens, T=0; no truncation / stop-reason mention in text or supplement.
+     Counts now scripted: analysis/survey_counts.py -> rescore_outputs/survey_counts.json:
+       8 studies; LLM-graded 6; single judge 5; budget stated 5; cap rate 0; OpenAI/Google judge 4 of 6.
+     Sanity: the script on the previous CSV reproduces the old counts (7 / 5 / 4 / 4 / 0).
 
 K5 | analysis/data_card.py | rescore_outputs/data_card.json
    | eval split: 700 = 261 N / 214 M / 225 C; 15 question types (information 205, symptoms 104,

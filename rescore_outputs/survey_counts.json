@@ -1,0 +1,18 @@
+{
+  "n_studies": 8,
+  "llm_graded": 6,
+  "single_llm_judge": 5,
+  "budget_stated": 5,
+  "openai_or_google_judge": 4,
+  "cap_rate_reported": 0,
+  "studies": [
+    "fanous2025syceval",
+    "zhu2026cancermyth",
+    "joy2026medpress",
+    "manoranjan2026patient",
+    "ping2026giveIn",
+    "sycoeval2026",
+    "yuan2025echobench",
+    "chen2025helpfulness"
+  ]
+}

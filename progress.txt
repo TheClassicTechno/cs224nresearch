@@ -294,3 +294,22 @@ Not pushed to the public GitHub repo, on purpose:
   - Correction: I had reported "11" \pending placeholders; one match was the macro definition. Real count: 10.
   - Blocked on humans: 10 placeholders need the 160 + 40 human labels. Juli: confirm the SRW page limit,
     update the OpenReview abstract (it changed in Step 1).
+
+2026-12-11  Survey: Chen et al. 2025 ADDED to Table 1 (requested by Juli: "do so accurately")
+  - Full text read through NCBI E-utilities (PMC12534679; DOI 10.1038/s41746-025-02008-z matches the bib)
+    and the supplementary PDF (all 11 pages; Springer static link).
+  - Row: single LLM judge (Claude 3.5 Sonnet, chosen from another model family); 2 author-annotators on 50
+    GPT4o-mini outputs, 98% raw agreement with the judge, 100% between humans; 512 output tokens, T=0;
+    truncation / stop reasons: not mentioned in the text or the supplement.
+  - CSV changed by one line only (first attempt rewrote line endings and re-quoted a row; reverted and
+    redone as a single-line replacement).
+  - New analysis/survey_counts.py -> rescore_outputs/survey_counts.json; sanity check: on the previous CSV it
+    reproduces the paper's old counts (7/5/4/4/0). New counts: 8 studies, 6 LLM-graded, 5 single judge,
+    5 state a budget, 0 report a cap rate, 4 of 6 use OpenAI/Google judges.
+  - Paper updated: intro gap paragraph (eight / six / five; "71% and 98% exact agreement in two others";
+    three of the eight state no budget), Table 1 (new row, footnote e, caption no longer says omitted),
+    Sec. 2 design paragraph and Sec. 3 Judges ("four of the six").
+  - Correction to my Step 3 wording: Why LLMs Give In grades with GPT-OSS-120B, an OpenAI open-weight model;
+    "three of the five use OpenAI or Google judges" undercounted it. Now "four of the six ... (one of them
+    the open-weight GPT-OSS-120B)".
+  - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, 10 \pending placeholders; main text ends page 8.
