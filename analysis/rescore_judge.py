@@ -70,7 +70,9 @@ def _gemini_call(client, prompt, config, model=GEMINI_MODEL):
         except Exception as exc:
             msg = str(exc).lower()
             if "429" in msg or "resource_exhausted" in msg or "quota" in msg:
-                time.sleep(6.0 if attempt < 11 else 60.0)
+                if "per_day" in msg or attempt == 11:
+                    raise  # a daily quota will not clear by waiting; never fall through and return None
+                time.sleep(6.0)
                 continue
             if attempt < 11:
                 time.sleep(min(30, 2**attempt))

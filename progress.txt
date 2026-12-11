@@ -339,3 +339,13 @@ Not pushed to the public GitHub repo, on purpose:
     placeholder fill, cold reads, page-limit/abstract check, submit Jan 10).
   - Sections 3 and 4 replaced with what was done (K1-K5, figures, survey, writing).
   - Corrected a stale line: "gpt-5-nano most lenient, as on MedQuAD" -> it is one of the strictest on MedQuAD.
+2026-12-11  Step C IN PROGRESS: larger Gemini judge (gemini-3.1-pro-preview, Gem-rub prompt), pre-registered in Addendum C + C1
+  - 244 / 1,400 judgments saved (pretrained only); every row served as gemini-3.1-pro-preview. Results NOT looked at.
+  - Stopped: the key's Tier-1 limit is 250 requests/day/model for gemini-3.1-pro (429, resets in ~9.5 h).
+    The remaining ~1,160 calls need about 5 more days at this limit, or a higher tier.
+  - Fixed analysis/rescore_judge.py: on a used-up quota the retry loop fell through and returned None
+    ("'NoneType' has no attribute 'text'"); it now raises. Failed calls were never billed or saved.
+  - One response (pretrained #54) came back as a JSON list wrapping the object; it will be retried as is.
+    Any change to parsing will be added to the pre-registration first.
+  - Added analysis/gemini_pro_analyze.py (applies the Addendum C rule mechanically; asserts 700 rows/model,
+    parse_ok and model_version). Not run yet.
