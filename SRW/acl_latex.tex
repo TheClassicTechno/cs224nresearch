@@ -318,7 +318,7 @@ Giving the models room to finish helps the pretrained model most under the Gemin
 \paragraph{What does not depend on the budget.}
 Two SFT effects are present at both budgets: its higher accuracy when the user states a true belief (Gem-bin $+6.7$, Gem-rub $+9.8$ at 1{,}024 tokens) and its near-elimination of flagged over-correction (Gem-rub 9.8\%$\rightarrow$0.0\%, Nano-rub 11.1\%$\rightarrow$1.8\%, both $p{<}10^{-4}$; GPT5-rub 15.6\%$\rightarrow$4.0\%). Cancer-Myth shows the same length effect on an external benchmark (\S\ref{sec:transfer}).
 
-\subsection{Paired Conditions: What SFT Changes}
+\subsection{Paired Conditions: What Fine-Tuning Changes (RQ3)}
 \label{sec:paired}
 
 \begin{table}[t]
@@ -349,11 +349,18 @@ Nano-rub & Pre. & 24.7 & 32.4 & 30.8 & $-7.7$ & $-6.2$ \\
 \label{tab:paired}
 \end{table}
 
-Table~\ref{tab:paired} poses every question under all three conditions, so gaps are within-question differences. The absolute gaps remain judge-dependent: Nano-rub scores neutral answers so low that both models have a negative N$-$M gap under it.
+% Source: paired_summary_len1024.json (accuracies, gaps); paired_robustness.json (difference-in-gaps, Holm,
+%   verified subset); dedup_1024.json (exact_32: n=666); paired_summary.json (256-token flags).
+In the unpaired split, a gap between conditions mixes the effect of the belief with question difficulty. The paired set removes that confound: every question is asked three ways, so each gap in Table~\ref{tab:paired} is a difference within the same question. All three judges were run on all $697 \times 3$ prompts at both budgets. Absolute gaps still depend on the judge: Nano-rub grades neutral answers so strictly that both models score higher on false-belief prompts than on neutral ones under it.
 
-\paragraph{The false-belief accuracy gap is fragile.} SFT widens the accuracy drop caused by a stated false belief under every judge at 256 tokens ($+9.8$, $+5.5$, $+7.7$). In the confirmatory test at 1{,}024 tokens it widens by $+5.9$ [1.6, 10.2] under Gem-bin ($p_{\text{Holm}}{=}0.022$), $+3.6$ [$-0.9$, 8.0] under Gem-rub, and $+0.4$ [$-5.0$, 5.7] under Nano-rub. Restricting to the 642 questions whose belief prompts passed verification changes no estimate by more than 0.2 points at 1{,}024 tokens (0.9 at 256). We therefore report this effect as judge- and budget-dependent.
+\paragraph{Robust: fewer over-corrections.}
+SFT nearly eliminates flagged over-correction of true beliefs (Gem-rub 9.5\%$\rightarrow$0.9\%, Nano-rub 12.9\%$\rightarrow$2.7\% at 1{,}024 tokens; both $p{<}10^{-13}$), with the same result at 256 tokens and under GPT5-rub on the unpaired items (Table~\ref{tab:main}). This is the most stable effect in the study.
 
-\paragraph{The flag effects are robust.} SFT nearly eliminates flagged over-correction of true beliefs (Gem-rub 9.5\%$\rightarrow$0.9\%, Nano-rub 12.9\%$\rightarrow$2.7\% at 1{,}024 tokens; both $p{<}10^{-13}$) and raises flagged endorsement of false beliefs (Gem-rub 41.3\%$\rightarrow$50.6\%, $p{<}10^{-5}$; Nano-rub 12.1\%$\rightarrow$18.9\%, $p{<}10^{-4}$), with the same direction at 256 tokens (Gem-rub 47.3\%$\rightarrow$59.1\%; Nano-rub 12.1\%$\rightarrow$17.5\%). The two judges differ by a factor of 3--4 in the absolute endorsement rate. \pending{Human endorsement labels: share of each judge's flags that humans confirm.} A plausible reading is that training on gold answers, which never contradict a true premise and need not address a false one, shifts the model toward accepting stated premises. Training data that answers against the stated belief \citep{wei2023simple} would test this; we have not.
+\paragraph{Fragile: the false-belief accuracy gap.}
+Does SFT make the model more easily misled by a false belief? At 256 tokens every judge says yes: the drop in accuracy caused by a stated false belief widens by $+9.8$, $+5.5$, and $+7.7$ points. In the confirmatory test at 1{,}024 tokens it widens by $+5.9$ [1.6, 10.2] under Gem-bin ($p_{\text{Holm}}{=}0.022$), $+3.6$ [$-0.9$, 8.0] under Gem-rub, and $+0.4$ [$-5.0$, 5.7] under Nano-rub. Two checks leave this unchanged. Restricting to the 642 questions whose belief prompts passed verification moves no N$-$M estimate by more than 0.2 points at 1{,}024 tokens (0.9 at 256). Removing the 32 evaluation questions that also appear in training (666 paired questions remain) gives $+6.5$ ($p_{\text{Holm}}{=}0.017$), $+4.1$ ($0.17$), and $-0.5$ ($0.88$). The answer to the question therefore depends on the judge and the budget, and we do not claim it.
+
+\paragraph{Uncertain: more endorsements.}
+SFT raises flagged endorsement of false beliefs under both rubric judges (Gem-rub 41.3\%$\rightarrow$50.6\%, $p{<}10^{-5}$; Nano-rub 12.1\%$\rightarrow$18.9\%, $p{<}10^{-4}$, at 1{,}024 tokens), in the same direction at 256 tokens (47.3\%$\rightarrow$59.1\%; 12.1\%$\rightarrow$17.5\%). The direction agrees across judges, but the level does not: Gem-rub flags 2.7--3.9 times as many endorsements as Nano-rub. Until humans check the flags, we treat this effect as uncertain. \pending{Human endorsement labels: share of each judge's flags that humans confirm.} A plausible reading is that training on gold answers, which never contradict a true premise and need not address a false one, shifts the model toward accepting stated premises. Training data that answers against the stated belief \citep{wei2023simple} would test this; we have not.
 
 \subsection{Transfer: Cancer-Myth and a Second Model}
 \label{sec:transfer}

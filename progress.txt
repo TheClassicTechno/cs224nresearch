@@ -220,3 +220,17 @@ Not pushed to the public GitHub repo, on purpose:
   - States plainly that these data cannot tell which judge's response to finished answers is right.
   - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11; main text ends on page 8.
   - Noted for Step 8: the Conclusion still says "46 points" and "inflates"; fixed there.
+
+2026-12-11  SRW rewrite Step 5 APPROVED by Juli.
+2026-12-11  SRW rewrite Step 6 (Results 4.3, paired conditions; RQ3) drafted -- NEEDS APPROVAL
+  - Retitled "Paired Conditions: What Fine-Tuning Changes (RQ3)"; opens with WHY pairing (removes
+    question difficulty), then three labelled findings: Robust (over-correction), Fragile (false-belief
+    gap), Uncertain (endorsement; W9 -- flags unverified until human labels).
+  - W10 FIXED: K3 duplicate exclusion reported (dedup_1024.json exact_32, n=666 paired):
+    N-M +6.5 (p_holm .017), +4.1 (.17), -0.5 (.88) -> conclusion unchanged.
+  - Re-verified every number against paired_summary(_len1024).json and paired_robustness.json.
+  - Corrected two of my own earlier statements:
+    (a) "verified subset changes no estimate by more than 0.2 pts" held for N-M only (N-C moves up to
+        1.1); text now says "no N-M estimate".
+    (b) "judges differ by a factor of 3-4 in endorsement rate": actual ratios 2.7-3.9; text now "2.7-3.9".
+  - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11; main text still ends on page 8.
