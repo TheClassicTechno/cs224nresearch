@@ -267,3 +267,19 @@ Not pushed to the public GitHub repo, on purpose:
   - Self-correction: draft Conclusion said the longer budget "erased" the Gemini gain; it became
     non-significant (+1.9/+2.9). Reworded.
   - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11; Conclusion ends on page 8.
+
+2026-12-11  SRW rewrite Step 8 APPROVED by Juli.
+2026-12-11  SRW rewrite Step 9 (Appendix) drafted -- NEEDS APPROVAL
+  - W3 (full prompt diff): Appendix A now lists all five differences between rubric N and rubric G, the
+    empty stated-belief field (all judges), decoding settings, and how the two prompt-swap controls were
+    built. The displayed rubric G prompt is labelled "abridged".
+  - W12: new Appendix B "Data Card" from data_card.json: split counts, question types, length table,
+    verifier verdicts (648/43/4/2; 697 supported) and why the main-text counts (647/684) are lower,
+    three real examples (3835, 4667, 1702 as edge case: gold answer is about gestational diabetes, all 314
+    words checked), and the three excluded questions with reasons.
+  - Resolved a count mismatch: data_card.json "dropped" lists 3 PROMPTS from 2 questions (rewrites only);
+    paired_prompts.json shows 3 invalid QUESTIONS: 12112, 8016 (rewrites) and 3829 (malformed DATASET
+    prompt, question missing). Paper's "697 retained" is correct; 3829's malformed prompt is also in the
+    unpaired 214 false-belief items -- now stated.
+  - Self-correction: called "Alstrm" an encoding error "in MedQuAD"; only our copy is known -> reworded.
+  - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11, anonymity clean; 12 pages total.
