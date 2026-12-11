@@ -334,3 +334,8 @@ Not pushed to the public GitHub repo, on purpose:
     judge".
   - N5: intro now states what is new relative to Han & Kim 2026 and Zhang 2026.
   - Checks: build OK, 0 overfull/undefined, 0 banned words, 10 \pending; main text ends on page 8.
+2026-12-11  Step F DONE: acl/next_steps_plan.md updated
+  - New "Status as of 2026-12-11" section + remaining schedule to Jan 10 (labels by Dec 18, scoring, adjudication,
+    placeholder fill, cold reads, page-limit/abstract check, submit Jan 10).
+  - Sections 3 and 4 replaced with what was done (K1-K5, figures, survey, writing).
+  - Corrected a stale line: "gpt-5-nano most lenient, as on MedQuAD" -> it is one of the strictest on MedQuAD.

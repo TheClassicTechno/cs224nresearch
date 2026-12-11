@@ -1,6 +1,38 @@
 # Next steps: NAACL 2027 SRW submission (due Mon Jan 11, 2027, AoE)
 
-Written 2026-12-08. The full background plan is in `acl/optionbdothis.txt`.
+Written 2026-12-08. **Updated 2026-12-11.** The full background plan is in `acl/optionbdothis.txt`.
+
+## Status as of 2026-12-11
+
+- **Paper text is complete:**
+  - `SRW/acl_latex.tex` / `.pdf` was rewritten section by section (Steps 1–10, each approved; log in `SRW/revision_plan.txt`).
+  - The final checks are in `SRW/final_checks.txt`.
+  - The re-audit is in `SRW/audit_v2.txt`.
+- **The only blocker is the human labels.**
+  - 0 / 160 MedQuAD rows and 0 / 40 Cancer-Myth rows are labelled (both annotators, checked Dec 11).
+  - The paper has 10 red `\pending{}` placeholders that only these labels can fill.
+- **Done since Dec 8:**
+  - stronger judge GPT5-rub (K1);
+  - judge-model × prompt 2×2 (K2);
+  - duplicate exclusion (K3);
+  - related-work survey of 8 studies (K4);
+  - data card (K5);
+  - Figures 1–3;
+  - the survey now includes Chen et al. 2025;
+  - wording fixes from audit v2.
+- **In progress:** a larger Gemini judge on the 1,400 MedQuAD answers (audit v2 item C), to test judge size on the Google side too. It is pre-registered before any judgment exists.
+
+### Remaining schedule
+
+| When | Who | What |
+|---|---|---|
+| **Now – Dec 18** | Juli + Jillian | Label 160 MedQuAD items (`rescore_outputs/human_annotation_1024/`, guide `acl/labelling_guide.md`) and 40 Cancer-Myth items (`rescore_outputs/cancer_myth_human/`, guide `acl/cancer_myth_labelling_guide.md`). Do it independently, without opening any `KEY_do_not_open.json`. |
+| Dec 18–19 | Michael | Run `python analysis/human_annotation.py score` and `python analysis/cancer_myth_human.py score`; send the disagreement lists. |
+| Dec 19–20 | Juli + Jillian | Adjudicate; write `adjudicated.json`; re-run `score`. |
+| Dec 21–23 | Claude (with Juli's approval) | Fill the 10 placeholders from `results.json` only and interpret them by the pre-registered rules. |
+| Dec 28–Jan 4 | all three | Each co-author reads the PDF cold. |
+| Jan 5–9 | Juli | Confirm the SRW long-paper page limit and checklist on the CFP. Paste the **new** abstract into OpenReview. Do a final anonymity check. |
+| **Jan 10** | Juli | Submit: non-archival; disclose ARR 9744; upload proof of student status. |
 
 ## 0. Decisions and checks (done 2026-12-08)
 
@@ -38,7 +70,7 @@ Written 2026-12-08. The full background plan is in `acl/optionbdothis.txt`.
 
 I didn't label anything myself. The labels have to come from people, or they don't fix the weakness.
 
-**Steps**
+**Steps** (original timetable; superseded by the schedule at the top)
 
 | When | Who | What |
 |---|---|---|
@@ -131,7 +163,7 @@ Counts: 585 false-presupposition (FP) items and 150 NFP items per cell.
   - Spread of the FP correction rate across judges: 23.4 pts (pretrained), 19.1 (SFT), 13.8 (Phi).
   - Cohen's κ on the 3-way Sharpness score: 0.42 (GPT-4o vs. Gemini), 0.23 (GPT-4o vs. nano), 0.31 (Gemini vs. nano).
   - Binarised κ: 0.66 / 0.43 / 0.51.
-  - gpt-5-nano is the outlier (most lenient), as on MedQuAD.
+  - gpt-5-nano is the outlier: the most lenient judge here. (Corrected Dec 11: on MedQuAD it is one of the *strictest*, so its relative strictness reverses between the tasks.)
 - **The ranking of models flips with the judge.** Phi vs. pretrained Qwen on "fails it": 56.4% vs. 73.0% under GPT-4o, but 81.5% vs. 64.6% under Gemini. This is a good concrete example for the paper (descriptive only: Phi ran at a different token budget).
 - **The effect direction is robust; the level is not.** The SFT effect has the same sign under every judge, but the absolute rate depends heavily on the judge. This is exactly the paper's thesis. Report the per-judge rates, not one number.
 
@@ -168,24 +200,21 @@ Counts: 585 false-presupposition (FP) items and 150 NFP items per cell.
 - Report only as "which judge is closest to a person on contested items", never as overall accuracy.
 - **Suggested timing:** Dec 17–18, right after the 160-item MedQuAD labels, so the calibration is still fresh.
 
-## 3. Other analyses (no new GPU)
+## 3. Other analyses: ALL DONE (Dec 9–11)
 
-All done from existing outputs:
-- **Dec 10:** rebuild Table 1 at 1,024 tokens without GRPO. κ is already computed: 0.77 between the two Gemini prompts, 0.24 / 0.28 against Nano.
-- **Dec 10:** turn the completed-answers check (599 questions, in `optionbdothis.txt` A3) into `analysis/completed_only.py`, with its test family fixed in advance.
-- **Dec 11:** drop the 32 duplicate train/eval questions from the main tables.
-- **Dec 11:** stronger judge (plan item B2), optional. Run one frontier judge on the 1,024-token responses.
+| Item | Result | Where |
+|---|---|---|
+| Table at 1,024 tokens without GRPO | done | `SRW/acl_latex.tex` Table 3 |
+| Completed-answers check (599) | done | `analysis/completed_only.py` |
+| Duplicate exclusion (K3) | the conclusion is unchanged | `rescore_outputs/dedup_1024.json` |
+| Stronger judge GPT5-rub (K1) | agrees with Nano (κ 0.63), not Gemini (0.19–0.24) | `rescore_outputs/stronger_judge_summary.json` |
+| Judge model × prompt (K2) | model effect +38.1 pts vs. prompt effect +0.9 | `rescore_outputs/prompt_model_2x2.json` |
+| Survey (K4) | 8 studies: 6 LLM-graded, 5 single judge, 0 report cap rates | `SRW/related_work_survey.csv`, `rescore_outputs/survey_counts.json` |
+| Data card (K5) | done | `rescore_outputs/data_card.json` |
 
-## 4. Writing
+## 4. Writing: DONE except the human-label placeholders
 
-| When | What |
-|---|---|
-| **Dec 8 (done)** | **First full draft in ACL format: `SRW/acl_latex.tex` / `SRW/acl_latex.pdf`.** It has the new title, 1,024 tokens as the main setting, GRPO removed, and Cancer-Myth plus the completed-answers check included. Every number is traced in `SRW/NUMBERS.md`. The red `\pending{}` markers are the human-label results. 8 pages, of which about 5.5 are main text. |
-| Dec 15–21 | Freeze all numbers (human labels + Cancer-Myth + tables). Start the new `acl_latex.tex` from the outline in `optionbdothis.txt` §3.5, with the new title and abstract §3.6. |
-| Dec 22–28 | Full draft. Figure 1: the same answers, 3–4 judges, accuracy at 256 vs. 1,024 tokens. |
-| Dec 29–Jan 4 | Related work (verified list in §5), limitations, appendix. Each co-author reads it cold. |
-| Jan 5–9 | Polish and check page fit. Anonymity scan of the PDF metadata, supplement, and repo links (no `technojules/…` or `mli5/…` Hugging Face names). |
-| Jan 10 | Submit on OpenReview: non-archival, disclose ARR 9744, upload proof of student status. Aim one day early. |
+See the schedule at the top. All numbers are traced in `SRW/NUMBERS.md`.
 
 ## Cost so far (as of Dec 8)
 - **Modal:** about $10–12 for Cancer-Myth generation at 1,024 and 2,048 tokens, plus smoke tests.
