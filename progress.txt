@@ -321,3 +321,16 @@ Not pushed to the public GitHub repo, on purpose:
     vs Han & Kim / Zhang not stated).
   - CLAUDE.md rules 1, 2, 4, 5 pass; rule 3 mostly (no alternative evaluation designs discussed).
   - New weaknesses N1-N9; plan A-F awaiting Juli's decisions (C, D, E need spend).
+
+2026-12-11  Audit v2 plan approved by Juli (A, B, C, F). A = human labels (Juli + Jillian; Claude never labels).
+2026-12-11  Step B DONE: wording fixes (no numbers changed)
+  - N6: abstract "judge model, not the prompt wording" -> "matters far more than the wording of the two prompts
+    we tested"; "a larger judge sides with its own provider" -> "the one larger judge we ran, gpt-5, sides with
+    its own provider" (abstract + 4.1); 4.1 paragraph title now "Testing two explanations: judge size and
+    prompt wording"; 4.1 adds "we tested a larger judge only from OpenAI, so this argues against the
+    small-model explanation on one side of the split, not on both"; 4.4 "strictness is not a fixed property
+    of a judge" -> "its strictness relative to the other judges reversed between the two tasks";
+    Conclusion "whatever the prompt or judge size" -> "under both prompts we tested and with a larger OpenAI
+    judge".
+  - N5: intro now states what is new relative to Han & Kim 2026 and Zhang 2026.
+  - Checks: build OK, 0 overfull/undefined, 0 banned words, 10 \pending; main text ends on page 8.
