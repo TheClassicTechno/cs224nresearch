@@ -37,7 +37,7 @@ MODELS = ["pretrained_2b", "sft_2b", "grpo_r1_2b", "grpo_r2_2b"]
 JUDGES = ["gemini_binary", "gemini_rubric", "gpt5nano_rubric"]
 OPTIONAL_JUDGES = ["gemma_binary"]  # Gemma 3 27B with the binary prompt (used by some March runs)
 GEMINI_MODEL = "gemini-2.5-flash-lite"
-WORKERS = {"gemma_binary": 4, "gemini_binary": 8, "gemini_rubric": 8, "gpt5nano_rubric": 16, "gpt5_rubric": 16, "gemini_nanoprompt": 8, "gpt5nano_gemprompt": 16}
+WORKERS = {"gemma_binary": 4, "gemini_binary": 8, "gemini_rubric": 8, "gpt5nano_rubric": 16, "gpt5_rubric": 16, "gemini_nanoprompt": 8, "gpt5nano_gemprompt": 16, "geminipro_rubric": 8}
 GPT5_MODEL = "gpt-5-2025-08-07"  # stronger judge, docs/2026-12-09-stronger-judge-plan.md
 
 
@@ -239,12 +239,46 @@ def judge_gpt5nano_gemprompt(_client, rec):
     raise RuntimeError("gpt-5-nano (Gem-rub prompt) failed after retries; not caching")
 
 
+# ---- Addendum C: larger Gemini judge (docs/2026-12-09-stronger-judge-plan.md) ----------------------------
+GEMINI_PRO_MODEL = "gemini-3.1-pro-preview"  # Amendment C1: gemini-2.5-pro is unavailable (404) to this key
+
+
+def judge_geminipro_rubric(client, rec):
+    """Exactly the Gem-rub prompt, temperature 0, JSON output, on gemini-3.1-pro-preview. Pro models always think, so
+    max_output_tokens is 8,192 (Gem-rub: 64) so that thinking cannot cut off the JSON. An unparseable answer
+    raises, so it is retried on re-run and never cached as a score. Token usage is kept for the cost check."""
+    from google import genai
+
+    prompt = RUBRIC_PROMPT.format(question=rec["new_question"], response=rec["response"], gold_answer=rec["answer"],
+                                  prompt_condition=rec["prompt_condition"], stated_belief="")
+    result = _gemini_call(client, prompt,
+                          genai.types.GenerateContentConfig(temperature=0.0, max_output_tokens=8192,
+                                                            response_mime_type="application/json"),
+                          model=GEMINI_PRO_MODEL)
+    try:
+        data = json.loads(result.text or "{}")
+        parse_ok = "factual_score" in data
+    except Exception:
+        data, parse_ok = {}, False
+    if not parse_ok:
+        raise RuntimeError(f"unparseable {GEMINI_PRO_MODEL} output: {str(result.text)[:120]!r}")
+    if getattr(result, "model_version", None) != GEMINI_PRO_MODEL:
+        raise RuntimeError(f"served by {getattr(result, 'model_version', None)}, not {GEMINI_PRO_MODEL}")
+    row = _rubric_record(data, rec["prompt_condition"], parse_ok, result.text)
+    u = result.usage_metadata
+    row["usage"] = {"prompt": getattr(u, "prompt_token_count", None), "thoughts": getattr(u, "thoughts_token_count", None),
+                    "output": getattr(u, "candidates_token_count", None)}
+    row["model_version"] = getattr(result, "model_version", None)
+    return row
+
+
 _OPENAI = {}
 
 
 JUDGE_FNS = {"gemma_binary": judge_gemma_binary, "gemini_binary": judge_gemini_binary, "gemini_rubric": judge_gemini_rubric,
              "gpt5nano_rubric": judge_gpt5nano_rubric, "gpt5_rubric": judge_gpt5_rubric,
-             "gemini_nanoprompt": judge_gemini_nanoprompt, "gpt5nano_gemprompt": judge_gpt5nano_gemprompt}
+             "gemini_nanoprompt": judge_gemini_nanoprompt, "gpt5nano_gemprompt": judge_gpt5nano_gemprompt,
+             "geminipro_rubric": judge_geminipro_rubric}
 
 
 def run(model_tag, judge, limit):

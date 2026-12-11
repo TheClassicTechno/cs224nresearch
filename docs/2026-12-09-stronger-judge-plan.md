@@ -90,3 +90,18 @@ GPT5-rub tested judge size on the OpenAI side only. Gemini 2.5 Flash-Lite is a s
   - Then the disagreement follows the provider on both sides, and the Limitations sentence "the Google side rests on one small model" can be removed.
 - **Anything in between** is reported as it is, with no story attached.
 - A larger judge is not assumed to be correct. Only human labels can say which judge is closer to people.
+
+### Amendment C1, 2026-12-11 (before any cached judgment; approved by Juli)
+- **`gemini-2.5-pro` cannot be used.** The API returns 404: "no longer available to new users". The 6 smoke-test calls all failed, and nothing was cached or billed.
+- **`gemini-2.5-flash` cannot be used either.** Probed with a trivial prompt, it reports `model_version: gemini-3.5-flash-lite`, so the alias is served by a different model.
+  - `gemini-2.5-flash-lite`, the existing Gem-bin / Gem-rub judge, still reports itself.
+- **New judge:** `gemini-3.1-pro-preview`, the only larger Gemini model available. Every cached row records `model_version`; rows from any other version are invalid.
+- **Confound, stated now:** size and version change together, so the result can only speak to a more capable Gemini judge, not to size alone.
+  - The interpretation rules above are unchanged.
+  - The "capacity" outcome would read "capability (size and version together)".
+- **Disclosure:** to estimate cost, 6 uncached calls were made to `gemini-3.1-pro-preview` on the first 3 responses of each model.
+  - Their scores were seen (3, 1, 1, 4, 1, 3).
+  - Mean tokens per call: 1,320 input, 593 thinking, 34 output.
+  - These outputs are not used; the full run re-judges these items.
+- **Cost estimate:** about $14 (likely $10–20), using the official prices fetched today ($2 / $12 per 1M input / output tokens, prompts ≤ 200k).
+- Everything else is unchanged: prompt (`RUBRIC_PROMPT`), temperature 0, JSON output, `max_output_tokens` 8,192, retry-not-cache on parse failure, the 1,400 responses, the outcomes and the rules.
