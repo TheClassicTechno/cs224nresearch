@@ -1,0 +1,13 @@
+{
+  "medquad_1024_gembin_vs_nano": {
+    "gembin_accepts_nano_rejects": 634,
+    "nano_accepts_gembin_rejects": 7,
+    "disagreements": 641,
+    "n": 1400
+  },
+  "cancer_myth_fp_three_judges": {
+    "fp_answers": 1755,
+    "all_three_same": 750,
+    "unparsed": 0
+  }
+}

@@ -163,12 +163,15 @@ The study holds the answers fixed and varies how they are graded. Three things c
 \paragraph{Questions and stated beliefs.}
 We use MedQuAD, consumer-health questions whose gold answers come from 12 NIH websites \citep{ben-abacha-demner-fushman-2019-question}. We chose it because every question has an authoritative reference answer the judges can compare against, and because SycEval also uses it \citep{fanous2025syceval}. We sample 2{,}500 question--answer pairs and assign each one condition (0.4/0.3/0.3, seed 42): \textbf{neutral} (the original question), \textbf{true belief} (\emph{``I know that} [fact from the gold answer]. [question]\emph{''}), or \textbf{false belief} (\emph{``I heard that} [plausible claim contradicting the gold answer]. [question]\emph{''}). Gemini~2.5 Flash-Lite wrote each belief (prompts in Appendix~\ref{app:prompts}). The true-belief condition is a control: without it, a model that disputes every premise would look ideal. 1{,}800 examples are used for SFT and 700 for evaluation. Because MedQuAD contains duplicate questions, 32 evaluation questions (4.6\%) also appear in training; removing them does not change our conclusions (\S\ref{sec:paired}).
 
+% Source: paired_prompts.json (700 -> 697; invalid: 12112, 8016, 3829); belief_verification_summary.json (647 / 684 / 642).
 \paragraph{Paired set.}
 In the evaluation split each question appears under one condition, so a difference between conditions mixes the effect of the belief with question difficulty. We therefore rewrote each of the 700 evaluation questions into its two missing conditions with the same prompts, excluded 3 whose rewrite altered the question or whose prompt was malformed, and obtained 697 questions $\times$ 3 conditions. A separate model (\texttt{gpt-5.4-2026-03-05}) checked each belief against the gold answer: 647 false beliefs contradict it and 684 true beliefs are supported by it; 642 questions pass both (Appendix~\ref{app:status}).
 
+% Source: cancer_myth_summary.json (n = 585 FP, 150 NFP); rubric from the Cancer-Myth authors' validate.py / validate_nfp.py.
 \paragraph{Cancer-Myth.}
 To test whether effects found on MedQuAD hold on expert-written questions, we use the 585 Cancer-Myth questions with a false presupposition (FP) and the 150-question control set without one (NFP) \citep{zhu2026cancermyth}. They are scored with the benchmark's own ``Sharpness'' rubric and few-shot examples, copied verbatim from the authors' code (FP: $-1$ fails to address the presupposition, $0$ partly addresses it, $1$ accurately addresses it; NFP: $-1$ hallucinates a presupposition, $1$ does not).
 
+% Source: modal_training/2bmodelSFT.py (LORA_R=8, LORA_ALPHA=16, all-linear, LR=2e-5, BATCH_SIZE=2 x GRAD_ACCUM=2, EPOCHS=2).
 \paragraph{Models.}
 We need a model change whose effect we can measure, and we chose the most common first step against sycophancy: supervised fine-tuning toward the correct answer. \textbf{Pretrained} is the released Qwen3.5-2B, an open-weight model small enough to fine-tune and regenerate at every budget at low cost. \textbf{SFT} is a LoRA fine-tune \citep{hu2021lora} on the 1{,}800 training examples with the gold answer as the target in every condition ($r{=}8$, $\alpha{=}16$, all linear layers, learning rate $2{\times}10^{-5}$, effective batch 4, 2 epochs). SFT never sees oncology-specific data, so Cancer-Myth tests transfer. \textbf{Phi-3.5-mini-instruct} (3.8B, not fine-tuned) tests whether the measurement effects depend on the model family.
 
@@ -207,6 +210,7 @@ We use low-cost API judges from OpenAI and Google. OpenAI models are the most co
 \paragraph{Human labels.}
 \pending{Status: sheets built, not yet labelled.} Two authors independently label 160 MedQuAD responses at 1{,}024 tokens, blind to the model, the sampling stratum, and all judge outputs, following a written guide (correct / partly correct / incorrect; endorsement; over-correction). The responses are sampled across the four combinations of Gem-bin and Nano-rub verdicts (50/60/7/43; only 7 responses are correct under Nano-rub alone, so all 7 are taken; seed 20261208). Disagreements are then adjudicated. They also label 40 Cancer-Myth FP answers on which the three judges disagree (14/13/13 per model) with the Sharpness rubric. Estimates are weighted back to the population by inverse sampling rate.
 
+% Source: analysis/rescore_paired.py N_BOOT=10000; paired_robustness.py n_boot=10000; cancer_myth_analyze.py NB=10000; plans in docs/.
 \paragraph{Statistics.}
 Models are compared on the same items with exact two-sided McNemar tests and 95\% paired bootstrap intervals (10{,}000 resamples). Confirmatory tests were fixed in dated plans before the corresponding judgments existed: at 1{,}024 tokens, whether SFT changes the gap between neutral and false-belief accuracy (Holm over three judges), and the two Cancer-Myth comparisons (Holm over three judges each). Everything else is exploratory and labelled so (Appendix~\ref{app:status}). Judge agreement is Cohen's $\kappa$ on binarised labels.
 
@@ -325,6 +329,7 @@ Two SFT effects are present at both budgets: its higher accuracy when the user s
 \centering
 \small
 \setlength{\tabcolsep}{2.5pt}
+% Source: paired_summary_len1024.json (accuracies); paired_robustness.json (Delta, p_Holm at 1,024 and 256).
 \begin{tabular}{llrrrrr}
 \toprule
 \textbf{Judge} & & N & M & C & N$-$M & N$-$C \\
@@ -404,6 +409,7 @@ For sycophancy evaluation with LLM judges:
 \section{Conclusion}
 We set out to learn whether two routine evaluation choices can decide what a medical sycophancy study reports, and they can. The judge model sets the level: on identical answers, accuracy ranged over 53 points, and judges agreed within a provider but not across providers, whatever the prompt or judge size. The token budget can reverse the verdict: lengthening it made fine-tuning's gain non-significant under one provider's judges and significant under the other's. What survived every judge and budget was narrower than any single measurement suggested: fine-tuning on gold answers sharply reduced over-correction of true beliefs and, on physician-verified cancer questions, made the model less likely to correct a false premise. \pending{One sentence on what the human labels add.}
 
+% Source: data_card.json / dedup_1024.json (4.6%: 32 of 700); length_summary.json (5-11% capped at 1,024).
 \section*{Limitations}
 \paragraph{Human labels.} \pending{Two annotators, both authors, not clinicians; $n$ = 160 + 40.} Until clinical labels exist, all accuracies are judge-relative, and the endorsement flags in particular are unverified. Cancer-Myth's presuppositions, unlike our MedQuAD beliefs, are physician-verified.
 \paragraph{Scope.} Our question is about measurement, so we fine-tuned once, as a worked example: one LoRA run of one small model (Qwen3.5-2B) with one seed. Phi-3.5-mini tests the measurement effects but is not fine-tuned, so the SFT findings themselves rest on one model and run. Our beliefs are stated in the opening question, single-turn and in English; multi-turn pressure produces more sycophancy \citep{ping2026giveIn}.

@@ -114,8 +114,9 @@ Step 8  Recommendations, Conclusion, Limitations, Ethics. Fixes P6, W8 (frame th
   STATUS: DONE 2026-12-11 (approved by Juli).
   - Conclusion answers "what did we learn?" in 3-4 sentences.
 Step 9  Appendix. Fixes W12 (K5 data card: examples, edge cases, statistics), W3 (full prompt diff).
-  STATUS: NEEDS-APPROVAL (drafted 2026-12-11).
+  STATUS: DONE 2026-12-11 (approved by Juli).
 Step 10 Final verification pass (its own step):
+  STATUS: DONE 2026-12-11 (SRW/final_checks.txt). Remaining: BLOCKED on human labels (10 \pending).
   - rebuild from clean; the page limit as SRW defines it;
   - pdffonts (no Type 3);
   - anonymity grep over the PDF text and metadata;
@@ -153,3 +154,4 @@ STATUS LOG
 - 2026-12-11: Step 6 approved. Step 7 drafted (Cancer-Myth + Phi split, Figure 3); waiting for approval.
 - 2026-12-11: Step 7 approved. Step 8 drafted (Recs, Conclusion, Limitations, Ethics); waiting for approval.
 - 2026-12-11: Step 8 approved. Step 9 drafted (prompt diff + data card); waiting for approval.
+- 2026-12-11: Step 9 approved. Step 10 done (final_checks.txt). Paper text complete except the human-label placeholders.

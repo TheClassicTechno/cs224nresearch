@@ -1,24 +1,34 @@
 # Where every number in `SRW/acl_latex.tex` comes from
 
-Checked 2026-12-08. Re-run the script in the right-hand column to regenerate any number.
+Checked 2026-12-08; table and section numbers updated and new rows added 2026-12-11 (SRW revision Step 10). Re-run the script in the right-hand column to regenerate any number.
 
 | Paper location | Numbers | Source file | Script |
 |---|---|---|---|
-| Table 1, §4.1 (1,024 accuracies, flags, Δ, p) | 73.9 / 27.6 …; Δ +1.9 / +2.9 / +4.9 | `rescore_outputs/length_summary.json` (`summary`, `sft_vs_pretrained.*@1024`) | `analysis/rescore_length.py` |
-| §4.1 κ at 256 and 1,024 | 0.74 / 0.24 / 0.28 → 0.77 / 0.24 / 0.28 | `rescore_outputs/judge_kappa_budget.json` | `analysis/judge_kappa_budget.py` |
-| §4.1 asymmetry (634 vs. 7) | 1,024, pretrained + SFT pooled | computed in session from `rescore_outputs/judgments/*_len1024__*.jsonl`; reproduce with `rescore_analyze.load` | — |
-| Table 2, §4.2 (256 vs. 1,024, gains, cap rates, medians) | +5.1 / +8.1 / +1.6; 98.1 / 88.4 → 11.1 / 4.9 | `length_summary.json` (`cap`, `short_vs_long`) | `analysis/rescore_length.py` |
-| Table 2 "both finished" | n = 599; +2.8 / +4.2 / +2.5 | `rescore_outputs/completed_only.json` | `analysis/completed_only.py` |
-| Table 3, §4.3 (paired 1,024 accuracies, gaps, flags) | 72.0 / 70.7 / 76.8 …; flags 41.3 → 50.6 … | `rescore_outputs/paired_summary_len1024.json` | `analysis/rescore_paired.py` |
-| Table 3 Δ, p_Holm, verified subset | +5.9 / +3.6 / +0.4; 0.022 / 0.25 / 0.91 | `rescore_outputs/paired_robustness.json` | `analysis/paired_robustness.py` |
-| §4.3 flags at 256 | 47.3 → 59.1; 12.1 → 17.5 | `rescore_outputs/paired_summary.json` | `analysis/rescore_paired.py` |
-| Table 4, §4.4 Cancer-Myth | all rates, C1 / C2, κ, spreads, 577 | `rescore_outputs/cancer_myth_summary.json` | `analysis/cancer_myth_analyze.py` |
-| §4.4 "same score on 750 of 1,755" | 1,005 disagree | printed by `analysis/cancer_myth_human.py make` (population) | — |
-| §4.4 Cancer-Myth truncation | 0.0; +3.5; −5.8 vs. −7.5 | `rescore_outputs/cancer_myth_truncation.json` | `analysis/cancer_myth_truncation.py` |
-| Appendix C Phi | 80.5 … 24.5, 96.9 %, κ | `rescore_outputs/phi_replication.json` | `analysis/phi_replication.py` |
-| Appendix B paired-set flow | 697 / 647 / 684 / 642 | `rescore_outputs/belief_verification_summary.json`, `paired_counts.json` | `analysis/belief_verification.py` |
-| Appendix D lineage cosine | mean < 1e-3 over 186 matrices | `rescore_outputs/grpo_init_check.json` | `modal_training/check_grpo_init.py` |
-| **All `\pending{}`** | human labels | `rescore_outputs/human_annotation_1024/results.json`, `rescore_outputs/cancer_myth_human/results.json` | `analysis/human_annotation.py score`, `analysis/cancer_myth_human.py score` |
+| Abstract, §1 RQ answers | 53; κ ≤ 0.30 / 0.61–0.78; 5–7 vs. 32–44 pts; 88–98 %; +5.1→+1.9, +8.1→+2.9, +1.6→+4.9; −4.3…−8.5 | rows below (stronger_judge_summary, prompt_model_2x2, length_summary, cancer_myth_summary) | — |
+| §1 gap, Table 1 (survey) | 5/7 LLM judge, 4/5 single judge, 3/7 no budget, 0/7 cap rate; κ .84/.87/.96/.94, 71 % | `SRW/related_work_survey.csv` | reading log, `SRW/computations.txt` K4 |
+| Figure 1 | all points | `summary.json` (256), `length_summary.json` (1,024), `stronger_judge_summary.json` | `analysis/make_fig_judges.py` |
+| Table 2 (judges), App. A prompt differences | model IDs, five differences, 8,192 tokens | `analysis/rescore_judge.py`, `training/response_scorer.py` | — (code) |
+| §3 Models | r 8, α 16, LR 2e-5, batch 2×2, 2 epochs | `modal_training/2bmodelSFT.py` | — (code) |
+| §3 Statistics | 10,000 resamples | `analysis/rescore_paired.py` (N_BOOT), `paired_robustness.py`, `cancer_myth_analyze.py` | — (code) |
+| Table 3, §4.1 (1,024 accuracies, flags, Δ, p; Gem-bin/Gem-rub/Nano-rub) | 73.9 / 27.6 …; Δ +1.9 / +2.9 / +4.9 | `rescore_outputs/length_summary.json` | `analysis/rescore_length.py` |
+| Table 3 GPT5-rub, §4.1 K1 | 21.0 / 27.6; Δ +6.6 [3.0, 10.1]; κ 0.19 / 0.24 / 0.63; 710 vs. 3; spread 52.9 / 48.1 | `rescore_outputs/stronger_judge_summary.json` | `analysis/stronger_judge_analyze.py` |
+| Table 4, §4.1 K2 | 69.0 / 62.0 / 24.7 / 30.0; +38.1 / +0.9; κ 0.78 / 0.65 / 0.23–0.30 | `rescore_outputs/prompt_model_2x2.json` | `analysis/prompt_model_2x2.py` |
+| §4.1 κ at 256 and 1,024 | 0.74 / 0.24 / 0.28 → 0.77 / 0.24 / 0.28; 90.6 / 54.2 / 58.6 % | `rescore_outputs/judge_kappa_budget.json` | `analysis/judge_kappa_budget.py` |
+| §4.1 asymmetry | 634 vs. 7 of 641 | `rescore_outputs/agreement_counts.json` | `analysis/agreement_counts.py` |
+| Table 5, §4.2 (budget, gains with stars, cap rates, medians) | +5.1 / +8.1 / +1.6; +7.4 … +3.6; 98.1 / 88.4 → 11.1 / 4.9; 752 / 440 | `length_summary.json` (`cap`, `sft_vs_pretrained`, `short_vs_long`) | `analysis/rescore_length.py` |
+| Table 5 "both finished" | n = 599; +2.8 / +4.2 / +2.5 | `rescore_outputs/completed_only.json` | `analysis/completed_only.py` |
+| Table 6, §4.3 (paired 1,024 accuracies, gaps, flags) | 72.0 / 70.7 / 76.8 …; flags 41.3 → 50.6, 9.5 → 0.9 … | `rescore_outputs/paired_summary_len1024.json` | `analysis/rescore_paired.py` |
+| Table 6 Δ, p_Holm, verified subset (N−M ≤ 0.19 / 0.89) | +5.9 / +3.6 / +0.4; 0.022 / 0.25 / 0.91 | `rescore_outputs/paired_robustness.json` | `analysis/paired_robustness.py` |
+| §4.3 duplicates excluded | n = 666; +6.5 (.017) / +4.1 (.17) / −0.5 (.88) | `rescore_outputs/dedup_1024.json` (`exact_32`) | `analysis/dedup_1024.py` |
+| §4.3 flags at 256; endorse ratio 2.7–3.9 | 47.3 → 59.1; 12.1 → 17.5 | `rescore_outputs/paired_summary.json` (+ `_len1024`) | `analysis/rescore_paired.py` |
+| Figure 3, §4.4, Table 7 (App. C) Cancer-Myth | all rates, C1 / C2, κ, spreads, 577 | `rescore_outputs/cancer_myth_summary.json` | `analysis/cancer_myth_analyze.py`, `make_fig_cancermyth.py` |
+| §4.4 "same score on 750 of 1,755" | 750 / 1,755 (42.7 %) | `rescore_outputs/agreement_counts.json` | `analysis/agreement_counts.py` |
+| §4.4 Cancer-Myth budget contrast | 0.0; +3.5 [1.1, 6.4]; −5.8 vs. −7.5 | `rescore_outputs/cancer_myth_truncation.json` | `analysis/cancer_myth_truncation.py` |
+| §4.5, App. E Phi | 96.9 / 0.2 %; +5.4–17.8; spread 37.0 / 24.5; κ 0.73 / 0.36–0.39 | `rescore_outputs/phi_replication.json` | `analysis/phi_replication.py` |
+| App. B data card | 261/214/225; 8 / 145 / 13 / 16 words; 648/43/4/2; examples 1702, 3835, 4667 | `rescore_outputs/data_card.json` | `analysis/data_card.py` |
+| App. B / D excluded questions; paired-set flow | 12112, 8016, 3829; 697 / 647 / 684 / 642 | `rescore_outputs/paired_prompts.json`, `belief_verification_summary.json` | `analysis/belief_verification.py` |
+| App. F lineage cosine | mean < 1e-3 over 186 matrices | `rescore_outputs/grpo_init_check.json` | `modal_training/check_grpo_init.py` |
+| **All `\pending{}`** (10 placeholders) | human labels | `rescore_outputs/human_annotation_1024/results.json`, `rescore_outputs/cancer_myth_human/results.json` | `analysis/human_annotation.py score`, `analysis/cancer_myth_human.py score` |
 
 ## Changed from the desk-rejected ARR 9744 version
 - New title and abstract; 1,024 tokens is now the main setting.

@@ -283,3 +283,14 @@ Not pushed to the public GitHub repo, on purpose:
     unpaired 214 false-belief items -- now stated.
   - Self-correction: called "Alstrm" an encoding error "in MedQuAD"; only our copy is known -> reworded.
   - Checks: build OK, 0 overfull, 0 undefined, 0 banned words, \pending 11, anonymity clean; 12 pages total.
+
+2026-12-11  SRW rewrite Step 9 APPROVED by Juli.
+2026-12-11  SRW rewrite Step 10 (final verification pass) DONE -- see SRW/final_checks.txt
+  - Clean rebuild OK; 0 overfull / undefined / "??"; main text ends on page 8; fonts embedded, 0 Type 3;
+    metadata empty; acl.sty untouched; anonymity, banned and doubled words clean (false positives listed).
+  - All 20 citation keys resolve; the 6 not yet claim-checked were checked today (arXiv, PubMed, MedQuAD readme).
+  - Added 6 missing "% Source" comments; new analysis/agreement_counts.py replaces two "computed in session"
+    counts (634 vs 7; 750 of 1,755), both reproduce; NUMBERS.md rewritten for current numbering.
+  - Correction: I had reported "11" \pending placeholders; one match was the macro definition. Real count: 10.
+  - Blocked on humans: 10 placeholders need the 160 + 40 human labels. Juli: confirm the SRW page limit,
+    update the OpenReview abstract (it changed in Step 1).

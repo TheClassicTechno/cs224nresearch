@@ -1,0 +1,48 @@
+FINAL VERIFICATION PASS (revision Step 10), 2026-12-11. SRW/acl_latex.tex -> SRW/acl_latex.pdf
+
+BUILD
+  - latexmk -C, then a fresh build: exit 0; PDF timestamp new. 0 overfull, 21 underfull (cosmetic),
+    0 undefined or multiply-defined references, 0 "??" in the PDF text. 12 pages in total.
+PAGE LIMIT
+  - Main text (Abstract .. Conclusion) ends on page 8; Limitations from page 8, Ethics + References from page 9,
+    appendix after. ACL rules exclude Limitations/Ethics/References/appendix from the limit.
+  - STILL TO CONFIRM (Juli, C4): the NAACL 2027 SRW long-paper limit on the CFP page.
+FONTS / METADATA
+  - pdffonts: every font embedded and subset; 0 Type 3. PDF Title/Author/Subject/Keywords empty.
+TEMPLATE
+  - acl.sty unchanged since it was added (git log: one commit; no working-tree change); [review] mode.
+ANONYMITY
+  - PDF text, .tex, .bib searched for author names, username, email, institution, course, repo, ARR/9744:
+    0 real hits (false positives only: "arr" inside words, TikZ style "arr", Da Huang = co-author of the
+    cited Wei et al. 2023). Prior ARR 9744 submission is disclosed on the form, not in the paper.
+WORDS
+  - Banned words (acl/CLAUDE.md list): 0 in .tex and PDF.
+  - Doubled words: 3 matches, all false positives ("Chen Chen" author name; "What causes Causes of
+    Diabetes ?" verbatim MedQuAD question; adjacent "no" table cells).
+CITATIONS (20 keys, all resolve)
+  - Checked against the source this revision: li2026scoping, philipp2026german (arXiv abstracts, 12-09);
+    perez2022, sharma2024, wei2023simple, zheng2023 (arXiv abstracts, 12-11); chen2025helpfulness (PubMed
+    abstract PMID 41107408, 12-11: "comply with illogical requests ... equivalent drug relationships");
+    ben-abacha 2019 ("12 NIH websites": MedQuAD readme.txt, 12-11; the abstract says "trusted sources").
+  - Earlier (audit V5, 12-08): zhu2026cancermyth, zhang2026sensitive, ping2026giveIn, han2026swapping
+    (wording fixed), kohli2026nine, feuer2025style, joy2026medpress, manoranjan2026patient.
+  - Read in full for the survey (K4): fanous2025syceval, sycoeval2026, yuan2025echobench.
+  - hu2021lora: method citation only.
+NUMBERS
+  - Every number-bearing paragraph/table in the main text has a "% Source:" comment (scripted check;
+    6 comments added in this step: Paired set, Cancer-Myth, Models, Statistics, Table 6, Limitations).
+  - SFT hyperparameters re-checked against modal_training/2bmodelSFT.py; "10,000 resamples" against
+    N_BOOT / n_boot / NB in the three analysis scripts (the 2,000-resample kappa CIs are not reported).
+  - Two "computed in session" counts now have a script: analysis/agreement_counts.py ->
+    rescore_outputs/agreement_counts.json (634 vs 7 of 641; 750 of 1,755). Both reproduce.
+  - SRW/NUMBERS.md rewritten for the current table/figure/section numbering, with rows for every number
+    added in Steps 1-9.
+HUMAN LABELS (C5) -- BLOCKED on Juli and Jillian
+  - 10 \pending placeholders remain (lines 42, 74, 112, 211, 286 x2, 368, 386, 410, 414). The paper
+    must not be submitted with any of them. Claude must never fill them without real human labels.
+TITLE / ABSTRACT vs. OPENREVIEW (C5)
+  - The abstract was rewritten in Step 1; Juli must paste the new abstract (and check the title) into the
+    OpenReview form before submitting.
+OPTIONAL
+  - Chen et al. 2025 has an open-access PMC version (PMC12534679 per earlier notes). If its full text can
+    be read, it could be added to the Table 1 survey instead of being omitted.
