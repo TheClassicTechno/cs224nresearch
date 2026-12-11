@@ -349,3 +349,8 @@ Not pushed to the public GitHub repo, on purpose:
     Any change to parsing will be added to the pre-registration first.
   - Added analysis/gemini_pro_analyze.py (applies the Addendum C rule mechanically; asserts 700 rows/model,
     parse_ok and model_version). Not run yet.
+2026-12-11  Step C scheduling (Juli chose: run 250/day)
+  - cron and launchd cannot read ~/Documents on this Mac (TCC), so the launchd attempt failed with no API calls made.
+  - analysis/run_geminipro_daily.sh now runs as a detached loop (started 14:50 PST): one batch daily at 00:15 PST, exits at 1,400 rows.
+    Log: local_runs/geminipro_daily.log (git-ignored). A reboot or logout stops it; restart command in the script header.
+  - Pre-registration Amendment C2 added: daily batches; no analysis before all 1,400 rows; rule for the one JSON-list output.

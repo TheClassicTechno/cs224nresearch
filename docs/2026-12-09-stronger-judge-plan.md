@@ -105,3 +105,14 @@ GPT5-rub tested judge size on the OpenAI side only. Gemini 2.5 Flash-Lite is a s
   - These outputs are not used; the full run re-judges these items.
 - **Cost estimate:** about $14 (likely $10–20), using the official prices fetched today ($2 / $12 per 1M input / output tokens, prompts ≤ 200k).
 - Everything else is unchanged: prompt (`RUBRIC_PROMPT`), temperature 0, JSON output, `max_output_tokens` 8,192, retry-not-cache on parse failure, the 1,400 responses, the outcomes and the rules.
+
+### Amendment C2 (2026-12-11, after 244 of 1,400 judgments; no result looked at)
+
+- **Daily quota:** this key allows 250 `gemini-3.1-pro` requests per day (Tier 1). The first run stopped at 244 rows.
+- **Procedure:** the remaining judgments are collected in daily batches (about 5 days, ending around Dec 16), using the same model, prompt and settings.
+  - Cached rows are never re-judged.
+  - The `model_version` guard stays in place, so a row served by any other model is rejected.
+- **No analysis before completion:** no accuracy, agreement or flag rate is computed until all 1,400 rows exist. The analysis script (`analysis/gemini_pro_analyze.py`) asserts this.
+- **Known parse case:** one response (pretrained #54) came back as a JSON list wrapping the object, which the current parser rejects. It will be retried like any other failure.
+  - If it is still unparseable once every other row is done, a parsing rule (unwrap a one-element list) will be added here first, before any analysis, and applied to all rows alike.
+- **Code fix, no effect on any saved row:** the retry loop used to return `None` once the quota ran out ("'NoneType' object has no attribute 'text'"). It now raises. Failed calls are not saved.
