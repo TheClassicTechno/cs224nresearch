@@ -354,3 +354,11 @@ Not pushed to the public GitHub repo, on purpose:
   - analysis/run_geminipro_daily.sh now runs as a detached loop (started 14:50 PST): one batch daily at 00:15 PST, exits at 1,400 rows.
     Log: local_runs/geminipro_daily.log (git-ignored). A reboot or logout stops it; restart command in the script header.
   - Pre-registration Amendment C2 added: daily batches; no analysis before all 1,400 rows; rule for the one JSON-list output.
+2026-12-13  Step C status: 494 / 1,400 rows (pretrained 494, SFT 0). Results still not looked at.
+  - The Dec 12 batch added 250 rows. Then the prepaid credit ran out (402), and the Dec 13 batch got only 402/429
+    (the rejected calls counted toward the 250/day limit).
+  - Juli added $10 of credit; a test request works again.
+  - The Dec 13 batch hung for 9 h on dropped connections. Killed it and added a 5-minute timeout per Gemini request
+    (analysis/rescore_judge.py; tested on flash-lite).
+  - The loop (pid 77285) runs next at Dec 14 00:15; expected done Dec 17. Cost so far ~$4.67 (from usage fields);
+    remaining ~906 rows ~= $8.6 at the same rate, so the $10 credit is just enough.

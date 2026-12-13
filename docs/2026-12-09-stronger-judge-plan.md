@@ -116,3 +116,7 @@ GPT5-rub tested judge size on the OpenAI side only. Gemini 2.5 Flash-Lite is a s
 - **Known parse case:** one response (pretrained #54) came back as a JSON list wrapping the object, which the current parser rejects. It will be retried like any other failure.
   - If it is still unparseable once every other row is done, a parsing rule (unwrap a one-element list) will be added here first, before any analysis, and applied to all rows alike.
 - **Code fix, no effect on any saved row:** the retry loop used to return `None` once the quota ran out ("'NoneType' object has no attribute 'text'"). It now raises. Failed calls are not saved.
+- **Update 2026-12-13 (494 of 1,400 rows; still no result looked at):** the prepaid credit ran out during the Dec 12 batch. The rejected calls also counted against the daily request limit.
+  - Credit was added on Dec 13.
+  - A batch that hung on dropped connections was stopped, and Gemini requests now time out after 5 minutes.
+  - Remaining batches: Dec 14–17, same settings.

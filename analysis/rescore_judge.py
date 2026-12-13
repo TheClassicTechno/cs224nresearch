@@ -304,7 +304,8 @@ def run(model_tag, judge, limit):
     if judge.startswith(("gemini", "gemma")):
         from google import genai
 
-        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        # 5-minute per-request timeout: without it a dropped connection hung a batch for hours (2026-12-13).
+        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=genai.types.HttpOptions(timeout=300_000))
     lock = threading.Lock()
     fn = JUDGE_FNS[judge]
     with open(path, "a") as out, ThreadPoolExecutor(WORKERS[judge]) as pool:
