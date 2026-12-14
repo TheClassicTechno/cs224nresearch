@@ -178,9 +178,15 @@ A = ½·[(Δ_Nano(R-Nano) − Δ_Nano(R-Gem)) + (Δ_Gem-rub(R-Gem) − Δ_Gem-ru
 - **D7** Venue (ARR Jan 4 vs. the SRW plan): open. It does not affect this design.
 
 ## Smoke test (allowed before approval; results are not used for any outcome)
-**Still required before the real runs:** an R-Nano smoke run with `--judge-model gpt-5.4-nano-2026-03-17`. The only
-R-Nano smoke run so far used the retired model and failed (404), so the nano reward path has been checked only from
-the Mac (live calls), not inside a training step.
+**2026-12-14 smoke test** (VESSL A100-80GB, ~0.34 GPU-h; logs in `vessl/smoke_logs/2026-12-14/`). All exits 0.
+- **R-Nano with gpt-5.4-nano-2026-03-17:** 6 steps, 0 failed judge groups. Total 577 s, of which steps 2–6 took
+  ≈ 91 s/step, the same as R-Gem. The SFT init check passed again (186 modules, min cos 0.9999994).
+- **Evaluation generation (Amendment E1)**, 24 prompts each, all three batches completed:
+  - SFT on the eval set;
+  - GRPO on the paired rewrites using the adapter just trained (186 modules attached, adapter SHA-256 recorded).
+- **Environment check:** the 24 regenerated SFT responses (A100, merged adapter) differ from the old L4 file. 0/24 are
+  identical, and 16/24 share their first 200 characters. Mean length is 588 vs 557 new tokens; 20 vs 21 of 24 stopped
+  at EOS. This confirms the plan to compare GRPO only against SFT regenerated in the same environment.
 
 `--quick-test` runs (2 steps, 8 prompts) for each arm with `--init-adapter`. Its purpose is to confirm the init check
 passes on the real adapter and to measure seconds per step, with 1 run alone and with 3 at once on one A100.

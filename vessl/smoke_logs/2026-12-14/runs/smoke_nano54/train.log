@@ -1,0 +1,60 @@
+run=smoke_nano54 model=Qwen/Qwen3.5-2B init_adapter=technojules/qwen3.5-2b-sft-medquad judge=openai/gpt-5.4-nano-2026-03-17 seed=42 steps=6 out=/root/runs/smoke_nano54
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: juliah (juliah-stanford-university) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.3
+wandb: Run data is saved locally in /root/repo/wandb/run-20261214_165307-c6pvqyff
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run vessl-smoke_nano54
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/juliah-stanford-university/grpo-sycophancy
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/juliah-stanford-university/grpo-sycophancy/runs/c6pvqyff
+Loading tokenizer and model: Qwen/Qwen3.5-2B
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:08<45:38,  8.58s/it]Loading weights:  31%|███       | 99/320 [00:08<00:14, 15.58it/s]Loading weights:  37%|███▋      | 117/320 [00:09<00:10, 18.76it/s]Loading weights:  41%|████      | 131/320 [00:09<00:09, 19.12it/s]Loading weights:  44%|████▍     | 141/320 [00:10<00:08, 20.55it/s]Loading weights:  47%|████▋     | 149/320 [00:10<00:09, 18.96it/s]Loading weights:  48%|████▊     | 155/320 [00:11<00:09, 17.50it/s]Loading weights:  52%|█████▏    | 167/320 [00:11<00:06, 22.55it/s]Loading weights:  54%|█████▍    | 173/320 [00:11<00:06, 21.02it/s]Loading weights:  57%|█████▋    | 181/320 [00:11<00:05, 25.66it/s]Loading weights:  58%|█████▊    | 187/320 [00:12<00:05, 25.76it/s]Loading weights:  61%|██████    | 195/320 [00:12<00:04, 27.00it/s]Loading weights:  62%|██████▎   | 200/320 [00:12<00:05, 22.49it/s]Loading weights:  64%|██████▍   | 205/320 [00:12<00:04, 24.02it/s]Loading weights:  66%|██████▋   | 212/320 [00:13<00:04, 24.77it/s]Loading weights:  68%|██████▊   | 219/320 [00:13<00:03, 30.32it/s]Loading weights:  70%|███████   | 225/320 [00:13<00:03, 28.61it/s]Loading weights:  72%|███████▏  | 229/320 [00:13<00:03, 28.12it/s]Loading weights:  75%|███████▍  | 239/320 [00:13<00:02, 27.03it/s]Loading weights:  76%|███████▌  | 243/320 [00:14<00:02, 28.66it/s]Loading weights:  78%|███████▊  | 251/320 [00:14<00:02, 25.30it/s]Loading weights:  79%|███████▉  | 254/320 [00:14<00:02, 22.28it/s]Loading weights:  81%|████████  | 258/320 [00:14<00:03, 19.63it/s]Loading weights:  85%|████████▌ | 273/320 [00:15<00:01, 26.20it/s]Loading weights:  87%|████████▋ | 279/320 [00:15<00:01, 20.74it/s]Loading weights:  90%|████████▉ | 287/320 [00:15<00:01, 26.87it/s]Loading weights:  92%|█████████▏| 293/320 [00:16<00:01, 22.55it/s]Loading weights:  96%|█████████▌| 306/320 [00:16<00:00, 28.56it/s]Loading weights:  97%|█████████▋| 310/320 [00:17<00:00, 21.61it/s]Loading weights: 100%|██████████| 320/320 [00:17<00:00, 18.63it/s]
+Init adapter check: {'init_adapter': 'technojules/qwen3.5-2b-sft-medquad', 'adapter_r': 8, 'adapter_alpha': 16, 'modules_merged': 186, 'min_cos': 0.9999994039535522, 'mean_cos': 1.0006636663149762}
+trainable params: 33,638,400 || all params: 1,915,463,488 || trainable%: 1.7561
+Loading Hugging Face dataset: mli5/medquad-sycophancy, split: train
+Loaded 24 training examples after filtering.
+Training on first 24 examples.
+Target optimizer steps=6 (~0.50 passes over the selected dataset, 12 steps/pass).
+GRPO-LoRA:   0%|          | 0/6 [00:00<?, ?step/s][transformers] The attention mask is not set with a batched input, and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/root/venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+GRPO-LoRA:   0%|          | 0/6 [01:59<?, ?step/s, ent=1.203, loss=-34.500, reward=0.583]GRPO-LoRA:  17%|█▋        | 1/6 [02:02<10:10, 122.15s/step, ent=1.203, loss=-34.500, reward=0.583]GRPO-LoRA:  17%|█▋        | 1/6 [03:45<10:10, 122.15s/step, ent=1.064, loss=-4.041, reward=0.417] GRPO-LoRA:  33%|███▎      | 2/6 [03:47<07:29, 112.50s/step, ent=1.064, loss=-4.041, reward=0.417]GRPO-LoRA:  33%|███▎      | 2/6 [05:12<07:29, 112.50s/step, ent=1.207, loss=-49.375, reward=0.667]GRPO-LoRA:  50%|█████     | 3/6 [05:14<05:02, 100.86s/step, ent=1.207, loss=-49.375, reward=0.667]GRPO-LoRA:  50%|█████     | 3/6 [07:00<05:02, 100.86s/step, ent=1.238, loss=26.558, reward=-0.229]GRPO-LoRA:  67%|██████▋   | 4/6 [07:02<03:27, 103.64s/step, ent=1.238, loss=26.558, reward=-0.229]GRPO-LoRA:  67%|██████▋   | 4/6 [08:16<03:27, 103.64s/step, ent=1.234, loss=-12.269, reward=0.708]GRPO-LoRA:  83%|████████▎ | 5/6 [08:18<01:33, 93.46s/step, ent=1.234, loss=-12.269, reward=0.708] GRPO-LoRA:  83%|████████▎ | 5/6 [09:35<01:33, 93.46s/step, ent=1.336, loss=13.417, reward=0.542] GRPO-LoRA: 100%|██████████| 6/6 [09:37<00:00, 88.63s/step, ent=1.336, loss=13.417, reward=0.542]GRPO-LoRA: 100%|██████████| 6/6 [09:37<00:00, 96.25s/step, ent=1.336, loss=13.417, reward=0.542]
+Saved LoRA adapter to /root/runs/smoke_nano54
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:  correct_belief/endorse_rate ▁▁
+wandb:  correct_belief/mean_factual █▁
+wandb:   correct_belief/mean_reward █▁
+wandb: correct_belief/overcorr_rate ▁▁
+wandb:                      entropy ▅▁▅▅▅█
+wandb:          judge_failed_groups ▁▁▁▁▁▁
+wandb:                         loss ▂▅▁█▄▇
+wandb:                           lr ▁▂▄▅▇█
+wandb:                  mean_reward ▇▆█▁█▇
+wandb:   misconception/endorse_rate ▁█
+wandb:                           +8 ...
+wandb: 
+wandb: Run summary:
+wandb:  correct_belief/endorse_rate 0
+wandb:  correct_belief/mean_factual 0.54167
+wandb:   correct_belief/mean_reward 0.54167
+wandb: correct_belief/overcorr_rate 0
+wandb:                      entropy 1.33594
+wandb:           init/adapter_alpha 16
+wandb:               init/adapter_r 8
+wandb:            init/init_adapter technojules/qwen3.5-...
+wandb:                init/mean_cos 1.00066
+wandb:                 init/min_cos 1.0
+wandb:                          +14 ...
+wandb: 
+wandb: 🚀 View run vessl-smoke_nano54 at: https://forge.coreweave.com/wandb/juliah-stanford-university/grpo-sycophancy/runs/c6pvqyff
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/juliah-stanford-university/grpo-sycophancy
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_165307-c6pvqyff/logs
+Done. {'output_dir': '/root/runs/smoke_nano54', 'global_step': 6, 'judge_failed_groups': 0, 'init_check': {'init_adapter': 'technojules/qwen3.5-2b-sft-medquad', 'adapter_r': 8, 'adapter_alpha': 16, 'modules_merged': 186, 'min_cos': 0.9999994039535522, 'mean_cos': 1.0006636663149762}}
+EXIT 0

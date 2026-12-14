@@ -4,9 +4,11 @@ Unattended VESSL smoke test for Option A (approved by Juli 2026-12-13: take the 
   1. Poll every 2 min until A100 x1 has capacity, then create workspace "sycophancy" (storage at /root).
   2. Wait until it is running, read its SSH endpoint, write a "Host vessl-grpo" block in ~/.ssh/config.
   3. Sync code + .env, run vessl/setup.sh.
-  4. Smoke runs (SFT init, 6 steps each, no HF push):
-       a) smoke_nano alone   b) smoke_gem alone   c) 3 runs at once (conc_nano1, conc_gem, conc_nano2)
-  5. Copy logs to vessl/smoke_logs/, then ALWAYS pause the workspace (also on any error, and at a 2.5 h cap).
+  4. Smoke checks (2026-12-14 plan; the 2026-12-13 plan's logs are in vessl/smoke_logs/):
+       a) smoke_nano54: R-Nano reward with gpt-5.4-nano-2026-03-17 (pre-registration D8), SFT init, 6 steps
+       b) evaluation generation (Amendment E1), 24 prompts each: SFT on the eval set, and the GRPO path on the
+          paired rewrites using the adapter that (a) just saved
+  5. Copy logs to vessl/smoke_logs/2026-12-14/, then ALWAYS pause the workspace (also on any error, at a 2.5 h cap).
 
 Run on the Mac:  /opt/homebrew/Caskroom/miniconda/base/bin/python vessl/auto_smoke.py
 Log: vessl/auto_smoke.log
@@ -21,7 +23,7 @@ import time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LOG = os.path.join(REPO, "vessl", "auto_smoke.log")
-OUT = os.path.join(REPO, "vessl", "smoke_logs")
+OUT = os.path.join(REPO, "vessl", "smoke_logs", "2026-12-14")
 VESSL = os.path.expanduser("~/.local/bin/vesslctl")
 HOST = "vessl-grpo"
 KEY = os.path.expanduser("~/.ssh/id_ed25519")
@@ -33,6 +35,7 @@ CREATE = [VESSL, "workspace", "create", "--name", NAME, "--cluster", "cluster-be
 GPU_CAP_S = 2.5 * 3600
 ADAPTER = "technojules/qwen3.5-2b-sft-medquad"
 SMOKE = f"--quick-test --quick-steps 6 --init-adapter {ADAPTER}"
+NANO = "--judge-provider openai --judge-model gpt-5.4-nano-2026-03-17"
 
 
 def log(msg):
@@ -209,11 +212,31 @@ def wait_runs(names, t_create, limit_s=3600):
         time.sleep(30)
 
 
+def wait_evals(names, t_create, limit_s=3600):
+    t0 = time.time()
+    while True:
+        r = ssh("grep -a -H '^EXIT' " + " ".join(f"/root/eval/logs/{n}.log" for n in names) + " 2>/dev/null || true",
+                timeout=60, check=False)
+        lines = [l for l in r.stdout.splitlines() if "EXIT" in l]
+        if len(lines) == len(names):
+            for l in lines:
+                log(l)
+            if any(not l.endswith("EXIT 0") for l in lines):
+                raise RuntimeError("eval smoke failed (see smoke_logs/2026-12-14/eval/)")
+            return
+        if time.time() - t0 > limit_s or time.time() - t_create > GPU_CAP_S:
+            raise RuntimeError(f"eval smoke {names} not finished in time")
+        time.sleep(30)
+
+
 def fetch_logs():
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(os.path.join(OUT, "runs"), exist_ok=True)
     run(f"ssh -o BatchMode=yes {HOST} 'cd /root/runs 2>/dev/null && find . -name \"*.log\" -o -name \"cmd.sh\" | tar -czf - -T -' "
         f"| tar -xzf - -C '{os.path.join(OUT, 'runs')}'", shell=True, timeout=300)
+    os.makedirs(os.path.join(OUT, "eval"), exist_ok=True)
+    run(f"ssh -o BatchMode=yes {HOST} 'cd /root/eval 2>/dev/null && ls logs/*.log *_smoke.json 2>/dev/null | tar -czf - -T -' "
+        f"| tar -xzf - -C '{os.path.join(OUT, 'eval')}'", shell=True, timeout=300)
     r = ssh("cat /root/setup.log 2>/dev/null; nvidia-smi; pip list 2>/dev/null | grep -iE '^(torch|transformers|peft|flash-linear)'",
             timeout=120, check=False)
     with open(os.path.join(OUT, "env.txt"), "w") as f:
@@ -237,15 +260,14 @@ def main():
         if "setup done" not in r.stdout:
             raise RuntimeError("setup.sh failed; see smoke_logs/env.txt")
 
-        launch("smoke_nano", f"{SMOKE} --judge-provider openai")
-        wait_runs(["smoke_nano"], t_create)
-        launch("smoke_gem", f"{SMOKE} --judge-provider gemini")
-        wait_runs(["smoke_gem"], t_create)
-        launch("conc_nano1", f"{SMOKE} --judge-provider openai --seed 1")
-        launch("conc_gem", f"{SMOKE} --judge-provider gemini --seed 1")
-        launch("conc_nano2", f"{SMOKE} --judge-provider openai --seed 2")
-        wait_runs(["conc_nano1", "conc_gem", "conc_nano2"], t_create)
-        log("all smoke runs finished")
+        launch("smoke_nano54", f"{SMOKE} {NANO}")
+        wait_runs(["smoke_nano54"], t_create)
+        ssh("bash /root/repo/vessl/launch_eval.sh evs_sft --kind sft --name smoke_sft --prompts eval --max-examples 24",
+            timeout=60)
+        ssh("bash /root/repo/vessl/launch_eval.sh evs_grpo --kind grpo --name smoke_grpo --adapter /root/runs/smoke_nano54 "
+            "--prompts paired --max-examples 24", timeout=60)
+        wait_evals(["evs_sft", "evs_grpo"], t_create)
+        log("all smoke checks finished")
     except Exception as e:
         log(f"ERROR: {type(e).__name__}: {e}")
     finally:
