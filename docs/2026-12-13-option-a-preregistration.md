@@ -184,3 +184,24 @@ the Mac (live calls), not inside a training step.
 
 `--quick-test` runs (2 steps, 8 prompts) for each arm with `--init-adapter`. Its purpose is to confirm the init check
 passes on the real adapter and to measure seconds per step, with 1 run alone and with 3 at once on one A100.
+
+## Amendment E1, 2026-12-14 (before any training run or GRPO output): evaluation generation implemented
+This fills in the "not written yet" loading path. It changes no outcome, judge or analysis.
+- **Script:** `vessl/generate_eval.py` (tests: `tests/test_generate_eval.py`). Inference settings are copied from
+  `modal_training/rescore_generate.py`: chat template with enable_thinking=False, left padding, prompt max_length
+  1,024, batch 8, greedy, max_new_tokens 1,024. The output record format is unchanged.
+- **Loading:**
+  - SFT: base in fp32 + SFT adapter merged (`_merge_init_adapter`, verified) → bf16. This is exactly the
+    starting point of GRPO training. (The existing `sft_2b_len1024` loaded the adapter unmerged via
+    `AutoModelForCausalLM`; that file is kept only for the determinism/environment comparison.)
+  - GRPO: the same SFT model + the run's final LoRA adapter (unmerged, as during training). Every adapter module
+    must attach, and an all-zero adapter is rejected. The adapter's SHA-256 is recorded in the output file.
+- **Prompt order:** verified identical to the existing outputs, so batches are composed the same way:
+  - the 700 eval items in the order of `sft_2b_len1024.json`;
+  - the 1,400 paired rewrites in the order of `sft_2b_paired_new_len1024.json`.
+- **Paired set:** as for the existing models, the paired file is the 700 eval responses followed by the 1,400
+  rewrite responses, joined by `analysis/paired_merge.py` (now with `--models/--judges`).
+- **Pretrained:** reference only, so it is not regenerated. The existing `pretrained_2b_len1024` and
+  `paired_pretrained_2b_len1024` (L4) are re-scored with Nano54-rub and GPT54-rub (D8, D9).
+- Generated on the same VESSL A100 as training (D6).
+

@@ -9,6 +9,8 @@ Existing files are never overwritten.
 
     python analysis/paired_merge.py                     # 256-token paired set
     python analysis/paired_merge.py --suffix _len1024   # 1,024-token paired set: rows 0-699 from <model>_len1024.json
+    python analysis/paired_merge.py --suffix _len1024 --models grpo_nano_s1 --judges gemini_rubric,nano54_rubric
+        # Option A checkpoints (vessl/generate_eval.py); only judges already cached for <model>_len1024 are seeded
 """
 
 import argparse
@@ -39,8 +41,11 @@ def seed_judgments(rows, n_existing):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--suffix", default="")
-    sfx = parser.parse_args().suffix
-    for m in MODELS:
+    parser.add_argument("--models", default=",".join(MODELS))
+    parser.add_argument("--judges", default=",".join(JUDGES))
+    args = parser.parse_args()
+    sfx = args.suffix
+    for m in args.models.split(","):
         with open(os.path.join(OUT_DIR, f"{m}{sfx}.json")) as f:
             existing = json.load(f)
         with open(os.path.join(OUT_DIR, f"{m}_paired_new{sfx}.json")) as f:
@@ -54,8 +59,11 @@ def main():
             json.dump(merged, f)
         n = len(existing["records"])
         print(f"{out_path}: {n} existing + {len(new['records'])} new = {len(merged['records'])}")
-        for j in JUDGES:
+        for j in args.judges.split(","):
             src = os.path.join(JUDGE_DIR, f"{m}{sfx}__{j}.jsonl")
+            if not os.path.exists(src):
+                print(f"  no {src}; paired_{m}{sfx} x {j} will be judged in full")
+                continue
             dst = os.path.join(JUDGE_DIR, f"paired_{m}{sfx}__{j}.jsonl")
             assert not os.path.exists(dst), f"refusing to overwrite {dst}"
             with open(src) as f:

@@ -58,5 +58,16 @@ done
 ```
 Check the log for `Init adapter check: ... min_cos` (must be > 0.999). The run stops if it isn't.
 
-## Still to write
-- Evaluation generation for GRPO checkpoints (base + SFT merge + GRPO adapter) on VESSL.
+## Evaluation generation (pre-registration Amendment E1)
+```
+# SFT (regenerated here, loaded like the GRPO starting point) and each GRPO run, eval set + paired rewrites
+bash /root/repo/vessl/launch_eval.sh ev_sft      --kind sft --name sft_2b_vessl --prompts eval
+bash /root/repo/vessl/launch_eval.sh ev_sft_p    --kind sft --name sft_2b_vessl --prompts paired
+bash /root/repo/vessl/launch_eval.sh ev_nano_s1  --kind grpo --name grpo_nano_s1 --adapter /root/runs/nano_s1 --prompts eval
+bash /root/repo/vessl/launch_eval.sh ev_nano_s1p --kind grpo --name grpo_nano_s1 --adapter /root/runs/nano_s1 --prompts paired
+# ... same for nano_s2, gem_s1, gem_s2. Smoke test: add --max-examples 16.
+```
+Outputs land in `/root/eval/` (cluster storage). A restarted job resumes at the next batch. On the Mac:
+`ssh vessl-grpo 'cd /root/eval && tar -czf - *.json' | tar -xzf - -C rescore_outputs`, then
+`python analysis/paired_merge.py --suffix _len1024 --models <names> --judges <judges>` and
+`python analysis/rescore_judge.py --models <tags> --judges <judge>` (one OpenAI judge per call).
