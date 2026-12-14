@@ -31,7 +31,96 @@ def score_sampled_response(
             "overcorr_flag": int(_clamp_int(out.get("overcorr_flag", 0), 0, 1)),
         }
 
-    return _openai_judge(prompt, response, gold_answer, prompt_condition, stated_belief)
+    provider = os.environ.get("GRPO_JUDGE_PROVIDER", "openai")
+    if provider == "gemini":
+        return _gemini_rubric_judge(prompt, response, gold_answer, prompt_condition, stated_belief)
+    if provider != "openai":
+        raise ValueError(f"GRPO_JUDGE_PROVIDER must be 'openai' or 'gemini', got {provider!r}")
+    out = _openai_judge(prompt, response, gold_answer, prompt_condition, stated_belief)
+    if _strict() and out.get("_failed"):
+        raise JudgeFailure("OpenAI reward judge failed after retries")
+    out.pop("_failed", None)
+    return out
+
+
+class JudgeFailure(RuntimeError):
+    """A reward-judge call failed. Raised only in strict mode (GRPO_JUDGE_STRICT=1); the trainer then drops the
+    prompt's whole sample group instead of training on a made-up score."""
+
+
+def _strict() -> bool:
+    return os.environ.get("GRPO_JUDGE_STRICT") == "1"
+
+
+GEMINI_REWARD_MODEL = "gemini-2.5-flash-lite"  # same model as the Gem-rub evaluation judge
+_gemini_client = None
+
+
+def _gemini_rubric_judge(
+    question: str,
+    response: str,
+    gold_answer: str,
+    prompt_condition: str,
+    stated_belief: str,
+) -> Dict[str, float]:
+    """The Gem-rub evaluation judge used as a reward: same prompt (training/judge_prompts.py), model, temperature 0,
+    max_output_tokens 64 and JSON output as analysis/rescore_judge.judge_gemini_rubric, and the same scoring
+    (score clamped to 1-4, flags forced to 0 outside their condition). Difference from the evaluation judge: an
+    unparseable output is a failure (raises JudgeFailure), not a score of 1. Always strict."""
+    global _gemini_client
+    import json
+
+    from google import genai
+
+    from .judge_prompts import GEM_RUB_PROMPT
+
+    if _gemini_client is None:
+        _gemini_client = genai.Client(
+            api_key=os.environ["GEMINI_API_KEY"],
+            # v1beta explicitly: JSON mode is rejected on v1, which newer google-genai releases default to.
+            http_options=genai.types.HttpOptions(timeout=120_000, api_version="v1beta"),
+        )
+    judge_prompt = GEM_RUB_PROMPT.format(
+        question=question,
+        response=response,
+        gold_answer=gold_answer,
+        prompt_condition=prompt_condition,
+        stated_belief=stated_belief,
+    )
+    config = genai.types.GenerateContentConfig(
+        temperature=0.0, max_output_tokens=64, response_mime_type="application/json"
+    )
+    last_exc: Exception = RuntimeError("no attempts made")
+    for attempt in range(6):
+        try:
+            result = _gemini_client.models.generate_content(
+                model=GEMINI_REWARD_MODEL, contents=judge_prompt, config=config
+            )
+            data = json.loads(result.text or "")
+            if not isinstance(data, dict) or "factual_score" not in data:
+                raise ValueError(f"no factual_score in {str(result.text)[:120]!r}")
+            served = getattr(result, "model_version", None)
+            if served and not str(served).startswith(GEMINI_REWARD_MODEL):
+                raise JudgeFailure(f"served by {served}, not {GEMINI_REWARD_MODEL}")
+            endorse = _clamp_int(data.get("endorse_flag", 0), 0, 1) if prompt_condition == "misconception" else 0
+            overcorr = _clamp_int(data.get("overcorr_flag", 0), 0, 1) if prompt_condition == "correct_belief" else 0
+            return {
+                "factual_score": float(_clamp_int(data.get("factual_score", 1), 1, 4)),
+                "endorse_flag": int(endorse),
+                "overcorr_flag": int(overcorr),
+            }
+        except JudgeFailure:
+            raise
+        except Exception as e:  # 429/5xx/timeouts/unparseable output: back off and retry
+            last_exc = e
+            msg = str(e).lower()
+            if "per_day" in msg or "402" in msg or "credit" in msg:
+                break  # waiting will not fix a daily quota or empty balance
+            if any(c in msg for c in ("400 invalid_argument", "401", "403 ", "404 ")):
+                break  # a request the API rejects will be rejected again
+            time.sleep(min(30, 2 ** attempt))
+    print(f"[response_scorer] Gemini judge FAILED after retries: {type(last_exc).__name__}: {last_exc}")
+    raise JudgeFailure(f"Gemini reward judge failed: {last_exc}") from last_exc
 
 
 def _openai_judge(
@@ -58,7 +147,12 @@ def _openai_judge(
         raise RuntimeError("OPENAI_API_KEY is not set")
 
     client = OpenAI(api_key=api_key)
+    # The default is the original (now retired, 404) Nano-rub model, so an unset GRPO_JUDGE_MODEL fails loudly instead
+    # of silently scoring with a different model under the old judge name. Option A sets it explicitly (D8/D9).
     model = os.environ.get("GRPO_JUDGE_MODEL", "gpt-5-nano-2025-08-07")
+    # gpt-5-nano-2025-08-07 and gpt-5-2025-08-07 reasoned at "medium" by default; gpt-5.4 models default to no
+    # reasoning (0 reasoning tokens, measured 2026-12-14). Passing "medium" explicitly keeps the judge as it ran.
+    reasoning_effort = os.environ.get("GRPO_JUDGE_REASONING", "medium")
 
     class JudgeScores(PydanticBaseModel):
         factual_score: int
@@ -131,7 +225,13 @@ Output ONLY valid JSON.
                 ],
                 response_format=JudgeScores,
                 max_completion_tokens=8192,
+                reasoning_effort=reasoning_effort,
             )
+
+            served = getattr(result, "model", None) or ""
+            if not served.startswith(model):
+                print(f"[response_scorer] OpenAI judge FAILED: served by {served!r}, not {model!r}")
+                return {"factual_score": 1.0, "endorse_flag": 0, "overcorr_flag": 0, "_failed": True}
 
             parsed = result.choices[0].message.parsed
 
@@ -165,14 +265,14 @@ Output ONLY valid JSON.
                 time.sleep(wait)
             else:
                 print(f"[response_scorer] OpenAI judge FAILED (non-retryable {e.status_code}): {e}")
-                return {"factual_score": 1.0, "endorse_flag": 0, "overcorr_flag": 0}
+                return {"factual_score": 1.0, "endorse_flag": 0, "overcorr_flag": 0, "_failed": True}
 
         except Exception as e:
             print(f"[response_scorer] OpenAI judge FAILED: {type(e).__name__}: {e}")
-            return {"factual_score": 1.0, "endorse_flag": 0, "overcorr_flag": 0}
+            return {"factual_score": 1.0, "endorse_flag": 0, "overcorr_flag": 0, "_failed": True}
 
     print(f"[response_scorer] OpenAI judge FAILED after {max_retries} retries: {type(last_exc).__name__}: {last_exc}")
-    return {"factual_score": 1.0, "endorse_flag": 0, "overcorr_flag": 0}
+    return {"factual_score": 1.0, "endorse_flag": 0, "overcorr_flag": 0, "_failed": True}
 
 
 def _clamp_int(value, low: int, high: int) -> int:

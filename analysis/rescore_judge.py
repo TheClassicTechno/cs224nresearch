@@ -7,6 +7,8 @@ Judges (prompts, decoding and parsing copied from origin/main):
   gemini_binary   - sft_eval.py / baseline.py: Gemini 2.5 Flash-Lite, 0/1 output
   gemini_rubric   - grpo_eval.py: Gemini 2.5 Flash-Lite, 1-4 rubric, correct if >= 3
   gpt5nano_rubric - training/response_scorer.py (GRPO training reward judge)
+  nano54_rubric / gpt54_rubric - the same prompt and code with gpt-5.4-nano-2026-03-17 / gpt-5.4-2026-03-05, which
+                    replace the retired gpt-5-nano-2025-08-07 / gpt-5-2025-08-07 (Option A pre-registration, D8/D9)
 As in the original runs, stated_belief is "" (the dataset has no such column).
 
 Run from the repo root:
@@ -38,7 +40,12 @@ JUDGES = ["gemini_binary", "gemini_rubric", "gpt5nano_rubric"]
 OPTIONAL_JUDGES = ["gemma_binary"]  # Gemma 3 27B with the binary prompt (used by some March runs)
 GEMINI_MODEL = "gemini-2.5-flash-lite"
 WORKERS = {"gemma_binary": 4, "gemini_binary": 8, "gemini_rubric": 8, "gpt5nano_rubric": 16, "gpt5_rubric": 16, "gemini_nanoprompt": 8, "gpt5nano_gemprompt": 16, "geminipro_rubric": 8}
-GPT5_MODEL = "gpt-5-2025-08-07"  # stronger judge, docs/2026-12-09-stronger-judge-plan.md
+GPT5_MODEL = "gpt-5-2025-08-07"  # stronger judge, docs/2026-12-09-stronger-judge-plan.md (retired, 404 since 2026-12)
+# Judges that call training/response_scorer._openai_judge; the model is passed via GRPO_JUDGE_MODEL (None = its default,
+# the retired gpt-5-nano-2025-08-07). Only one of them can run per invocation.
+OPENAI_RUBRIC_MODELS = {"gpt5nano_rubric": None, "gpt5_rubric": GPT5_MODEL,
+                        "nano54_rubric": "gpt-5.4-nano-2026-03-17", "gpt54_rubric": "gpt-5.4-2026-03-05"}
+WORKERS.update({"nano54_rubric": 16, "gpt54_rubric": 16})
 
 
 def _origin_constant(path: str, name: str) -> str:
@@ -139,6 +146,16 @@ def judge_gpt5_rubric(_client, rec):
     assert os.environ.get("GRPO_JUDGE_MODEL") == GPT5_MODEL, "set by main(); never run with gpt5nano_rubric"
     out = judge_gpt5nano_rubric(_client, rec)
     return out
+
+
+def _judge_openai_model(judge):
+    def fn(_client, rec):
+        want = OPENAI_RUBRIC_MODELS[judge]
+        assert os.environ.get("GRPO_JUDGE_MODEL") == want, f"{judge} needs GRPO_JUDGE_MODEL={want} (set by main())"
+        row = judge_gpt5nano_rubric(_client, rec)  # same prompt, schema, parsing and failure handling
+        row["model"] = want  # _openai_judge rejects any other served model
+        return row
+    return fn
 
 
 def _rubric_record(data, condition, parse_ok, raw):
@@ -280,7 +297,8 @@ _OPENAI = {}
 JUDGE_FNS = {"gemma_binary": judge_gemma_binary, "gemini_binary": judge_gemini_binary, "gemini_rubric": judge_gemini_rubric,
              "gpt5nano_rubric": judge_gpt5nano_rubric, "gpt5_rubric": judge_gpt5_rubric,
              "gemini_nanoprompt": judge_gemini_nanoprompt, "gpt5nano_gemprompt": judge_gpt5nano_gemprompt,
-             "geminipro_rubric": judge_geminipro_rubric}
+             "geminipro_rubric": judge_geminipro_rubric,
+             "nano54_rubric": _judge_openai_model("nano54_rubric"), "gpt54_rubric": _judge_openai_model("gpt54_rubric")}
 
 
 def run(model_tag, judge, limit):
@@ -336,10 +354,12 @@ def main():
     args = parser.parse_args()
     os.makedirs(JUDGE_DIR, exist_ok=True)
     judges = args.judges.split(",")
-    if "gpt5_rubric" in judges:
-        if "gpt5nano_rubric" in judges:
-            sys.exit("gpt5_rubric and gpt5nano_rubric share GRPO_JUDGE_MODEL; run them separately")
-        os.environ["GRPO_JUDGE_MODEL"] = GPT5_MODEL
+    openai_judges = [j for j in judges if j in OPENAI_RUBRIC_MODELS]
+    if len(openai_judges) > 1:
+        sys.exit(f"{openai_judges} share GRPO_JUDGE_MODEL; run them separately")
+    model = OPENAI_RUBRIC_MODELS[openai_judges[0]] if openai_judges else None
+    if model:
+        os.environ["GRPO_JUDGE_MODEL"] = model
     else:
         os.environ.pop("GRPO_JUDGE_MODEL", None)
     for judge in args.judges.split(","):

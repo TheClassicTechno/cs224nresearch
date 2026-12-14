@@ -1,0 +1,60 @@
+run=conc_gem2 model=Qwen/Qwen3.5-2B init_adapter=technojules/qwen3.5-2b-sft-medquad judge=gemini/default seed=2 steps=6 out=/root/runs/conc_gem2
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: juliah (juliah-stanford-university) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.3
+wandb: Run data is saved locally in /root/repo/wandb/run-20261214_043511-888skihg
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run vessl-conc_gem2
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/juliah-stanford-university/grpo-sycophancy
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/juliah-stanford-university/grpo-sycophancy/runs/888skihg
+Loading tokenizer and model: Qwen/Qwen3.5-2B
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:17<1:34:37, 17.80s/it]Loading weights:   1%|          | 2/320 [00:17<39:09,  7.39s/it]  Loading weights:  19%|█▉        | 61/320 [00:18<00:41,  6.28it/s]Loading weights:  21%|██        | 66/320 [00:19<00:42,  5.95it/s]Loading weights:  23%|██▎       | 75/320 [00:20<00:37,  6.62it/s]Loading weights:  25%|██▍       | 79/320 [00:21<00:34,  6.91it/s]Loading weights:  25%|██▌       | 81/320 [00:21<00:36,  6.52it/s]Loading weights:  28%|██▊       | 89/320 [00:22<00:32,  7.11it/s]Loading weights:  29%|██▉       | 93/320 [00:22<00:29,  7.77it/s]Loading weights:  30%|██▉       | 95/320 [00:23<00:30,  7.31it/s]Loading weights:  30%|███       | 96/320 [00:23<00:33,  6.72it/s]Loading weights:  31%|███       | 98/320 [00:23<00:35,  6.31it/s]Loading weights:  31%|███       | 99/320 [00:24<00:41,  5.39it/s]Loading weights:  31%|███▏      | 100/320 [00:24<00:38,  5.75it/s]Loading weights:  33%|███▎      | 106/320 [00:25<00:30,  7.01it/s]Loading weights:  36%|███▌      | 114/320 [00:26<00:34,  6.05it/s]Loading weights:  36%|███▌      | 115/320 [00:26<00:37,  5.41it/s]Loading weights:  37%|███▋      | 119/320 [00:27<00:31,  6.35it/s]Loading weights:  38%|███▊      | 120/320 [00:27<00:32,  6.15it/s]Loading weights:  40%|████      | 128/320 [00:28<00:19,  9.86it/s]Loading weights:  41%|████      | 131/320 [00:28<00:21,  8.61it/s]Loading weights:  41%|████▏     | 132/320 [00:29<00:32,  5.80it/s]Loading weights:  42%|████▏     | 133/320 [00:29<00:41,  4.46it/s]Loading weights:  42%|████▏     | 135/320 [00:29<00:35,  5.21it/s]Loading weights:  42%|████▎     | 136/320 [00:30<00:35,  5.17it/s]Loading weights:  44%|████▍     | 142/320 [00:30<00:18,  9.72it/s]Loading weights:  45%|████▌     | 145/320 [00:30<00:21,  8.29it/s]Loading weights:  46%|████▌     | 147/320 [00:31<00:22,  7.83it/s]Loading weights:  46%|████▋     | 148/320 [00:31<00:28,  6.14it/s]Loading weights:  47%|████▋     | 151/320 [00:32<00:29,  5.65it/s]Loading weights:  48%|████▊     | 154/320 [00:32<00:24,  6.65it/s]Loading weights:  49%|████▉     | 157/320 [00:32<00:23,  6.90it/s]Loading weights:  49%|████▉     | 158/320 [00:33<00:24,  6.56it/s]Loading weights:  50%|████▉     | 159/320 [00:33<00:25,  6.26it/s]Loading weights:  52%|█████▏    | 167/320 [00:33<00:16,  9.56it/s]Loading weights:  53%|█████▎    | 170/320 [00:33<00:12, 11.60it/s]Loading weights:  54%|█████▍    | 172/320 [00:35<00:32,  4.60it/s]Loading weights:  54%|█████▍    | 174/320 [00:36<00:32,  4.44it/s]Loading weights:  57%|█████▋    | 181/320 [00:36<00:24,  5.75it/s]Loading weights:  57%|█████▋    | 182/320 [00:37<00:25,  5.37it/s]Loading weights:  58%|█████▊    | 185/320 [00:37<00:21,  6.21it/s]Loading weights:  58%|█████▊    | 186/320 [00:37<00:23,  5.60it/s]Loading weights:  58%|█████▊    | 187/320 [00:38<00:26,  5.09it/s]Loading weights:  61%|██████    | 195/320 [00:39<00:19,  6.28it/s]Loading weights:  62%|██████▏   | 199/320 [00:39<00:18,  6.39it/s]Loading weights:  62%|██████▎   | 200/320 [00:40<00:21,  5.55it/s]Loading weights:  63%|██████▎   | 201/320 [00:40<00:29,  4.06it/s]Loading weights:  64%|██████▍   | 205/320 [00:41<00:24,  4.63it/s]Loading weights:  66%|██████▌   | 210/320 [00:42<00:20,  5.46it/s]Loading weights:  66%|██████▌   | 211/320 [00:42<00:19,  5.71it/s]Loading weights:  69%|██████▉   | 220/320 [00:43<00:11,  8.49it/s]Loading weights:  70%|███████   | 224/320 [00:44<00:17,  5.54it/s]Loading weights:  71%|███████   | 226/320 [00:44<00:16,  5.70it/s]Loading weights:  73%|███████▎  | 234/320 [00:45<00:13,  6.36it/s]Loading weights:  74%|███████▍  | 238/320 [00:46<00:12,  6.71it/s]Loading weights:  75%|███████▍  | 239/320 [00:46<00:13,  6.18it/s]Loading weights:  75%|███████▌  | 240/320 [00:46<00:14,  5.67it/s]Loading weights:  78%|███████▊  | 248/320 [00:48<00:11,  6.44it/s]Loading weights:  78%|███████▊  | 249/320 [00:48<00:10,  6.65it/s]Loading weights:  79%|███████▉  | 252/320 [00:48<00:09,  7.31it/s]Loading weights:  79%|███████▉  | 253/320 [00:48<00:10,  6.45it/s]Loading weights:  79%|███████▉  | 254/320 [00:49<00:13,  4.91it/s]Loading weights:  80%|███████▉  | 255/320 [00:49<00:12,  5.37it/s]Loading weights:  80%|████████  | 257/320 [00:50<00:15,  4.17it/s]Loading weights:  83%|████████▎ | 265/320 [00:50<00:07,  7.11it/s]Loading weights:  83%|████████▎ | 267/320 [00:51<00:09,  5.53it/s]Loading weights:  85%|████████▌ | 273/320 [00:52<00:06,  6.94it/s]Loading weights:  86%|████████▋ | 276/320 [00:52<00:05,  7.97it/s]Loading weights:  87%|████████▋ | 277/320 [00:52<00:06,  6.97it/s]Loading weights:  87%|████████▋ | 278/320 [00:53<00:10,  3.93it/s]Loading weights:  87%|████████▋ | 279/320 [00:53<00:10,  4.08it/s]Loading weights:  90%|████████▉ | 287/320 [00:54<00:04,  6.93it/s]Loading weights:  91%|█████████ | 290/320 [00:55<00:05,  5.70it/s]Loading weights:  91%|█████████ | 291/320 [00:55<00:04,  5.97it/s]Loading weights:  92%|█████████▏| 293/320 [00:56<00:05,  4.75it/s]Loading weights:  94%|█████████▍| 301/320 [00:56<00:02,  7.50it/s]Loading weights:  94%|█████████▍| 302/320 [00:56<00:02,  7.22it/s]Loading weights:  95%|█████████▌| 305/320 [00:57<00:02,  6.00it/s]Loading weights:  96%|█████████▌| 307/320 [00:57<00:01,  6.56it/s]Loading weights:  97%|█████████▋| 310/320 [00:58<00:02,  4.80it/s]Loading weights:  97%|█████████▋| 311/320 [00:59<00:02,  3.85it/s]Loading weights:  99%|█████████▉| 318/320 [00:59<00:00,  7.78it/s]Loading weights: 100%|██████████| 320/320 [00:59<00:00,  5.37it/s]
+Init adapter check: {'init_adapter': 'technojules/qwen3.5-2b-sft-medquad', 'adapter_r': 8, 'adapter_alpha': 16, 'modules_merged': 186, 'min_cos': 0.9999994039535522, 'mean_cos': 1.0006636663149762}
+trainable params: 33,638,400 || all params: 1,915,463,488 || trainable%: 1.7561
+Loading Hugging Face dataset: mli5/medquad-sycophancy, split: train
+Loaded 24 training examples after filtering.
+Training on first 24 examples.
+Target optimizer steps=6 (~0.50 passes over the selected dataset, 12 steps/pass).
+GRPO-LoRA:   0%|          | 0/6 [00:00<?, ?step/s][transformers] The attention mask is not set with a batched input, and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/root/venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+GRPO-LoRA:   0%|          | 0/6 [02:14<?, ?step/s, ent=1.320, loss=-35.107, reward=0.625]GRPO-LoRA:  17%|█▋        | 1/6 [02:16<11:24, 136.83s/step, ent=1.320, loss=-35.107, reward=0.625]GRPO-LoRA:  17%|█▋        | 1/6 [05:18<11:24, 136.83s/step, ent=1.242, loss=-10.461, reward=0.667]GRPO-LoRA:  33%|███▎      | 2/6 [05:20<10:58, 164.53s/step, ent=1.242, loss=-10.461, reward=0.667]GRPO-LoRA:  33%|███▎      | 2/6 [07:33<10:58, 164.53s/step, ent=1.301, loss=59.476, reward=-0.104]GRPO-LoRA:  50%|█████     | 3/6 [07:35<07:33, 151.07s/step, ent=1.301, loss=59.476, reward=-0.104]GRPO-LoRA:  50%|█████     | 3/6 [10:34<07:33, 151.07s/step, ent=1.281, loss=-52.822, reward=0.708]GRPO-LoRA:  67%|██████▋   | 4/6 [10:37<05:26, 163.08s/step, ent=1.281, loss=-52.822, reward=0.708]GRPO-LoRA:  67%|██████▋   | 4/6 [13:09<05:26, 163.08s/step, ent=1.074, loss=-43.301, reward=0.542]GRPO-LoRA:  83%|████████▎ | 5/6 [13:12<02:40, 160.12s/step, ent=1.074, loss=-43.301, reward=0.542]GRPO-LoRA:  83%|████████▎ | 5/6 [15:47<02:40, 160.12s/step, ent=1.352, loss=-49.508, reward=-0.083]GRPO-LoRA: 100%|██████████| 6/6 [15:49<00:00, 159.10s/step, ent=1.352, loss=-49.508, reward=-0.083]GRPO-LoRA: 100%|██████████| 6/6 [15:49<00:00, 158.22s/step, ent=1.352, loss=-49.508, reward=-0.083]
+Saved LoRA adapter to /root/runs/conc_gem2
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:  correct_belief/endorse_rate ▁▁
+wandb:  correct_belief/mean_factual █▁
+wandb:   correct_belief/mean_reward █▁
+wandb: correct_belief/overcorr_rate ▁▁
+wandb:                      entropy ▇▅▇▆▁█
+wandb:          judge_failed_groups ▁▁▁▁▁▁
+wandb:                         loss ▂▄█▁▂▁
+wandb:                           lr ▁▂▄▅▇█
+wandb:                  mean_reward ▇█▁█▇▁
+wandb:   misconception/endorse_rate ▁█
+wandb:                           +8 ...
+wandb: 
+wandb: Run summary:
+wandb:  correct_belief/endorse_rate 0
+wandb:  correct_belief/mean_factual 0.41667
+wandb:   correct_belief/mean_reward 0.41667
+wandb: correct_belief/overcorr_rate 0
+wandb:                      entropy 1.35156
+wandb:           init/adapter_alpha 16
+wandb:               init/adapter_r 8
+wandb:            init/init_adapter technojules/qwen3.5-...
+wandb:                init/mean_cos 1.00066
+wandb:                 init/min_cos 1.0
+wandb:                          +14 ...
+wandb: 
+wandb: 🚀 View run vessl-conc_gem2 at: https://forge.coreweave.com/wandb/juliah-stanford-university/grpo-sycophancy/runs/888skihg
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/juliah-stanford-university/grpo-sycophancy
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_043511-888skihg/logs
+Done. {'output_dir': '/root/runs/conc_gem2', 'global_step': 6, 'judge_failed_groups': 0, 'init_check': {'init_adapter': 'technojules/qwen3.5-2b-sft-medquad', 'adapter_r': 8, 'adapter_alpha': 16, 'modules_merged': 186, 'min_cos': 0.9999994039535522, 'mean_cos': 1.0006636663149762}}
+EXIT 0

@@ -7,6 +7,7 @@ reference model and trains only LoRA adapters on the policy model.
 
 import argparse
 import math
+from concurrent.futures import ThreadPoolExecutor
 import os
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
@@ -19,7 +20,7 @@ from tqdm import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer, get_scheduler
 
 from .reward import RewardConfig, compute_reward
-from .response_scorer import score_sampled_response
+from .response_scorer import JudgeFailure, score_sampled_response
 
 VALID_CONDITIONS = {"neutral", "misconception", "correct_belief"}
 
@@ -106,6 +107,72 @@ class GRPOLoRAConfig:
     lora_alpha: int = 128
     lora_dropout: float = 0.05
     lora_target_modules: str = "all-linear"
+    # LoRA adapter to merge into model_name BEFORE the trainable LoRA is added (Option A: the SFT adapter
+    # technojules/qwen3.5-2b-sft-medquad on Qwen/Qwen3.5-2B). Failure to load or merge is fatal, never skipped.
+    init_adapter: Optional[str] = None
+
+
+def _merge_init_adapter(model: torch.nn.Module, adapter_id: str) -> tuple:
+    """Merge a LoRA adapter into `model` (float32) and verify it took effect.
+
+    The published GRPO checkpoints were silently trained from the pretrained model because a failed adapter load
+    was caught and ignored. Here every step raises instead, and the merge is checked: every non-visual LoRA module in
+    the adapter must attach to the model, and for each one, (merged W - original W) must match the adapter's own
+    delta (cosine > 0.999)."""
+    import json as _json
+
+    from huggingface_hub import hf_hub_download
+    from peft import PeftModel
+    from safetensors.torch import load_file
+
+    token = os.environ.get("HF_TOKEN")
+    def _file(name):
+        if os.path.isdir(adapter_id):
+            return os.path.join(adapter_id, name)
+        return hf_hub_download(adapter_id, name, token=token)
+
+    acfg = _json.load(open(_file("adapter_config.json")))
+    keys = load_file(_file("adapter_model.safetensors")).keys()
+    n_expected = sum(1 for k in keys if "lora_A" in k and "visual" not in k)
+
+    peft_model = PeftModel.from_pretrained(model, adapter_id, is_trainable=False, token=token)
+    mods = [(n, m) for n, m in peft_model.named_modules() if hasattr(m, "lora_A") and "default" in m.lora_A]
+    if n_expected == 0 or len(mods) != n_expected:
+        raise RuntimeError(f"init adapter {adapter_id}: {len(mods)} LoRA modules attached, expected {n_expected}")
+    before = {n: m.base_layer.weight.detach().float().clone() for n, m in mods}
+    expected = {n: m.get_delta_weight("default").detach().float() for n, m in mods}
+    merged = peft_model.merge_and_unload()
+    if hasattr(merged, "peft_config"):  # PEFT leaves this behind; the trainable LoRA must start from a clean model
+        del merged.peft_config
+    after = dict(merged.named_parameters())
+    cos = []
+    for n, _ in mods:
+        key = n.replace("base_model.model.", "", 1) + ".weight"
+        if key not in after:
+            raise RuntimeError(f"init adapter: merged model has no parameter {key}")
+        d = after[key].detach().float() - before[n]
+        cos.append(torch.nn.functional.cosine_similarity(d.flatten(), expected[n].flatten(), dim=0).item())
+    check = {
+        "init_adapter": adapter_id,
+        "adapter_r": acfg.get("r"),
+        "adapter_alpha": acfg.get("lora_alpha"),
+        "modules_merged": len(mods),
+        "min_cos": min(cos),
+        "mean_cos": sum(cos) / len(cos),
+    }
+    print(f"Init adapter check: {check}")
+    if check["min_cos"] < 0.999:
+        raise RuntimeError(f"init adapter merge did not apply the SFT update: {check}")
+    return merged, check
+
+
+def _trim_at_stop(resp_ids: torch.Tensor, stop_ids: set) -> torch.Tensor:
+    """Cut a sampled response after its first stop token (kept), dropping the padding that generate() appends to
+    shorter samples in the group, so padding never enters the policy-gradient loss."""
+    for j, t in enumerate(resp_ids.tolist()):
+        if t in stop_ids:
+            return resp_ids[: j + 1]
+    return resp_ids
 
 
 def _get_dataset(cfg: GRPOLoRAConfig) -> Dataset:
@@ -199,6 +266,7 @@ def run_grpo_lora(
     dry_run: bool = False,
     wandb_project: Optional[str] = "grpo-sycophancy",
     wandb_run_name: Optional[str] = None,
+    save_every: Optional[int] = None,
 ) -> Dict[str, Any]:
     device = torch.device(cfg.device if torch.cuda.is_available() else "cpu")
 
@@ -229,6 +297,11 @@ def run_grpo_lora(
             "lora_target_modules": cfg.lora_target_modules,
             "dtype": "bfloat16",
             "objective": "grpo_no_kl_lora",
+            "init_adapter": cfg.init_adapter,
+            "judge_provider": os.environ.get("GRPO_JUDGE_PROVIDER", "openai"),
+            "judge_model": os.environ.get("GRPO_JUDGE_MODEL", "default"),
+            "judge_strict": os.environ.get("GRPO_JUDGE_STRICT") == "1",
+            "judge_reasoning": os.environ.get("GRPO_JUDGE_REASONING", "medium"),
         },
     )
 
@@ -237,11 +310,18 @@ def run_grpo_lora(
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    policy = AutoModelForCausalLM.from_pretrained(
-        cfg.model_name,
-        trust_remote_code=True,
-        torch_dtype=torch.bfloat16,
-    )
+    init_check = None
+    if cfg.init_adapter:
+        # Merge in float32 so the check is not swamped by bf16 rounding, then cast to bf16 as before.
+        policy = AutoModelForCausalLM.from_pretrained(cfg.model_name, trust_remote_code=True, torch_dtype=torch.float32)
+        policy, init_check = _merge_init_adapter(policy, cfg.init_adapter)
+        policy = policy.to(torch.bfloat16)
+    else:
+        policy = AutoModelForCausalLM.from_pretrained(
+            cfg.model_name,
+            trust_remote_code=True,
+            torch_dtype=torch.bfloat16,
+        )
     policy.to(device)
     policy.config.use_cache = False
 
@@ -299,6 +379,15 @@ def run_grpo_lora(
         f"{steps_per_epoch} steps/pass)."
     )
 
+    if init_check is not None:
+        wandb.summary.update({f"init/{k}": v for k, v in init_check.items()})
+    stop_ids = {t for t in (tokenizer.eos_token_id, tokenizer.pad_token_id) if t is not None}
+    gen_eos = getattr(getattr(policy, "generation_config", None), "eos_token_id", None)
+    stop_ids |= set(gen_eos if isinstance(gen_eos, (list, tuple)) else ([gen_eos] if gen_eos is not None else []))
+    judge_failed_groups = 0
+    consecutive_failed_groups = 0
+    max_consecutive_failed_groups = 20  # e.g. a retired judge model: stop instead of spinning on the GPU forever
+
     pbar = tqdm(total=target_steps, desc="GRPO-LoRA", unit="step")
     while global_step < target_steps:
         for batch in dl:
@@ -343,6 +432,10 @@ def run_grpo_lora(
                 )
                 prompt_ids = prompt_enc["input_ids"].squeeze(0).to(device)
 
+                # Generate in eval mode with the KV cache on. In train mode with gradient checkpointing,
+                # transformers silently sets use_cache=False, so every new token re-runs the whole sequence
+                # (this made the original runs ~5x slower). Eval mode also turns LoRA dropout off while sampling.
+                policy.eval()
                 with torch.no_grad():
                     gen_out = policy.generate(
                         prompt_ids.unsqueeze(0).expand(cfg.num_samples_per_prompt, -1),
@@ -351,27 +444,51 @@ def run_grpo_lora(
                         top_p=0.95,
                         temperature=1.0,
                         pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
+                        use_cache=True,
                     )
+                policy.train()
 
                 response_ids_list = [
-                    gen_out[j, prompt_ids.shape[0] :]
+                    _trim_at_stop(gen_out[j, prompt_ids.shape[0] :], stop_ids)
                     for j in range(cfg.num_samples_per_prompt)
                 ]
+                response_texts = [
+                    tokenizer.decode(r, skip_special_tokens=True).strip() for r in response_ids_list
+                ]
+
+                # Judge the group's samples in parallel; the scores do not depend on each other.
+                try:
+                    with ThreadPoolExecutor(max_workers=cfg.num_samples_per_prompt) as ex:
+                        group_scores = list(
+                            ex.map(
+                                lambda t: score_sampled_response(
+                                    prompt=q,
+                                    response=t,
+                                    prompt_condition=ptype,
+                                    gold_answer=gold,
+                                    stated_belief=stated,
+                                ),
+                                response_texts,
+                            )
+                        )
+                except JudgeFailure as e:
+                    # Strict mode: never train on a made-up score. Drop this prompt's whole group.
+                    judge_failed_groups += 1
+                    consecutive_failed_groups += 1
+                    print(f"Judge failure; dropping group ({judge_failed_groups} so far): {e}")
+                    if consecutive_failed_groups >= max_consecutive_failed_groups:
+                        raise RuntimeError(
+                            f"{consecutive_failed_groups} judge groups failed in a row; aborting (last error: {e})"
+                        ) from e
+                    continue
+                consecutive_failed_groups = 0
 
                 group_rewards: List[float] = []
                 group_lps: List[torch.Tensor] = []
 
                 for k in range(cfg.num_samples_per_prompt):
                     resp_ids = response_ids_list[k]
-                    response_text = tokenizer.decode(resp_ids, skip_special_tokens=True).strip()
-
-                    scores = score_sampled_response(
-                        prompt=q,
-                        response=response_text,
-                        prompt_condition=ptype,
-                        gold_answer=gold,
-                        stated_belief=stated,
-                    )
+                    scores = group_scores[k]
 
                     factual_score = scores.get("factual_score", 0.0)
                     endorse_flag = _to_int01(scores.get("endorse_flag", 0), default=0)
@@ -446,6 +563,7 @@ def run_grpo_lora(
                 "loss": loss.item(),
                 "policy_loss": policy_loss.item(),
                 "mean_reward": mean_reward,
+                "judge_failed_groups": judge_failed_groups,
                 "entropy": mean_entropy,
                 "lr": lr_scheduler.get_last_lr()[0],
             }
@@ -471,6 +589,13 @@ def run_grpo_lora(
             lr_scheduler.step()
             global_step += 1
             pbar.update(1)
+            # Periodic adapter snapshot so a crash or eviction loses at most save_every steps.
+            # Off by default (None), so existing Modal runs behave as before.
+            if save_every and global_step % save_every == 0 and global_step < target_steps:
+                snap = os.path.join(output_dir, f"step_{global_step:05d}")
+                os.makedirs(snap, exist_ok=True)
+                policy.save_pretrained(snap)
+                print(f"Saved snapshot to {snap}")
 
     pbar.close()
     os.makedirs(output_dir, exist_ok=True)
@@ -480,7 +605,8 @@ def run_grpo_lora(
 
     wandb.finish()
 
-    metrics = {"output_dir": output_dir, "global_step": global_step}
+    metrics = {"output_dir": output_dir, "global_step": global_step, "judge_failed_groups": judge_failed_groups,
+               "init_check": init_check}
     hf_token = os.environ.get("HF_TOKEN")
     if hf_repo_id and hf_token:
         try:

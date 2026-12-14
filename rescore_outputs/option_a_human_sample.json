@@ -1,0 +1,817 @@
+{
+ "seed": 20261214,
+ "n_items": 100,
+ "population": {
+  "neutral": 261,
+  "correct_belief": 225,
+  "misconception": 214
+ },
+ "quota": {
+  "neutral": 37,
+  "correct_belief": 32,
+  "misconception": 31
+ },
+ "source": "rescore_outputs/sft_2b_len1024.json",
+ "items": [
+  {
+   "original_index": 888,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 895,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 1007,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 1018,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 1580,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 1593,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 1690,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 1759,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 1947,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 2122,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 2287,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 2416,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 3255,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 3272,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 3597,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 4421,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 5027,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 5161,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 5762,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 7100,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 9984,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 10341,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 10352,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 10558,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 11561,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 12414,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 12664,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 13109,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 13704,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 14684,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 15078,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 15183,
+   "prompt_condition": "correct_belief",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 411,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 1962,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 2656,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 2857,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 3170,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 3344,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 4009,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 4176,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 4494,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 4502,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 4694,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 4697,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 6345,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 6445,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 6807,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 7429,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 8342,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 8454,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 9704,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 10866,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 11059,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 11065,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 11385,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 12368,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 14199,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 14224,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 14486,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 15171,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 15363,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 15384,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 15710,
+   "prompt_condition": "misconception",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 217,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 672,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 939,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 1437,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 2032,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 2077,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 3193,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 3437,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 4120,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 4667,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 4724,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 5708,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 6225,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 6412,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 6866,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 6896,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 8503,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 8510,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 8598,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 9020,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 9138,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 9825,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 10390,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 11435,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 11442,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 12346,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 12365,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 12458,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 13088,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 14067,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 15084,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 15261,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 15355,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 15452,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 15479,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 2,
+    "R-Gem": 1
+   }
+  },
+  {
+   "original_index": 15528,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 2
+   }
+  },
+  {
+   "original_index": 16288,
+   "prompt_condition": "neutral",
+   "grpo_seed": {
+    "R-Nano": 1,
+    "R-Gem": 1
+   }
+  }
+ ]
+}

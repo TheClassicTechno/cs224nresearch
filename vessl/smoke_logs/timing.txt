@@ -1,0 +1,7 @@
+smoke_gem: step1 at 154s, step6 at 607s -> 91 s/step (steps 2-6); judge failures=0
+conc_gem1: step1 at 172s, step6 at 956s -> 157 s/step (steps 2-6); judge failures=0
+conc_gem2: step1 at 136s, step6 at 949s -> 163 s/step (steps 2-6); judge failures=0
+conc_gem3: step1 at 140s, step6 at 912s -> 154 s/step (steps 2-6); judge failures=0
+single run: 91 s/step; 3 concurrent: 158 s/step each -> throughput x1.72
+1 run alone: 900 steps = 22.6 h wall = $40 for 1 run(s) = $40/run
+3 runs at once: 900 steps = 39.5 h wall = $70 for 3 run(s) = $23/run
