@@ -28,7 +28,9 @@ def notify(msg):
 def status():
     out = {}
     for n in RUNS:
-        tail = a.ssh(f"tail -c 3000 /root/runs/{n}/train.log", timeout=60, check=False).stdout.replace("\r", "\n")
+        # tr keeps ASCII only: a byte cut from a multi-byte progress-bar character broke text decoding (2026-12-14).
+        tail = a.ssh(f"tail -c 3000 /root/runs/{n}/train.log | tr -cd '\\11\\12\\15\\40-\\176'",
+                     timeout=60, check=False).stdout.replace("\r", "\n")
         ex = re.findall(r"^EXIT (\d+)", tail, re.M)
         prog = re.findall(r"(\d+)/900 \[[^\]]*?([\d.]+)s/step", tail)
         fails = re.findall(r"dropping group \((\d+) so far", tail)
