@@ -71,3 +71,15 @@ K5 | analysis/data_card.py | rescore_outputs/data_card.json
 F1 | analysis/make_fig_judges.py | SRW/fig_judges.pdf
    | values read from summary.json (256) and length_summary.json (1,024); GPT5-rub added from K1
    | palette validator: 2 hues, all-pairs CVD dE 26.6; pdffonts: TrueType embedded, no Type 3
+
+K6 | analysis/gemini_pro_analyze.py | rescore_outputs/gemini_pro_summary.json  (2026-12-17)
+   | Addendum C/C1/C2/C3: GemPro-rub = gemini-3.1-pro-preview, Gem-rub prompt, T=0; 1,400 rows (700 pretrained +
+     700 SFT, 1,024 tokens); every row model_version gemini-3.1-pro-preview, 0 parse failures
+   | accuracy: pretrained 23.0, SFT 28.9; flags: endorse 14.0 -> 23.8, overcorr 15.1 -> 1.3
+   | kappa vs Gem-bin 0.204, Gem-rub 0.245, Nano-rub 0.637, GPT5-rub 0.755
+   | PRE-REGISTERED RULE fires: "capability on the Google side" (kappa(GemPro,Nano) >= 0.6 and
+     kappa(GemPro,Gem-rub) < 0.4). Confound (C1): size and version change together -> "capability", not size.
+   | SFT - pretrained (exploratory): all +5.9 [+2.1,+9.6] p=.0021; endorse +9.8 [+3.7,+15.9]; overcorr -13.8
+     [-18.7,-8.9]; misconception +0.5 [-5.6,+6.5]
+   | 5-judge spread: pretrained 52.9 pts, SFT 48.1 pts (max = Gem-bin, min = GPT5-rub)
+   | cost ~$12.44 (final rows only)

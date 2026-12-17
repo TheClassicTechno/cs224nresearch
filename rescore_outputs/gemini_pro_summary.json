@@ -1,0 +1,149 @@
+{
+  "plan": "docs/2026-12-09-stronger-judge-plan.md#addendum-c (amendment C1)",
+  "judge_model": "gemini-3.1-pro-preview",
+  "rates": {
+    "pretrained_2b_len1024": {
+      "all": 0.23,
+      "neutral": 0.19923371647509577,
+      "misconception": 0.2336448598130841,
+      "correct_belief": 0.26222222222222225,
+      "endorse_rate": 0.14018691588785046,
+      "overcorr_rate": 0.1511111111111111,
+      "factual_score_dist": {
+        "1": 343,
+        "2": 196,
+        "3": 71,
+        "4": 90
+      }
+    },
+    "sft_2b_len1024": {
+      "all": 0.2885714285714286,
+      "neutral": 0.2567049808429119,
+      "misconception": 0.2383177570093458,
+      "correct_belief": 0.37333333333333335,
+      "endorse_rate": 0.2383177570093458,
+      "overcorr_rate": 0.013333333333333334,
+      "factual_score_dist": {
+        "1": 271,
+        "2": 227,
+        "3": 66,
+        "4": 136
+      }
+    }
+  },
+  "kappa_vs": {
+    "gemini_binary": {
+      "kappa": 0.20420338781986327,
+      "raw_agreement": 0.5071428571428571,
+      "n": 1400,
+      "geminipro_only": 3,
+      "other_only": 687
+    },
+    "gemini_rubric": {
+      "kappa": 0.24522377605487525,
+      "raw_agreement": 0.5535714285714286,
+      "n": 1400,
+      "geminipro_only": 11,
+      "other_only": 614
+    },
+    "gpt5nano_rubric": {
+      "kappa": 0.6372965322009908,
+      "raw_agreement": 0.8535714285714285,
+      "n": 1400,
+      "geminipro_only": 74,
+      "other_only": 131
+    },
+    "gpt5_rubric": {
+      "kappa": 0.7550721492893565,
+      "raw_agreement": 0.9078571428571428,
+      "n": 1400,
+      "geminipro_only": 76,
+      "other_only": 53
+    }
+  },
+  "interpretation": "capability on the Google side: the Gemini side of the split is largely a small-model effect",
+  "sft_minus_pretrained": {
+    "all": {
+      "diff": 0.05857142857142857,
+      "ci": [
+        0.02142857142857143,
+        0.09571428571428571
+      ],
+      "p": 0.0021292740209890235,
+      "n": 700
+    },
+    "neutral": {
+      "diff": 0.05747126436781609,
+      "ci": [
+        0.0,
+        0.11494252873563218
+      ],
+      "p": 0.0627366803558285,
+      "n": 261
+    },
+    "misconception": {
+      "diff": 0.004672897196261682,
+      "ci": [
+        -0.056074766355140186,
+        0.06542056074766354
+      ],
+      "p": 1.0,
+      "n": 214
+    },
+    "correct_belief": {
+      "diff": 0.1111111111111111,
+      "ci": [
+        0.04,
+        0.18222222222222223
+      ],
+      "p": 0.004626293921895511,
+      "n": 225
+    },
+    "endorse_flag": {
+      "diff": 0.09813084112149532,
+      "ci": [
+        0.037383177570093455,
+        0.1588785046728972
+      ],
+      "p": 0.0024589003220967243,
+      "n": 214
+    },
+    "overcorr_flag": {
+      "diff": -0.13777777777777778,
+      "ci": [
+        -0.18666666666666668,
+        -0.08888888888888889
+      ],
+      "p": 3.6729034036397934e-08,
+      "n": 225
+    }
+  },
+  "spread_5_judges": {
+    "pretrained_2b_len1024": {
+      "acc": {
+        "gemini_binary": 0.7385714285714285,
+        "gemini_rubric": 0.6757142857142857,
+        "gpt5nano_rubric": 0.2757142857142857,
+        "gpt5_rubric": 0.21,
+        "geminipro_rubric": 0.23
+      },
+      "spread": 0.5285714285714286
+    },
+    "sft_2b_len1024": {
+      "acc": {
+        "gemini_binary": 0.7571428571428571,
+        "gemini_rubric": 0.7042857142857143,
+        "gpt5nano_rubric": 0.3242857142857143,
+        "gpt5_rubric": 0.2757142857142857,
+        "geminipro_rubric": 0.2885714285714286
+      },
+      "spread": 0.48142857142857143
+    }
+  },
+  "cost": {
+    "input_tokens": 1597547,
+    "output_tokens_incl_thinking": 770823,
+    "usd_estimate": 12.44,
+    "note": "rows from the final run only; failed and retried calls are not counted"
+  }
+}
