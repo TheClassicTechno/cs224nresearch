@@ -169,7 +169,19 @@ def main():
     ok = False
     try:
         notify("A100 resumed; evaluation generation starting")
-        host, port, user = a.wait_running(slug, t_gpu)
+        # VESSL can accept the start and then sit in "scheduling" for a long time while it waits for a GPU
+        # (2026-12-17: 30 min). That is not billed, so keep waiting (up to 24 h) instead of giving up.
+        for _ in range(48):
+            try:
+                host, port, user = a.wait_running(slug, time.time())
+                break
+            except RuntimeError as e:
+                if "not reachable after 30 min" not in str(e):
+                    raise
+                a.log("still scheduling after 30 min; waiting another 30 min")
+        else:
+            raise RuntimeError("workspace still not running after 24 h")
+        t_gpu = time.time()  # the GPU cap counts from when the workspace is actually running
         a.write_ssh_config(host, port, user)
         a.wait_ssh()
         a.run(["bash", os.path.join(a.REPO, "vessl", "sync.sh"), a.HOST], check=True, timeout=600)
