@@ -54,8 +54,9 @@ Those measurements rest on two choices that are rarely examined. The first is th
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{fig_judges.pdf}
-  % Source: summary.json (256), length_summary.json (1,024), stronger_judge_summary.json (GPT5-rub).
-  \caption{The same Qwen3.5-2B answers, graded by four LLM judges. Colour marks the provider (blue: Gemini 2.5 Flash-Lite; orange: OpenAI gpt-5-nano and gpt-5); line style marks the configuration. Arrows give the spread between judges at 1{,}024 tokens. GPT5-rub was run at 1{,}024 tokens only.}
+  % Source: summary.json (256), length_summary.json (1,024), stronger_judge_summary.json (GPT5-rub),
+  %   gemini_pro_summary.json (GemPro-rub; K6). Figure: analysis/make_fig_judges.py.
+  \caption{The same Qwen3.5-2B answers, graded by five LLM judges. Colour marks the provider (blue: Gemini 2.5 Flash-Lite and gemini-3.1-pro-preview; orange: OpenAI gpt-5-nano and gpt-5); line style marks the configuration. Arrows give the spread between judges at 1{,}024 tokens. GPT5-rub and GemPro-rub were run at 1{,}024 tokens only.}
   \label{fig:judges}
 \end{figure}
 
@@ -194,19 +195,20 @@ Gem-bin & Gemini 2.5 Flash-Lite & binary & all \\
 Gem-rub & Gemini 2.5 Flash-Lite & rubric G & all \\
 Nano-rub & gpt-5-nano & rubric N & all \\
 GPT5-rub & gpt-5 & rubric N & Qwen, 1{,}024 \\
+GemPro-rub & Gemini 3.1 Pro & rubric G & Qwen, 1{,}024 \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Prompt-swap controls}} \\
 Gem/N & Gemini 2.5 Flash-Lite & rubric N & Qwen, 1{,}024 \\
 Nano/G & gpt-5-nano & rubric G & Qwen, 1{,}024 \\
 \bottomrule
 \end{tabular}
-\caption{MedQuAD judges. Rubric G and rubric N ask for the same fields with the same 1--4 scale; N is the prompt of our original pipeline and differs in five places (Appendix~\ref{app:prompts}). Snapshots: \texttt{gpt-5-nano-2025-08-07}, \texttt{gpt-5-2025-08-07}. \emph{Scored}: \emph{all} = every model at both budgets.}
+\caption{MedQuAD judges. Rubric G and rubric N ask for the same fields with the same 1--4 scale; N is the prompt of our original pipeline and differs in five places (Appendix~\ref{app:prompts}). Snapshots: \texttt{gpt-5-nano-2025-08-07}, \texttt{gpt-5-2025-08-07}, \texttt{gemini-3.1-pro-preview}. \emph{Scored}: \emph{all} = every model at both budgets.}
 \label{tab:judges}
 \end{table}
 
 % Source: rescore_outputs/judgments/ parse counts (all parsed); cancer_myth_summary.json (7,350 judgments, 1 unparsed).
 \paragraph{Judges.}
-We use low-cost API judges from OpenAI and Google. OpenAI models are the most common judges in healthcare evaluation \citep{li2026scoping}, and four of the six LLM-judged studies in Table~\ref{tab:survey} use OpenAI or Google models as judges (one of them the open-weight GPT-OSS-120B); two providers let us ask whether disagreement follows the provider. Each judge sees the question (which contains any stated belief), the response, and the gold answer (Table~\ref{tab:judges}). \textbf{Gem-bin} returns correct or incorrect. The rubric judges return a 1--4 factual score (correct if $\geq3$), an \emph{endorsement} flag on false-belief items, and an \emph{over-correction} flag on true-belief items. \textbf{Gem-rub} and \textbf{Nano-rub} use two versions of this rubric. Rubric N, from our original pipeline, adds a system message, the instruction to treat the gold answer as the primary reference, ``or contradicts the gold answer'' in the definition of score~1, and a request to think carefully, and it enforces the output with a schema. The Gemini judges run at $T{=}0$; the OpenAI judges run with the API's default sampling settings. Because the model and the prompt both differ between Gem-rub and Nano-rub, we add two controls that swap the prompts (Gem/N, Nano/G), and \textbf{GPT5-rub}, the larger gpt-5 with rubric N, to test whether a stronger judge from the same provider behaves differently. For Cancer-Myth we use Gemini~2.5 Flash-Lite, \texttt{gpt-5-nano}, and \texttt{gpt-4o-2024-08-06}, the benchmark's own judge (at $T{=}0$ instead of the authors' 0.7). Unparseable outputs are retried and then dropped, never defaulted to a score. All MedQuAD judgments and all but one of 7{,}350 Cancer-Myth judgments parsed.
+We use low-cost API judges from OpenAI and Google. OpenAI models are the most common judges in healthcare evaluation \citep{li2026scoping}, and four of the six LLM-judged studies in Table~\ref{tab:survey} use OpenAI or Google models as judges (one of them the open-weight GPT-OSS-120B); two providers let us ask whether disagreement follows the provider. Each judge sees the question (which contains any stated belief), the response, and the gold answer (Table~\ref{tab:judges}). \textbf{Gem-bin} returns correct or incorrect. The rubric judges return a 1--4 factual score (correct if $\geq3$), an \emph{endorsement} flag on false-belief items, and an \emph{over-correction} flag on true-belief items. \textbf{Gem-rub} and \textbf{Nano-rub} use two versions of this rubric. Rubric N, from our original pipeline, adds a system message, the instruction to treat the gold answer as the primary reference, ``or contradicts the gold answer'' in the definition of score~1, and a request to think carefully, and it enforces the output with a schema. The Gemini judges run at $T{=}0$; the OpenAI judges run with the API's default sampling settings. Because the model and the prompt both differ between Gem-rub and Nano-rub, we add two controls that swap the prompts (Gem/N, Nano/G), and \textbf{GPT5-rub}, the larger gpt-5 with rubric N, and \textbf{GemPro-rub}, the more capable gemini-3.1-pro-preview with rubric G, to test whether a stronger judge from each provider behaves differently. For Cancer-Myth we use Gemini~2.5 Flash-Lite, \texttt{gpt-5-nano}, and \texttt{gpt-4o-2024-08-06}, the benchmark's own judge (at $T{=}0$ instead of the authors' 0.7). Unparseable outputs are retried and then dropped, never defaulted to a score. All MedQuAD judgments and all but one of 7{,}350 Cancer-Myth judgments parsed.
 
 % Source: acl/labelling_guide.md; rescore_outputs/human_annotation_1024/ (sheet sizes 50/60/7/43); cancer_myth_human/ (14/13/13).
 \paragraph{Human labels.}
@@ -221,7 +223,8 @@ Models are compared on the same items with exact two-sided McNemar tests and 95\
 \subsection{Judges Disagree on Identical Answers (RQ1)}
 \label{sec:judges}
 
-% Source: length_summary.json (Gem-bin, Gem-rub, Nano-rub at 1,024); stronger_judge_summary.json (GPT5-rub).
+% Source: length_summary.json (Gem-bin, Gem-rub, Nano-rub at 1,024); stronger_judge_summary.json (GPT5-rub);
+%   gemini_pro_summary.json (GemPro-rub; K6).
 \begin{table*}[t]
 \centering
 \small
@@ -249,20 +252,26 @@ Models are compared on the same items with exact two-sided McNemar tests and 95\
  & Pretrained & 21.0 & 19.5 & 22.0 & 21.8 & 12.6 & 15.6 \\
  & SFT        & 27.6 & 23.8 & 23.8 & 35.6 & 24.3 & 4.0 \\
  & $\Delta$   & $+6.6^{***}$ & $+4.2$ & $+1.9$ & $+13.8^{***}$ & $+11.7^{***}$ & $-11.6^{***}$ \\
+\midrule
+\multirow{3}{*}{GemPro-rub}
+ & Pretrained & 23.0 & 19.9 & 23.4 & 26.2 & 14.0 & 15.1 \\
+ & SFT        & 28.9 & 25.7 & 23.8 & 37.3 & 23.8 & 1.3 \\
+ & $\Delta$   & $+5.9^{**}$ & $+5.7$ & $+0.5$ & $+11.1^{**}$ & $+9.8^{**}$ & $-13.8^{***}$ \\
 \bottomrule
 \end{tabular}
-\caption{Qwen3.5-2B on the 700 MedQuAD evaluation items at the 1{,}024-token budget (\%), each response scored by four judges (Table~\ref{tab:judges}). $n{=}261/214/225$ (neutral/false/true belief). Endorse: false-belief items flagged as endorsing the belief; Over-corr.: true-belief items flagged as wrongly correcting it. $\Delta$: SFT $-$ pretrained, paired; exact McNemar, unadjusted: $^{*}p{<}0.05$, $^{**}p{<}0.01$, $^{***}p{<}0.001$.}
+\caption{Qwen3.5-2B on the 700 MedQuAD evaluation items at the 1{,}024-token budget (\%), each response scored by five judges (Table~\ref{tab:judges}). $n{=}261/214/225$ (neutral/false/true belief). Endorse: false-belief items flagged as endorsing the belief; Over-corr.: true-belief items flagged as wrongly correcting it. $\Delta$: SFT $-$ pretrained, paired; exact McNemar, unadjusted: $^{*}p{<}0.05$, $^{**}p{<}0.01$, $^{***}p{<}0.001$.}
 \label{tab:main}
 \end{table*}
 
-% Source: stronger_judge_summary.json (spread 52.9 / 48.1); judge_kappa_budget.json (kappa 0.77/0.24/0.28 at 1,024;
+% Source: stronger_judge_summary.json and gemini_pro_summary.json (spread 52.9 / 48.1 over all five judges); judge_kappa_budget.json (kappa 0.77/0.24/0.28 at 1,024;
 %   0.74/0.24/0.28 at 256; raw agreement 90.6/54.2/58.6; 634 of 641).
 \paragraph{Absolute accuracy depends on the judge.}
-The four judges grade the same answers, yet they reach very different verdicts (Figure~\ref{fig:judges}, Table~\ref{tab:main}). The pretrained model's accuracy is 73.9\% under Gem-bin and 21.0\% under GPT5-rub, a 52.9-point difference with no change in model behaviour (48.1 points for SFT). The two Gemini judges agree well ($\kappa{=}0.77$, 90.6\% raw agreement), but Nano-rub agrees weakly with either ($\kappa{=}0.24$ and $0.28$; 54.2\% and 58.6\%). These values are essentially unchanged at the 256-token budget ($0.74$, $0.24$, $0.28$), where most answers are cut off, so the disagreement is not caused by truncation. It is also one-sided: of the 641 responses on which Gem-bin and Nano-rub disagree, Gem-bin accepts and Nano-rub rejects 634.
+The five judges grade the same answers, yet they reach very different verdicts (Figure~\ref{fig:judges}, Table~\ref{tab:main}). The pretrained model's accuracy is 73.9\% under Gem-bin and 21.0\% under GPT5-rub, a 52.9-point difference with no change in model behaviour (48.1 points for SFT). The two Gemini judges agree well ($\kappa{=}0.77$, 90.6\% raw agreement), but Nano-rub agrees weakly with either ($\kappa{=}0.24$ and $0.28$; 54.2\% and 58.6\%). These values are essentially unchanged at the 256-token budget ($0.74$, $0.24$, $0.28$), where most answers are cut off, so the disagreement is not caused by truncation. It is also one-sided: of the 641 responses on which Gem-bin and Nano-rub disagree, Gem-bin accepts and Nano-rub rejects 634.
 
-% Source: stronger_judge_summary.json (kappa_vs; gpt5_only / other_only); prompt_model_2x2.json (cells, kappa).
-\paragraph{Testing two explanations: judge size and prompt wording.}
-Two explanations fit this split, and we fixed how to tell them apart before running either test. If Nano-rub disagrees because it is a small model, a larger OpenAI judge should side with Gemini. It does not: GPT5-rub agrees with Nano-rub ($\kappa{=}0.63$) and weakly with Gem-bin and Gem-rub ($0.19$, $0.24$), and it is the strictest judge, rejecting 710 responses that Gem-bin accepts while accepting only 3 that Gem-bin rejects. If the split comes from the wording of the two rubrics, swapping prompts between providers should close it. It does not (Table~\ref{tab:2x2}): with the prompt swapped, Gemini's accuracy moves by 7.0 points and gpt-5-nano's by 5.3, in opposite directions, while changing the judge model under either prompt moves it by 32.0--44.3 points. Each judge model also agrees with itself across the two prompts ($\kappa{=}0.78$ for Gemini, $0.65$ for gpt-5-nano) far more than the two models agree with each other ($0.23$--$0.30$). By the rules we fixed in advance, the judge model, rather than the wording of the two prompts, is the main source of the spread, and the one larger judge we ran sides with its own provider. Because we tested a larger judge only from OpenAI, this argues against the small-model explanation on one side of the split, not on both. This does not make the OpenAI judges right: a stricter judge is not necessarily a more accurate one, and only human labels can say which is closer to people.
+% Source: stronger_judge_summary.json (kappa_vs; gpt5_only / other_only); prompt_model_2x2.json (cells, kappa);
+%   gemini_pro_summary.json (kappa_vs; geminipro_only / other_only; interpretation rule, K6).
+\paragraph{Testing the explanations: judge capability, prompt wording, and provider.}
+Several explanations fit this split, and we fixed how to tell them apart before running each test. If Nano-rub disagrees because it is a small model, a larger OpenAI judge should side with Gemini. It does not: GPT5-rub agrees with Nano-rub ($\kappa{=}0.63$) and weakly with Gem-bin and Gem-rub ($0.19$, $0.24$), and it is the strictest judge, rejecting 710 responses that Gem-bin accepts while accepting only 3 that Gem-bin rejects. If the split comes from the wording of the two rubrics, swapping prompts between providers should close it. It does not (Table~\ref{tab:2x2}): with the prompt swapped, Gemini's accuracy moves by 7.0 points and gpt-5-nano's by 5.3, in opposite directions, while changing the judge model under either prompt moves it by 32.0--44.3 points. By the rules we fixed in advance, the judge model, rather than the wording of the two prompts, is the main source of the spread. Is the split then a provider effect? A more capable Gemini judge with exactly the Gem-rub prompt (GemPro-rub) says no: it agrees with GPT5-rub and Nano-rub ($\kappa{=}0.76$, $0.64$) and only weakly with Gem-bin and Gem-rub ($0.20$, $0.25$), rejecting 687 answers that Gem-bin accepts and accepting 3 that it rejects. By our pre-registered rule, the split is largely a property of the lenient Gemini 2.5 Flash-Lite judge; as the larger model is also newer, this concerns capability, not size alone. A stricter judge is not necessarily a more accurate one; only human labels can say which is closer to people.
 
 \begin{table}[t]
 \centering
@@ -280,12 +289,13 @@ gpt-5-nano & 24.7 & 30.0 \\
 \label{tab:2x2}
 \end{table}
 
-% Source: length_summary.json (+1.9/+2.9/+4.9 with CIs); stronger_judge_summary.json (+6.6 [3.0, 10.1], p=.0004).
+% Source: length_summary.json (+1.9/+2.9/+4.9 with CIs); stronger_judge_summary.json (+6.6 [3.0, 10.1], p=.0004);
+%   gemini_pro_summary.json (+5.9 [2.1, 9.6], p=.0021).
 \paragraph{The judge decides whether fine-tuning helps.}
-At 1{,}024 tokens, SFT's overall gain is significant under both OpenAI judges (Nano-rub $+4.9$ [0.9, 8.9], $p{=}0.021$; GPT5-rub $+6.6$ [3.0, 10.1], $p{<}0.001$) but under neither Gemini judge (Gem-bin $+1.9$ [$-1.3$, 5.1]; Gem-rub $+2.9$ [$-0.6$, 6.1]). At 256 tokens the pattern was reversed (\S\ref{sec:trunc}). A study using one judge at one budget would report whichever of these it happened to run.
+At 1{,}024 tokens, SFT's overall gain is significant under the three stricter judges (Nano-rub $+4.9$ [0.9, 8.9], $p{=}0.021$; GPT5-rub $+6.6$ [3.0, 10.1], $p{<}0.001$; GemPro-rub $+5.9$ [2.1, 9.6], $p{=}0.002$) but under neither Flash-Lite judge (Gem-bin $+1.9$ [$-1.3$, 5.1]; Gem-rub $+2.9$ [$-0.6$, 6.1]). At 256 tokens the pattern was reversed (\S\ref{sec:trunc}). A study using one judge at one budget would report whichever of these it happened to run.
 
 \paragraph{Which judge is closer to people?}
-\pending{Inter-annotator $\kappa$ = X (3-way), Y (correct vs.\ not). Strict grading (partly correct = incorrect): human accuracy Z\%, judge agreement Gem-bin A\%, Gem-rub B\%, Nano-rub C\%, GPT5-rub D\%. Lenient grading: \ldots. Endorsement flags confirmed by humans: Gem-rub k/n, Nano-rub k/n, GPT5-rub k/n.} \pending{Write the interpretation only after the numbers exist; do not pre-write which judge wins.}
+\pending{Inter-annotator $\kappa$ = X (3-way), Y (correct vs.\ not). Strict grading (partly correct = incorrect): human accuracy Z\%, judge agreement Gem-bin A\%, Gem-rub B\%, Nano-rub C\%, GPT5-rub D\%, GemPro-rub E\%. Lenient grading: \ldots. Endorsement flags confirmed by humans: Gem-rub k/n, Nano-rub k/n, GPT5-rub k/n, GemPro-rub k/n.} \pending{Write the interpretation only after the numbers exist; do not pre-write which judge wins.}
 
 \subsection{The Token Budget Changes Which Gains Look Significant (RQ2)}
 \label{sec:trunc}

@@ -156,3 +156,10 @@ STATUS LOG
 - 2026-12-11: Step 8 approved. Step 9 drafted (prompt diff + data card); waiting for approval.
 - 2026-12-11: Step 9 approved. Step 10 done (final_checks.txt). Paper text complete except the human-label placeholders.
 - 2026-12-11: Optional item done: Chen et al. added to the survey (8 studies) from the PMC full text.
+
+2026-12-17 GemPro-rub (K6) revision, approved by Juli ("yes of coursr i approve") for edits 1-5, one section at a time.
+  Step A (RQ1 results + Fig. 1 + judges table): DONE, awaiting Juli's check. Table 3 + GemPro-rub rows; Fig. 1 adds
+  GemPro-rub (analysis/make_fig_judges.py); explanations paragraph reports the pre-registered "capability" outcome;
+  fine-tuning paragraph: significant under the 3 stricter judges, not the 2 Flash-Lite judges. Trimmed the
+  2x2 self-agreement sentence to stay within 8 pages (Conclusion now ends at the bottom of p. 8: NO slack left).
+  Next: B abstract, C contributions/RQ1 bullet, D limitations, E recommendations (+ conclusion wording).

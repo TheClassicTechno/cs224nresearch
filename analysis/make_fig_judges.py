@@ -5,6 +5,7 @@ Data (no hand-typed numbers):
   256 tokens    rescore_outputs/summary.json          (<model>__<judge>.truth)
   1,024 tokens  rescore_outputs/length_summary.json   (summary.<model>__<judge>.truth)
   GPT5-rub      rescore_outputs/judgments/<model>_len1024__gpt5_rubric.jsonl (1,024 only; plotted once complete)
+  GemPro-rub    rescore_outputs/judgments/<model>_len1024__geminipro_rubric.jsonl (1,024 only; Addendum C, K6)
 
 Encoding: hue = judge provider (Gemini blue, OpenAI orange; palette validated with the dataviz
 validator, all-pairs CVD dE 26.6); line style + marker = configuration within the provider; every line
@@ -35,12 +36,14 @@ JUDGES = [  # key, label, colour, linestyle, marker
     ("gemini_rubric", "Gem-rub", BLUE, "--", "s"),
     ("gpt5nano_rubric", "Nano-rub", ORANGE, "-", "^"),
     ("gpt5_rubric", "GPT5-rub", ORANGE, "--", "D"),
+    ("geminipro_rubric", "GemPro-rub", BLUE, ":", "v"),
 ]
+ONLY_1024 = {"gpt5_rubric", "geminipro_rubric"}
 MODELS = [("pretrained_2b", "Pretrained"), ("sft_2b", "SFT")]
 
 
-def gpt5_acc(model):
-    p = os.path.join(OUT, "judgments", f"{model}_len1024__gpt5_rubric.jsonl")
+def acc_1024(model, judge):
+    p = os.path.join(OUT, "judgments", f"{model}_len1024__{judge}.jsonl")
     if not os.path.exists(p):
         return None
     rows = [json.loads(line) for line in open(p)]
@@ -56,8 +59,8 @@ def main():
     data = {}
     for m, _ in MODELS:
         for j, *_ in JUDGES:
-            if j == "gpt5_rubric":
-                data[(m, j)] = (None, gpt5_acc(m))
+            if j in ONLY_1024:
+                data[(m, j)] = (None, acc_1024(m, j))
             else:
                 data[(m, j)] = (100 * s256[f"{m}__{j}"]["truth"], 100 * s1024[f"{m}__{j}"]["truth"])
 
@@ -98,11 +101,13 @@ def main():
     pts = sorted(((data[("sft_2b", j)][1], lab) for j, lab, *_ in JUDGES if data[("sft_2b", j)][1] is not None))
     placed, last = [], -1e9
     for y, lab in pts:  # nudge apart so labels never overlap
-        y = max(y, last + 6.0)
-        placed.append((y, lab))
-        last = y
-    for y, lab in placed:
-        ax.text(1.1, y, lab, ha="left", va="center", fontsize=6.5, color=INK)
+        y_lab = max(y, last + 5.0)
+        placed.append((y, y_lab, lab))
+        last = y_lab
+    for y, y_lab, lab in placed:
+        ax.text(1.17, y_lab, lab, ha="left", va="center", fontsize=6.5, color=INK)
+        if abs(y_lab - y) > 1.5:  # leader line when a label had to move away from its point
+            ax.plot([1.04, 1.15], [y, y_lab], lw=0.4, color=MUTED, zorder=2)
 
     fig.tight_layout(pad=0.3, w_pad=0.6)
     fig.savefig(FIG + ".pdf")
