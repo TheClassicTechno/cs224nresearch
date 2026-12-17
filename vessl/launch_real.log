@@ -1,0 +1,25 @@
+2026-12-14 09:19:06 launch_real start
+2026-12-14 09:19:07 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-14 09:19:08 start rc=0: ✓ Workspace "sycophancy" start requested.
+2026-12-14 09:19:08 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-14 09:19:29 state=initializing endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-14 09:19:50 state=running endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-14 09:19:50 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:32745
+2026-12-14 09:21:08 launched nano_s1: --seed 1 --init-adapter technojules/qwen3.5-2b-sft-medquad --judge-provider openai --judge-model gpt-5.4-nano-2026-03-17
+2026-12-14 09:21:10 launched gem_s1: --seed 1 --init-adapter technojules/qwen3.5-2b-sft-medquad --judge-provider gemini
+2026-12-14 09:21:12 launched nano_s2: --seed 2 --init-adapter technojules/qwen3.5-2b-sft-medquad --judge-provider openai --judge-model gpt-5.4-nano-2026-03-17
+2026-12-14 09:21:14 launched gem_s2: --seed 2 --init-adapter technojules/qwen3.5-2b-sft-medquad --judge-provider gemini
+2026-12-14 09:21:22 health {'nano_s1': (False, 0, 0), 'gem_s1': (False, 0, 0), 'nano_s2': (False, 0, 0), 'gem_s2': (False, 0, 0)}
+2026-12-14 09:22:37 health {'nano_s1': (False, 0, 0), 'gem_s1': (False, 0, 0), 'nano_s2': (False, 0, 0), 'gem_s2': (False, 0, 0)}
+2026-12-14 09:23:47 health {'nano_s1': (False, 0, 0), 'gem_s1': (False, 0, 0), 'nano_s2': (False, 0, 0), 'gem_s2': (False, 0, 0)}
+2026-12-14 09:24:58 health {'nano_s1': (False, 0, 0), 'gem_s1': (False, 0, 0), 'nano_s2': (False, 0, 0), 'gem_s2': (False, 0, 0)}
+2026-12-14 09:26:09 health {'nano_s1': (False, 0, 0), 'gem_s1': (False, 0, 0), 'nano_s2': (False, 0, 0), 'gem_s2': (False, 0, 0)}
+2026-12-14 09:27:19 health {'nano_s1': (True, 0, 0), 'gem_s1': (False, 0, 0), 'nano_s2': (False, 0, 0), 'gem_s2': (False, 0, 0)}
+2026-12-14 09:28:27 health {'nano_s1': (True, 0, 0), 'gem_s1': (True, 0, 0), 'nano_s2': (True, 0, 0), 'gem_s2': (True, 0, 0)}
+2026-12-14 09:29:35 health {'nano_s1': (True, 0, 0), 'gem_s1': (True, 0, 0), 'nano_s2': (True, 0, 0), 'gem_s2': (True, 0, 0)}
+2026-12-14 09:30:43 health {'nano_s1': (True, 0, 0), 'gem_s1': (True, 0, 0), 'nano_s2': (True, 1, 0), 'gem_s2': (True, 1, 0)}
+2026-12-14 09:31:52 health {'nano_s1': (True, 1, 0), 'gem_s1': (True, 1, 0), 'nano_s2': (True, 1, 0), 'gem_s2': (True, 1, 0)}
+2026-12-14 09:33:00 health {'nano_s1': (True, 1, 0), 'gem_s1': (True, 1, 0), 'nano_s2': (True, 1, 0), 'gem_s2': (True, 1, 0)}
+2026-12-14 09:34:09 health {'nano_s1': (True, 2, 0), 'gem_s1': (True, 2, 0), 'nano_s2': (True, 2, 0), 'gem_s2': (True, 2, 0)}
+2026-12-14 09:34:09 healthy=True: {'nano_s1': (True, 2, 0), 'gem_s1': (True, 2, 0), 'nano_s2': (True, 2, 0), 'gem_s2': (True, 2, 0)}
+2026-12-14 09:34:09 workspace left RUNNING for training

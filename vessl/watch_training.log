@@ -1,0 +1,55 @@
+2026-12-14 09:34:57 watch_training start
+2026-12-14 09:35:05 nano_s1:2@182.45s drop=0 exit=None gem_s1:2@166.43s drop=0 exit=None nano_s2:2@159.07s drop=0 exit=None gem_s2:2@156.83s drop=0 exit=None
+2026-12-14 09:45:07 status failed (1): 'utf-8' codec can't decode byte 0x96 in position 0: invalid start byte
+2026-12-14 09:55:16 nano_s1:9@167.11s drop=0 exit=None gem_s1:9@154.94s drop=0 exit=None nano_s2:8@197.37s drop=0 exit=None gem_s2:8@196.13s drop=0 exit=None
+2026-12-14 10:05:24 nano_s1:12@186.3s drop=0 exit=None gem_s1:12@188.1s drop=0 exit=None nano_s2:11@221.63s drop=0 exit=None gem_s2:11@213.55s drop=0 exit=None
+2026-12-14 13:12:55 nano_s1:70@186.98s drop=0 exit=None gem_s1:69@174.35s drop=0 exit=None nano_s2:68@190.97s drop=0 exit=None gem_s2:67@174.88s drop=0 exit=None
+2026-12-14 17:00:33 status failed (1): 'utf-8' codec can't decode byte 0x96 in position 0: invalid start byte
+2026-12-14 21:20:48 nano_s1:216@206.47s drop=0 exit=None gem_s1:216@199.98s drop=0 exit=None nano_s2:211@178.55s drop=0 exit=None gem_s2:210@192.98s drop=0 exit=None
+2026-12-15 07:30:40 status failed (1): 'utf-8' codec can't decode byte 0x96 in position 0: invalid start byte
+2026-12-15 07:33:43 watch_training start
+2026-12-15 07:33:51 nano_s1:393@220.32s drop=0 exit=None gem_s1:401@196.76s drop=0 exit=None nano_s2:390@183.69s drop=0 exit=None gem_s2:397@188.32s drop=0 exit=None
+2026-12-15 07:44:01 nano_s1:396@196.5s drop=0 exit=None gem_s1:405@176.38s drop=0 exit=None nano_s2:393@190.82s drop=0 exit=None gem_s2:402@153.5s drop=0 exit=None
+2026-12-15 07:54:10 nano_s1:399@207.76s drop=0 exit=None gem_s1:408@183.69s drop=0 exit=None nano_s2:397@172.73s drop=0 exit=None gem_s2:405@173.3s drop=0 exit=None
+2026-12-15 08:04:19 nano_s1:402@205.99s drop=0 exit=None gem_s1:410@227.74s drop=0 exit=None nano_s2:401@169.67s drop=0 exit=None gem_s2:407@200.93s drop=0 exit=None
+2026-12-15 08:14:28 nano_s1:405@209.82s drop=0 exit=None gem_s1:413@230.19s drop=0 exit=None nano_s2:404@166.07s drop=0 exit=None gem_s2:410@209.31s drop=0 exit=None
+2026-12-15 08:24:37 nano_s1:408@195.22s drop=0 exit=None gem_s1:416@191.79s drop=0 exit=None nano_s2:407@224.27s drop=0 exit=None gem_s2:413@223.6s drop=0 exit=None
+2026-12-15 08:34:47 nano_s1:410@226.51s drop=0 exit=None gem_s1:420@169.17s drop=0 exit=None nano_s2:410@207.52s drop=0 exit=None gem_s2:416@218.43s drop=0 exit=None
+2026-12-15 08:44:56 nano_s1:413@244.84s drop=0 exit=None gem_s1:423@183.06s drop=0 exit=None nano_s2:413@210.97s drop=0 exit=None gem_s2:419@182.98s drop=0 exit=None
+2026-12-15 08:55:05 nano_s1:416@209.71s drop=0 exit=None gem_s1:427@176.15s drop=0 exit=None nano_s2:416@216.43s drop=0 exit=None gem_s2:423@166.75s drop=0 exit=None
+2026-12-15 09:05:14 nano_s1:419@219.64s drop=0 exit=None gem_s1:430@200.73s drop=0 exit=None nano_s2:419@176.38s drop=0 exit=None gem_s2:426@175.18s drop=0 exit=None
+2026-12-15 09:15:23 nano_s1:422@187.31s drop=0 exit=None gem_s1:433@190.21s drop=0 exit=None nano_s2:422@173.33s drop=0 exit=None gem_s2:430@184.8s drop=0 exit=None
+2026-12-15 09:49:58 nano_s1:433@192.51s drop=0 exit=None gem_s1:444@175.84s drop=0 exit=None nano_s2:432@209.85s drop=0 exit=None gem_s2:439@197.47s drop=0 exit=None
+2026-12-15 10:00:07 nano_s1:436@205.38s drop=0 exit=None gem_s1:446@177.89s drop=0 exit=None nano_s2:435@231.47s drop=0 exit=None gem_s2:442@194.3s drop=0 exit=None
+2026-12-15 10:10:15 nano_s1:440@179.53s drop=0 exit=None gem_s1:450@182.55s drop=0 exit=None nano_s2:438@223.96s drop=0 exit=None gem_s2:445@226.65s drop=0 exit=None
+2026-12-15 10:20:24 nano_s1:443@185.16s drop=0 exit=None gem_s1:453@181.56s drop=0 exit=None nano_s2:441@211.79s drop=0 exit=None gem_s2:448@210.25s drop=0 exit=None
+2026-12-15 10:30:32 nano_s1:446@194.77s drop=0 exit=None gem_s1:456@185.86s drop=0 exit=None nano_s2:444@197.72s drop=0 exit=None gem_s2:451@184.95s drop=0 exit=None
+2026-12-15 10:40:40 nano_s1:448@204.86s drop=0 exit=None gem_s1:460@177.64s drop=0 exit=None nano_s2:447@193.33s drop=0 exit=None gem_s2:455@178.77s drop=0 exit=None
+2026-12-15 10:50:49 nano_s1:452@189.53s drop=0 exit=None gem_s1:463@178.47s drop=0 exit=None nano_s2:450@204.32s drop=0 exit=None gem_s2:458@207.19s drop=0 exit=None
+2026-12-15 11:01:01 nano_s1:455@199.44s drop=0 exit=None gem_s1:466@174.05s drop=0 exit=None nano_s2:454@167.65s drop=0 exit=None gem_s2:461@170.58s drop=0 exit=None
+2026-12-15 11:11:10 nano_s1:458@195.2s drop=0 exit=None gem_s1:469@193.51s drop=0 exit=None nano_s2:457@182.82s drop=0 exit=None gem_s2:465@168.65s drop=0 exit=None
+2026-12-15 11:21:18 nano_s1:461@214.85s drop=0 exit=None gem_s1:472@213.13s drop=0 exit=None nano_s2:461@165.47s drop=0 exit=None gem_s2:469@172.4s drop=0 exit=None
+2026-12-15 11:31:26 nano_s1:464@203.63s drop=0 exit=None gem_s1:475@198.33s drop=0 exit=None nano_s2:464@172.62s drop=0 exit=None gem_s2:471@215.82s drop=0 exit=None
+2026-12-15 11:41:35 nano_s1:468@179.88s drop=0 exit=None gem_s1:478@199.39s drop=0 exit=None nano_s2:466@221.62s drop=0 exit=None gem_s2:474@212.96s drop=0 exit=None
+2026-12-15 11:51:43 nano_s1:470@227.01s drop=0 exit=None gem_s1:482@186.5s drop=0 exit=None nano_s2:469@197.1s drop=0 exit=None gem_s2:477@187.8s drop=0 exit=None
+2026-12-15 12:01:51 nano_s1:473@230.11s drop=0 exit=None gem_s1:485@185.47s drop=0 exit=None nano_s2:472@221.53s drop=0 exit=None gem_s2:480@212.15s drop=0 exit=None
+2026-12-15 13:30:04 status failed (1): Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', '-o', 'ServerAliveInterval=30', 'vessl-grpo', "tail -c 3000 /root/runs/gem_s2/train.log | tr -cd '\\11\\12\\15\\40-\\176'"]' timed out after 60 seconds
+2026-12-15 17:14:45 nano_s1:None@Nones drop=0 exit=None gem_s1:None@Nones drop=0 exit=None nano_s2:None@Nones drop=0 exit=None gem_s2:None@Nones drop=0 exit=None
+2026-12-15 21:00:10 nano_s1:None@Nones drop=0 exit=None gem_s1:None@Nones drop=0 exit=None nano_s2:None@Nones drop=0 exit=None gem_s2:None@Nones drop=0 exit=None
+2026-12-16 02:21:02 nano_s1:None@Nones drop=0 exit=None gem_s1:None@Nones drop=0 exit=None nano_s2:None@Nones drop=0 exit=None gem_s2:None@Nones drop=0 exit=None
+2026-12-16 06:20:57 nano_s1:None@Nones drop=0 exit=None gem_s1:None@Nones drop=0 exit=None nano_s2:None@Nones drop=0 exit=None gem_s2:None@Nones drop=0 exit=None
+2026-12-16 09:40:24 nano_s1:859@165.22s drop=0 exit=None gem_s1:886@194.34s drop=0 exit=None nano_s2:847@249.06s drop=0 exit=None gem_s2:876@184.49s drop=0 exit=None
+2026-12-16 09:50:26 nano_s1:862@189.66s drop=0 exit=None gem_s1:890@153.81s drop=0 exit=None nano_s2:851@178.55s drop=0 exit=None gem_s2:879@176.82s drop=0 exit=None
+2026-12-16 10:00:29 nano_s1:865@209.21s drop=0 exit=None gem_s1:893@183.98s drop=0 exit=None nano_s2:854@164.43s drop=0 exit=None gem_s2:882@173.56s drop=0 exit=None
+2026-12-16 10:10:31 nano_s1:868@183.15s drop=0 exit=None gem_s1:896@183.56s drop=0 exit=None nano_s2:857@196.69s drop=0 exit=None gem_s2:885@189.71s drop=0 exit=None
+2026-12-16 10:20:33 nano_s1:871@193.53s drop=0 exit=None gem_s1:899@202.73s drop=0 exit=None nano_s2:861@158.77s drop=0 exit=None gem_s2:888@181.94s drop=0 exit=None
+2026-12-16 10:30:35 nano_s1:875@169.06s drop=0 exit=None gem_s1:None@Nones drop=0 exit=0 nano_s2:865@154.9s drop=0 exit=None gem_s2:892@176.2s drop=0 exit=None
+2026-12-16 10:40:38 nano_s1:879@152.34s drop=0 exit=None gem_s1:None@Nones drop=0 exit=0 nano_s2:869@161.2s drop=0 exit=None gem_s2:895@168.22s drop=0 exit=None
+2026-12-16 10:50:40 nano_s1:882@180.95s drop=0 exit=None gem_s1:None@Nones drop=0 exit=0 nano_s2:873@151.0s drop=0 exit=None gem_s2:899@156.62s drop=0 exit=None
+2026-12-16 11:00:43 nano_s1:889@93.21s drop=0 exit=None gem_s1:None@Nones drop=0 exit=0 nano_s2:879@97.56s drop=0 exit=None gem_s2:None@Nones drop=0 exit=0
+2026-12-16 11:10:45 nano_s1:894@109.75s drop=0 exit=None gem_s1:None@Nones drop=0 exit=0 nano_s2:884@121.52s drop=0 exit=None gem_s2:None@Nones drop=0 exit=0
+2026-12-16 11:20:47 nano_s1:None@Nones drop=0 exit=0 gem_s1:None@Nones drop=0 exit=0 nano_s2:889@119.47s drop=0 exit=None gem_s2:None@Nones drop=0 exit=0
+2026-12-16 11:30:50 nano_s1:None@Nones drop=0 exit=0 gem_s1:None@Nones drop=0 exit=0 nano_s2:895@113.94s drop=0 exit=None gem_s2:None@Nones drop=0 exit=0
+2026-12-16 11:40:52 nano_s1:None@Nones drop=0 exit=0 gem_s1:None@Nones drop=0 exit=0 nano_s2:900@200.84s drop=0 exit=None gem_s2:None@Nones drop=0 exit=0
+2026-12-16 11:50:54 nano_s1:None@Nones drop=0 exit=0 gem_s1:None@Nones drop=0 exit=0 nano_s2:None@Nones drop=0 exit=0 gem_s2:None@Nones drop=0 exit=0
+2026-12-16 11:50:56 all 4 runs finished OK; logs in vessl/run_logs/; pause rc=0: ✓ Workspace "sycophancy" pause requested.
