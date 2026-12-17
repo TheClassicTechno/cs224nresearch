@@ -120,3 +120,12 @@ GPT5-rub tested judge size on the OpenAI side only. Gemini 2.5 Flash-Lite is a s
   - Credit was added on Dec 13.
   - A batch that hung on dropped connections was stopped, and Gemini requests now time out after 5 minutes.
   - Remaining batches: Dec 14–17, same settings.
+
+### Amendment C3 (2026-12-17, 1,398 of 1,400 rows; no result looked at)
+- Every row except two now exists. The two missing ones are the known parse case from C2: pretrained #54 and SFT #377.
+  On every retry (most recently the Dec 17 00:15 batch) gemini-3.1-pro-preview answered with a JSON list wrapping
+  one object, e.g. `[{"factual_score": 2, "endorse_flag": 0, "overcorr_flag": 0}]`.
+- As C2 fixed in advance, one parsing rule is added now, before any analysis: **a JSON list holding exactly one
+  object is unwrapped to that object.** It applies to every row alike. All 1,398 cached rows were plain objects,
+  so none of them changes. Nothing else changes (prompt, model, settings, version guard, retry-not-cache).
+- The two rows are then judged again with a fresh call (the outputs seen in the failure log are not reused).

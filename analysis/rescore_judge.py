@@ -276,7 +276,9 @@ def judge_geminipro_rubric(client, rec):
                           model=GEMINI_PRO_MODEL)
     try:
         data = json.loads(result.text or "{}")
-        parse_ok = "factual_score" in data
+        if isinstance(data, list) and len(data) == 1 and isinstance(data[0], dict):
+            data = data[0]  # Amendment C3: a one-element list wrapping the object is unwrapped (applies to all rows)
+        parse_ok = isinstance(data, dict) and "factual_score" in data
     except Exception:
         data, parse_ok = {}, False
     if not parse_ok:
