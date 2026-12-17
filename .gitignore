@@ -27,3 +27,6 @@ SRW/*.blg
 SRW/*.fls
 SRW/*.fdb_latexmk
 SRW/*.synctex.gz
+
+# VESSL workspace JSON carries a Jupyter access token in its URL
+**/workspace_show.json

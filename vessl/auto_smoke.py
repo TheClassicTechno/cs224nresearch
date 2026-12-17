@@ -149,6 +149,11 @@ def ssh_endpoint(detail):
     return None
 
 
+def _redacted(detail):
+    """workspace show JSON with access tokens blanked (the Jupyter URL carries ?token=...); never save it raw."""
+    return json.loads(re.sub(r"(token=)[A-Za-z0-9_\-]+", r"\1REDACTED", json.dumps(detail)))
+
+
 def wait_running(slug, t_create):
     while True:
         detail = vjson("workspace", "show", slug)
@@ -157,13 +162,13 @@ def wait_running(slug, t_create):
         log(f"state={state or '?'} endpoint={ep}")
         if ep and state not in ("", "scheduling", "initializing", "pending", "creating", "starting"):
             with open(os.path.join(OUT, "workspace_show.json"), "w") as f:
-                json.dump(detail, f, indent=1)
+                json.dump(_redacted(detail), f, indent=1)
             return ep
         if any(s in state for s in ("fail", "error", "terminat")):
             raise RuntimeError(f"workspace state {state}")
         if time.time() - t_create > 1800:
             with open(os.path.join(OUT, "workspace_show.json"), "w") as f:
-                json.dump(detail, f, indent=1)
+                json.dump(_redacted(detail), f, indent=1)
             raise RuntimeError("workspace not reachable after 30 min (see smoke_logs/workspace_show.json)")
         time.sleep(20)
 
