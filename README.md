@@ -2,16 +2,9 @@
 
 Juli Huang, Michael Li, Jillian Chang (Stanford University). Stanford CS 224N custom project, Winter 2026.
 
-Language models tuned with human feedback can become **sycophantic**: they agree with a user's false
-belief at the cost of factual accuracy, which is dangerous in medical question answering. This repo
-holds the training and evaluation pipeline we built to measure and reduce that behavior in Qwen3.5
-models. It covers a belief-conditioned medical QA dataset, supervised fine-tuning (SFT), DPO and
-GRPO with a condition-aware reward, and LLM-as-judge evaluation, all run on
-[Modal](https://modal.com) GPUs.
+We evaluated how often Qwen models agree with a false medical belief. We compared supervised fine-tuning (SFT), DPO and GRPO on belief-conditioned questions and tested how reward design and evaluation choices affected the results.
 
-> **Status: read the caveats first.** The results in the course report should be read together with
-> the [evaluation caveats](#evaluation-caveats) below. A later re-evaluation found that they change
-> the GRPO conclusions.
+**Follow-up finding.** With a fixed judge and a 1,024-token generation budget, most of the SFT accuracy gain disappeared and we could not reproduce a reliable GRPO effect. Read the [evaluation caveats](#evaluation-caveats) alongside the [original course report](finalREPORT.tex).
 
 ## Pipeline
 
