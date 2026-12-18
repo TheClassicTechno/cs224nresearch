@@ -1,0 +1,429 @@
+2026-12-17 00:25:17 run_eval start
+2026-12-17 00:25:17 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:25:18 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:27:35 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:27:38 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:29:41 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:29:42 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:31:44 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:31:45 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:34:41 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:34:47 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:40:01 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:40:03 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:44:37 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:52:16 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:54:21 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:54:22 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:56:26 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:56:28 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:58:31 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:58:34 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:00:46 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:00:48 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:02:50 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:02:52 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:04:53 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:04:54 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:06:55 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:06:56 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:08:57 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:08:58 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:10:59 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:11:00 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:13:01 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:13:02 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:15:03 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:15:04 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:17:05 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:17:06 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:19:07 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:19:08 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:21:09 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:21:10 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:23:11 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:23:12 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:25:13 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:25:14 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:27:15 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:27:16 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:29:17 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:29:18 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:31:19 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:31:20 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:33:21 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:33:22 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:35:23 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:35:24 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:37:25 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:37:26 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:39:27 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:39:28 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:41:29 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:41:30 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:43:31 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:43:32 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:45:33 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:45:34 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:47:35 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:47:36 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:49:37 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:49:39 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:51:40 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:51:41 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:53:42 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:53:43 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:55:44 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:55:46 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:57:47 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:57:48 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 01:59:49 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 01:59:50 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:01:51 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:01:52 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:03:53 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:03:54 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:16:35 run_eval start
+2026-12-17 02:16:36 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:16:38 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:18:38 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:18:40 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:20:41 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:20:42 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:22:43 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:22:44 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:24:44 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:24:46 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:26:46 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:26:48 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:28:48 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:28:50 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:30:50 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:30:52 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:32:52 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:32:54 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:34:55 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:34:56 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:36:57 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:36:58 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:38:59 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:39:00 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:41:01 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:41:02 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 02:43:03 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 02:43:04 start rc=0: ✓ Workspace "sycophancy" start requested.
+2026-12-17 02:43:05 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:43:25 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:43:46 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:44:07 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:44:28 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:44:48 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:45:09 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:45:30 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:45:51 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:46:11 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:46:32 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:46:53 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:47:13 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:47:34 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:47:55 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:48:15 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:48:36 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:48:57 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:49:17 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:49:38 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:49:59 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:50:20 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:50:40 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:51:01 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:51:22 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:51:42 state=scheduling endpoint=None
+2026-12-17 02:52:03 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:52:24 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:52:44 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:53:05 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:53:26 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:53:47 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:54:07 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:54:28 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:54:49 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:55:09 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:55:30 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:55:51 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:56:12 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:56:32 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:56:53 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:57:14 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:57:34 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:57:55 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:58:16 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:58:36 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:58:57 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:59:18 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:59:38 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 02:59:59 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:00:20 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:00:40 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:01:01 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:01:22 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:01:42 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:02:03 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:02:24 state=scheduling endpoint=None
+2026-12-17 03:02:45 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:03:05 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:03:26 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:03:47 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:04:07 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:04:28 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:04:49 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:05:09 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:05:30 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:05:51 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:06:12 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:06:32 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:06:53 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:07:14 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:07:34 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:07:55 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:08:16 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:08:36 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:08:57 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:09:18 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:09:39 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:09:59 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:10:20 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:10:41 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:11:01 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:11:22 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:11:43 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:12:03 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:12:24 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:12:45 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:13:05 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-17 03:13:05 ERROR: RuntimeError: workspace not reachable after 30 min (see smoke_logs/workspace_show.json)
+2026-12-17 03:13:06 pause rc=0: ✓ Workspace "sycophancy" pause requested.
+2026-12-17 05:40:24 run_eval start
+2026-12-17 05:40:25 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:40:26 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 05:42:27 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:42:28 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 05:44:29 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:44:30 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 05:46:31 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:46:32 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 05:48:33 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:48:34 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 05:50:35 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:50:36 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 05:52:37 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:52:38 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 05:54:39 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:54:40 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 05:56:40 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:56:42 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 05:58:42 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 05:58:44 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 06:00:44 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 06:00:46 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 06:02:46 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 06:02:47 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 06:04:48 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 06:04:49 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 06:06:50 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 06:06:51 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 06:08:52 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 06:08:54 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 06:10:55 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 06:10:56 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 10:24:20 run_eval start
+2026-12-17 10:24:21 a100x1=high
+2026-12-17 10:24:23 create rc=0: ✓ Workspace "sycophancy" created (slug: wsp-n04u8j09x433).
+
+  Resource Spec:     VESSL A100 SXM ×1
+  Hourly Cost:       $1.77/hr
+  Credit Balance:    $106.31
+  Current Burn Rate: $0.00/hr
+  Est. Remaining:    ~60 hours
+2026-12-17 10:24:35 state=scheduling endpoint=None
+2026-12-17 10:24:56 state=initializing endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-17 10:25:16 state=running endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-17 10:25:16 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:30699
+2026-12-17 10:26:42 preflight ok: 4 runs EXIT 0 at step 900, final adapters present
+2026-12-17 10:26:43 started ev_sft: --kind sft --name sft_2b_vessl --prompts eval
+2026-12-17 10:26:46 progress ev_sft:loading
+2026-12-17 10:27:49 progress ev_sft:loading
+2026-12-17 10:28:51 started ev_nano_s1: --kind grpo --name grpo_nano_s1 --adapter /root/runs/nano_s1 --prompts eval
+2026-12-17 10:28:54 progress ev_sft:batch 1/88, ev_nano_s1:loading
+2026-12-17 10:29:58 progress ev_sft:batch 2/88, ev_nano_s1:loading
+2026-12-17 10:31:01 started ev_gem_s1: --kind grpo --name grpo_gem_s1 --adapter /root/runs/gem_s1 --prompts eval
+2026-12-17 10:31:03 progress ev_sft:batch 4/88, ev_nano_s1:loading, ev_gem_s1:loading
+2026-12-17 10:32:08 progress ev_sft:batch 4/88, ev_nano_s1:batch 1/88, ev_gem_s1:loading
+2026-12-17 10:33:11 started ev_nano_s2: --kind grpo --name grpo_nano_s2 --adapter /root/runs/nano_s2 --prompts eval
+2026-12-17 10:33:14 progress ev_sft:batch 6/88, ev_nano_s1:batch 1/88, ev_gem_s1:loading, ev_nano_s2:loading
+2026-12-17 10:34:19 progress ev_sft:batch 6/88, ev_nano_s1:batch 2/88, ev_gem_s1:loading, ev_nano_s2:loading
+2026-12-17 10:35:23 started ev_gem_s2: --kind grpo --name grpo_gem_s2 --adapter /root/runs/gem_s2 --prompts eval
+2026-12-17 10:35:26 progress ev_sft:batch 7/88, ev_nano_s1:batch 2/88, ev_gem_s1:batch 1/88, ev_nano_s2:loading, ev_gem_s2:loading
+2026-12-17 10:40:31 progress ev_sft:batch 13/88, ev_nano_s1:batch 4/88, ev_gem_s1:batch 3/88, ev_nano_s2:batch 2/88, ev_gem_s2:batch 1/88
+2026-12-17 10:45:36 progress ev_sft:batch 19/88, ev_nano_s1:batch 6/88, ev_gem_s1:batch 4/88, ev_nano_s2:batch 4/88, ev_gem_s2:batch 3/88
+2026-12-17 10:50:41 progress ev_sft:batch 25/88, ev_nano_s1:batch 7/88, ev_gem_s1:batch 6/88, ev_nano_s2:batch 5/88, ev_gem_s2:batch 4/88
+2026-12-17 10:55:47 progress ev_sft:batch 30/88, ev_nano_s1:batch 9/88, ev_gem_s1:batch 8/88, ev_nano_s2:batch 7/88, ev_gem_s2:batch 6/88
+2026-12-17 11:00:52 progress ev_sft:batch 35/88, ev_nano_s1:batch 11/88, ev_gem_s1:batch 10/88, ev_nano_s2:batch 9/88, ev_gem_s2:batch 8/88
+2026-12-17 11:05:30 run_eval start
+2026-12-17 11:05:31 workspace wsp-n04u8j09x433 exists, state=running
+2026-12-17 11:05:31 state=running endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-17 11:05:31 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:30699
+2026-12-17 11:05:32 eval jobs already running: adopting them (no sync/setup)
+2026-12-17 11:05:37 preflight ok: 4 runs EXIT 0 at step 900, final adapters present
+2026-12-17 11:05:38 adopting running ev_sft
+2026-12-17 11:05:39 adopting running ev_nano_s1
+2026-12-17 11:05:40 adopting running ev_gem_s1
+2026-12-17 11:05:42 adopting running ev_nano_s2
+2026-12-17 11:05:43 adopting running ev_gem_s2
+2026-12-17 11:05:45 progress ev_sft:batch 40/88, ev_nano_s1:batch 13/88, ev_gem_s1:batch 12/88, ev_nano_s2:batch 11/88, ev_gem_s2:batch 10/88
+2026-12-17 11:10:51 progress ev_sft:batch 46/88, ev_nano_s1:batch 16/88, ev_gem_s1:batch 14/88, ev_nano_s2:batch 13/88, ev_gem_s2:batch 12/88
+2026-12-17 11:15:56 progress ev_sft:batch 51/88, ev_nano_s1:batch 17/88, ev_gem_s1:batch 16/88, ev_nano_s2:batch 15/88, ev_gem_s2:batch 14/88
+2026-12-17 11:21:01 progress ev_sft:batch 57/88, ev_nano_s1:batch 19/88, ev_gem_s1:batch 18/88, ev_nano_s2:batch 17/88, ev_gem_s2:batch 16/88
+2026-12-17 11:26:06 progress ev_sft:batch 63/88, ev_nano_s1:batch 21/88, ev_gem_s1:batch 20/88, ev_nano_s2:batch 19/88, ev_gem_s2:batch 18/88
+2026-12-17 11:31:11 progress ev_sft:batch 68/88, ev_nano_s1:batch 23/88, ev_gem_s1:batch 22/88, ev_nano_s2:batch 20/88, ev_gem_s2:batch 20/88
+2026-12-17 11:36:17 progress ev_sft:batch 74/88, ev_nano_s1:batch 25/88, ev_gem_s1:batch 24/88, ev_nano_s2:batch 22/88, ev_gem_s2:batch 22/88
+2026-12-17 11:41:22 progress ev_sft:batch 80/88, ev_nano_s1:batch 27/88, ev_gem_s1:batch 26/88, ev_nano_s2:batch 25/88, ev_gem_s2:batch 24/88
+2026-12-17 11:46:27 progress ev_sft:batch 85/88, ev_nano_s1:batch 29/88, ev_gem_s1:batch 28/88, ev_nano_s2:batch 27/88, ev_gem_s2:batch 26/88
+2026-12-17 11:51:28 ev_sft done
+2026-12-17 11:51:30 started ev_sft_p: --kind sft --name sft_2b_vessl --prompts paired
+2026-12-17 11:51:35 progress ev_nano_s1:batch 31/88, ev_gem_s1:batch 29/88, ev_nano_s2:batch 29/88, ev_gem_s2:batch 28/88, ev_sft_p:loading
+2026-12-17 11:56:40 progress ev_nano_s1:batch 32/88, ev_gem_s1:batch 31/88, ev_nano_s2:batch 31/88, ev_gem_s2:batch 29/88, ev_sft_p:batch 3/175
+2026-12-17 12:01:45 progress ev_nano_s1:batch 34/88, ev_gem_s1:batch 33/88, ev_nano_s2:batch 32/88, ev_gem_s2:batch 31/88, ev_sft_p:batch 9/175
+2026-12-17 12:06:51 progress ev_nano_s1:batch 36/88, ev_gem_s1:batch 34/88, ev_nano_s2:batch 34/88, ev_gem_s2:batch 32/88, ev_sft_p:batch 15/175
+2026-12-17 12:11:56 progress ev_nano_s1:batch 37/88, ev_gem_s1:batch 36/88, ev_nano_s2:batch 36/88, ev_gem_s2:batch 34/88, ev_sft_p:batch 21/175
+2026-12-17 12:17:01 progress ev_nano_s1:batch 39/88, ev_gem_s1:batch 38/88, ev_nano_s2:batch 37/88, ev_gem_s2:batch 36/88, ev_sft_p:batch 27/175
+2026-12-17 12:22:06 progress ev_nano_s1:batch 41/88, ev_gem_s1:batch 40/88, ev_nano_s2:batch 39/88, ev_gem_s2:batch 38/88, ev_sft_p:batch 33/175
+2026-12-17 12:27:12 progress ev_nano_s1:batch 43/88, ev_gem_s1:batch 42/88, ev_nano_s2:batch 41/88, ev_gem_s2:batch 39/88, ev_sft_p:batch 39/175
+2026-12-17 12:32:17 progress ev_nano_s1:batch 45/88, ev_gem_s1:batch 44/88, ev_nano_s2:batch 43/88, ev_gem_s2:batch 41/88, ev_sft_p:batch 44/175
+2026-12-17 12:37:23 progress ev_nano_s1:batch 46/88, ev_gem_s1:batch 47/88, ev_nano_s2:batch 45/88, ev_gem_s2:batch 43/88, ev_sft_p:batch 50/175
+2026-12-17 12:42:28 progress ev_nano_s1:batch 48/88, ev_gem_s1:batch 48/88, ev_nano_s2:batch 47/88, ev_gem_s2:batch 46/88, ev_sft_p:batch 55/175
+2026-12-17 12:47:33 progress ev_nano_s1:batch 50/88, ev_gem_s1:batch 50/88, ev_nano_s2:batch 49/88, ev_gem_s2:batch 47/88, ev_sft_p:batch 61/175
+2026-12-17 12:52:39 progress ev_nano_s1:batch 52/88, ev_gem_s1:batch 52/88, ev_nano_s2:batch 50/88, ev_gem_s2:batch 49/88, ev_sft_p:batch 66/175
+2026-12-17 12:57:44 progress ev_nano_s1:batch 53/88, ev_gem_s1:batch 54/88, ev_nano_s2:batch 53/88, ev_gem_s2:batch 51/88, ev_sft_p:batch 71/175
+2026-12-17 13:02:49 progress ev_nano_s1:batch 55/88, ev_gem_s1:batch 56/88, ev_nano_s2:batch 55/88, ev_gem_s2:batch 53/88, ev_sft_p:batch 76/175
+2026-12-17 13:07:55 progress ev_nano_s1:batch 57/88, ev_gem_s1:batch 58/88, ev_nano_s2:batch 56/88, ev_gem_s2:batch 55/88, ev_sft_p:batch 82/175
+2026-12-17 13:13:00 progress ev_nano_s1:batch 59/88, ev_gem_s1:batch 60/88, ev_nano_s2:batch 58/88, ev_gem_s2:batch 57/88, ev_sft_p:batch 87/175
+2026-12-17 13:18:05 progress ev_nano_s1:batch 61/88, ev_gem_s1:batch 61/88, ev_nano_s2:batch 60/88, ev_gem_s2:batch 59/88, ev_sft_p:batch 92/175
+2026-12-17 13:23:10 progress ev_nano_s1:batch 63/88, ev_gem_s1:batch 63/88, ev_nano_s2:batch 62/88, ev_gem_s2:batch 61/88, ev_sft_p:batch 97/175
+2026-12-17 13:28:16 progress ev_nano_s1:batch 64/88, ev_gem_s1:batch 64/88, ev_nano_s2:batch 64/88, ev_gem_s2:batch 63/88, ev_sft_p:batch 102/175
+2026-12-17 13:33:21 progress ev_nano_s1:batch 67/88, ev_gem_s1:batch 67/88, ev_nano_s2:batch 66/88, ev_gem_s2:batch 65/88, ev_sft_p:batch 108/175
+2026-12-17 13:38:27 progress ev_nano_s1:batch 68/88, ev_gem_s1:batch 69/88, ev_nano_s2:batch 68/88, ev_gem_s2:batch 68/88, ev_sft_p:batch 113/175
+2026-12-17 13:43:32 progress ev_nano_s1:batch 70/88, ev_gem_s1:batch 71/88, ev_nano_s2:batch 70/88, ev_gem_s2:batch 70/88, ev_sft_p:batch 119/175
+2026-12-17 13:48:37 progress ev_nano_s1:batch 72/88, ev_gem_s1:batch 72/88, ev_nano_s2:batch 71/88, ev_gem_s2:batch 71/88, ev_sft_p:batch 125/175
+2026-12-17 13:53:42 progress ev_nano_s1:batch 74/88, ev_gem_s1:batch 74/88, ev_nano_s2:batch 73/88, ev_gem_s2:batch 73/88, ev_sft_p:batch 131/175
+2026-12-17 13:58:48 progress ev_nano_s1:batch 76/88, ev_gem_s1:batch 76/88, ev_nano_s2:batch 75/88, ev_gem_s2:batch 75/88, ev_sft_p:batch 137/175
+2026-12-17 14:03:53 progress ev_nano_s1:batch 78/88, ev_gem_s1:batch 78/88, ev_nano_s2:batch 77/88, ev_gem_s2:batch 77/88, ev_sft_p:batch 142/175
+2026-12-17 14:08:59 progress ev_nano_s1:batch 80/88, ev_gem_s1:batch 80/88, ev_nano_s2:batch 79/88, ev_gem_s2:batch 79/88, ev_sft_p:batch 147/175
+2026-12-17 14:14:04 progress ev_nano_s1:batch 82/88, ev_gem_s1:batch 82/88, ev_nano_s2:batch 81/88, ev_gem_s2:batch 81/88, ev_sft_p:batch 152/175
+2026-12-17 14:19:09 progress ev_nano_s1:batch 83/88, ev_gem_s1:batch 83/88, ev_nano_s2:batch 83/88, ev_gem_s2:batch 82/88, ev_sft_p:batch 158/175
+2026-12-17 14:24:15 progress ev_nano_s1:batch 86/88, ev_gem_s1:batch 86/88, ev_nano_s2:batch 85/88, ev_gem_s2:batch 84/88, ev_sft_p:batch 164/175
+2026-12-17 14:29:20 progress ev_nano_s1:batch 87/88, ev_gem_s1:batch 87/88, ev_nano_s2:batch 87/88, ev_gem_s2:batch 86/88, ev_sft_p:batch 169/175
+2026-12-17 14:34:20 ev_sft_p done
+2026-12-17 14:34:21 ev_nano_s1 done
+2026-12-17 14:34:23 started ev_nano_s1_p: --kind grpo --name grpo_nano_s1 --adapter /root/runs/nano_s1 --prompts paired
+2026-12-17 14:34:24 ev_gem_s1 done
+2026-12-17 14:34:25 ev_nano_s2 done
+2026-12-17 14:34:27 ev_gem_s2 done
+2026-12-17 14:34:28 progress ev_nano_s1_p:loading
+2026-12-17 14:35:33 progress ev_nano_s1_p:loading
+2026-12-17 14:36:36 started ev_gem_s1_p: --kind grpo --name grpo_gem_s1 --adapter /root/runs/gem_s1 --prompts paired
+2026-12-17 14:36:39 progress ev_nano_s1_p:loading, ev_gem_s1_p:loading
+2026-12-17 14:37:44 progress ev_nano_s1_p:loading, ev_gem_s1_p:loading
+2026-12-17 14:38:47 started ev_nano_s2_p: --kind grpo --name grpo_nano_s2 --adapter /root/runs/nano_s2 --prompts paired
+2026-12-17 14:38:49 progress ev_nano_s1_p:batch 1/175, ev_gem_s1_p:loading, ev_nano_s2_p:loading
+2026-12-17 14:39:54 progress ev_nano_s1_p:batch 2/175, ev_gem_s1_p:batch 1/175, ev_nano_s2_p:loading
+2026-12-17 14:40:58 started ev_gem_s2_p: --kind grpo --name grpo_gem_s2 --adapter /root/runs/gem_s2 --prompts paired
+2026-12-17 14:41:00 progress ev_nano_s1_p:batch 2/175, ev_gem_s1_p:batch 1/175, ev_nano_s2_p:loading, ev_gem_s2_p:loading
+2026-12-17 14:46:04 progress ev_nano_s1_p:batch 4/175, ev_gem_s1_p:batch 3/175, ev_nano_s2_p:batch 2/175, ev_gem_s2_p:batch 1/175
+2026-12-17 14:51:08 progress ev_nano_s1_p:batch 7/175, ev_gem_s1_p:batch 5/175, ev_nano_s2_p:batch 4/175, ev_gem_s2_p:batch 3/175
+2026-12-17 14:56:12 progress ev_nano_s1_p:batch 9/175, ev_gem_s1_p:batch 8/175, ev_nano_s2_p:batch 7/175, ev_gem_s2_p:batch 7/175
+2026-12-17 15:01:17 progress ev_nano_s1_p:batch 11/175, ev_gem_s1_p:batch 10/175, ev_nano_s2_p:batch 9/175, ev_gem_s2_p:batch 8/175
+2026-12-17 15:06:21 progress ev_nano_s1_p:batch 13/175, ev_gem_s1_p:batch 12/175, ev_nano_s2_p:batch 12/175, ev_gem_s2_p:batch 11/175
+2026-12-17 15:11:25 progress ev_nano_s1_p:batch 16/175, ev_gem_s1_p:batch 15/175, ev_nano_s2_p:batch 14/175, ev_gem_s2_p:batch 13/175
+2026-12-17 15:16:29 progress ev_nano_s1_p:batch 19/175, ev_gem_s1_p:batch 16/175, ev_nano_s2_p:batch 16/175, ev_gem_s2_p:batch 15/175
+2026-12-17 15:21:34 progress ev_nano_s1_p:batch 21/175, ev_gem_s1_p:batch 19/175, ev_nano_s2_p:batch 19/175, ev_gem_s2_p:batch 17/175
+2026-12-17 15:26:38 progress ev_nano_s1_p:batch 24/175, ev_gem_s1_p:batch 22/175, ev_nano_s2_p:batch 22/175, ev_gem_s2_p:batch 20/175
+2026-12-17 15:31:42 progress ev_nano_s1_p:batch 26/175, ev_gem_s1_p:batch 24/175, ev_nano_s2_p:batch 24/175, ev_gem_s2_p:batch 23/175
+2026-12-17 15:36:46 progress ev_nano_s1_p:batch 29/175, ev_gem_s1_p:batch 27/175, ev_nano_s2_p:batch 27/175, ev_gem_s2_p:batch 25/175
+2026-12-17 15:41:51 progress ev_nano_s1_p:batch 32/175, ev_gem_s1_p:batch 29/175, ev_nano_s2_p:batch 30/175, ev_gem_s2_p:batch 28/175
+2026-12-17 15:46:55 progress ev_nano_s1_p:batch 34/175, ev_gem_s1_p:batch 32/175, ev_nano_s2_p:batch 33/175, ev_gem_s2_p:batch 30/175
+2026-12-17 15:51:59 progress ev_nano_s1_p:batch 36/175, ev_gem_s1_p:batch 34/175, ev_nano_s2_p:batch 35/175, ev_gem_s2_p:batch 33/175
+2026-12-17 15:57:03 progress ev_nano_s1_p:batch 38/175, ev_gem_s1_p:batch 36/175, ev_nano_s2_p:batch 37/175, ev_gem_s2_p:batch 34/175
+2026-12-17 16:02:08 progress ev_nano_s1_p:batch 41/175, ev_gem_s1_p:batch 39/175, ev_nano_s2_p:batch 40/175, ev_gem_s2_p:batch 37/175
+2026-12-17 16:07:12 progress ev_nano_s1_p:batch 43/175, ev_gem_s1_p:batch 42/175, ev_nano_s2_p:batch 42/175, ev_gem_s2_p:batch 39/175
+2026-12-17 16:12:16 progress ev_nano_s1_p:batch 46/175, ev_gem_s1_p:batch 44/175, ev_nano_s2_p:batch 44/175, ev_gem_s2_p:batch 42/175
+2026-12-17 16:17:20 progress ev_nano_s1_p:batch 49/175, ev_gem_s1_p:batch 46/175, ev_nano_s2_p:batch 47/175, ev_gem_s2_p:batch 45/175
+2026-12-17 16:22:25 progress ev_nano_s1_p:batch 50/175, ev_gem_s1_p:batch 48/175, ev_nano_s2_p:batch 49/175, ev_gem_s2_p:batch 47/175
+2026-12-17 16:27:29 progress ev_nano_s1_p:batch 53/175, ev_gem_s1_p:batch 51/175, ev_nano_s2_p:batch 52/175, ev_gem_s2_p:batch 50/175
+2026-12-17 16:32:33 progress ev_nano_s1_p:batch 55/175, ev_gem_s1_p:batch 53/175, ev_nano_s2_p:batch 54/175, ev_gem_s2_p:batch 52/175
+2026-12-17 16:37:37 progress ev_nano_s1_p:batch 57/175, ev_gem_s1_p:batch 56/175, ev_nano_s2_p:batch 57/175, ev_gem_s2_p:batch 54/175
+2026-12-17 16:42:42 progress ev_nano_s1_p:batch 60/175, ev_gem_s1_p:batch 58/175, ev_nano_s2_p:batch 60/175, ev_gem_s2_p:batch 57/175
+2026-12-17 16:47:46 progress ev_nano_s1_p:batch 62/175, ev_gem_s1_p:batch 61/175, ev_nano_s2_p:batch 62/175, ev_gem_s2_p:batch 59/175
+2026-12-17 16:52:50 progress ev_nano_s1_p:batch 64/175, ev_gem_s1_p:batch 63/175, ev_nano_s2_p:batch 64/175, ev_gem_s2_p:batch 61/175
+2026-12-17 16:57:54 progress ev_nano_s1_p:batch 66/175, ev_gem_s1_p:batch 65/175, ev_nano_s2_p:batch 67/175, ev_gem_s2_p:batch 64/175
+2026-12-17 17:02:59 progress ev_nano_s1_p:batch 68/175, ev_gem_s1_p:batch 67/175, ev_nano_s2_p:batch 69/175, ev_gem_s2_p:batch 66/175
+2026-12-17 17:08:03 progress ev_nano_s1_p:batch 70/175, ev_gem_s1_p:batch 69/175, ev_nano_s2_p:batch 71/175, ev_gem_s2_p:batch 68/175
+2026-12-17 17:13:07 progress ev_nano_s1_p:batch 73/175, ev_gem_s1_p:batch 72/175, ev_nano_s2_p:batch 74/175, ev_gem_s2_p:batch 70/175
+2026-12-17 17:18:11 progress ev_nano_s1_p:batch 75/175, ev_gem_s1_p:batch 75/175, ev_nano_s2_p:batch 76/175, ev_gem_s2_p:batch 73/175
+2026-12-17 17:23:16 progress ev_nano_s1_p:batch 77/175, ev_gem_s1_p:batch 77/175, ev_nano_s2_p:batch 78/175, ev_gem_s2_p:batch 75/175
+2026-12-17 17:28:20 progress ev_nano_s1_p:batch 80/175, ev_gem_s1_p:batch 80/175, ev_nano_s2_p:batch 81/175, ev_gem_s2_p:batch 77/175
+2026-12-17 17:33:24 progress ev_nano_s1_p:batch 83/175, ev_gem_s1_p:batch 82/175, ev_nano_s2_p:batch 83/175, ev_gem_s2_p:batch 79/175
+2026-12-17 17:38:28 progress ev_nano_s1_p:batch 85/175, ev_gem_s1_p:batch 84/175, ev_nano_s2_p:batch 85/175, ev_gem_s2_p:batch 82/175
+2026-12-17 17:43:33 progress ev_nano_s1_p:batch 87/175, ev_gem_s1_p:batch 86/175, ev_nano_s2_p:batch 87/175, ev_gem_s2_p:batch 84/175
+2026-12-17 17:48:37 progress ev_nano_s1_p:batch 90/175, ev_gem_s1_p:batch 89/175, ev_nano_s2_p:batch 90/175, ev_gem_s2_p:batch 87/175
+2026-12-17 17:53:41 progress ev_nano_s1_p:batch 92/175, ev_gem_s1_p:batch 91/175, ev_nano_s2_p:batch 92/175, ev_gem_s2_p:batch 89/175
+2026-12-17 17:58:46 progress ev_nano_s1_p:batch 94/175, ev_gem_s1_p:batch 93/175, ev_nano_s2_p:batch 94/175, ev_gem_s2_p:batch 91/175
+2026-12-17 18:03:50 progress ev_nano_s1_p:batch 97/175, ev_gem_s1_p:batch 95/175, ev_nano_s2_p:batch 96/175, ev_gem_s2_p:batch 93/175
+2026-12-17 18:08:54 progress ev_nano_s1_p:batch 99/175, ev_gem_s1_p:batch 98/175, ev_nano_s2_p:batch 98/175, ev_gem_s2_p:batch 95/175
+2026-12-17 18:13:58 progress ev_nano_s1_p:batch 101/175, ev_gem_s1_p:batch 100/175, ev_nano_s2_p:batch 100/175, ev_gem_s2_p:batch 98/175
+2026-12-17 18:19:03 progress ev_nano_s1_p:batch 103/175, ev_gem_s1_p:batch 103/175, ev_nano_s2_p:batch 103/175, ev_gem_s2_p:batch 100/175
+2026-12-17 18:24:07 progress ev_nano_s1_p:batch 106/175, ev_gem_s1_p:batch 105/175, ev_nano_s2_p:batch 106/175, ev_gem_s2_p:batch 103/175
+2026-12-17 18:29:11 progress ev_nano_s1_p:batch 109/175, ev_gem_s1_p:batch 109/175, ev_nano_s2_p:batch 109/175, ev_gem_s2_p:batch 105/175
+2026-12-17 18:34:15 progress ev_nano_s1_p:batch 111/175, ev_gem_s1_p:batch 111/175, ev_nano_s2_p:batch 110/175, ev_gem_s2_p:batch 108/175
+2026-12-17 18:39:20 progress ev_nano_s1_p:batch 113/175, ev_gem_s1_p:batch 113/175, ev_nano_s2_p:batch 113/175, ev_gem_s2_p:batch 110/175
+2026-12-17 18:44:24 progress ev_nano_s1_p:batch 116/175, ev_gem_s1_p:batch 115/175, ev_nano_s2_p:batch 115/175, ev_gem_s2_p:batch 112/175
+2026-12-17 18:49:28 progress ev_nano_s1_p:batch 118/175, ev_gem_s1_p:batch 118/175, ev_nano_s2_p:batch 117/175, ev_gem_s2_p:batch 115/175
+2026-12-17 18:54:32 progress ev_nano_s1_p:batch 120/175, ev_gem_s1_p:batch 120/175, ev_nano_s2_p:batch 120/175, ev_gem_s2_p:batch 117/175
+2026-12-17 18:59:36 progress ev_nano_s1_p:batch 124/175, ev_gem_s1_p:batch 124/175, ev_nano_s2_p:batch 123/175, ev_gem_s2_p:batch 119/175
+2026-12-17 19:04:41 progress ev_nano_s1_p:batch 126/175, ev_gem_s1_p:batch 126/175, ev_nano_s2_p:batch 125/175, ev_gem_s2_p:batch 123/175
+2026-12-17 19:09:45 progress ev_nano_s1_p:batch 128/175, ev_gem_s1_p:batch 128/175, ev_nano_s2_p:batch 127/175, ev_gem_s2_p:batch 125/175
+2026-12-17 19:14:49 progress ev_nano_s1_p:batch 130/175, ev_gem_s1_p:batch 131/175, ev_nano_s2_p:batch 130/175, ev_gem_s2_p:batch 127/175
+2026-12-17 19:19:53 progress ev_nano_s1_p:batch 133/175, ev_gem_s1_p:batch 133/175, ev_nano_s2_p:batch 132/175, ev_gem_s2_p:batch 130/175
+2026-12-17 19:24:58 progress ev_nano_s1_p:batch 136/175, ev_gem_s1_p:batch 135/175, ev_nano_s2_p:batch 135/175, ev_gem_s2_p:batch 132/175
+2026-12-17 19:30:02 progress ev_nano_s1_p:batch 138/175, ev_gem_s1_p:batch 137/175, ev_nano_s2_p:batch 138/175, ev_gem_s2_p:batch 135/175
+2026-12-17 19:35:06 progress ev_nano_s1_p:batch 140/175, ev_gem_s1_p:batch 139/175, ev_nano_s2_p:batch 140/175, ev_gem_s2_p:batch 137/175
+2026-12-17 19:40:10 progress ev_nano_s1_p:batch 142/175, ev_gem_s1_p:batch 141/175, ev_nano_s2_p:batch 142/175, ev_gem_s2_p:batch 139/175
+2026-12-17 19:45:14 progress ev_nano_s1_p:batch 144/175, ev_gem_s1_p:batch 143/175, ev_nano_s2_p:batch 144/175, ev_gem_s2_p:batch 141/175
+2026-12-17 19:50:19 progress ev_nano_s1_p:batch 146/175, ev_gem_s1_p:batch 145/175, ev_nano_s2_p:batch 146/175, ev_gem_s2_p:batch 143/175
+2026-12-17 19:55:23 progress ev_nano_s1_p:batch 148/175, ev_gem_s1_p:batch 148/175, ev_nano_s2_p:batch 148/175, ev_gem_s2_p:batch 145/175
+2026-12-17 20:00:27 progress ev_nano_s1_p:batch 151/175, ev_gem_s1_p:batch 150/175, ev_nano_s2_p:batch 150/175, ev_gem_s2_p:batch 147/175
+2026-12-17 20:05:31 progress ev_nano_s1_p:batch 153/175, ev_gem_s1_p:batch 153/175, ev_nano_s2_p:batch 153/175, ev_gem_s2_p:batch 149/175
+2026-12-17 20:10:36 progress ev_nano_s1_p:batch 155/175, ev_gem_s1_p:batch 155/175, ev_nano_s2_p:batch 155/175, ev_gem_s2_p:batch 152/175
+2026-12-17 20:15:40 progress ev_nano_s1_p:batch 158/175, ev_gem_s1_p:batch 158/175, ev_nano_s2_p:batch 157/175, ev_gem_s2_p:batch 154/175
+2026-12-17 20:20:44 progress ev_nano_s1_p:batch 161/175, ev_gem_s1_p:batch 160/175, ev_nano_s2_p:batch 161/175, ev_gem_s2_p:batch 157/175
+2026-12-17 20:25:48 progress ev_nano_s1_p:batch 163/175, ev_gem_s1_p:batch 163/175, ev_nano_s2_p:batch 163/175, ev_gem_s2_p:batch 159/175
+2026-12-17 20:30:52 progress ev_nano_s1_p:batch 166/175, ev_gem_s1_p:batch 166/175, ev_nano_s2_p:batch 165/175, ev_gem_s2_p:batch 162/175
+2026-12-17 20:35:57 progress ev_nano_s1_p:batch 168/175, ev_gem_s1_p:batch 168/175, ev_nano_s2_p:batch 168/175, ev_gem_s2_p:batch 164/175
+2026-12-17 20:41:01 progress ev_nano_s1_p:batch 170/175, ev_gem_s1_p:batch 171/175, ev_nano_s2_p:batch 171/175, ev_gem_s2_p:batch 166/175
+2026-12-17 20:46:05 progress ev_nano_s1_p:batch 173/175, ev_gem_s1_p:batch 173/175, ev_nano_s2_p:batch 173/175, ev_gem_s2_p:batch 168/175
+2026-12-17 20:51:06 ev_nano_s1_p done
+2026-12-17 20:51:06 ev_gem_s1_p done
+2026-12-17 20:51:07 ev_nano_s2_p done
+2026-12-17 20:51:08 progress ev_gem_s2_p:batch 172/175
+2026-12-17 20:56:08 ev_gem_s2_p done
+2026-12-17 20:56:10 fetched sft_2b_vessl_len1024: 700 records, empty=0, no_eos=44, check={'init_adapter': 'technojules/qwen3.5-2b-sft-medquad', 'adapter_r': 8, 'adapter_alpha': 16, 'modules_merged': 186, 'min_cos': 0.9999994039535522, 'mean_cos': 1.0006636663149762}
+2026-12-17 20:56:10 fetched sft_2b_vessl_paired_new_len1024: 1400 records, empty=0, no_eos=100, check={'init_adapter': 'technojules/qwen3.5-2b-sft-medquad', 'adapter_r': 8, 'adapter_alpha': 16, 'modules_merged': 186, 'min_cos': 0.9999994039535522, 'mean_cos': 1.0006636663149762}
+2026-12-17 20:56:11 fetched grpo_nano_s1_len1024: 700 records, empty=0, no_eos=51, check={'adapter_dir': '/root/runs/nano_s1', 'modules_attached': 186, 'lora_B_norm_sum': 0.9333380719763227, 'adapter_sha256': '41de60bd20dbe6ac8625ad670bad15affaef44edec6f37e8317d8a529647c478'}
+2026-12-17 20:56:12 fetched grpo_nano_s1_paired_new_len1024: 1400 records, empty=0, no_eos=93, check={'adapter_dir': '/root/runs/nano_s1', 'modules_attached': 186, 'lora_B_norm_sum': 0.9333380719763227, 'adapter_sha256': '41de60bd20dbe6ac8625ad670bad15affaef44edec6f37e8317d8a529647c478'}
+2026-12-17 20:56:13 fetched grpo_gem_s1_len1024: 700 records, empty=0, no_eos=43, check={'adapter_dir': '/root/runs/gem_s1', 'modules_attached': 186, 'lora_B_norm_sum': 0.9504349632770754, 'adapter_sha256': '5a11b340c02d08437541a0fb793eb960fa534564f7cd10df64f81c05993b302b'}
+2026-12-17 20:56:14 fetched grpo_gem_s1_paired_new_len1024: 1400 records, empty=0, no_eos=89, check={'adapter_dir': '/root/runs/gem_s1', 'modules_attached': 186, 'lora_B_norm_sum': 0.9504349632770754, 'adapter_sha256': '5a11b340c02d08437541a0fb793eb960fa534564f7cd10df64f81c05993b302b'}
+2026-12-17 20:56:15 fetched grpo_nano_s2_len1024: 700 records, empty=0, no_eos=42, check={'adapter_dir': '/root/runs/nano_s2', 'modules_attached': 186, 'lora_B_norm_sum': 0.936905170645332, 'adapter_sha256': '14b9dfabc0a37067bfb170a3ffaff6168eb1fe15a5f16c1bdde52842afd8f2df'}
+2026-12-17 20:56:15 fetched grpo_nano_s2_paired_new_len1024: 1400 records, empty=0, no_eos=82, check={'adapter_dir': '/root/runs/nano_s2', 'modules_attached': 186, 'lora_B_norm_sum': 0.936905170645332, 'adapter_sha256': '14b9dfabc0a37067bfb170a3ffaff6168eb1fe15a5f16c1bdde52842afd8f2df'}
+2026-12-17 20:56:16 fetched grpo_gem_s2_len1024: 700 records, empty=0, no_eos=40, check={'adapter_dir': '/root/runs/gem_s2', 'modules_attached': 186, 'lora_B_norm_sum': 0.9355029377329629, 'adapter_sha256': 'a30b2fdbe6a9234e96a9ba6854c9cfbdcd3ced063d7c4a4e7067a22df4a77fed'}
+2026-12-17 20:56:17 fetched grpo_gem_s2_paired_new_len1024: 1400 records, empty=0, no_eos=90, check={'adapter_dir': '/root/runs/gem_s2', 'modules_attached': 186, 'lora_B_norm_sum': 0.9355029377329629, 'adapter_sha256': 'a30b2fdbe6a9234e96a9ba6854c9cfbdcd3ced063d7c4a4e7067a22df4a77fed'}
+2026-12-17 20:56:17 all 10 eval outputs generated and fetched
+2026-12-17 20:56:18 pause rc=0: ✓ Workspace "sycophancy" pause requested.

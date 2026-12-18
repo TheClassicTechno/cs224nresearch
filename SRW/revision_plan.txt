@@ -158,8 +158,18 @@ STATUS LOG
 - 2026-12-11: Optional item done: Chen et al. added to the survey (8 studies) from the PMC full text.
 
 2026-12-17 GemPro-rub (K6) revision, approved by Juli ("yes of coursr i approve") for edits 1-5, one section at a time.
-  Step A (RQ1 results + Fig. 1 + judges table): DONE, awaiting Juli's check. Table 3 + GemPro-rub rows; Fig. 1 adds
+  Step A (RQ1 results + Fig. 1 + judges table): DONE, approved ("loooks right"). Table 3 + GemPro-rub rows; Fig. 1 adds
   GemPro-rub (analysis/make_fig_judges.py); explanations paragraph reports the pre-registered "capability" outcome;
   fine-tuning paragraph: significant under the 3 stricter judges, not the 2 Flash-Lite judges. Trimmed the
   2x2 self-agreement sentence to stay within 8 pages (Conclusion now ends at the bottom of p. 8: NO slack left).
   Next: B abstract, C contributions/RQ1 bullet, D limitations, E recommendations (+ conclusion wording).
+  Step B (abstract): DONE, approved 2026-12-17 ("approve yes"); submission_texts.md abstract synced. Still fits 8 pages.
+  Step C (contributions, RQ1 bullet): DONE, approved 2026-12-17 ("yes"). "split by provider" -> "split by model, not by
+  provider"; kappas from prompt_model_2x2.json + gemini_pro_summary.json (Flash-Lite vs others .19-.30, others .61-.76).
+  Shortened so the Conclusion still ends on p. 8.
+  Step D (Limitations, judges paragraph): DONE, approved 2026-12-17 ("yes"). Removed "Google side rests on one small model";
+  added size-vs-version confound (Gemini 3.1 Pro is newer + preview) and retired gpt-5/gpt-5-nano snapshots.
+  Step E (Recommendations (1) + Conclusion): DONE, approved 2026-12-17 ("yes"). Rec (1) "several judges, not only small
+  low-cost ones"; Conclusion: Flash-Lite vs all others; RQ2 sentence names judges (Table: +4.9* Nano-rub). Fits p. 8.
+  Follow-ups (approved "yes"): Phi para "judges again split by provider" -> "Flash-Lite judges again split from
+  Nano-rub"; Setup "low-cost API judges" -> "API judges, mostly low-cost,". Fits p. 8, 0 overfull.

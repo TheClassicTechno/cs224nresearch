@@ -211,3 +211,18 @@ This fills in the "not written yet" loading path. It changes no outcome, judge o
   `paired_pretrained_2b_len1024` (L4) are re-scored with Nano54-rub and GPT54-rub (D8, D9).
 - Generated on the same VESSL A100 as training (D6).
 
+
+## Amendment E2, 2026-12-18 (timing stated honestly: deviation 1 was decided before GPT54 judging started and the
+## analysis script was written before its first run; this note itself was written after that run)
+Implementation and two deviations. No outcome definition or decision rule changes.
+- **Scoring:** `analysis/option_a_score.sh` (Gem-bin, Gem-rub, Nano54-rub on the 700 eval items, then the paired sets
+  via `paired_merge.py`), and `rescore_judge.py --judges gpt54_rubric` on the 700 eval items. The pretrained paired set
+  is seeded from its eval judgments by `analysis/option_a_seed_pretrained.py` (rows 0-699 verified identical).
+- **Deviation 1 (cost, Juli's decision 2026-12-17):** GPT54-rub judges the 700 eval items of all 6 checkpoints, but
+  not the paired sets (~$61 more). Secondary outcome 3 (paired N-M gap) is therefore reported under Gem-bin, Gem-rub
+  and Nano54-rub only. Gemini-Pro-rub is not run on the Option A checkpoints (quota, cost).
+- **Deviation 2 (specification):** the plan said "Holm-corrected where tests are reported" without naming the test.
+  Secondary outcome 1 uses a two-sided bootstrap p-value (same 10,000 item resamples as the primary CI, seed 0),
+  Holm-adjusted over the 4 judges x 2 arms family. Script: `analysis/option_a_analyze.py` ->
+  `rescore_outputs/option_a_summary.json`.
+- Measured judge usage (16-call pilot): ~1,320 input / ~260 output tokens per call for gpt-5.4 and gpt-5.4-nano.

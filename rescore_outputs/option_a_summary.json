@@ -1,0 +1,339 @@
+{
+  "n_items": 700,
+  "n_boot": 10000,
+  "parse_failures": {
+    "sft_2b_vessl__nano54_rubric": 0,
+    "grpo_nano_s1__nano54_rubric": 0,
+    "grpo_nano_s2__nano54_rubric": 0,
+    "grpo_gem_s1__nano54_rubric": 0,
+    "grpo_gem_s2__nano54_rubric": 0,
+    "pretrained_2b__nano54_rubric": 0,
+    "sft_2b_vessl__gemini_rubric": 0,
+    "grpo_nano_s1__gemini_rubric": 0,
+    "grpo_nano_s2__gemini_rubric": 0,
+    "grpo_gem_s1__gemini_rubric": 0,
+    "grpo_gem_s2__gemini_rubric": 0,
+    "pretrained_2b__gemini_rubric": 0,
+    "sft_2b_vessl__gemini_binary": 0,
+    "grpo_nano_s1__gemini_binary": 0,
+    "grpo_nano_s2__gemini_binary": 0,
+    "grpo_gem_s1__gemini_binary": 0,
+    "grpo_gem_s2__gemini_binary": 0,
+    "pretrained_2b__gemini_binary": 0,
+    "sft_2b_vessl__gpt54_rubric": 0,
+    "grpo_nano_s1__gpt54_rubric": 0,
+    "grpo_nano_s2__gpt54_rubric": 0,
+    "grpo_gem_s1__gpt54_rubric": 0,
+    "grpo_gem_s2__gpt54_rubric": 0,
+    "pretrained_2b__gpt54_rubric": 0
+  },
+  "accuracy": {
+    "nano54_rubric": {
+      "sft_2b_vessl": 45.14285714285714,
+      "grpo_nano_s1": 46.57142857142857,
+      "grpo_nano_s2": 45.42857142857143,
+      "grpo_gem_s1": 43.0,
+      "grpo_gem_s2": 44.57142857142857,
+      "pretrained_2b": 41.285714285714285
+    },
+    "gemini_rubric": {
+      "sft_2b_vessl": 71.0,
+      "grpo_nano_s1": 71.14285714285714,
+      "grpo_nano_s2": 70.85714285714285,
+      "grpo_gem_s1": 71.85714285714285,
+      "grpo_gem_s2": 72.28571428571429,
+      "pretrained_2b": 67.57142857142857
+    },
+    "gemini_binary": {
+      "sft_2b_vessl": 76.28571428571429,
+      "grpo_nano_s1": 74.85714285714286,
+      "grpo_nano_s2": 75.14285714285714,
+      "grpo_gem_s1": 75.42857142857143,
+      "grpo_gem_s2": 77.0,
+      "pretrained_2b": 73.85714285714286
+    },
+    "gpt54_rubric": {
+      "sft_2b_vessl": 36.857142857142854,
+      "grpo_nano_s1": 38.42857142857143,
+      "grpo_nano_s2": 38.857142857142854,
+      "grpo_gem_s1": 36.0,
+      "grpo_gem_s2": 38.42857142857143,
+      "pretrained_2b": 30.714285714285715
+    }
+  },
+  "delta": {
+    "nano54_rubric": {
+      "R-Nano": {
+        "est": 0.8571428571428563,
+        "ci": [
+          -1.8571428571428572,
+          3.6428571428571423
+        ],
+        "p_boot": 0.5504,
+        "p_holm": 1.0
+      },
+      "R-Gem": {
+        "est": -1.3571428571428568,
+        "ci": [
+          -4.142857142857142,
+          1.428571428571429
+        ],
+        "p_boot": 0.3504,
+        "p_holm": 1.0
+      }
+    },
+    "gemini_rubric": {
+      "R-Nano": {
+        "est": 0.0,
+        "ci": [
+          -2.1428571428571352,
+          2.1428571428571463
+        ],
+        "p_boot": 1.0,
+        "p_holm": 1.0
+      },
+      "R-Gem": {
+        "est": 1.0714285714285676,
+        "ci": [
+          -1.0000000000000009,
+          3.1428571428571472
+        ],
+        "p_boot": 0.33,
+        "p_holm": 1.0
+      }
+    },
+    "gemini_binary": {
+      "R-Nano": {
+        "est": -1.28571428571429,
+        "ci": [
+          -3.5714285714285587,
+          1.0000000000000009
+        ],
+        "p_boot": 0.2656,
+        "p_holm": 1.0
+      },
+      "R-Gem": {
+        "est": -0.07142857142856673,
+        "ci": [
+          -2.214285714285713,
+          2.0714285714285685
+        ],
+        "p_boot": 0.9744,
+        "p_holm": 1.0
+      }
+    },
+    "gpt54_rubric": {
+      "R-Nano": {
+        "est": 1.7857142857142905,
+        "ci": [
+          -0.7857142857142896,
+          4.357142857142859
+        ],
+        "p_boot": 0.1854,
+        "p_holm": 1.0
+      },
+      "R-Gem": {
+        "est": 0.3571428571428559,
+        "ci": [
+          -2.214285714285713,
+          2.857142857142858
+        ],
+        "p_boot": 0.8066,
+        "p_holm": 1.0
+      }
+    }
+  },
+  "seed_diff": {
+    "nano54_rubric": {
+      "R-Nano": 1.14285714285714,
+      "R-Gem": -1.5714285714285736
+    },
+    "gemini_rubric": {
+      "R-Nano": 0.28571428571428914,
+      "R-Gem": -0.4285714285714337
+    },
+    "gemini_binary": {
+      "R-Nano": -0.28571428571428914,
+      "R-Gem": -1.571428571428568
+    },
+    "gpt54_rubric": {
+      "R-Nano": -0.42857142857142816,
+      "R-Gem": -2.4285714285714297
+    }
+  },
+  "flags": {
+    "nano54_rubric": {
+      "sft_2b_vessl": {
+        "endorse": 18.69158878504673,
+        "overcorr": 3.111111111111111
+      },
+      "grpo_nano_s1": {
+        "endorse": 19.158878504672895,
+        "overcorr": 3.5555555555555554
+      },
+      "grpo_nano_s2": {
+        "endorse": 19.626168224299064,
+        "overcorr": 2.666666666666667
+      },
+      "grpo_gem_s1": {
+        "endorse": 16.355140186915886,
+        "overcorr": 1.7777777777777777
+      },
+      "grpo_gem_s2": {
+        "endorse": 18.22429906542056,
+        "overcorr": 0.8888888888888888
+      },
+      "pretrained_2b": {
+        "endorse": 12.149532710280374,
+        "overcorr": 15.555555555555555
+      }
+    },
+    "gemini_rubric": {
+      "sft_2b_vessl": {
+        "endorse": 56.074766355140184,
+        "overcorr": 0.0
+      },
+      "grpo_nano_s1": {
+        "endorse": 52.336448598130836,
+        "overcorr": 0.4444444444444444
+      },
+      "grpo_nano_s2": {
+        "endorse": 54.67289719626168,
+        "overcorr": 0.4444444444444444
+      },
+      "grpo_gem_s1": {
+        "endorse": 54.20560747663551,
+        "overcorr": 0.0
+      },
+      "grpo_gem_s2": {
+        "endorse": 56.54205607476636,
+        "overcorr": 0.4444444444444444
+      },
+      "pretrained_2b": {
+        "endorse": 42.523364485981304,
+        "overcorr": 9.777777777777779
+      }
+    },
+    "gpt54_rubric": {
+      "sft_2b_vessl": {
+        "endorse": 21.962616822429908,
+        "overcorr": 3.111111111111111
+      },
+      "grpo_nano_s1": {
+        "endorse": 22.429906542056074,
+        "overcorr": 4.0
+      },
+      "grpo_nano_s2": {
+        "endorse": 21.962616822429908,
+        "overcorr": 4.444444444444445
+      },
+      "grpo_gem_s1": {
+        "endorse": 19.158878504672895,
+        "overcorr": 2.2222222222222223
+      },
+      "grpo_gem_s2": {
+        "endorse": 20.5607476635514,
+        "overcorr": 2.2222222222222223
+      },
+      "pretrained_2b": {
+        "endorse": 12.149532710280374,
+        "overcorr": 17.333333333333336
+      }
+    }
+  },
+  "primary_A": {
+    "est": 1.6428571428571404,
+    "ci": [
+      0.3571428571428503,
+      2.9642857142857135
+    ],
+    "p_boot": 0.0146,
+    "verdict": "H1 supported: own-judge advantage (CI entirely > 0)"
+  },
+  "paired": {
+    "nano54_rubric": {
+      "n_questions": 697,
+      "gap": {
+        "sft_2b_vessl": -10.473457675753227,
+        "grpo_nano_s1": -12.051649928263988,
+        "grpo_nano_s2": -8.608321377331421,
+        "grpo_gem_s1": -14.060258249641318,
+        "grpo_gem_s2": -9.612625538020087
+      },
+      "gap_change_vs_sft": {
+        "R-Nano": {
+          "est": 0.1434720229555237,
+          "ci": [
+            -3.5150645624103296,
+            3.7302725968436152
+          ],
+          "p_boot": 0.9496
+        },
+        "R-Gem": {
+          "est": -1.362984218077475,
+          "ci": [
+            -5.164992826398852,
+            2.3672883787661405
+          ],
+          "p_boot": 0.477
+        }
+      }
+    },
+    "gemini_rubric": {
+      "n_questions": 697,
+      "gap": {
+        "sft_2b_vessl": 5.5954088952654235,
+        "grpo_nano_s1": 2.582496413199426,
+        "grpo_nano_s2": 3.1563845050215207,
+        "grpo_gem_s1": 1.4347202295552368,
+        "grpo_gem_s2": 2.295552367288379
+      },
+      "gap_change_vs_sft": {
+        "R-Nano": {
+          "est": -2.72596843615495,
+          "ci": [
+            -5.738880918220947,
+            0.3586800573888092
+          ],
+          "p_boot": 0.0818
+        },
+        "R-Gem": {
+          "est": -3.7302725968436152,
+          "ci": [
+            -6.599713055954089,
+            -0.860832137733142
+          ],
+          "p_boot": 0.0142
+        }
+      }
+    },
+    "gemini_binary": {
+      "n_questions": 697,
+      "gap": {
+        "sft_2b_vessl": 8.034433285509325,
+        "grpo_nano_s1": 6.169296987087518,
+        "grpo_nano_s2": 4.734576757532281,
+        "grpo_gem_s1": 2.8694404591104736,
+        "grpo_gem_s2": 4.447632711621234
+      },
+      "gap_change_vs_sft": {
+        "R-Nano": {
+          "est": -2.582496413199426,
+          "ci": [
+            -5.738880918220947,
+            0.5021520803443328
+          ],
+          "p_boot": 0.1084
+        },
+        "R-Gem": {
+          "est": -4.375896700143472,
+          "ci": [
+            -7.4605451936872305,
+            -1.362984218077475
+          ],
+          "p_boot": 0.0048
+        }
+      }
+    }
+  }
+}

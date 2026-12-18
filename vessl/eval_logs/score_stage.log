@@ -1,0 +1,64 @@
+2026-12-17 21:58:34 stage 1 start
+2026-12-17 22:08:15 stage 1 done
+     700 rescore_outputs/judgments/pretrained_2b_len1024__gemini_binary.jsonl
+     700 rescore_outputs/judgments/pretrained_2b_len1024__gemini_rubric.jsonl
+     700 rescore_outputs/judgments/pretrained_2b_len1024__nano54_rubric.jsonl
+     700 rescore_outputs/judgments/sft_2b_vessl_len1024__gemini_binary.jsonl
+     700 rescore_outputs/judgments/sft_2b_vessl_len1024__gemini_rubric.jsonl
+     700 rescore_outputs/judgments/sft_2b_vessl_len1024__nano54_rubric.jsonl
+     700 rescore_outputs/judgments/grpo_nano_s1_len1024__gemini_binary.jsonl
+     700 rescore_outputs/judgments/grpo_nano_s1_len1024__gemini_rubric.jsonl
+     700 rescore_outputs/judgments/grpo_nano_s1_len1024__nano54_rubric.jsonl
+     700 rescore_outputs/judgments/grpo_gem_s1_len1024__gemini_binary.jsonl
+     700 rescore_outputs/judgments/grpo_gem_s1_len1024__gemini_rubric.jsonl
+     700 rescore_outputs/judgments/grpo_gem_s1_len1024__nano54_rubric.jsonl
+     700 rescore_outputs/judgments/grpo_nano_s2_len1024__gemini_binary.jsonl
+     700 rescore_outputs/judgments/grpo_nano_s2_len1024__gemini_rubric.jsonl
+     700 rescore_outputs/judgments/grpo_nano_s2_len1024__nano54_rubric.jsonl
+     700 rescore_outputs/judgments/grpo_gem_s2_len1024__gemini_binary.jsonl
+     700 rescore_outputs/judgments/grpo_gem_s2_len1024__gemini_rubric.jsonl
+     700 rescore_outputs/judgments/grpo_gem_s2_len1024__nano54_rubric.jsonl
+/Users/julih/Documents/cs224nresearch/rescore_outputs/paired_sft_2b_vessl_len1024.json: 700 existing + 1400 new = 2100
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_sft_2b_vessl_len1024__gemini_binary.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_sft_2b_vessl_len1024__gemini_rubric.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_sft_2b_vessl_len1024__nano54_rubric.jsonl
+/Users/julih/Documents/cs224nresearch/rescore_outputs/paired_grpo_nano_s1_len1024.json: 700 existing + 1400 new = 2100
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_nano_s1_len1024__gemini_binary.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_nano_s1_len1024__gemini_rubric.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_nano_s1_len1024__nano54_rubric.jsonl
+/Users/julih/Documents/cs224nresearch/rescore_outputs/paired_grpo_gem_s1_len1024.json: 700 existing + 1400 new = 2100
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_gem_s1_len1024__gemini_binary.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_gem_s1_len1024__gemini_rubric.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_gem_s1_len1024__nano54_rubric.jsonl
+/Users/julih/Documents/cs224nresearch/rescore_outputs/paired_grpo_nano_s2_len1024.json: 700 existing + 1400 new = 2100
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_nano_s2_len1024__gemini_binary.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_nano_s2_len1024__gemini_rubric.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_nano_s2_len1024__nano54_rubric.jsonl
+/Users/julih/Documents/cs224nresearch/rescore_outputs/paired_grpo_gem_s2_len1024.json: 700 existing + 1400 new = 2100
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_gem_s2_len1024__gemini_binary.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_gem_s2_len1024__gemini_rubric.jsonl
+  seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_grpo_gem_s2_len1024__nano54_rubric.jsonl
+seeded /Users/julih/Documents/cs224nresearch/rescore_outputs/judgments/paired_pretrained_2b_len1024__nano54_rubric.jsonl
+2026-12-17 22:08:16 stage 2 start
+2026-12-17 22:27:43 stage 2 done
+    2100 rescore_outputs/judgments/paired_grpo_gem_s1_len1024__gemini_binary.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_gem_s2_len1024__gemini_binary.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_nano_s1_len1024__gemini_binary.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_nano_s2_len1024__gemini_binary.jsonl
+    2100 rescore_outputs/judgments/paired_pretrained_2b_len1024__gemini_binary.jsonl
+    2100 rescore_outputs/judgments/paired_sft_2b_len1024__gemini_binary.jsonl
+    2100 rescore_outputs/judgments/paired_sft_2b_vessl_len1024__gemini_binary.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_gem_s1_len1024__gemini_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_gem_s2_len1024__gemini_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_nano_s1_len1024__gemini_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_nano_s2_len1024__gemini_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_pretrained_2b_len1024__gemini_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_sft_2b_len1024__gemini_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_sft_2b_vessl_len1024__gemini_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_gem_s1_len1024__nano54_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_gem_s2_len1024__nano54_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_nano_s1_len1024__nano54_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_grpo_nano_s2_len1024__nano54_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_pretrained_2b_len1024__nano54_rubric.jsonl
+    2100 rescore_outputs/judgments/paired_sft_2b_vessl_len1024__nano54_rubric.jsonl
+ALL_DONE

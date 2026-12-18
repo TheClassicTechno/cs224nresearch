@@ -83,3 +83,23 @@ K6 | analysis/gemini_pro_analyze.py | rescore_outputs/gemini_pro_summary.json  (
      [-18.7,-8.9]; misconception +0.5 [-5.6,+6.5]
    | 5-judge spread: pretrained 52.9 pts, SFT 48.1 pts (max = Gem-bin, min = GPT5-rub)
    | cost ~$12.44 (final rows only)
+
+K7 | analysis/option_a_analyze.py | rescore_outputs/option_a_summary.json  (2026-12-18)
+   | Option A pre-registration (docs/2026-12-13-option-a-preregistration.md + Amendment E2). 700 eval items, 1,024
+     tokens, identical item order verified for all 6 checkpoints; 0 parse failures in every file
+   | inputs: SFT = sft_2b_vessl (A100 regen); GRPO = grpo_{nano,gem}_s{1,2} (adapter SHA-256 = local backups)
+   | PRIMARY A = +1.64 [+0.36, +2.96] (item bootstrap, 10,000, seed 0) -> rule: "H1 supported: own-judge advantage"
+   | accuracy (pre / SFT / nano_s1 nano_s2 / gem_s1 gem_s2):
+       Nano54-rub 41.3 / 45.1 / 46.6 45.4 / 43.0 44.6
+       Gem-rub    67.6 / 71.0 / 71.1 70.9 / 71.9 72.3
+       Gem-bin    73.9 / 76.3 / 74.9 75.1 / 75.4 77.0
+       GPT54-rub  30.7 / 36.9 / 38.4 38.9 / 36.0 38.4
+   | Delta vs SFT (seed mean), none significant (all Holm p = 1):
+       Nano54 R-Nano +0.9 [-1.9,+3.6], R-Gem -1.4 [-4.1,+1.4]; Gem-rub R-Nano +0.0, R-Gem +1.1 [-1.0,+3.1];
+       Gem-bin R-Nano -1.3, R-Gem -0.1; GPT54 R-Nano +1.8 [-0.8,+4.4], R-Gem +0.4
+   | seed diffs (s1-s2) up to 2.4 pts, i.e. as large as the Deltas
+   | paired N-M gap change vs SFT (697 q): R-Gem -4.4 [-7.5,-1.4] Gem-bin, -3.7 [-6.6,-0.9] Gem-rub,
+     -1.4 [-5.2,+2.4] Nano54; R-Nano -2.6/-2.7/+0.1 (CIs include 0). Unadjusted, secondary.
+   | READING: each arm does relatively better under its own reward judge, but neither arm beats SFT under any
+     judge; per the interpretation rules, no "reduces sycophancy" claim. Small effect (A < 3 points).
+   | cost: VESSL eval ~$19 (balance $87.56); gpt-5.4 ~$30, nano ~$8 (estimates from pilot token counts)

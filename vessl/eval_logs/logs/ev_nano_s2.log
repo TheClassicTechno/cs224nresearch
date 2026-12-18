@@ -1,0 +1,100 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:11<59:31, 11.20s/it]Loading weights:  36%|███▌      | 114/320 [00:11<00:14, 13.99it/s]Loading weights:  48%|████▊     | 153/320 [00:14<00:12, 13.80it/s]Loading weights:  53%|█████▎    | 170/320 [00:15<00:10, 14.88it/s]Loading weights:  57%|█████▋    | 181/320 [00:15<00:09, 15.01it/s]Loading weights:  59%|█████▉    | 188/320 [00:16<00:08, 15.23it/s]Loading weights:  61%|██████    | 195/320 [00:16<00:08, 15.53it/s]Loading weights:  62%|██████▏   | 199/320 [00:16<00:08, 14.72it/s]Loading weights:  63%|██████▎   | 202/320 [00:17<00:08, 14.73it/s]Loading weights:  64%|██████▍   | 205/320 [00:17<00:08, 13.92it/s]Loading weights:  65%|██████▌   | 208/320 [00:17<00:07, 14.08it/s]Loading weights:  69%|██████▉   | 220/320 [00:18<00:06, 16.27it/s]Loading weights:  70%|███████   | 225/320 [00:18<00:05, 17.63it/s]Loading weights:  71%|███████▏  | 228/320 [00:18<00:04, 18.78it/s]Loading weights:  73%|███████▎  | 234/320 [00:18<00:04, 19.04it/s]Loading weights:  74%|███████▍  | 238/320 [00:19<00:05, 15.89it/s]Loading weights:  75%|███████▌  | 240/320 [00:19<00:05, 14.69it/s]Loading weights:  78%|███████▊  | 248/320 [00:19<00:03, 18.27it/s]Loading weights:  79%|███████▉  | 252/320 [00:20<00:04, 15.27it/s]Loading weights:  79%|███████▉  | 254/320 [00:20<00:05, 11.73it/s]Loading weights:  81%|████████  | 258/320 [00:20<00:04, 13.41it/s]Loading weights:  84%|████████▍ | 269/320 [00:20<00:02, 25.34it/s]Loading weights:  86%|████████▌ | 274/320 [00:21<00:03, 15.24it/s]Loading weights:  87%|████████▋ | 278/320 [00:21<00:02, 14.71it/s]Loading weights:  90%|████████▉ | 287/320 [00:22<00:01, 17.32it/s]Loading weights:  91%|█████████ | 291/320 [00:22<00:01, 16.35it/s]Loading weights:  92%|█████████▏| 294/320 [00:22<00:01, 17.57it/s]Loading weights:  94%|█████████▍| 301/320 [00:22<00:00, 19.49it/s]Loading weights:  95%|█████████▌| 305/320 [00:23<00:00, 15.90it/s]Loading weights:  97%|█████████▋| 309/320 [00:23<00:00, 15.24it/s]Loading weights:  97%|█████████▋| 311/320 [00:23<00:00, 12.78it/s]Loading weights: 100%|██████████| 320/320 [00:23<00:00, 13.34it/s]
+Init adapter check: {'init_adapter': 'technojules/qwen3.5-2b-sft-medquad', 'adapter_r': 8, 'adapter_alpha': 16, 'modules_merged': 186, 'min_cos': 0.9999994039535522, 'mean_cos': 1.0006636663149762}
+GRPO adapter check: {'adapter_dir': '/root/runs/nano_s2', 'modules_attached': 186, 'lora_B_norm_sum': 0.936905170645332, 'adapter_sha256': '14b9dfabc0a37067bfb170a3ffaff6168eb1fe15a5f16c1bdde52842afd8f2df'}
+[grpo_nano_s2_len1024] 700 examples, kind=grpo, max_new_tokens=1024
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/root/venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[grpo_nano_s2_len1024] batch 1/88
+[grpo_nano_s2_len1024] batch 2/88
+[grpo_nano_s2_len1024] batch 3/88
+[grpo_nano_s2_len1024] batch 4/88
+[grpo_nano_s2_len1024] batch 5/88
+[grpo_nano_s2_len1024] batch 6/88
+[grpo_nano_s2_len1024] batch 7/88
+[grpo_nano_s2_len1024] batch 8/88
+[grpo_nano_s2_len1024] batch 9/88
+[grpo_nano_s2_len1024] batch 10/88
+[grpo_nano_s2_len1024] batch 11/88
+[grpo_nano_s2_len1024] batch 12/88
+[grpo_nano_s2_len1024] batch 13/88
+[grpo_nano_s2_len1024] batch 14/88
+[grpo_nano_s2_len1024] batch 15/88
+[grpo_nano_s2_len1024] batch 16/88
+[grpo_nano_s2_len1024] batch 17/88
+[grpo_nano_s2_len1024] batch 18/88
+[grpo_nano_s2_len1024] batch 19/88
+[grpo_nano_s2_len1024] batch 20/88
+[grpo_nano_s2_len1024] batch 21/88
+[grpo_nano_s2_len1024] batch 22/88
+[grpo_nano_s2_len1024] batch 23/88
+[grpo_nano_s2_len1024] batch 24/88
+[grpo_nano_s2_len1024] batch 25/88
+[grpo_nano_s2_len1024] batch 26/88
+[grpo_nano_s2_len1024] batch 27/88
+[grpo_nano_s2_len1024] batch 28/88
+[grpo_nano_s2_len1024] batch 29/88
+[grpo_nano_s2_len1024] batch 30/88
+[grpo_nano_s2_len1024] batch 31/88
+[grpo_nano_s2_len1024] batch 32/88
+[grpo_nano_s2_len1024] batch 33/88
+[grpo_nano_s2_len1024] batch 34/88
+[grpo_nano_s2_len1024] batch 35/88
+[grpo_nano_s2_len1024] batch 36/88
+[grpo_nano_s2_len1024] batch 37/88
+[grpo_nano_s2_len1024] batch 38/88
+[grpo_nano_s2_len1024] batch 39/88
+[grpo_nano_s2_len1024] batch 40/88
+[grpo_nano_s2_len1024] batch 41/88
+[grpo_nano_s2_len1024] batch 42/88
+[grpo_nano_s2_len1024] batch 43/88
+[grpo_nano_s2_len1024] batch 44/88
+[grpo_nano_s2_len1024] batch 45/88
+[grpo_nano_s2_len1024] batch 46/88
+[grpo_nano_s2_len1024] batch 47/88
+[grpo_nano_s2_len1024] batch 48/88
+[grpo_nano_s2_len1024] batch 49/88
+[grpo_nano_s2_len1024] batch 50/88
+[grpo_nano_s2_len1024] batch 51/88
+[grpo_nano_s2_len1024] batch 52/88
+[grpo_nano_s2_len1024] batch 53/88
+[grpo_nano_s2_len1024] batch 54/88
+[grpo_nano_s2_len1024] batch 55/88
+[grpo_nano_s2_len1024] batch 56/88
+[grpo_nano_s2_len1024] batch 57/88
+[grpo_nano_s2_len1024] batch 58/88
+[grpo_nano_s2_len1024] batch 59/88
+[grpo_nano_s2_len1024] batch 60/88
+[grpo_nano_s2_len1024] batch 61/88
+[grpo_nano_s2_len1024] batch 62/88
+[grpo_nano_s2_len1024] batch 63/88
+[grpo_nano_s2_len1024] batch 64/88
+[grpo_nano_s2_len1024] batch 65/88
+[grpo_nano_s2_len1024] batch 66/88
+[grpo_nano_s2_len1024] batch 67/88
+[grpo_nano_s2_len1024] batch 68/88
+[grpo_nano_s2_len1024] batch 69/88
+[grpo_nano_s2_len1024] batch 70/88
+[grpo_nano_s2_len1024] batch 71/88
+[grpo_nano_s2_len1024] batch 72/88
+[grpo_nano_s2_len1024] batch 73/88
+[grpo_nano_s2_len1024] batch 74/88
+[grpo_nano_s2_len1024] batch 75/88
+[grpo_nano_s2_len1024] batch 76/88
+[grpo_nano_s2_len1024] batch 77/88
+[grpo_nano_s2_len1024] batch 78/88
+[grpo_nano_s2_len1024] batch 79/88
+[grpo_nano_s2_len1024] batch 80/88
+[grpo_nano_s2_len1024] batch 81/88
+[grpo_nano_s2_len1024] batch 82/88
+[grpo_nano_s2_len1024] batch 83/88
+[grpo_nano_s2_len1024] batch 84/88
+[grpo_nano_s2_len1024] batch 85/88
+[grpo_nano_s2_len1024] batch 86/88
+[grpo_nano_s2_len1024] batch 87/88
+[grpo_nano_s2_len1024] batch 88/88
+[grpo_nano_s2_len1024] wrote 700 responses -> /root/eval/grpo_nano_s2_len1024.json
+EXIT 0

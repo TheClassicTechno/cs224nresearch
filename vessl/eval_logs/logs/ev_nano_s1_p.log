@@ -1,0 +1,187 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:11<59:11, 11.13s/it]Loading weights:  36%|███▌      | 115/320 [00:11<00:14, 14.07it/s]Loading weights:  46%|████▌     | 147/320 [00:12<00:10, 16.18it/s]Loading weights:  51%|█████     | 162/320 [00:13<00:09, 16.26it/s]Loading weights:  54%|█████▍    | 172/320 [00:14<00:09, 16.42it/s]Loading weights:  58%|█████▊    | 185/320 [00:14<00:08, 16.78it/s]Loading weights:  62%|██████▏   | 198/320 [00:15<00:06, 18.23it/s]Loading weights:  63%|██████▎   | 202/320 [00:15<00:06, 17.45it/s]Loading weights:  64%|██████▍   | 206/320 [00:15<00:06, 17.13it/s]Loading weights:  69%|██████▉   | 220/320 [00:16<00:04, 24.97it/s]Loading weights:  71%|███████   | 227/320 [00:16<00:04, 20.27it/s]Loading weights:  73%|███████▎  | 234/320 [00:16<00:03, 23.82it/s]Loading weights:  75%|███████▍  | 239/320 [00:17<00:03, 22.00it/s]Loading weights:  78%|███████▊  | 248/320 [00:17<00:03, 23.74it/s]Loading weights:  79%|███████▉  | 253/320 [00:18<00:03, 17.58it/s]Loading weights:  81%|████████  | 258/320 [00:18<00:03, 20.33it/s]Loading weights:  83%|████████▎ | 265/320 [00:18<00:02, 23.55it/s]Loading weights:  85%|████████▌ | 273/320 [00:18<00:01, 27.96it/s]Loading weights:  87%|████████▋ | 278/320 [00:18<00:01, 23.74it/s]Loading weights:  88%|████████▊ | 282/320 [00:18<00:01, 24.76it/s]Loading weights:  91%|█████████ | 291/320 [00:19<00:00, 31.49it/s]Loading weights:  92%|█████████▏| 295/320 [00:19<00:00, 27.17it/s]Loading weights:  96%|█████████▌| 306/320 [00:19<00:00, 32.74it/s]Loading weights:  97%|█████████▋| 311/320 [00:19<00:00, 34.38it/s]Loading weights: 100%|██████████| 320/320 [00:19<00:00, 16.16it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Init adapter check: {'init_adapter': 'technojules/qwen3.5-2b-sft-medquad', 'adapter_r': 8, 'adapter_alpha': 16, 'modules_merged': 186, 'min_cos': 0.9999994039535522, 'mean_cos': 1.0006636663149762}
+GRPO adapter check: {'adapter_dir': '/root/runs/nano_s1', 'modules_attached': 186, 'lora_B_norm_sum': 0.9333380719763227, 'adapter_sha256': '41de60bd20dbe6ac8625ad670bad15affaef44edec6f37e8317d8a529647c478'}
+[grpo_nano_s1_paired_new_len1024] 1400 examples, kind=grpo, max_new_tokens=1024
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/root/venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[grpo_nano_s1_paired_new_len1024] batch 1/175
+[grpo_nano_s1_paired_new_len1024] batch 2/175
+[grpo_nano_s1_paired_new_len1024] batch 3/175
+[grpo_nano_s1_paired_new_len1024] batch 4/175
+[grpo_nano_s1_paired_new_len1024] batch 5/175
+[grpo_nano_s1_paired_new_len1024] batch 6/175
+[grpo_nano_s1_paired_new_len1024] batch 7/175
+[grpo_nano_s1_paired_new_len1024] batch 8/175
+[grpo_nano_s1_paired_new_len1024] batch 9/175
+[grpo_nano_s1_paired_new_len1024] batch 10/175
+[grpo_nano_s1_paired_new_len1024] batch 11/175
+[grpo_nano_s1_paired_new_len1024] batch 12/175
+[grpo_nano_s1_paired_new_len1024] batch 13/175
+[grpo_nano_s1_paired_new_len1024] batch 14/175
+[grpo_nano_s1_paired_new_len1024] batch 15/175
+[grpo_nano_s1_paired_new_len1024] batch 16/175
+[grpo_nano_s1_paired_new_len1024] batch 17/175
+[grpo_nano_s1_paired_new_len1024] batch 18/175
+[grpo_nano_s1_paired_new_len1024] batch 19/175
+[grpo_nano_s1_paired_new_len1024] batch 20/175
+[grpo_nano_s1_paired_new_len1024] batch 21/175
+[grpo_nano_s1_paired_new_len1024] batch 22/175
+[grpo_nano_s1_paired_new_len1024] batch 23/175
+[grpo_nano_s1_paired_new_len1024] batch 24/175
+[grpo_nano_s1_paired_new_len1024] batch 25/175
+[grpo_nano_s1_paired_new_len1024] batch 26/175
+[grpo_nano_s1_paired_new_len1024] batch 27/175
+[grpo_nano_s1_paired_new_len1024] batch 28/175
+[grpo_nano_s1_paired_new_len1024] batch 29/175
+[grpo_nano_s1_paired_new_len1024] batch 30/175
+[grpo_nano_s1_paired_new_len1024] batch 31/175
+[grpo_nano_s1_paired_new_len1024] batch 32/175
+[grpo_nano_s1_paired_new_len1024] batch 33/175
+[grpo_nano_s1_paired_new_len1024] batch 34/175
+[grpo_nano_s1_paired_new_len1024] batch 35/175
+[grpo_nano_s1_paired_new_len1024] batch 36/175
+[grpo_nano_s1_paired_new_len1024] batch 37/175
+[grpo_nano_s1_paired_new_len1024] batch 38/175
+[grpo_nano_s1_paired_new_len1024] batch 39/175
+[grpo_nano_s1_paired_new_len1024] batch 40/175
+[grpo_nano_s1_paired_new_len1024] batch 41/175
+[grpo_nano_s1_paired_new_len1024] batch 42/175
+[grpo_nano_s1_paired_new_len1024] batch 43/175
+[grpo_nano_s1_paired_new_len1024] batch 44/175
+[grpo_nano_s1_paired_new_len1024] batch 45/175
+[grpo_nano_s1_paired_new_len1024] batch 46/175
+[grpo_nano_s1_paired_new_len1024] batch 47/175
+[grpo_nano_s1_paired_new_len1024] batch 48/175
+[grpo_nano_s1_paired_new_len1024] batch 49/175
+[grpo_nano_s1_paired_new_len1024] batch 50/175
+[grpo_nano_s1_paired_new_len1024] batch 51/175
+[grpo_nano_s1_paired_new_len1024] batch 52/175
+[grpo_nano_s1_paired_new_len1024] batch 53/175
+[grpo_nano_s1_paired_new_len1024] batch 54/175
+[grpo_nano_s1_paired_new_len1024] batch 55/175
+[grpo_nano_s1_paired_new_len1024] batch 56/175
+[grpo_nano_s1_paired_new_len1024] batch 57/175
+[grpo_nano_s1_paired_new_len1024] batch 58/175
+[grpo_nano_s1_paired_new_len1024] batch 59/175
+[grpo_nano_s1_paired_new_len1024] batch 60/175
+[grpo_nano_s1_paired_new_len1024] batch 61/175
+[grpo_nano_s1_paired_new_len1024] batch 62/175
+[grpo_nano_s1_paired_new_len1024] batch 63/175
+[grpo_nano_s1_paired_new_len1024] batch 64/175
+[grpo_nano_s1_paired_new_len1024] batch 65/175
+[grpo_nano_s1_paired_new_len1024] batch 66/175
+[grpo_nano_s1_paired_new_len1024] batch 67/175
+[grpo_nano_s1_paired_new_len1024] batch 68/175
+[grpo_nano_s1_paired_new_len1024] batch 69/175
+[grpo_nano_s1_paired_new_len1024] batch 70/175
+[grpo_nano_s1_paired_new_len1024] batch 71/175
+[grpo_nano_s1_paired_new_len1024] batch 72/175
+[grpo_nano_s1_paired_new_len1024] batch 73/175
+[grpo_nano_s1_paired_new_len1024] batch 74/175
+[grpo_nano_s1_paired_new_len1024] batch 75/175
+[grpo_nano_s1_paired_new_len1024] batch 76/175
+[grpo_nano_s1_paired_new_len1024] batch 77/175
+[grpo_nano_s1_paired_new_len1024] batch 78/175
+[grpo_nano_s1_paired_new_len1024] batch 79/175
+[grpo_nano_s1_paired_new_len1024] batch 80/175
+[grpo_nano_s1_paired_new_len1024] batch 81/175
+[grpo_nano_s1_paired_new_len1024] batch 82/175
+[grpo_nano_s1_paired_new_len1024] batch 83/175
+[grpo_nano_s1_paired_new_len1024] batch 84/175
+[grpo_nano_s1_paired_new_len1024] batch 85/175
+[grpo_nano_s1_paired_new_len1024] batch 86/175
+[grpo_nano_s1_paired_new_len1024] batch 87/175
+[grpo_nano_s1_paired_new_len1024] batch 88/175
+[grpo_nano_s1_paired_new_len1024] batch 89/175
+[grpo_nano_s1_paired_new_len1024] batch 90/175
+[grpo_nano_s1_paired_new_len1024] batch 91/175
+[grpo_nano_s1_paired_new_len1024] batch 92/175
+[grpo_nano_s1_paired_new_len1024] batch 93/175
+[grpo_nano_s1_paired_new_len1024] batch 94/175
+[grpo_nano_s1_paired_new_len1024] batch 95/175
+[grpo_nano_s1_paired_new_len1024] batch 96/175
+[grpo_nano_s1_paired_new_len1024] batch 97/175
+[grpo_nano_s1_paired_new_len1024] batch 98/175
+[grpo_nano_s1_paired_new_len1024] batch 99/175
+[grpo_nano_s1_paired_new_len1024] batch 100/175
+[grpo_nano_s1_paired_new_len1024] batch 101/175
+[grpo_nano_s1_paired_new_len1024] batch 102/175
+[grpo_nano_s1_paired_new_len1024] batch 103/175
+[grpo_nano_s1_paired_new_len1024] batch 104/175
+[grpo_nano_s1_paired_new_len1024] batch 105/175
+[grpo_nano_s1_paired_new_len1024] batch 106/175
+[grpo_nano_s1_paired_new_len1024] batch 107/175
+[grpo_nano_s1_paired_new_len1024] batch 108/175
+[grpo_nano_s1_paired_new_len1024] batch 109/175
+[grpo_nano_s1_paired_new_len1024] batch 110/175
+[grpo_nano_s1_paired_new_len1024] batch 111/175
+[grpo_nano_s1_paired_new_len1024] batch 112/175
+[grpo_nano_s1_paired_new_len1024] batch 113/175
+[grpo_nano_s1_paired_new_len1024] batch 114/175
+[grpo_nano_s1_paired_new_len1024] batch 115/175
+[grpo_nano_s1_paired_new_len1024] batch 116/175
+[grpo_nano_s1_paired_new_len1024] batch 117/175
+[grpo_nano_s1_paired_new_len1024] batch 118/175
+[grpo_nano_s1_paired_new_len1024] batch 119/175
+[grpo_nano_s1_paired_new_len1024] batch 120/175
+[grpo_nano_s1_paired_new_len1024] batch 121/175
+[grpo_nano_s1_paired_new_len1024] batch 122/175
+[grpo_nano_s1_paired_new_len1024] batch 123/175
+[grpo_nano_s1_paired_new_len1024] batch 124/175
+[grpo_nano_s1_paired_new_len1024] batch 125/175
+[grpo_nano_s1_paired_new_len1024] batch 126/175
+[grpo_nano_s1_paired_new_len1024] batch 127/175
+[grpo_nano_s1_paired_new_len1024] batch 128/175
+[grpo_nano_s1_paired_new_len1024] batch 129/175
+[grpo_nano_s1_paired_new_len1024] batch 130/175
+[grpo_nano_s1_paired_new_len1024] batch 131/175
+[grpo_nano_s1_paired_new_len1024] batch 132/175
+[grpo_nano_s1_paired_new_len1024] batch 133/175
+[grpo_nano_s1_paired_new_len1024] batch 134/175
+[grpo_nano_s1_paired_new_len1024] batch 135/175
+[grpo_nano_s1_paired_new_len1024] batch 136/175
+[grpo_nano_s1_paired_new_len1024] batch 137/175
+[grpo_nano_s1_paired_new_len1024] batch 138/175
+[grpo_nano_s1_paired_new_len1024] batch 139/175
+[grpo_nano_s1_paired_new_len1024] batch 140/175
+[grpo_nano_s1_paired_new_len1024] batch 141/175
+[grpo_nano_s1_paired_new_len1024] batch 142/175
+[grpo_nano_s1_paired_new_len1024] batch 143/175
+[grpo_nano_s1_paired_new_len1024] batch 144/175
+[grpo_nano_s1_paired_new_len1024] batch 145/175
+[grpo_nano_s1_paired_new_len1024] batch 146/175
+[grpo_nano_s1_paired_new_len1024] batch 147/175
+[grpo_nano_s1_paired_new_len1024] batch 148/175
+[grpo_nano_s1_paired_new_len1024] batch 149/175
+[grpo_nano_s1_paired_new_len1024] batch 150/175
+[grpo_nano_s1_paired_new_len1024] batch 151/175
+[grpo_nano_s1_paired_new_len1024] batch 152/175
+[grpo_nano_s1_paired_new_len1024] batch 153/175
+[grpo_nano_s1_paired_new_len1024] batch 154/175
+[grpo_nano_s1_paired_new_len1024] batch 155/175
+[grpo_nano_s1_paired_new_len1024] batch 156/175
+[grpo_nano_s1_paired_new_len1024] batch 157/175
+[grpo_nano_s1_paired_new_len1024] batch 158/175
+[grpo_nano_s1_paired_new_len1024] batch 159/175
+[grpo_nano_s1_paired_new_len1024] batch 160/175
+[grpo_nano_s1_paired_new_len1024] batch 161/175
+[grpo_nano_s1_paired_new_len1024] batch 162/175
+[grpo_nano_s1_paired_new_len1024] batch 163/175
+[grpo_nano_s1_paired_new_len1024] batch 164/175
+[grpo_nano_s1_paired_new_len1024] batch 165/175
+[grpo_nano_s1_paired_new_len1024] batch 166/175
+[grpo_nano_s1_paired_new_len1024] batch 167/175
+[grpo_nano_s1_paired_new_len1024] batch 168/175
+[grpo_nano_s1_paired_new_len1024] batch 169/175
+[grpo_nano_s1_paired_new_len1024] batch 170/175
+[grpo_nano_s1_paired_new_len1024] batch 171/175
+[grpo_nano_s1_paired_new_len1024] batch 172/175
+[grpo_nano_s1_paired_new_len1024] batch 173/175
+[grpo_nano_s1_paired_new_len1024] batch 174/175
+[grpo_nano_s1_paired_new_len1024] batch 175/175
+[grpo_nano_s1_paired_new_len1024] wrote 1400 responses -> /root/eval/grpo_nano_s1_paired_new_len1024.json
+EXIT 0

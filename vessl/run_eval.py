@@ -25,7 +25,7 @@ import auto_smoke as a  # noqa: E402
 
 a.LOG = os.path.join(a.REPO, "vessl", "run_eval.log")
 a.OUT = os.path.join(a.REPO, "vessl", "eval_logs")
-CAP_S = 10 * 3600
+CAP_S = float(os.environ.get("EVAL_CAP_H", "10")) * 3600  # 2026-12-17 restart: 14 h (GRPO jobs ~2.5 min/batch)
 RUNS = ["nano_s1", "gem_s1", "nano_s2", "gem_s2"]
 N_EXPECTED = {"eval": 700, "paired": 1400}
 
@@ -86,7 +86,11 @@ def start(job, args):
     a.log(f"started {job}: {args}")
 
 
-def preflight():
+def alive(job):
+    return q(f"tmux has-session -t {job} 2>/dev/null && echo yes || echo no").stdout.strip() == "yes"
+
+
+def preflight(adopting=False):
     for r in RUNS:
         log = a.ssh(f"tail -c 3000 /root/runs/{r}/train.log", timeout=60).stdout
         if "EXIT 0" not in log or "'global_step': 900" not in log:
@@ -94,7 +98,7 @@ def preflight():
         if not exists(f"/root/runs/{r}/adapter_model.safetensors"):
             raise RuntimeError(f"{r}: no final adapter in /root/runs/{r}")
     busy = a.ssh("tmux ls 2>/dev/null | grep -E '^ev_' || true", timeout=60, check=False).stdout.strip()
-    if busy:
+    if busy and not adopting:
         raise RuntimeError(f"eval tmux sessions already running: {busy}")
     a.log("preflight ok: 4 runs EXIT 0 at step 900, final adapters present")
 
@@ -122,6 +126,10 @@ def run_chains(t_gpu):
                     a.log(f"{job}: /root/eval/{tag}.json already exists, skipping")
                     pos[name] += 1
                     continue
+                if alive(job):  # started by an earlier runner process: adopt it, do not restart it
+                    a.log(f"adopting running {job}")
+                    running[name] = job
+                    break
                 if time.time() < stagger_until:
                     break
                 start(job, args)
@@ -184,12 +192,16 @@ def main():
         t_gpu = time.time()  # the GPU cap counts from when the workspace is actually running
         a.write_ssh_config(host, port, user)
         a.wait_ssh()
-        a.run(["bash", os.path.join(a.REPO, "vessl", "sync.sh"), a.HOST], check=True, timeout=600)
-        r = a.ssh("bash /root/repo/vessl/setup.sh > /root/setup.log 2>&1; tail -3 /root/setup.log", timeout=2400,
-                  check=False)
-        if "setup done" not in r.stdout:
-            raise RuntimeError(f"setup failed: {r.stdout[-400:]}")
-        preflight()
+        adopting = bool(q("tmux ls 2>/dev/null | grep -E '^ev_' || true").stdout.strip())
+        if adopting:  # jobs from an earlier runner are live: do not re-sync code under them
+            a.log("eval jobs already running: adopting them (no sync/setup)")
+        else:
+            a.run(["bash", os.path.join(a.REPO, "vessl", "sync.sh"), a.HOST], check=True, timeout=600)
+            r = a.ssh("bash /root/repo/vessl/setup.sh > /root/setup.log 2>&1; tail -3 /root/setup.log", timeout=2400,
+                      check=False)
+            if "setup done" not in r.stdout:
+                raise RuntimeError(f"setup failed: {r.stdout[-400:]}")
+        preflight(adopting)
         run_chains(t_gpu)
         fetch_and_check()
         ok = True
