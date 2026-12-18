@@ -173,3 +173,10 @@ STATUS LOG
   low-cost ones"; Conclusion: Flash-Lite vs all others; RQ2 sentence names judges (Table: +4.9* Nano-rub). Fits p. 8.
   Follow-ups (approved "yes"): Phi para "judges again split by provider" -> "Flash-Lite judges again split from
   Nano-rub"; Setup "low-cost API judges" -> "API judges, mostly low-cost,". Fits p. 8, 0 overfull.
+
+2026-12-18 Option A in the SRW (Juli: "yes" to appendix + one main-text sentence, one section at a time).
+  Step F1 (Appendix "Training Against a Judge (Preliminary)", Table 10): DONE, approved ("yes"). Numbers from
+  option_a_summary.json (K7). Appendix only; main text unchanged, still 8 pages.
+  Next: F2, one main-text sentence pointing to it (needs ~1 line freed on p. 8).
+  Step F2 (pointer sentence): DONE, approved ("yes"). Placed in Limitations > Scope (outside the 8-page limit),
+  so nothing in the main text had to be cut.
