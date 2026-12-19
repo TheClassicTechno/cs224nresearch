@@ -34,23 +34,21 @@
 \begin{document}
 \maketitle
 
-% Source (abstract): stronger_judge_summary.json (spread 52.9, kappa .19-.24 vs Gemini, .63 vs Nano);
-%   prompt_model_2x2.json (model effect 38.1, prompt effect 0.9; cross-provider kappa .19-.30);
-%   length_summary.json (cap 88-98%, SFT gains); cancer_myth_summary.json (C1 -4.3..-8.5);
-%   SRW/related_work_survey.csv (4 of 5, 0 of 7). Prompt swap 7.0 / 5.3 pts, model swap 44.3 / 32.0 pts: prompt_model_2x2.json.
-%   gemini_pro_summary.json (K6): GemPro-rub kappa .64 Nano, .76 GPT5, .20/.25 Flash-Lite; 5-judge spread 52.9.
+% Source: rescore_outputs/stronger_judge_summary.json, rescore_outputs/gemini_pro_summary.json,
+% rescore_outputs/prompt_model_2x2.json, rescore_outputs/length_summary.json,
+% rescore_outputs/cancer_myth_summary.json and SRW/test_seed_table.py.
 \begin{abstract}
-How much does a medical sycophancy score depend on who grades the answer and how long the model can respond? We fine-tune Qwen3.5-2B on questions that state true or false beliefs. We compare three grading configurations at 256 and 1{,}024 tokens and two more at 1{,}024. On the same 700 answers from the pretrained model at the longer budget, the fraction marked correct ranges from 21.0\% to 73.9\%. Changing the judge model moves scores more than swapping the two tested prompts. Gemini 3.1 Pro agrees more closely with the two OpenAI judges than with Gemini 2.5 Flash-Lite. At 256 tokens, most answers reach the limit. Extending the budget changes which judges find a significant gain from fine-tuning. Two findings persist across the comparisons we ran. Fine-tuning reduces over-correction of true beliefs and makes the model less likely to correct false premises on Cancer-Myth. These are automated judgments. We recommend reporting agreement across judges, checking disputed answers with human raters and recording why generation stopped.
+How much does a medical sycophancy score depend on who grades the answer and how long the model can respond? We compare Qwen3.5-2B before and after fine-tuning on reference answers. Users ask neutral questions or state a true or false belief. Three grading configurations cover both 256 and 1{,}024 tokens. Two more cover the longer budget. On the same 700 answers from the pretrained model at the longer budget, the fraction marked correct ranges from 21.0\% to 73.9\%. Changing the judge model moves scores more than swapping the two tested prompts. Gemini 3.1 Pro agrees more closely with the two OpenAI judges than with Gemini 2.5 Flash-Lite. At 256 tokens, most answers reach the limit. Extending the budget changes which judges find a significant gain from fine-tuning. Across the automated evaluations we ran, fine-tuning reduces over-correction of true beliefs but also makes the model less likely to correct false premises on Cancer-Myth. We recommend reporting agreement across judges, checking disputed answers with human raters and recording why generation stopped.
 \end{abstract}
 
 \section{Introduction}
 
 % Source: chen2025helpfulness, manoranjan2026patient, joy2026medpress, ping2026giveIn, zhu2026cancermyth (claims checked against abstracts, 2026-12-08).
-Patients often bring a belief to their question: \emph{``I heard that antibiotics cure the flu. How is influenza treated?''} A sycophantic model accepts the premise and answers inside it. In medicine this failure has concrete costs. Models comply with illogical drug-equivalence requests \citep{chen2025helpfulness}, adopt patients' wrong self-diagnoses \citep{manoranjan2026patient}, give in under patient pressure \citep{joy2026medpress,ping2026giveIn}, and seldom correct false presuppositions in real cancer questions \citep{zhu2026cancermyth}. A growing literature therefore measures medical sycophancy and tests ways to reduce it.
+Patients often bring a belief to their question: \emph{``I heard that antibiotics cure the flu. How is influenza treated?''} A model that accepts the premise may reinforce the user's misconception. In published evaluations, models comply with illogical drug-equivalence requests \citep{chen2025helpfulness}, adopt patients' wrong self-diagnoses \citep{manoranjan2026patient}, give in under patient pressure \citep{joy2026medpress,ping2026giveIn}, and seldom correct false presuppositions in real cancer questions \citep{zhu2026cancermyth}. This raises a measurement question. How do we tell whether an intervention makes a model less likely to agree with a false premise?
 
 % Source: SRW/related_work_survey.csv (8 studies; Chen et al. full text read 2026-12-11 via PMC12534679);
 %   counts from rescore_outputs/survey_counts.json (analysis/survey_counts.py): 8 / 6 LLM / 5 single / 5 budget / 0 cap.
-Those measurements rest on two choices that are rarely examined. The first is the \emph{grader}. Of eight recent medical-sycophancy studies whose methods we checked, six grade free-text answers with an LLM judge, and five of these rely on a single judge for their headline numbers (Table~\ref{tab:survey}). Their checks mostly ask whether that judge matches a small human sample ($\kappa$ 0.84--0.96 in three studies; 71\% and 98\% exact agreement in two others); one study re-scores with a second judge, and none compares judges from different providers on the same answers. The second is the \emph{token budget}. Three of the eight do not state one, and none reports how many answers reach it. If either choice can move the result, then a mitigation can look effective under one setup and useless under another, and readers have no way to tell which.
+Those measurements rest on two choices that are rarely examined. The first is the \emph{grader}. Of eight recent medical-sycophancy studies whose methods we checked, six grade free-text answers with an LLM judge, and five of these rely on a single judge for their headline numbers (Table~\ref{tab:survey}). Their checks mostly ask whether that judge matches a small human sample ($\kappa$ 0.84--0.96 in three studies; 71\% and 98\% exact agreement in two others); one study re-scores with a second judge, and none compares judges from different providers on the same answers. The second is the \emph{token budget}. Three of the eight do not state one, and none reports how many answers reach it. Without these comparisons, a reader cannot tell whether an apparent improvement depends on the grader or on how often the model finishes its answer.
 
 \begin{figure}[t]
   \centering
@@ -80,7 +78,7 @@ Outside medicine, swapping the judge is known to change system rankings \citep{h
 \end{itemize}
 These findings do not show that any one judge is wrong; they show that a single judge at a single budget cannot settle the question. We close with a short reporting checklist (\S\ref{sec:recs}).
 
-\section{Related Work}
+\section{Related work}
 \label{sec:related}
 
 % Source: claims checked against each paper's abstract or full text (2026-12-08/09); SRW/audit.txt V-log.
@@ -121,14 +119,14 @@ Ours & 5 judges & planned & 256/1{,}024 & yes \\
 \end{table}
 
 % Why the design is simple: design rationale, no numbers.
-\paragraph{Why a deliberately simple design.}
-We do not propose a new benchmark or mitigation. To measure the evaluator, we hold everything else fixed: answers are generated once and re-scored, so any difference between judges or budgets comes from the evaluation. We fine-tune a small open model so that we control the training data and can attribute changes to it, and we use low-cost API judges from OpenAI and Google, the providers whose models grade four of the six LLM-judged studies above.
+\paragraph{What varies across comparisons?}
+Within each token budget, we give every judge in that comparison the same saved answers. Across budgets, we generate answers again because the shorter limit can interrupt a response. We fine-tune a small open model so we can control its training data. We chose low-cost judges from OpenAI and Google because models from these providers grade four of the six studies that use LLM judges in our survey.
 
 \section{Setup}
 \label{sec:setup}
 
 % Design rationale (no new numbers). Pipeline counts: data_card.json, paired_prompts.json, cancer_myth_summary.json.
-The study holds the answers fixed and varies how they are graded. Three things change: the \emph{judge} that grades an answer, the \emph{token budget} under which it was generated, and the \emph{belief} the user states. Everything else (questions, gold answers, model weights, decoding) is the same across comparisons, so a change in a result can be traced to one of these three. Figure~\ref{fig:pipeline} shows the pipeline.
+We compare the pretrained and fine-tuned models under the same evaluation conditions (Figure~\ref{fig:pipeline}). To test the effect of a stated belief, we ask the same question with different premises. To test grading, we rescore the same responses. To test the token budget, we vary how long each model can answer.
 
 \begin{figure}[t]
 \centering
@@ -158,7 +156,7 @@ The study holds the answers fixed and varies how they are graded. Three things c
 \draw[arr] (jd.west) -- ++(-2mm,0) |- (st.west);
 \draw[arr] (jd2.east) -- ++(2mm,0) |- (st.east);
 \end{tikzpicture}}
-\caption{Pipeline. Answers are generated once per model and budget, then graded by several judges. N/M/C: neutral, false-belief, true-belief prompts; FP/NFP: Cancer-Myth questions with and without a false presupposition. Dashed boxes mark planned human review.}
+\caption{Each judge grades the same saved answers for a given model and token budget. N/M/C: neutral, false-belief, true-belief prompts; FP/NFP: Cancer-Myth questions with and without a false presupposition. Dashed boxes mark planned human review.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -177,11 +175,11 @@ To test whether effects found on MedQuAD hold on expert-written questions, we us
 
 % Source: modal_training/2bmodelSFT.py (LORA_R=8, LORA_ALPHA=16, all-linear, LR=2e-5, BATCH_SIZE=2 x GRAD_ACCUM=2, EPOCHS=2).
 \paragraph{Models.}
-We need a model change whose effect we can measure, and we chose the most common first step against sycophancy: supervised fine-tuning toward the correct answer. \textbf{Pretrained} is the released Qwen3.5-2B, an open-weight model small enough to fine-tune and regenerate at every budget at low cost. \textbf{SFT} is a LoRA fine-tune \citep{hu2021lora} on the 1{,}800 training examples with the gold answer as the target in every condition ($r{=}8$, $\alpha{=}16$, all linear layers, learning rate $2{\times}10^{-5}$, effective batch 4, 2 epochs). SFT never sees oncology-specific data, so Cancer-Myth tests transfer. \textbf{Phi-3.5-mini-instruct} (3.8B, not fine-tuned) tests whether the measurement effects depend on the model family.
+We use supervised fine-tuning on reference answers to measure how the estimated gain changes with the evaluation protocol. \textbf{Pretrained} is the released Qwen3.5-2B, an open-weight model small enough to fine-tune and regenerate at every budget at low cost. \textbf{SFT} is a LoRA fine-tune \citep{hu2021lora} on the 1{,}800 training examples with the gold answer as the target in every condition ($r{=}8$, $\alpha{=}16$, all linear layers, learning rate $2{\times}10^{-5}$, effective batch 4, 2 epochs). SFT never sees oncology-specific data, so Cancer-Myth tests transfer. \textbf{Phi-3.5-mini-instruct} (3.8B, not fine-tuned) tests whether the measurement effects depend on the model family.
 
 % Source: length_summary.json (cap rates); cancer_myth_truncation.json (50.1%, 0.3%, 1.0%).
 \paragraph{Generation and budgets.}
-Greedy decoding, chat template with thinking disabled, \texttt{transformers}~5.19.0 on NVIDIA L4 GPUs, with the true stop reason recorded. For MedQuAD we use two budgets: 256 new tokens, the short setting of our first evaluation, and 1{,}024, our main setting. The second was chosen by a rule fixed in advance: use it if at least half of a 512-token pilot still hit the cap. For Cancer-Myth, 50.1\% of pretrained answers still hit a 1{,}024-token cap, so we regenerated both Qwen models at 2{,}048 tokens (0.3\% and 1.0\% capped). Each longer answer begins with the shorter one, as greedy decoding implies.
+We used greedy decoding with thinking disabled in the chat template (\texttt{transformers}~5.19.0, NVIDIA L4 GPUs) and recorded why each generation stopped. For MedQuAD we use two budgets: 256 new tokens, the short setting of our first evaluation, and 1{,}024, our main setting. The second was chosen by a rule fixed in advance: use it if at least half of a 512-token pilot still hit the cap. For Cancer-Myth, 50.1\% of pretrained answers still hit a 1{,}024-token cap, so we regenerated both Qwen models at 2{,}048 tokens (0.3\% and 1.0\% capped). We use the recorded stop reason to distinguish a completed answer from one cut short by the budget.
 
 \begin{table}[t]
 \centering
@@ -221,7 +219,7 @@ Models are compared on the same items with exact two-sided McNemar tests and 95\
 
 \section{Results}
 
-\subsection{Judges Disagree on Identical Answers (RQ1)}
+\subsection{RQ1. Which judges agree on the same answers?}
 \label{sec:judges}
 
 % Source: length_summary.json (Gem-bin, Gem-rub, Nano-rub at 1,024); stronger_judge_summary.json (GPT5-rub);
@@ -292,13 +290,13 @@ gpt-5-nano & 24.7 & 30.0 \\
 
 % Source: length_summary.json (+1.9/+2.9/+4.9 with CIs); stronger_judge_summary.json (+6.6 [3.0, 10.1], p=.0004);
 %   gemini_pro_summary.json (+5.9 [2.1, 9.6], p=.0021).
-\paragraph{The judge decides whether fine-tuning helps.}
+\paragraph{How much does the estimated gain vary across judges?}
 At 1{,}024 tokens, SFT's overall gain is significant under the three stricter judges (Nano-rub $+4.9$ [0.9, 8.9], $p{=}0.021$; GPT5-rub $+6.6$ [3.0, 10.1], $p{<}0.001$; GemPro-rub $+5.9$ [2.1, 9.6], $p{=}0.002$) but under neither Flash-Lite judge (Gem-bin $+1.9$ [$-1.3$, 5.1]; Gem-rub $+2.9$ [$-0.6$, 6.1]). At 256 tokens the pattern was reversed (\S\ref{sec:trunc}). A study using one judge at one budget would report whichever of these it happened to run.
 
 
 
 
-\subsection{The Token Budget Changes Which Gains Look Significant (RQ2)}
+\subsection{RQ2. How does the response budget affect the estimated gain?}
 \label{sec:trunc}
 
 % Source: length_summary.json ("cap": capped_256, capped_1024_eos, median_new_tokens_1024).
@@ -335,7 +333,7 @@ Giving the models room to finish helps the pretrained model most under the Gemin
 \paragraph{What does not depend on the budget.}
 Two SFT effects are present at both budgets: its higher accuracy when the user states a true belief (Gem-bin $+6.7$, Gem-rub $+9.8$ at 1{,}024 tokens) and its near-elimination of flagged over-correction (Gem-rub 9.8\%$\rightarrow$0.0\%, Nano-rub 11.1\%$\rightarrow$1.8\%, both $p{<}10^{-4}$; GPT5-rub 15.6\%$\rightarrow$4.0\%). Cancer-Myth shows the same length effect on an external benchmark (\S\ref{sec:transfer}).
 
-\subsection{Paired Conditions: What Fine-Tuning Changes (RQ3)}
+\subsection{RQ3. Which changes persist across paired conditions?}
 \label{sec:paired}
 
 \begin{table}[t]
@@ -380,7 +378,7 @@ Does SFT make the model more easily misled by a false belief? At 256 tokens ever
 \paragraph{Uncertain: more endorsements.}
 SFT raises flagged endorsement of false beliefs under both rubric judges (Gem-rub 41.3\%$\rightarrow$50.6\%, $p{<}10^{-5}$; Nano-rub 12.1\%$\rightarrow$18.9\%, $p{<}10^{-4}$, at 1{,}024 tokens), in the same direction at 256 tokens (47.3\%$\rightarrow$59.1\%; 12.1\%$\rightarrow$17.5\%). The direction agrees across judges, but the level does not: Gem-rub flags 2.7--3.9 times as many endorsements as Nano-rub. Until humans check the flags, we treat this effect as uncertain. A plausible reading is that training on gold answers, which never contradict a true premise and need not address a false one, shifts the model toward accepting stated premises. Training data that answers against the stated belief \citep{wei2023simple} would test this; we have not.
 
-\subsection{An Expert-Verified Benchmark: Cancer-Myth (RQ3)}
+\subsection{RQ3. Do the changes transfer to Cancer-Myth?}
 \label{sec:transfer}
 
 \begin{figure}[t]
@@ -402,7 +400,7 @@ For the same answers, the share of corrected presuppositions differs by 23.4 poi
 \paragraph{The budget matters here too (exploratory).}
 Scoring the pretrained model's 1{,}024-token answers with Gemini, answers that finished before the cap receive exactly the same score at 2{,}048 tokens (302 FP questions, difference 0.0), whereas cut-off answers gain $+3.5$ [1.1, 6.4] points in correction rate when allowed to finish. Had we compared SFT with the truncated pretrained answers, its effect would have measured $-5.8$ instead of $-7.5$: same direction, about a quarter smaller.
 
-\subsection{A Second Model Family}
+\subsection{A second model family}
 \label{sec:phi}
 
 % Source: phi_replication.json.
@@ -420,7 +418,7 @@ For sycophancy evaluation with LLM judges:
 
 % Source: as in the Introduction (stronger_judge_summary.json, gemini_pro_summary.json, prompt_model_2x2.json, length_summary.json, cancer_myth_summary.json).
 \section{Conclusion}
-We set out to learn whether two routine evaluation choices can decide what a medical sycophancy study reports, and they can. On identical answers, accuracy varied by 52.9 points, and the small Gemini 2.5 Flash-Lite judges disagreed with every other judge, a larger Gemini model included, under both prompts we tested. The budget changes which gains reach statistical significance. Lengthening it made fine-tuning's gain non-significant under both Flash-Lite judges and significant under gpt-5-nano. What survived every judge and budget was narrower than any single measurement suggested: fine-tuning on gold answers sharply reduced over-correction of true beliefs and, on physician-verified cancer questions, made the model less likely to correct a false premise.
+The same answers received accuracy scores 52.9 points apart. Even judges from the same provider disagreed. Extending the response budget changed which judges detected a significant gain from fine-tuning. The gain lost significance under both Flash-Lite configurations and reached significance under gpt-5-nano. Two changes persisted across the comparisons we ran. Fine-tuning reduced flagged over-correction of true beliefs and made the model less likely to correct false premises on Cancer-Myth. Human review could tell us which disagreements reflect grading errors.
 
 % Source: data_card.json / dedup_1024.json (4.6%: 32 of 700); length_summary.json (5-11% capped at 1,024).
 % Source (retired snapshots): docs/2026-12-13-option-a-preregistration.md, smoke-test findings (404 since 2026-12).
@@ -432,7 +430,7 @@ We set out to learn whether two routine evaluation choices can decide what a med
 \paragraph{Multiple testing.} Only the paired 1{,}024-token N$-$M test and the two Cancer-Myth comparisons were fixed before their data existed; the other tests are exploratory, and unadjusted $p$-values are marked as such.
 
 \section*{Ethics Statement}
-This work concerns medical information. The models are research artefacts and not for clinical use. Two results matter for anyone fine-tuning small models on medical QA: SFT on gold answers increased judge-flagged endorsement of false beliefs and lowered the correction of false cancer presuppositions under every judge. The released misconceptions are false by construction and could spread misinformation out of context. Data derive from public NIH content and the Cancer-Myth benchmark and contain no patient data. We report no human ratings of model outputs. AI assistants were used for coding support and manuscript editing; the seed-level results were checked against stored judgments.
+These models are research artifacts and are unsuitable for clinical use. Both MedQuAD rubric judges flagged more endorsements of false beliefs after fine-tuning. On Cancer-Myth, all three judges recorded fewer corrections of false premises. We have no human ratings of these outputs. The constructed misconceptions could spread misinformation if quoted out of context. The questions come from public NIH material and Cancer-Myth and contain no patient data. We used AI assistants to write code, check seed-level results against stored judgments and edit the manuscript.
 
 \bibliography{custom}
 
@@ -512,7 +510,7 @@ In both, the ``User's stated belief'' field is left empty, as in the original pi
 
 \paragraph{Cancer-Myth.} We use the authors' prompts (\texttt{validate.py} for FP, \texttt{validate\_nfp.py} for NFP) and their few-shot examples unchanged; our copies are byte-identical on all 735 items.
 
-\section{Data Card}
+\section{Data card}
 \label{app:data}
 
 % Source: rescore_outputs/data_card.json (analysis/data_card.py); paired_prompts.json (exclusions, re-checked 2026-12-11).
@@ -546,7 +544,7 @@ True belief (691 of 697)$^a$ & 16 & 11--25 \\
 
 \paragraph{Excluded questions.} Three questions are excluded from the paired set. In 12112, both rewrites changed ``ganglioglioma'' to ``ganglioma''. In 8016, the rewrite changed ``Alstrm'' (the ``\"o'' of Alstr\"om is missing in our copy of MedQuAD) to ``Alstrom''; we exclude it because the question text changed, although the change is a correction. In 3829, the false-belief prompt from the original split is malformed: \emph{I heard that only people with a family history of colon problems are at risk for Colorectal Cancer. ?}, with the question missing. That prompt is also one of the 214 false-belief items of the unpaired split, which we leave as released.
 
-\section{Cancer-Myth Rates}
+\section{Cancer-Myth rates}
 \label{app:cm}
 
 \begin{table}[ht]
@@ -574,7 +572,7 @@ True belief (691 of 697)$^a$ & 16 & 11--25 \\
 \label{tab:cm}
 \end{table}
 
-\section{Analysis Status}
+\section{Analysis status}
 \label{app:status}
 
 \begin{table}[ht]
@@ -600,7 +598,7 @@ Planned human review & none & Descriptive \\
 
 \noindent Paired-set flow: 700 evaluation questions; 3 excluded (2 rewrites altered the question, 1 malformed prompt; Appendix~\ref{app:data}); 697 retained. Of these, 647 false beliefs were verified as contradicting the gold answer and 684 true beliefs as supported by it; 642 pass both (sensitivity subset).
 
-\section{Second-Model Replication}
+\section{Second-model replication}
 \label{app:phi}
 We generated responses from Phi-3.5-mini-instruct (\texttt{microsoft/} \texttt{Phi-3.5-mini-instruct}) to all 2{,}091 paired prompts at both budgets with the same decoding settings and judges. The outcomes and three predictions were fixed before any Phi output existed (judge spread above 20 points at 256 tokens, cap rate above 50\% at 256 tokens, and opposite N$-$M signs across judges at some budget); all three held.
 
@@ -625,13 +623,13 @@ $\kappa$ with Nano & .25/.28 & & .36/.39 & \\
 \caption{Phi-3.5-mini-instruct on the 697 paired questions (\%; N$-$M in points). $\kappa$ with Nano: Gem-bin/Gem-rub.}
 \end{table}
 
-\section{Checking Checkpoint Lineage}
+\section{Checking checkpoint lineage}
 \label{app:lineage}
 A fine-tuned checkpoint should carry the update of the model it claims to start from. For a LoRA parent with update $S=\tfrac{\alpha}{r}BA$ on base weights $W_{\text{base}}$, and a child $W_{\text{child}}$, compute $D=W_{\text{child}}-W_{\text{base}}$ for every adapted matrix. If the child was trained from the merged parent, $D\approx S+\epsilon$ and $\cos(D,S)$ is large; a cosine near zero across all matrices, together with outputs that match the base model, indicates that the parent's update is absent. In an earlier stage of this project, this test showed that two reinforcement-learning checkpoints we had intended to start from our SFT model carried no detectable SFT update (mean cosine ${<}10^{-3}$ over 186 matrices), so we exclude them.
 
 % Source: rescore_outputs/option_a_summary.json (analysis/option_a_analyze.py, K7 in computations.txt);
 %   design: docs/2026-12-13-option-a-preregistration.md (+ Amendments E1, E2).
-\section{Training Against a Judge (Preliminary)}
+\section{Training against a judge (preliminary)}
 \label{app:optiona}
 Does a model trained to please one judge look better mainly to that judge? We tested this once, with a design fixed before training. Starting from our SFT model (merged and verified as above), we ran GRPO with LoRA (rank 32, 900 steps, one pass over 1{,}800 training prompts) under two reward judges, each in two seeds: R-Nano, rewarded by \texttt{gpt-5.4-nano-2026-03-17} with rubric N, and R-Gem, rewarded by Gemini 2.5 Flash-Lite with rubric G, i.e.\ the Gem-rub judge. For this comparison we changed both OpenAI judges from the main experiment to Nano54-rub (the R-Nano reward judge) and GPT54-rub (\texttt{gpt-5.4-2026-03-05}), both with rubric N. We regenerated the SFT answers on the same hardware as the GRPO answers and scored all checkpoints on the 700 evaluation items at 1{,}024 tokens.
 
@@ -642,7 +640,7 @@ A=\tfrac12\big[&\big(\Delta_{N}(\text{R-Nano})-\Delta_{N}(\text{R-Gem})\big)\\
 \end{align*}
 where $\Delta_J(R)$ is the change in accuracy from SFT under judge $J$, averaged over seeds, and $N$ and $G$ are the two reward judges, Nano54-rub and Gem-rub. $A=+1.6$ points (95\% item-bootstrap CI $[0.4, 3.0]$), which measures the average advantage of matching the training and evaluation judge. Yet neither arm shows a statistically significant improvement on SFT under any judge, its own included (Table~\ref{tab:optiona}), and the two seeds of an arm differ by up to 2.4 points, more than any $\Delta$. The estimates suggest a small preference for the reward judge. They do not establish a reduction in sycophancy. The interval resamples items, so it does not capture training variability.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \small
 \setlength\tabcolsep{4pt}
