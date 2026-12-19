@@ -226,3 +226,16 @@ Implementation and two deviations. No outcome definition or decision rule change
   Holm-adjusted over the 4 judges x 2 arms family. Script: `analysis/option_a_analyze.py` ->
   `rescore_outputs/option_a_summary.json`.
 - Measured judge usage (16-call pilot): ~1,320 input / ~260 output tokens per call for gpt-5.4 and gpt-5.4-nano.
+
+## Amendment E3, 2026-12-18 (before any seed-3 run): third seed for both arms
+- **Decision (Juli, 2026-12-18):** run seed 3 for both arms (nano_s3, gem_s3), as D2 allows when the budget remains
+  after the 4 runs and their evaluation (VESSL balance $87.44; estimate ~$55 training + ~$11 evaluation). A second
+  model family was considered and not chosen: SFT plus 4 GRPO runs would exceed the remaining budget.
+- **Disclosure:** this decision was made AFTER the 2-seed result was known (A = +1.64 [+0.36, +2.96], K7). To keep
+  that from steering the result, both analyses are reported:
+  - the registered 2-seed analysis (K7) stays the primary, confirmatory result, unchanged;
+  - the 3-seed analysis (Delta = mean over seeds 1-3; same A, judges, bootstrap and rules) is reported next to it as
+    a robustness check, whatever it shows. If the two disagree, the paper says so.
+- **Unchanged:** settings, data, hardware (VESSL A100-80GB, D6), launch arguments other than `--seed 3`, the SFT
+  comparison file (sft_2b_vessl, already generated in this environment), evaluation generation and judges.
+- The two seed-3 runs share the A100; running 2 instead of 4 at once changes speed only.

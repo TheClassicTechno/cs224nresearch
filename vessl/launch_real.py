@@ -28,7 +28,12 @@ RUNS = {
     "gem_s1": f"--seed 1 {INIT} --judge-provider gemini",
     "nano_s2": f"--seed 2 {INIT} --judge-provider openai --judge-model gpt-5.4-nano-2026-03-17",
     "gem_s2": f"--seed 2 {INIT} --judge-provider gemini",
+    # Amendment E3 (2026-12-18): third seed for both arms
+    "nano_s3": f"--seed 3 {INIT} --judge-provider openai --judge-model gpt-5.4-nano-2026-03-17",
+    "gem_s3": f"--seed 3 {INIT} --judge-provider gemini",
 }
+# OPTION_A_RUNS=nano_s3,gem_s3 launches only those runs (default: the original 4)
+RUNS = {k: RUNS[k] for k in os.environ.get("OPTION_A_RUNS", "nano_s1,gem_s1,nano_s2,gem_s2").split(",")}
 
 
 def steps_done(log_text):
@@ -82,7 +87,7 @@ def main():
             a.ssh("for s in " + " ".join(RUNS) + "; do tmux kill-session -t $s 2>/dev/null; done; true",
                   timeout=60, check=False)
             raise RuntimeError(info)
-        a.run(["osascript", "-e", 'display notification "4 Option A runs healthy and training" with title "VESSL"'])
+        a.run(["osascript", "-e", 'display notification "Option A runs healthy and training" with title "VESSL"'])
     except Exception as e:
         a.log(f"ERROR: {type(e).__name__}: {e}")
     finally:

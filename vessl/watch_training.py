@@ -17,8 +17,8 @@ import auto_smoke as a  # noqa: E402
 
 a.LOG = os.path.join(a.REPO, "vessl", "watch_training.log")
 a.OUT = os.path.join(a.REPO, "vessl", "run_logs")
-RUNS = ["nano_s1", "gem_s1", "nano_s2", "gem_s2"]
-SLUG = "wsp-jmq5ith8vovv"
+RUNS = os.environ.get("OPTION_A_RUNS", "nano_s1,gem_s1,nano_s2,gem_s2").split(",")
+SLUG = os.environ.get("VESSL_SLUG", "wsp-n04u8j09x433")  # recreated 2026-12-17 after the token leak
 
 
 def notify(msg):
@@ -73,7 +73,7 @@ def main():
         ended = [n for n, s in st.items() if s["exit"] is not None]
         if len(ended) == len(RUNS):
             ok = all(s["exit"] == 0 for s in st.values())
-            fetch_and_pause("all 4 runs finished OK" if ok else "all 4 runs ended, some FAILED")
+            fetch_and_pause(f"all {len(RUNS)} runs finished OK" if ok else f"all {len(RUNS)} runs ended, some FAILED")
             return
         time.sleep(600)
 

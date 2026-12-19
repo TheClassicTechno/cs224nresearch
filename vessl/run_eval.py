@@ -26,7 +26,7 @@ import auto_smoke as a  # noqa: E402
 a.LOG = os.path.join(a.REPO, "vessl", "run_eval.log")
 a.OUT = os.path.join(a.REPO, "vessl", "eval_logs")
 CAP_S = float(os.environ.get("EVAL_CAP_H", "10")) * 3600  # 2026-12-17 restart: 14 h (GRPO jobs ~2.5 min/batch)
-RUNS = ["nano_s1", "gem_s1", "nano_s2", "gem_s2"]
+RUNS = os.environ.get("OPTION_A_RUNS", "nano_s1,gem_s1,nano_s2,gem_s2").split(",")  # E3: nano_s3,gem_s3
 N_EXPECTED = {"eval": 700, "paired": 1400}
 
 
