@@ -120,7 +120,7 @@ Ours & 5 judges & planned & 256/1{,}024 & yes \\
 
 % Why the design is simple: design rationale, no numbers.
 \paragraph{What varies across comparisons?}
-Within each token budget, we give every judge in that comparison the same saved answers. Across budgets, we generate answers again because the shorter limit can interrupt a response. We fine-tune a small open model so we can control its training data. We chose low-cost judges from OpenAI and Google because models from these providers grade four of the six studies that use LLM judges in our survey.
+We do not propose a new benchmark or mitigation, so we keep the design simple enough that differences can be traced to the evaluation. Within each token budget, we give every judge in that comparison the same saved answers, so any difference between judges comes from the grading. Across budgets, we generate answers again because the shorter limit can interrupt a response. We fine-tune a small open model so we can control its training data and attribute changes to it. We chose low-cost judges from OpenAI and Google because models from these providers grade four of the six studies that use LLM judges in our survey.
 
 \section{Setup}
 \label{sec:setup}

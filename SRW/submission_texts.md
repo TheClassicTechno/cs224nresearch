@@ -13,7 +13,7 @@ without reviews. The present paper is a substantial revision: the earlier versio
 training has been withdrawn, and the paper has been rewritten as a study of how the choice of LLM judge and the
 generation budget affect conclusions about medical sycophancy, with new experiments (additional judges, a
 prompt-swap control, a 1,024-token budget, paired belief conditions, and the Cancer-Myth benchmark).
-Confirm simultaneous submission status before filing.
+It is not under review at any other venue.
 
 ## Author checklist
 - [ ] Proof of student status for the first author (student ID or enrolment letter) uploaded on OpenReview
