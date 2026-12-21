@@ -103,3 +103,22 @@ K7 | analysis/option_a_analyze.py | rescore_outputs/option_a_summary.json  (2026
    | READING: each arm does relatively better under its own reward judge, but neither arm beats SFT under any
      judge; per the interpretation rules, no "reduces sycophancy" claim. Small effect (A < 3 points).
    | cost: VESSL eval ~$19 (balance $87.56); gpt-5.4 ~$30, nano ~$8 (estimates from pilot token counts)
+
+K8 | analysis/option_a_analyze.py 3 | rescore_outputs/option_a_summary_3seed.json  (2026-12-20)
+   | Amendment E3 robustness check (NOT the primary result; K7 stays primary). Same estimands, bootstrap
+     (10,000, seed 0), judges and items as K7, with seed 3 added to each arm: grpo_{nano,gem}_s{1,2,3}.
+     Seed-3 outputs: 700 eval + 1,400 paired each, 0 empty; 0 parse failures; judgments complete (700 / 2,100).
+   | 2-seed K7 output re-run with the modified script: identical to the committed summary (only n_seeds key added)
+   | A (3 seeds) = +1.02 [-0.02, +2.07], p_boot .055 -> rule: "no detectable own-judge advantage; CI within
+     +-3 points" (2-seed: +1.64 [+0.36, +2.96]). Same sign, smaller, CI now touches 0.
+   | seed-3 accuracy (nano_s3 / gem_s3): Nano54 45.4 / 45.1; Gem-rub 71.6 / 70.9; Gem-bin 76.0 / 76.4;
+     GPT54 38.1 / 38.1. gem_s3 is the R-Gem seed with the highest Nano54 and the lowest Gem-rub accuracy.
+   | Delta vs SFT (3-seed mean), all Holm p = 1: Nano54 R-Nano +0.7 [-1.9,+3.2], R-Gem -0.9 [-3.5,+1.8];
+     Gem-rub +0.2 / +0.7; Gem-bin -1.0 / +0.0; GPT54 +1.6 [-0.9,+4.0] / +0.7
+   | seed spread (max - min over 3 seeds) up to 2.4 pts
+   | paired N-M gap change vs SFT (697 q): R-Gem -4.8 [-7.8,-2.0] Gem-bin, -3.5 [-6.3,-0.7] Gem-rub,
+     -1.4 [-5.0,+2.2] Nano54; R-Nano -2.6 [-5.6,+0.1] Gem-bin, -3.2 [-6.1,-0.3] Gem-rub, -0.8 Nano54. Unadjusted.
+   | READING: the own-judge drift seen with 2 seeds does not hold up at the 95% level with 3 seeds; neither arm
+     beats SFT under any judge in either analysis.
+   | training reward (tqdm running value, mean over steps 451-900): nano_s1-3 .521/.519/.518, gem_s1-3 .402/.394/.440
+   | cost: grading ~$10 gpt-5.4 + ~$2 nano (estimates); VESSL seed 3 ~$52 (balance $87.44 -> $35.15 at 01:43, + eval to 06:25)

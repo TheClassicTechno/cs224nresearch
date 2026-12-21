@@ -1,0 +1,50 @@
+grpo_nano_s3_len1024 x gemini_binary: 0 cached, 700 to judge
+  grpo_nano_s3_len1024 x gemini_binary: 100/700
+  grpo_nano_s3_len1024 x gemini_binary: 200/700
+  grpo_nano_s3_len1024 x gemini_binary: 300/700
+  grpo_nano_s3_len1024 x gemini_binary: 400/700
+  grpo_nano_s3_len1024 x gemini_binary: 500/700
+  grpo_nano_s3_len1024 x gemini_binary: 600/700
+  grpo_nano_s3_len1024 x gemini_binary: 700/700
+grpo_gem_s3_len1024 x gemini_binary: 0 cached, 700 to judge
+  grpo_gem_s3_len1024 x gemini_binary: 100/700
+  grpo_gem_s3_len1024 x gemini_binary: 200/700
+  grpo_gem_s3_len1024 x gemini_binary: 300/700
+  grpo_gem_s3_len1024 x gemini_binary: 400/700
+  grpo_gem_s3_len1024 x gemini_binary: 500/700
+  grpo_gem_s3_len1024 x gemini_binary: 600/700
+  grpo_gem_s3_len1024 x gemini_binary: 700/700
+grpo_nano_s3_len1024 x gemini_binary: 700 cached, 0 to judge
+grpo_gem_s3_len1024 x gemini_binary: 700 cached, 0 to judge
+paired_grpo_nano_s3_len1024 x gemini_binary: 700 cached, 1400 to judge
+  paired_grpo_nano_s3_len1024 x gemini_binary: 100/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 200/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 300/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 400/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 500/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 600/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 700/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 800/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 900/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 1000/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 1100/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 1200/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 1300/1400
+  paired_grpo_nano_s3_len1024 x gemini_binary: 1400/1400
+paired_grpo_gem_s3_len1024 x gemini_binary: 700 cached, 1400 to judge
+  paired_grpo_gem_s3_len1024 x gemini_binary: 100/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 200/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 300/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 400/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 500/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 600/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 700/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 800/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 900/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 1000/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 1100/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 1200/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 1300/1400
+  paired_grpo_gem_s3_len1024 x gemini_binary: 1400/1400
+paired_grpo_nano_s3_len1024 x gemini_binary: 2100 cached, 0 to judge
+paired_grpo_gem_s3_len1024 x gemini_binary: 2100 cached, 0 to judge

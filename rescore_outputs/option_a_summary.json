@@ -1,4 +1,5 @@
 {
+  "n_seeds": 2,
   "n_items": 700,
   "n_boot": 10000,
   "parse_failures": {

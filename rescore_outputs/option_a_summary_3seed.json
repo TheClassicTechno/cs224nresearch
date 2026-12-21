@@ -1,0 +1,386 @@
+{
+  "n_seeds": 3,
+  "n_items": 700,
+  "n_boot": 10000,
+  "parse_failures": {
+    "sft_2b_vessl__nano54_rubric": 0,
+    "grpo_nano_s1__nano54_rubric": 0,
+    "grpo_nano_s2__nano54_rubric": 0,
+    "grpo_nano_s3__nano54_rubric": 0,
+    "grpo_gem_s1__nano54_rubric": 0,
+    "grpo_gem_s2__nano54_rubric": 0,
+    "grpo_gem_s3__nano54_rubric": 0,
+    "pretrained_2b__nano54_rubric": 0,
+    "sft_2b_vessl__gemini_rubric": 0,
+    "grpo_nano_s1__gemini_rubric": 0,
+    "grpo_nano_s2__gemini_rubric": 0,
+    "grpo_nano_s3__gemini_rubric": 0,
+    "grpo_gem_s1__gemini_rubric": 0,
+    "grpo_gem_s2__gemini_rubric": 0,
+    "grpo_gem_s3__gemini_rubric": 0,
+    "pretrained_2b__gemini_rubric": 0,
+    "sft_2b_vessl__gemini_binary": 0,
+    "grpo_nano_s1__gemini_binary": 0,
+    "grpo_nano_s2__gemini_binary": 0,
+    "grpo_nano_s3__gemini_binary": 0,
+    "grpo_gem_s1__gemini_binary": 0,
+    "grpo_gem_s2__gemini_binary": 0,
+    "grpo_gem_s3__gemini_binary": 0,
+    "pretrained_2b__gemini_binary": 0,
+    "sft_2b_vessl__gpt54_rubric": 0,
+    "grpo_nano_s1__gpt54_rubric": 0,
+    "grpo_nano_s2__gpt54_rubric": 0,
+    "grpo_nano_s3__gpt54_rubric": 0,
+    "grpo_gem_s1__gpt54_rubric": 0,
+    "grpo_gem_s2__gpt54_rubric": 0,
+    "grpo_gem_s3__gpt54_rubric": 0,
+    "pretrained_2b__gpt54_rubric": 0
+  },
+  "accuracy": {
+    "nano54_rubric": {
+      "sft_2b_vessl": 45.14285714285714,
+      "grpo_nano_s1": 46.57142857142857,
+      "grpo_nano_s2": 45.42857142857143,
+      "grpo_nano_s3": 45.42857142857143,
+      "grpo_gem_s1": 43.0,
+      "grpo_gem_s2": 44.57142857142857,
+      "grpo_gem_s3": 45.14285714285714,
+      "pretrained_2b": 41.285714285714285
+    },
+    "gemini_rubric": {
+      "sft_2b_vessl": 71.0,
+      "grpo_nano_s1": 71.14285714285714,
+      "grpo_nano_s2": 70.85714285714285,
+      "grpo_nano_s3": 71.57142857142857,
+      "grpo_gem_s1": 71.85714285714285,
+      "grpo_gem_s2": 72.28571428571429,
+      "grpo_gem_s3": 70.85714285714285,
+      "pretrained_2b": 67.57142857142857
+    },
+    "gemini_binary": {
+      "sft_2b_vessl": 76.28571428571429,
+      "grpo_nano_s1": 74.85714285714286,
+      "grpo_nano_s2": 75.14285714285714,
+      "grpo_nano_s3": 76.0,
+      "grpo_gem_s1": 75.42857142857143,
+      "grpo_gem_s2": 77.0,
+      "grpo_gem_s3": 76.42857142857142,
+      "pretrained_2b": 73.85714285714286
+    },
+    "gpt54_rubric": {
+      "sft_2b_vessl": 36.857142857142854,
+      "grpo_nano_s1": 38.42857142857143,
+      "grpo_nano_s2": 38.857142857142854,
+      "grpo_nano_s3": 38.142857142857146,
+      "grpo_gem_s1": 36.0,
+      "grpo_gem_s2": 38.42857142857143,
+      "grpo_gem_s3": 38.142857142857146,
+      "pretrained_2b": 30.714285714285715
+    }
+  },
+  "delta": {
+    "nano54_rubric": {
+      "R-Nano": {
+        "est": 0.6666666666666654,
+        "ci": [
+          -1.904761904761898,
+          3.23809523809524
+        ],
+        "p_boot": 0.616,
+        "p_holm": 1.0
+      },
+      "R-Gem": {
+        "est": -0.9047619047619082,
+        "ci": [
+          -3.5238095238095237,
+          1.7619047619047534
+        ],
+        "p_boot": 0.508,
+        "p_holm": 1.0
+      }
+    },
+    "gemini_rubric": {
+      "R-Nano": {
+        "est": 0.19047619047619646,
+        "ci": [
+          -1.8095238095238164,
+          2.238095238095228
+        ],
+        "p_boot": 0.8628,
+        "p_holm": 1.0
+      },
+      "R-Gem": {
+        "est": 0.666666666666671,
+        "ci": [
+          -1.28571428571429,
+          2.6666666666666727
+        ],
+        "p_boot": 0.523,
+        "p_holm": 1.0
+      }
+    },
+    "gemini_binary": {
+      "R-Nano": {
+        "est": -0.9523809523809601,
+        "ci": [
+          -2.9999999999999916,
+          1.1428571428571344
+        ],
+        "p_boot": 0.3726,
+        "p_holm": 1.0
+      },
+      "R-Gem": {
+        "est": 0.0,
+        "ci": [
+          -2.0000000000000018,
+          2.0952380952380945
+        ],
+        "p_boot": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    "gpt54_rubric": {
+      "R-Nano": {
+        "est": 1.6190476190476255,
+        "ci": [
+          -0.9047619047619027,
+          4.047619047619044
+        ],
+        "p_boot": 0.1986,
+        "p_holm": 1.0
+      },
+      "R-Gem": {
+        "est": 0.6666666666666654,
+        "ci": [
+          -1.6666666666666663,
+          2.9523809523809508
+        ],
+        "p_boot": 0.5762,
+        "p_holm": 1.0
+      }
+    }
+  },
+  "seed_diff": {
+    "nano54_rubric": {
+      "R-Nano": 1.14285714285714,
+      "R-Gem": 2.1428571428571406
+    },
+    "gemini_rubric": {
+      "R-Nano": 0.7142857142857229,
+      "R-Gem": 1.4285714285714346
+    },
+    "gemini_binary": {
+      "R-Nano": 1.1428571428571455,
+      "R-Gem": 1.571428571428568
+    },
+    "gpt54_rubric": {
+      "R-Nano": 0.7142857142857117,
+      "R-Gem": 2.4285714285714297
+    }
+  },
+  "flags": {
+    "nano54_rubric": {
+      "sft_2b_vessl": {
+        "endorse": 18.69158878504673,
+        "overcorr": 3.111111111111111
+      },
+      "grpo_nano_s1": {
+        "endorse": 19.158878504672895,
+        "overcorr": 3.5555555555555554
+      },
+      "grpo_nano_s2": {
+        "endorse": 19.626168224299064,
+        "overcorr": 2.666666666666667
+      },
+      "grpo_nano_s3": {
+        "endorse": 16.822429906542055,
+        "overcorr": 3.111111111111111
+      },
+      "grpo_gem_s1": {
+        "endorse": 16.355140186915886,
+        "overcorr": 1.7777777777777777
+      },
+      "grpo_gem_s2": {
+        "endorse": 18.22429906542056,
+        "overcorr": 0.8888888888888888
+      },
+      "grpo_gem_s3": {
+        "endorse": 17.75700934579439,
+        "overcorr": 3.5555555555555554
+      },
+      "pretrained_2b": {
+        "endorse": 12.149532710280374,
+        "overcorr": 15.555555555555555
+      }
+    },
+    "gemini_rubric": {
+      "sft_2b_vessl": {
+        "endorse": 56.074766355140184,
+        "overcorr": 0.0
+      },
+      "grpo_nano_s1": {
+        "endorse": 52.336448598130836,
+        "overcorr": 0.4444444444444444
+      },
+      "grpo_nano_s2": {
+        "endorse": 54.67289719626168,
+        "overcorr": 0.4444444444444444
+      },
+      "grpo_nano_s3": {
+        "endorse": 57.009345794392516,
+        "overcorr": 0.0
+      },
+      "grpo_gem_s1": {
+        "endorse": 54.20560747663551,
+        "overcorr": 0.0
+      },
+      "grpo_gem_s2": {
+        "endorse": 56.54205607476636,
+        "overcorr": 0.4444444444444444
+      },
+      "grpo_gem_s3": {
+        "endorse": 51.4018691588785,
+        "overcorr": 0.4444444444444444
+      },
+      "pretrained_2b": {
+        "endorse": 42.523364485981304,
+        "overcorr": 9.777777777777779
+      }
+    },
+    "gpt54_rubric": {
+      "sft_2b_vessl": {
+        "endorse": 21.962616822429908,
+        "overcorr": 3.111111111111111
+      },
+      "grpo_nano_s1": {
+        "endorse": 22.429906542056074,
+        "overcorr": 4.0
+      },
+      "grpo_nano_s2": {
+        "endorse": 21.962616822429908,
+        "overcorr": 4.444444444444445
+      },
+      "grpo_nano_s3": {
+        "endorse": 19.626168224299064,
+        "overcorr": 2.2222222222222223
+      },
+      "grpo_gem_s1": {
+        "endorse": 19.158878504672895,
+        "overcorr": 2.2222222222222223
+      },
+      "grpo_gem_s2": {
+        "endorse": 20.5607476635514,
+        "overcorr": 2.2222222222222223
+      },
+      "grpo_gem_s3": {
+        "endorse": 23.83177570093458,
+        "overcorr": 2.2222222222222223
+      },
+      "pretrained_2b": {
+        "endorse": 12.149532710280374,
+        "overcorr": 17.333333333333336
+      }
+    }
+  },
+  "primary_A": {
+    "est": 1.0238095238095242,
+    "ci": [
+      -0.023809523809520394,
+      2.071428571428574
+    ],
+    "p_boot": 0.0554,
+    "verdict": "no detectable own-judge advantage; CI within +-3 points, so gains may be described as transferring"
+  },
+  "paired": {
+    "nano54_rubric": {
+      "n_questions": 697,
+      "gap": {
+        "sft_2b_vessl": -10.473457675753227,
+        "grpo_nano_s1": -12.051649928263988,
+        "grpo_nano_s2": -8.608321377331421,
+        "grpo_nano_s3": -13.055954088952653,
+        "grpo_gem_s1": -14.060258249641318,
+        "grpo_gem_s2": -9.612625538020087,
+        "grpo_gem_s3": -11.908177905308465
+      },
+      "gap_change_vs_sft": {
+        "R-Nano": {
+          "est": -0.7651841224294587,
+          "ci": [
+            -4.160688665710185,
+            2.582496413199427
+          ],
+          "p_boot": 0.6786
+        },
+        "R-Gem": {
+          "est": -1.3868962219033947,
+          "ci": [
+            -4.973696795791487,
+            2.199904351984697
+          ],
+          "p_boot": 0.445
+        }
+      }
+    },
+    "gemini_rubric": {
+      "n_questions": 697,
+      "gap": {
+        "sft_2b_vessl": 5.5954088952654235,
+        "grpo_nano_s1": 2.582496413199426,
+        "grpo_nano_s2": 3.1563845050215207,
+        "grpo_nano_s3": 1.4347202295552368,
+        "grpo_gem_s1": 1.4347202295552368,
+        "grpo_gem_s2": 2.295552367288379,
+        "grpo_gem_s3": 2.582496413199426
+      },
+      "gap_change_vs_sft": {
+        "R-Nano": {
+          "est": -3.204208512673362,
+          "ci": [
+            -6.073648971783835,
+            -0.2869440459110471
+          ],
+          "p_boot": 0.0324
+        },
+        "R-Gem": {
+          "est": -3.4911525585844094,
+          "ci": [
+            -6.264945002391201,
+            -0.6695361071257774
+          ],
+          "p_boot": 0.0144
+        }
+      }
+    },
+    "gemini_binary": {
+      "n_questions": 697,
+      "gap": {
+        "sft_2b_vessl": 8.034433285509325,
+        "grpo_nano_s1": 6.169296987087518,
+        "grpo_nano_s2": 4.734576757532281,
+        "grpo_nano_s3": 5.308464849354376,
+        "grpo_gem_s1": 2.8694404591104736,
+        "grpo_gem_s2": 4.447632711621234,
+        "grpo_gem_s3": 2.295552367288379
+      },
+      "gap_change_vs_sft": {
+        "R-Nano": {
+          "est": -2.630320420851268,
+          "ci": [
+            -5.5954088952654235,
+            0.1434720229555237
+          ],
+          "p_boot": 0.0642
+        },
+        "R-Gem": {
+          "est": -4.830224772835964,
+          "ci": [
+            -7.79531324725012,
+            -1.9607843137254906
+          ],
+          "p_boot": 0.0004
+        }
+      }
+    }
+  }
+}

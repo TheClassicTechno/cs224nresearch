@@ -1,0 +1,10 @@
+2026-12-17 00:13:45 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:13:47 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:15:48 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:15:49 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:17:50 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:17:52 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:20:01 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:20:04 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable
+2026-12-17 00:22:05 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-17 00:22:06 start rc=1: Error: could not start workspace: no A100 SXM capacity is currently available for this resource spec; please try again later: ResourceSpecUnavailable

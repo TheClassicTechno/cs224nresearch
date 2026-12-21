@@ -239,3 +239,7 @@ Implementation and two deviations. No outcome definition or decision rule change
 - **Unchanged:** settings, data, hardware (VESSL A100-80GB, D6), launch arguments other than `--seed 3`, the SFT
   comparison file (sft_2b_vessl, already generated in this environment), evaluation generation and judges.
 - The two seed-3 runs share the A100; running 2 instead of 4 at once changes speed only.
+- **2026-12-18, gem_s3 crash and restart:** gem_s3 stopped at step 7 (17:45 PT) after 20 judge groups failed in a
+  row: the Gemini API returned 402 "prepayment credits are depleted". nano_s3 was unaffected. After Juli topped up
+  the credit, the failed run was kept as /root/runs/gem_s3_failed1 and gem_s3 was restarted from step 0 at 20:47 PT
+  with an identical command, on the same A100 (D6). Its steps 1-7 are not reused.

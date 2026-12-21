@@ -1,0 +1,74 @@
+2026-12-13 19:02:37 auto_smoke start
+2026-12-13 19:02:38 a100x1=unavailable
+2026-12-13 19:04:40 a100x1=unavailable
+2026-12-13 19:06:41 a100x1=unavailable
+2026-12-13 19:08:43 a100x1=low
+2026-12-13 19:08:46 create rc=0: ✓ Workspace "sycophancy" created (slug: wsp-jmq5ith8vovv).
+
+  Resource Spec:     VESSL A100 SXM ×1
+  Hourly Cost:       $1.77/hr
+  Credit Balance:    $200.00
+  Current Burn Rate: $0.00/hr
+  Est. Remaining:    ~113 hours
+2026-12-13 19:09:24 auto_smoke start
+2026-12-13 19:09:25 workspace already exists: {"billingInfo": {"clusterName": "betelgeuse-na", "hourlyCreditForCompute": 1.77, "hourlyCreditForStorage": 0, "region": "us-west-2", "resourceSpecAcceleratorCount": 1, "resourceSpecAcceleratorName": "A100 SXM", "resourceSpecCpuCount": 11, "resourceSpecEphemeralStorageBytes": 200000000000, "resourceS
+2026-12-13 19:09:25 workspace slug=wsp-jmq5ith8vovv
+2026-12-13 19:09:26 state=running endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-13 19:09:26 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:32745
+2026-12-13 19:09:33 ERROR: RuntimeError: bash /Users/julih/Documents/cs224nresearch/vessl/sync.sh vessl-grpo -> 127: bash: line 1: rsync: command not found
+rsync(65409): error: unexpected end of file
+
+2026-12-13 19:09:38 logs copied to vessl/smoke_logs/
+2026-12-13 19:09:39 pause rc=0: ✓ Workspace "sycophancy" pause requested.
+2026-12-13 19:09:39 GPU time ~0.00 h (~$0.01)
+2026-12-13 19:10:26 auto_smoke start
+2026-12-13 19:10:27 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-13 19:10:28 start rc=0: ✓ Workspace "sycophancy" start requested.
+2026-12-13 19:10:28 workspace slug=wsp-jmq5ith8vovv
+2026-12-13 19:10:29 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-13 19:10:50 state=running endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-13 19:10:50 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:32745
+2026-12-13 19:10:55 synced
+2026-12-13 19:13:48 setup: [notice] A new release of pip is available: 25.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+torch 2.15.0+cu132 cuda True NVIDIA A100-SXM4-80GB
+flash-linear-attention OK
+setup done
+2026-12-14 08:49:58 auto_smoke start
+2026-12-14 08:49:59 workspace wsp-jmq5ith8vovv exists, state=stopped
+2026-12-14 08:50:00 start rc=0: ✓ Workspace "sycophancy" start requested.
+2026-12-14 08:50:00 workspace slug=wsp-jmq5ith8vovv
+2026-12-14 08:50:01 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-14 08:50:21 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-14 08:50:42 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-14 08:51:03 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-14 08:51:24 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-14 08:51:44 state=running endpoint=('betelgeuse.cloud.vessl.ai', 32745, 'root')
+2026-12-14 08:51:44 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:32745
+2026-12-14 08:51:50 synced
+2026-12-14 08:52:53 setup: [notice] A new release of pip is available: 25.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+torch 2.15.0+cu132 cuda True NVIDIA A100-SXM4-80GB
+flash-linear-attention OK
+setup done
+2026-12-14 09:04:11 smoke_nano54: EXIT 0
+2026-12-14 09:10:11 /root/eval/logs/evs_sft.log:EXIT 0
+2026-12-14 09:10:11 /root/eval/logs/evs_grpo.log:EXIT 0
+2026-12-14 09:10:11 all smoke checks finished
+2026-12-14 09:10:19 logs copied to vessl/smoke_logs/
+2026-12-14 09:10:20 pause rc=0: ✓ Workspace "sycophancy" pause requested.
+2026-12-14 09:10:20 GPU time ~0.34 h (~$0.60)
+2026-12-20 15:22:51 workspace wsp-n04u8j09x433 exists, state=stopped
+2026-12-20 15:22:52 start rc=0: ✓ Workspace "sycophancy" start requested.
+2026-12-20 15:22:53 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 15:23:13 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 15:23:34 state=initializing endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 15:23:55 state=running endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 15:23:55 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:30699
+2026-12-20 15:23:57 backup nano_s3/adapter_config.json sha256=916a9c342dfd1c5988c0d83eae9d36862cc1d26d1ff8e51c46c76417a71da59e OK
+2026-12-20 15:24:02 backup nano_s3/adapter_model.safetensors sha256=3c5586ef553bc563f4c744bedcf2b1e528d93c3f07e768b6b82dfbce63dc961b OK
+2026-12-20 15:24:03 backup nano_s3/train.log sha256=cf4d582dd6c5223f5924982b4e46377b8291d8bc6c522efef7ac329150eea835 OK
+2026-12-20 15:24:04 backup gem_s3/adapter_config.json sha256=54d0ed22f7ec16e2cd8ccde3b8a12010d8eec23a176493858f1e62ed51b14eb1 OK
+2026-12-20 15:24:09 backup gem_s3/adapter_model.safetensors sha256=f2404bfcf4530f7bc82303917e6923acd0c3905526a1640cc37fcad524478ac2 OK
+2026-12-20 15:24:10 backup gem_s3/train.log sha256=8ccd1fa2942d0b15a1049d23e68747a964e93e77a6b4a24c43ea64ed501dc778 OK
+2026-12-20 15:24:11 backup ok=True; pause rc=0: ✓ Workspace "sycophancy" pause requested.

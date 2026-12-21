@@ -100,7 +100,7 @@ def preflight(adopting=False):
     busy = a.ssh("tmux ls 2>/dev/null | grep -E '^ev_' || true", timeout=60, check=False).stdout.strip()
     if busy and not adopting:
         raise RuntimeError(f"eval tmux sessions already running: {busy}")
-    a.log("preflight ok: 4 runs EXIT 0 at step 900, final adapters present")
+    a.log(f"preflight ok: {len(RUNS)} runs EXIT 0 at step 900, final adapters present")
 
 
 def run_chains(t_gpu):

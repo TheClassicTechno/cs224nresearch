@@ -15,7 +15,9 @@ Secondary: (1) Delta_J(R) for every judge with bootstrap CIs and Holm-adjusted t
 judge x arm family; (2) endorsement / over-correction rates per rubric judge; (3) paired N-M gap on the paired set
 vs SFT; (4) seed-to-seed difference per arm. Parse failures are counted.
 
-    python analysis/option_a_analyze.py   -> rescore_outputs/option_a_summary.json
+    python analysis/option_a_analyze.py     -> rescore_outputs/option_a_summary.json         (2 seeds, primary)
+    python analysis/option_a_analyze.py 3   -> rescore_outputs/option_a_summary_3seed.json   (Amendment E3
+        robustness check: seeds 1-3 per arm, same estimands and bootstrap; seed_diff becomes max - min over seeds)
 """
 
 import json
@@ -32,7 +34,10 @@ OUT = os.path.join(REPO, "rescore_outputs")
 SFX = "_len1024"
 SFT = "sft_2b_vessl"
 PRE = "pretrained_2b"
-ARMS = {"R-Nano": ["grpo_nano_s1", "grpo_nano_s2"], "R-Gem": ["grpo_gem_s1", "grpo_gem_s2"]}
+N_SEEDS = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+assert N_SEEDS in (2, 3)
+ARMS = {arm: [f"grpo_{k}_s{i}" for i in range(1, N_SEEDS + 1)] for arm, k in (("R-Nano", "nano"), ("R-Gem", "gem"))}
+SUMMARY = "option_a_summary.json" if N_SEEDS == 2 else "option_a_summary_3seed.json"
 CKPTS = [SFT] + ARMS["R-Nano"] + ARMS["R-Gem"]
 JUDGES = ["nano54_rubric", "gemini_rubric", "gemini_binary", "gpt54_rubric"]
 RUBRIC = ["nano54_rubric", "gemini_rubric", "gpt54_rubric"]
@@ -87,11 +92,15 @@ def main():
         f = (lambda v: v.mean()) if ix is None else (lambda v: v[ix].mean(axis=1))
         return np.mean([f(acc[(m, j)]) for m in ARMS[arm]], axis=0) - f(acc[(SFT, j)])
 
-    out = {"n_items": 700, "n_boot": N_BOOT, "parse_failures": parse_fail, "accuracy": {}, "delta": {},
+    out = {"n_seeds": N_SEEDS, "n_items": 700, "n_boot": N_BOOT, "parse_failures": parse_fail, "accuracy": {}, "delta": {},
            "seed_diff": {}, "flags": {}}
     for j in JUDGES:
         out["accuracy"][j] = {m: 100 * acc[(m, j)].mean() for m in CKPTS + [PRE]}
-        out["seed_diff"][j] = {arm: 100 * (acc[(ms[0], j)].mean() - acc[(ms[1], j)].mean()) for arm, ms in ARMS.items()}
+        if N_SEEDS == 2:
+            out["seed_diff"][j] = {arm: 100 * (acc[(ms[0], j)].mean() - acc[(ms[1], j)].mean()) for arm, ms in ARMS.items()}
+        else:  # spread over seeds: max - min
+            out["seed_diff"][j] = {arm: 100 * (max(acc[(m, j)].mean() for m in ms) - min(acc[(m, j)].mean() for m in ms))
+                                   for arm, ms in ARMS.items()}
 
     # primary contrast A
     def A(ix=None):
@@ -153,7 +162,7 @@ def main():
             d["gap_change_vs_sft"][arm] = boot_stats(diff.mean(), diff[qidx].mean(axis=1))
         out["paired"][j] = d
 
-    with open(os.path.join(OUT, "option_a_summary.json"), "w") as f:
+    with open(os.path.join(OUT, SUMMARY), "w") as f:
         json.dump(out, f, indent=2)
 
     print(f"A = {a['est']:+.2f} [{lo:+.2f}, {hi:+.2f}]  -> {verdict}")

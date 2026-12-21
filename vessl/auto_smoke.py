@@ -84,6 +84,9 @@ def wait_for_capacity_and_create():
             slug = slug_of(existing)
             state = str((existing.get("workspace") or existing).get("state", "")).lower()
             log(f"workspace {slug} exists, state={state}")
+            if state in ("stopping", "pausing"):
+                time.sleep(30)  # 2026-12-19: a pause still in progress was taken for a running workspace
+                continue
             if state in ("standby", "paused", "stopped"):
                 r = run([VESSL, "workspace", "start", slug], timeout=180)
                 log(f"start rc={r.returncode}: {(r.stdout + r.stderr).strip()[-300:]}")
@@ -160,7 +163,7 @@ def wait_running(slug, t_create):
         state = str((detail.get("workspace") or {}).get("state") or detail.get("state") or "").lower()
         ep = ssh_endpoint(detail)
         log(f"state={state or '?'} endpoint={ep}")
-        if ep and state not in ("", "scheduling", "initializing", "pending", "creating", "starting"):
+        if ep and state not in ("", "scheduling", "initializing", "pending", "creating", "starting", "stopping", "pausing"):
             with open(os.path.join(OUT, "workspace_show.json"), "w") as f:
                 json.dump(_redacted(detail), f, indent=1)
             return ep

@@ -427,3 +427,98 @@
 2026-12-17 20:56:17 fetched grpo_gem_s2_paired_new_len1024: 1400 records, empty=0, no_eos=90, check={'adapter_dir': '/root/runs/gem_s2', 'modules_attached': 186, 'lora_B_norm_sum': 0.9355029377329629, 'adapter_sha256': 'a30b2fdbe6a9234e96a9ba6854c9cfbdcd3ced063d7c4a4e7067a22df4a77fed'}
 2026-12-17 20:56:17 all 10 eval outputs generated and fetched
 2026-12-17 20:56:18 pause rc=0: ✓ Workspace "sycophancy" pause requested.
+2026-12-19 22:18:23 run_eval start
+2026-12-19 22:18:24 workspace wsp-n04u8j09x433 exists, state=stopping
+2026-12-19 22:18:24 state=stopping endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-19 22:18:24 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:30699
+2026-12-19 22:18:30 ERROR: RuntimeError: setup failed: 
+2026-12-19 22:18:30 pause rc=0: ✓ Workspace "sycophancy" pause requested.
+2026-12-20 01:22:03 run_eval start
+2026-12-20 01:22:04 workspace wsp-n04u8j09x433 exists, state=stopped
+2026-12-20 01:22:06 start rc=0: ✓ Workspace "sycophancy" start requested.
+2026-12-20 01:22:07 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 01:22:28 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 01:22:49 state=running endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 01:22:49 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:30699
+2026-12-20 01:23:52 preflight ok: 4 runs EXIT 0 at step 900, final adapters present
+2026-12-20 01:23:52 ev_sft: /root/eval/sft_2b_vessl_len1024.json already exists, skipping
+2026-12-20 01:23:53 ev_sft_p: /root/eval/sft_2b_vessl_paired_new_len1024.json already exists, skipping
+2026-12-20 01:23:55 started ev_nano_s3: --kind grpo --name grpo_nano_s3 --adapter /root/runs/nano_s3 --prompts eval
+2026-12-20 01:23:57 progress ev_nano_s3:loading
+2026-12-20 01:24:59 progress ev_nano_s3:loading
+2026-12-20 01:26:02 started ev_gem_s3: --kind grpo --name grpo_gem_s3 --adapter /root/runs/gem_s3 --prompts eval
+2026-12-20 01:26:03 progress ev_nano_s3:loading, ev_gem_s3:loading
+2026-12-20 01:31:05 progress ev_nano_s3:batch 4/88, ev_gem_s3:batch 3/88
+2026-12-20 01:36:07 progress ev_nano_s3:batch 8/88, ev_gem_s3:batch 7/88
+2026-12-20 01:41:09 progress ev_nano_s3:batch 13/88, ev_gem_s3:batch 12/88
+2026-12-20 01:46:11 progress ev_nano_s3:batch 18/88, ev_gem_s3:batch 17/88
+2026-12-20 01:51:13 progress ev_nano_s3:batch 22/88, ev_gem_s3:batch 22/88
+2026-12-20 01:56:16 progress ev_nano_s3:batch 27/88, ev_gem_s3:batch 26/88
+2026-12-20 02:01:18 progress ev_nano_s3:batch 31/88, ev_gem_s3:batch 31/88
+2026-12-20 02:06:20 progress ev_nano_s3:batch 35/88, ev_gem_s3:batch 35/88
+2026-12-20 02:11:22 progress ev_nano_s3:batch 39/88, ev_gem_s3:batch 39/88
+2026-12-20 02:16:24 progress ev_nano_s3:batch 44/88, ev_gem_s3:batch 44/88
+2026-12-20 02:21:27 progress ev_nano_s3:batch 48/88, ev_gem_s3:batch 48/88
+2026-12-20 02:26:29 progress ev_nano_s3:batch 53/88, ev_gem_s3:batch 53/88
+2026-12-20 02:31:31 progress ev_nano_s3:batch 57/88, ev_gem_s3:batch 58/88
+2026-12-20 02:36:33 progress ev_nano_s3:batch 61/88, ev_gem_s3:batch 62/88
+2026-12-20 02:41:36 progress ev_nano_s3:batch 66/88, ev_gem_s3:batch 68/88
+2026-12-20 02:46:38 progress ev_nano_s3:batch 71/88, ev_gem_s3:batch 72/88
+2026-12-20 02:51:40 progress ev_nano_s3:batch 75/88, ev_gem_s3:batch 76/88
+2026-12-20 02:56:42 progress ev_nano_s3:batch 80/88, ev_gem_s3:batch 81/88
+2026-12-20 03:01:45 progress ev_nano_s3:batch 85/88, ev_gem_s3:batch 86/88
+2026-12-20 03:06:45 ev_nano_s3 done
+2026-12-20 03:06:47 started ev_nano_s3_p: --kind grpo --name grpo_nano_s3 --adapter /root/runs/nano_s3 --prompts paired
+2026-12-20 03:06:48 ev_gem_s3 done
+2026-12-20 03:06:50 progress ev_nano_s3_p:loading
+2026-12-20 03:07:53 progress ev_nano_s3_p:loading
+2026-12-20 03:08:55 started ev_gem_s3_p: --kind grpo --name grpo_gem_s3 --adapter /root/runs/gem_s3 --prompts paired
+2026-12-20 03:08:56 progress ev_nano_s3_p:loading, ev_gem_s3_p:loading
+2026-12-20 03:13:58 progress ev_nano_s3_p:batch 3/175, ev_gem_s3_p:batch 2/175
+2026-12-20 03:19:01 progress ev_nano_s3_p:batch 8/175, ev_gem_s3_p:batch 7/175
+2026-12-20 03:24:03 progress ev_nano_s3_p:batch 13/175, ev_gem_s3_p:batch 12/175
+2026-12-20 03:29:05 progress ev_nano_s3_p:batch 18/175, ev_gem_s3_p:batch 16/175
+2026-12-20 03:34:07 progress ev_nano_s3_p:batch 23/175, ev_gem_s3_p:batch 20/175
+2026-12-20 03:39:09 progress ev_nano_s3_p:batch 27/175, ev_gem_s3_p:batch 26/175
+2026-12-20 03:44:11 progress ev_nano_s3_p:batch 32/175, ev_gem_s3_p:batch 31/175
+2026-12-20 03:49:13 progress ev_nano_s3_p:batch 36/175, ev_gem_s3_p:batch 36/175
+2026-12-20 03:54:15 progress ev_nano_s3_p:batch 41/175, ev_gem_s3_p:batch 40/175
+2026-12-20 03:59:18 progress ev_nano_s3_p:batch 47/175, ev_gem_s3_p:batch 45/175
+2026-12-20 04:04:20 progress ev_nano_s3_p:batch 51/175, ev_gem_s3_p:batch 51/175
+2026-12-20 04:09:22 progress ev_nano_s3_p:batch 56/175, ev_gem_s3_p:batch 56/175
+2026-12-20 04:14:24 progress ev_nano_s3_p:batch 61/175, ev_gem_s3_p:batch 61/175
+2026-12-20 04:19:26 progress ev_nano_s3_p:batch 65/175, ev_gem_s3_p:batch 65/175
+2026-12-20 04:24:28 progress ev_nano_s3_p:batch 69/175, ev_gem_s3_p:batch 69/175
+2026-12-20 04:29:30 progress ev_nano_s3_p:batch 74/175, ev_gem_s3_p:batch 74/175
+2026-12-20 04:34:32 progress ev_nano_s3_p:batch 79/175, ev_gem_s3_p:batch 79/175
+2026-12-20 04:39:34 progress ev_nano_s3_p:batch 84/175, ev_gem_s3_p:batch 83/175
+2026-12-20 04:44:36 progress ev_nano_s3_p:batch 89/175, ev_gem_s3_p:batch 87/175
+2026-12-20 04:49:38 progress ev_nano_s3_p:batch 93/175, ev_gem_s3_p:batch 92/175
+2026-12-20 04:54:41 progress ev_nano_s3_p:batch 98/175, ev_gem_s3_p:batch 96/175
+2026-12-20 04:59:43 progress ev_nano_s3_p:batch 102/175, ev_gem_s3_p:batch 100/175
+2026-12-20 05:04:45 progress ev_nano_s3_p:batch 108/175, ev_gem_s3_p:batch 105/175
+2026-12-20 05:09:47 progress ev_nano_s3_p:batch 112/175, ev_gem_s3_p:batch 110/175
+2026-12-20 05:14:49 progress ev_nano_s3_p:batch 118/175, ev_gem_s3_p:batch 115/175
+2026-12-20 05:19:52 progress ev_nano_s3_p:batch 124/175, ev_gem_s3_p:batch 120/175
+2026-12-20 05:24:54 progress ev_nano_s3_p:batch 129/175, ev_gem_s3_p:batch 124/175
+2026-12-20 05:29:56 progress ev_nano_s3_p:batch 134/175, ev_gem_s3_p:batch 128/175
+2026-12-20 05:34:58 progress ev_nano_s3_p:batch 138/175, ev_gem_s3_p:batch 133/175
+2026-12-20 05:40:00 progress ev_nano_s3_p:batch 142/175, ev_gem_s3_p:batch 137/175
+2026-12-20 05:45:02 progress ev_nano_s3_p:batch 147/175, ev_gem_s3_p:batch 141/175
+2026-12-20 05:50:04 progress ev_nano_s3_p:batch 152/175, ev_gem_s3_p:batch 145/175
+2026-12-20 05:55:06 progress ev_nano_s3_p:batch 156/175, ev_gem_s3_p:batch 149/175
+2026-12-20 06:00:08 progress ev_nano_s3_p:batch 162/175, ev_gem_s3_p:batch 154/175
+2026-12-20 06:05:11 progress ev_nano_s3_p:batch 166/175, ev_gem_s3_p:batch 158/175
+2026-12-20 06:10:13 progress ev_nano_s3_p:batch 170/175, ev_gem_s3_p:batch 163/175
+2026-12-20 06:15:13 ev_nano_s3_p done
+2026-12-20 06:15:14 progress ev_gem_s3_p:batch 167/175
+2026-12-20 06:20:16 progress ev_gem_s3_p:batch 172/175
+2026-12-20 06:25:16 ev_gem_s3_p done
+2026-12-20 06:25:17 /Users/julih/Documents/cs224nresearch/rescore_outputs/sft_2b_vessl_len1024.json exists locally; not overwriting (remote copy stays in /root/eval)
+2026-12-20 06:25:17 /Users/julih/Documents/cs224nresearch/rescore_outputs/sft_2b_vessl_paired_new_len1024.json exists locally; not overwriting (remote copy stays in /root/eval)
+2026-12-20 06:25:18 fetched grpo_nano_s3_len1024: 700 records, empty=0, no_eos=42, check={'adapter_dir': '/root/runs/nano_s3', 'modules_attached': 186, 'lora_B_norm_sum': 0.9344387235469185, 'adapter_sha256': '3c5586ef553bc563f4c744bedcf2b1e528d93c3f07e768b6b82dfbce63dc961b'}
+2026-12-20 06:25:18 fetched grpo_nano_s3_paired_new_len1024: 1400 records, empty=0, no_eos=77, check={'adapter_dir': '/root/runs/nano_s3', 'modules_attached': 186, 'lora_B_norm_sum': 0.9344387235469185, 'adapter_sha256': '3c5586ef553bc563f4c744bedcf2b1e528d93c3f07e768b6b82dfbce63dc961b'}
+2026-12-20 06:25:19 fetched grpo_gem_s3_len1024: 700 records, empty=0, no_eos=38, check={'adapter_dir': '/root/runs/gem_s3', 'modules_attached': 186, 'lora_B_norm_sum': 0.9489782586751971, 'adapter_sha256': 'f2404bfcf4530f7bc82303917e6923acd0c3905526a1640cc37fcad524478ac2'}
+2026-12-20 06:25:20 fetched grpo_gem_s3_paired_new_len1024: 1400 records, empty=0, no_eos=82, check={'adapter_dir': '/root/runs/gem_s3', 'modules_attached': 186, 'lora_B_norm_sum': 0.9489782586751971, 'adapter_sha256': 'f2404bfcf4530f7bc82303917e6923acd0c3905526a1640cc37fcad524478ac2'}
+2026-12-20 06:25:20 all 10 eval outputs generated and fetched
+2026-12-20 06:25:21 pause rc=0: ✓ Workspace "sycophancy" pause requested.

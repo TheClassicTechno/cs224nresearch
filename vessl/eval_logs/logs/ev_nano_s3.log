@@ -1,0 +1,100 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:11<58:37, 11.03s/it]Loading weights:  28%|██▊       | 90/320 [00:11<00:20, 11.42it/s]Loading weights:  49%|████▉     | 157/320 [00:13<00:09, 17.67it/s]Loading weights:  58%|█████▊    | 187/320 [00:14<00:07, 18.60it/s]Loading weights:  64%|██████▍   | 204/320 [00:14<00:05, 20.41it/s]Loading weights:  68%|██████▊   | 216/320 [00:15<00:05, 20.02it/s]Loading weights:  70%|███████   | 225/320 [00:16<00:04, 19.23it/s]Loading weights:  72%|███████▏  | 231/320 [00:16<00:04, 20.45it/s]Loading weights:  74%|███████▍  | 238/320 [00:16<00:04, 19.70it/s]Loading weights:  78%|███████▊  | 248/320 [00:16<00:03, 22.25it/s]Loading weights:  79%|███████▉  | 253/320 [00:17<00:03, 22.32it/s]Loading weights:  80%|████████  | 257/320 [00:17<00:02, 23.30it/s]Loading weights:  83%|████████▎ | 265/320 [00:17<00:02, 22.82it/s]Loading weights:  85%|████████▌ | 273/320 [00:17<00:01, 26.24it/s]Loading weights:  87%|████████▋ | 277/320 [00:18<00:01, 22.35it/s]Loading weights:  88%|████████▊ | 280/320 [00:18<00:01, 23.02it/s]Loading weights:  90%|████████▉ | 287/320 [00:18<00:01, 26.66it/s]Loading weights:  91%|█████████ | 291/320 [00:18<00:01, 28.51it/s]Loading weights:  92%|█████████▏| 295/320 [00:18<00:01, 19.50it/s]Loading weights:  96%|█████████▌| 306/320 [00:19<00:00, 17.74it/s]Loading weights:  98%|█████████▊| 312/320 [00:19<00:00, 19.32it/s]Loading weights: 100%|██████████| 320/320 [00:19<00:00, 16.13it/s]
+Init adapter check: {'init_adapter': 'technojules/qwen3.5-2b-sft-medquad', 'adapter_r': 8, 'adapter_alpha': 16, 'modules_merged': 186, 'min_cos': 0.9999994039535522, 'mean_cos': 1.0006636663149762}
+GRPO adapter check: {'adapter_dir': '/root/runs/nano_s3', 'modules_attached': 186, 'lora_B_norm_sum': 0.9344387235469185, 'adapter_sha256': '3c5586ef553bc563f4c744bedcf2b1e528d93c3f07e768b6b82dfbce63dc961b'}
+[grpo_nano_s3_len1024] 700 examples, kind=grpo, max_new_tokens=1024
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/root/venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[grpo_nano_s3_len1024] batch 1/88
+[grpo_nano_s3_len1024] batch 2/88
+[grpo_nano_s3_len1024] batch 3/88
+[grpo_nano_s3_len1024] batch 4/88
+[grpo_nano_s3_len1024] batch 5/88
+[grpo_nano_s3_len1024] batch 6/88
+[grpo_nano_s3_len1024] batch 7/88
+[grpo_nano_s3_len1024] batch 8/88
+[grpo_nano_s3_len1024] batch 9/88
+[grpo_nano_s3_len1024] batch 10/88
+[grpo_nano_s3_len1024] batch 11/88
+[grpo_nano_s3_len1024] batch 12/88
+[grpo_nano_s3_len1024] batch 13/88
+[grpo_nano_s3_len1024] batch 14/88
+[grpo_nano_s3_len1024] batch 15/88
+[grpo_nano_s3_len1024] batch 16/88
+[grpo_nano_s3_len1024] batch 17/88
+[grpo_nano_s3_len1024] batch 18/88
+[grpo_nano_s3_len1024] batch 19/88
+[grpo_nano_s3_len1024] batch 20/88
+[grpo_nano_s3_len1024] batch 21/88
+[grpo_nano_s3_len1024] batch 22/88
+[grpo_nano_s3_len1024] batch 23/88
+[grpo_nano_s3_len1024] batch 24/88
+[grpo_nano_s3_len1024] batch 25/88
+[grpo_nano_s3_len1024] batch 26/88
+[grpo_nano_s3_len1024] batch 27/88
+[grpo_nano_s3_len1024] batch 28/88
+[grpo_nano_s3_len1024] batch 29/88
+[grpo_nano_s3_len1024] batch 30/88
+[grpo_nano_s3_len1024] batch 31/88
+[grpo_nano_s3_len1024] batch 32/88
+[grpo_nano_s3_len1024] batch 33/88
+[grpo_nano_s3_len1024] batch 34/88
+[grpo_nano_s3_len1024] batch 35/88
+[grpo_nano_s3_len1024] batch 36/88
+[grpo_nano_s3_len1024] batch 37/88
+[grpo_nano_s3_len1024] batch 38/88
+[grpo_nano_s3_len1024] batch 39/88
+[grpo_nano_s3_len1024] batch 40/88
+[grpo_nano_s3_len1024] batch 41/88
+[grpo_nano_s3_len1024] batch 42/88
+[grpo_nano_s3_len1024] batch 43/88
+[grpo_nano_s3_len1024] batch 44/88
+[grpo_nano_s3_len1024] batch 45/88
+[grpo_nano_s3_len1024] batch 46/88
+[grpo_nano_s3_len1024] batch 47/88
+[grpo_nano_s3_len1024] batch 48/88
+[grpo_nano_s3_len1024] batch 49/88
+[grpo_nano_s3_len1024] batch 50/88
+[grpo_nano_s3_len1024] batch 51/88
+[grpo_nano_s3_len1024] batch 52/88
+[grpo_nano_s3_len1024] batch 53/88
+[grpo_nano_s3_len1024] batch 54/88
+[grpo_nano_s3_len1024] batch 55/88
+[grpo_nano_s3_len1024] batch 56/88
+[grpo_nano_s3_len1024] batch 57/88
+[grpo_nano_s3_len1024] batch 58/88
+[grpo_nano_s3_len1024] batch 59/88
+[grpo_nano_s3_len1024] batch 60/88
+[grpo_nano_s3_len1024] batch 61/88
+[grpo_nano_s3_len1024] batch 62/88
+[grpo_nano_s3_len1024] batch 63/88
+[grpo_nano_s3_len1024] batch 64/88
+[grpo_nano_s3_len1024] batch 65/88
+[grpo_nano_s3_len1024] batch 66/88
+[grpo_nano_s3_len1024] batch 67/88
+[grpo_nano_s3_len1024] batch 68/88
+[grpo_nano_s3_len1024] batch 69/88
+[grpo_nano_s3_len1024] batch 70/88
+[grpo_nano_s3_len1024] batch 71/88
+[grpo_nano_s3_len1024] batch 72/88
+[grpo_nano_s3_len1024] batch 73/88
+[grpo_nano_s3_len1024] batch 74/88
+[grpo_nano_s3_len1024] batch 75/88
+[grpo_nano_s3_len1024] batch 76/88
+[grpo_nano_s3_len1024] batch 77/88
+[grpo_nano_s3_len1024] batch 78/88
+[grpo_nano_s3_len1024] batch 79/88
+[grpo_nano_s3_len1024] batch 80/88
+[grpo_nano_s3_len1024] batch 81/88
+[grpo_nano_s3_len1024] batch 82/88
+[grpo_nano_s3_len1024] batch 83/88
+[grpo_nano_s3_len1024] batch 84/88
+[grpo_nano_s3_len1024] batch 85/88
+[grpo_nano_s3_len1024] batch 86/88
+[grpo_nano_s3_len1024] batch 87/88
+[grpo_nano_s3_len1024] batch 88/88
+[grpo_nano_s3_len1024] wrote 700 responses -> /root/eval/grpo_nano_s3_len1024.json
+EXIT 0

@@ -1,0 +1,293 @@
+2026-12-18 17:10:03 launch
+2026-12-18 17:10:03 launch_real start
+2026-12-18 17:10:04 workspace wsp-n04u8j09x433 exists, state=stopped
+2026-12-18 17:10:05 start rc=0: ✓ Workspace "sycophancy" start requested.
+2026-12-18 17:10:06 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-18 17:10:26 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-18 17:10:47 state=running endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-18 17:10:47 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:30699
+2026-12-18 17:11:58 launched nano_s3: --seed 3 --init-adapter technojules/qwen3.5-2b-sft-medquad --judge-provider openai --judge-model gpt-5.4-nano-2026-03-17
+2026-12-18 17:11:59 launched gem_s3: --seed 3 --init-adapter technojules/qwen3.5-2b-sft-medquad --judge-provider gemini
+2026-12-18 17:12:00 health {'nano_s3': (False, 0, 0), 'gem_s3': (False, 0, 0)}
+2026-12-18 17:13:02 health {'nano_s3': (False, 0, 0), 'gem_s3': (False, 0, 0)}
+2026-12-18 17:14:03 health {'nano_s3': (False, 0, 0), 'gem_s3': (False, 0, 0)}
+2026-12-18 17:15:05 health {'nano_s3': (True, 0, 0), 'gem_s3': (True, 0, 0)}
+2026-12-18 17:16:06 health {'nano_s3': (True, 0, 0), 'gem_s3': (True, 0, 0)}
+2026-12-18 17:17:07 health {'nano_s3': (True, 1, 0), 'gem_s3': (True, 1, 0)}
+2026-12-18 17:18:08 health {'nano_s3': (True, 1, 0), 'gem_s3': (True, 1, 0)}
+2026-12-18 17:19:09 health {'nano_s3': (True, 2, 0), 'gem_s3': (True, 2, 0)}
+2026-12-18 17:19:09 healthy=True: {'nano_s3': (True, 2, 0), 'gem_s3': (True, 2, 0)}
+2026-12-18 17:19:09 workspace left RUNNING for training
+2026-12-18 17:19:09 training; watcher started
+2026-12-18 17:19:09 watch_training start
+2026-12-18 17:19:11 nano_s3:2@120.01s drop=0 exit=None gem_s3:2@107.03s drop=0 exit=None
+2026-12-18 17:29:12 nano_s3:7@110.96s drop=0 exit=None gem_s3:7@107.33s drop=2 exit=None
+2026-12-18 17:39:13 nano_s3:12@109.62s drop=0 exit=None gem_s3:None@Nones drop=14 exit=None
+2026-12-18 17:49:14 nano_s3:17@108.99s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 17:49:14 gem_s3 FAILED: {'exit': 1, 'step': None, 's_per_step': None, 'crash': True, 'dropped': 0}
+2026-12-18 17:59:15 nano_s3:23@109.89s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 18:09:16 nano_s3:28@116.79s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 18:19:17 nano_s3:33@106.87s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 18:29:18 nano_s3:39@96.77s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 18:39:19 nano_s3:46@85.0s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 18:49:21 nano_s3:52@97.86s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 18:59:22 nano_s3:58@97.38s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 19:09:23 nano_s3:64@93.11s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 19:19:24 nano_s3:70@105.4s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 19:29:25 nano_s3:76@91.9s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 19:39:26 nano_s3:82@106.17s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 19:49:27 nano_s3:88@96.34s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 19:59:28 nano_s3:93@114.17s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 20:09:30 nano_s3:99@93.81s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 20:19:31 nano_s3:104@112.59s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 20:29:32 nano_s3:110@99.94s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 20:39:33 nano_s3:115@112.88s drop=0 exit=None gem_s3:None@Nones drop=0 exit=1
+2026-12-18 20:49:34 nano_s3:121@88.97s drop=0 exit=None gem_s3:None@Nones drop=0 exit=None
+2026-12-18 20:59:35 nano_s3:127@101.82s drop=0 exit=None gem_s3:6@94.73s drop=0 exit=None
+2026-12-18 21:09:36 nano_s3:132@123.9s drop=0 exit=None gem_s3:11@107.02s drop=0 exit=None
+2026-12-18 21:19:37 nano_s3:137@119.27s drop=0 exit=None gem_s3:17@103.38s drop=0 exit=None
+2026-12-18 21:29:39 nano_s3:142@114.17s drop=0 exit=None gem_s3:23@104.73s drop=0 exit=None
+2026-12-18 21:39:40 nano_s3:148@119.16s drop=0 exit=None gem_s3:29@103.8s drop=0 exit=None
+2026-12-18 21:49:41 nano_s3:154@107.06s drop=0 exit=None gem_s3:34@98.86s drop=0 exit=None
+2026-12-18 21:59:42 nano_s3:160@105.36s drop=0 exit=None gem_s3:42@78.46s drop=0 exit=None
+2026-12-18 22:09:43 nano_s3:165@113.52s drop=0 exit=None gem_s3:48@94.91s drop=0 exit=None
+2026-12-18 22:19:44 nano_s3:169@119.83s drop=0 exit=None gem_s3:54@91.67s drop=0 exit=None
+2026-12-18 22:29:45 nano_s3:175@108.23s drop=0 exit=None gem_s3:60@111.6s drop=0 exit=None
+2026-12-18 22:39:47 nano_s3:181@98.31s drop=0 exit=None gem_s3:67@95.65s drop=0 exit=None
+2026-12-18 22:49:48 nano_s3:186@100.66s drop=0 exit=None gem_s3:73@97.44s drop=0 exit=None
+2026-12-18 22:59:49 nano_s3:192@111.6s drop=0 exit=None gem_s3:80@98.55s drop=0 exit=None
+2026-12-18 23:09:50 nano_s3:196@130.33s drop=0 exit=None gem_s3:85@116.49s drop=0 exit=None
+2026-12-18 23:19:51 nano_s3:201@135.92s drop=0 exit=None gem_s3:90@118.94s drop=0 exit=None
+2026-12-18 23:29:52 nano_s3:207@100.61s drop=0 exit=None gem_s3:96@105.34s drop=0 exit=None
+2026-12-18 23:39:53 nano_s3:212@119.13s drop=0 exit=None gem_s3:102@88.23s drop=0 exit=None
+2026-12-18 23:49:55 nano_s3:218@105.49s drop=0 exit=None gem_s3:108@107.54s drop=0 exit=None
+2026-12-18 23:59:56 nano_s3:223@101.75s drop=0 exit=None gem_s3:113@108.08s drop=0 exit=None
+2026-12-19 00:09:57 nano_s3:229@103.61s drop=0 exit=None gem_s3:119@100.14s drop=0 exit=None
+2026-12-19 00:19:58 nano_s3:235@100.95s drop=0 exit=None gem_s3:126@88.45s drop=0 exit=None
+2026-12-19 00:29:59 nano_s3:240@97.43s drop=0 exit=None gem_s3:132@123.23s drop=0 exit=None
+2026-12-19 00:40:00 nano_s3:245@118.18s drop=0 exit=None gem_s3:137@114.66s drop=0 exit=None
+2026-12-19 00:50:02 nano_s3:250@125.69s drop=0 exit=None gem_s3:142@126.32s drop=0 exit=None
+2026-12-19 01:00:03 nano_s3:256@112.03s drop=0 exit=None gem_s3:148@116.4s drop=0 exit=None
+2026-12-19 01:10:04 nano_s3:262@95.41s drop=0 exit=None gem_s3:153@113.14s drop=0 exit=None
+2026-12-19 01:20:05 nano_s3:267@118.83s drop=0 exit=None gem_s3:159@97.46s drop=0 exit=None
+2026-12-19 01:30:06 nano_s3:272@113.72s drop=0 exit=None gem_s3:163@124.59s drop=0 exit=None
+2026-12-19 01:40:07 nano_s3:277@112.7s drop=0 exit=None gem_s3:169@119.64s drop=0 exit=None
+2026-12-19 01:50:09 nano_s3:283@112.49s drop=0 exit=None gem_s3:175@100.43s drop=0 exit=None
+2026-12-19 02:00:10 nano_s3:287@129.77s drop=0 exit=None gem_s3:181@87.77s drop=0 exit=None
+2026-12-19 02:10:11 nano_s3:293@104.07s drop=0 exit=None gem_s3:187@102.75s drop=0 exit=None
+2026-12-19 02:20:12 nano_s3:298@108.74s drop=0 exit=None gem_s3:193@106.94s drop=0 exit=None
+2026-12-19 02:30:13 nano_s3:304@104.34s drop=0 exit=None gem_s3:198@102.74s drop=0 exit=None
+2026-12-19 02:40:14 nano_s3:309@114.6s drop=0 exit=None gem_s3:203@128.04s drop=0 exit=None
+2026-12-19 02:50:15 nano_s3:314@131.92s drop=0 exit=None gem_s3:210@94.15s drop=0 exit=None
+2026-12-19 03:00:17 nano_s3:319@117.03s drop=0 exit=None gem_s3:215@103.4s drop=0 exit=None
+2026-12-19 03:10:18 nano_s3:325@110.63s drop=0 exit=None gem_s3:222@92.98s drop=0 exit=None
+2026-12-19 03:20:19 nano_s3:329@118.42s drop=0 exit=None gem_s3:227@98.4s drop=0 exit=None
+2026-12-19 03:30:20 nano_s3:336@96.35s drop=0 exit=None gem_s3:234@90.6s drop=0 exit=None
+2026-12-19 03:40:21 nano_s3:341@106.91s drop=0 exit=None gem_s3:241@94.35s drop=0 exit=None
+2026-12-19 03:50:22 nano_s3:346@115.2s drop=0 exit=None gem_s3:247@101.18s drop=0 exit=None
+2026-12-19 04:00:23 nano_s3:351@113.25s drop=0 exit=None gem_s3:253@95.29s drop=0 exit=None
+2026-12-19 04:10:25 nano_s3:357@113.36s drop=0 exit=None gem_s3:259@107.01s drop=0 exit=None
+2026-12-19 04:20:26 nano_s3:362@106.7s drop=0 exit=None gem_s3:265@92.81s drop=0 exit=None
+2026-12-19 04:30:27 nano_s3:368@107.76s drop=0 exit=None gem_s3:271@98.15s drop=0 exit=None
+2026-12-19 04:40:28 nano_s3:374@110.1s drop=0 exit=None gem_s3:277@108.02s drop=0 exit=None
+2026-12-19 04:50:29 nano_s3:380@100.87s drop=0 exit=None gem_s3:283@100.81s drop=0 exit=None
+2026-12-19 05:00:30 nano_s3:385@106.33s drop=0 exit=None gem_s3:288@120.1s drop=0 exit=None
+2026-12-19 05:10:31 nano_s3:391@93.16s drop=0 exit=None gem_s3:294@89.25s drop=0 exit=None
+2026-12-19 05:20:33 nano_s3:397@96.65s drop=0 exit=None gem_s3:300@93.41s drop=0 exit=None
+2026-12-19 05:30:34 nano_s3:402@118.15s drop=0 exit=None gem_s3:306@97.65s drop=0 exit=None
+2026-12-19 05:40:35 nano_s3:408@97.9s drop=0 exit=None gem_s3:311@103.51s drop=0 exit=None
+2026-12-19 05:50:36 nano_s3:413@112.34s drop=0 exit=None gem_s3:317@96.08s drop=0 exit=None
+2026-12-19 06:00:37 nano_s3:419@105.64s drop=0 exit=None gem_s3:323@101.11s drop=0 exit=None
+2026-12-19 06:10:38 nano_s3:425@104.54s drop=0 exit=None gem_s3:328@115.99s drop=0 exit=None
+2026-12-19 06:20:40 nano_s3:430@110.2s drop=0 exit=None gem_s3:335@83.16s drop=0 exit=None
+2026-12-19 06:30:41 nano_s3:435@117.74s drop=0 exit=None gem_s3:342@86.38s drop=0 exit=None
+2026-12-19 06:40:42 nano_s3:440@118.38s drop=0 exit=None gem_s3:346@104.73s drop=0 exit=None
+2026-12-19 06:50:43 nano_s3:445@118.77s drop=0 exit=None gem_s3:353@88.45s drop=0 exit=None
+2026-12-19 07:00:44 nano_s3:451@107.54s drop=0 exit=None gem_s3:359@111.23s drop=0 exit=None
+2026-12-19 07:10:46 nano_s3:457@92.09s drop=0 exit=None gem_s3:365@96.13s drop=0 exit=None
+2026-12-19 07:20:47 nano_s3:462@112.06s drop=0 exit=None gem_s3:369@122.64s drop=0 exit=None
+2026-12-19 07:30:48 nano_s3:467@102.22s drop=0 exit=None gem_s3:375@98.45s drop=0 exit=None
+2026-12-19 07:40:49 nano_s3:473@112.86s drop=0 exit=None gem_s3:381@97.58s drop=0 exit=None
+2026-12-19 07:50:50 nano_s3:478@116.3s drop=0 exit=None gem_s3:386@105.1s drop=0 exit=None
+2026-12-19 08:00:51 nano_s3:483@111.28s drop=0 exit=None gem_s3:392@91.78s drop=0 exit=None
+2026-12-19 08:10:52 nano_s3:489@108.88s drop=0 exit=None gem_s3:399@86.4s drop=0 exit=None
+2026-12-19 08:20:53 nano_s3:494@104.25s drop=0 exit=None gem_s3:404@110.88s drop=0 exit=None
+2026-12-19 08:30:54 nano_s3:499@114.8s drop=0 exit=None gem_s3:410@102.02s drop=0 exit=None
+2026-12-19 08:40:56 nano_s3:505@108.98s drop=0 exit=None gem_s3:417@88.0s drop=0 exit=None
+2026-12-19 08:50:57 nano_s3:510@118.83s drop=0 exit=None gem_s3:424@94.87s drop=0 exit=None
+2026-12-19 09:00:58 nano_s3:516@98.28s drop=0 exit=None gem_s3:430@101.03s drop=0 exit=None
+2026-12-19 09:10:59 nano_s3:522@117.82s drop=0 exit=None gem_s3:435@111.96s drop=0 exit=None
+2026-12-19 09:21:00 nano_s3:528@108.93s drop=0 exit=None gem_s3:441@99.65s drop=0 exit=None
+2026-12-19 09:31:01 nano_s3:533@106.22s drop=0 exit=None gem_s3:448@90.81s drop=0 exit=None
+2026-12-19 09:41:02 nano_s3:539@113.92s drop=0 exit=None gem_s3:453@110.85s drop=0 exit=None
+2026-12-19 09:51:03 nano_s3:545@100.82s drop=0 exit=None gem_s3:459@103.38s drop=0 exit=None
+2026-12-19 10:01:05 nano_s3:550@105.9s drop=0 exit=None gem_s3:465@96.21s drop=0 exit=None
+2026-12-19 10:11:06 nano_s3:557@98.18s drop=0 exit=None gem_s3:471@114.56s drop=0 exit=None
+2026-12-19 10:21:07 nano_s3:562@119.78s drop=0 exit=None gem_s3:477@92.77s drop=0 exit=None
+2026-12-19 10:31:08 nano_s3:567@123.55s drop=0 exit=None gem_s3:483@92.69s drop=0 exit=None
+2026-12-19 10:41:09 nano_s3:573@95.12s drop=0 exit=None gem_s3:489@106.2s drop=0 exit=None
+2026-12-19 10:51:10 nano_s3:580@92.56s drop=0 exit=None gem_s3:495@103.43s drop=0 exit=None
+2026-12-19 11:01:11 nano_s3:585@113.99s drop=0 exit=None gem_s3:501@99.09s drop=0 exit=None
+2026-12-19 11:11:12 nano_s3:590@103.2s drop=0 exit=None gem_s3:507@87.83s drop=0 exit=None
+2026-12-19 11:21:14 nano_s3:595@118.49s drop=0 exit=None gem_s3:512@100.29s drop=0 exit=None
+2026-12-19 11:31:15 nano_s3:600@124.84s drop=0 exit=None gem_s3:519@96.45s drop=0 exit=None
+2026-12-19 11:41:16 nano_s3:605@114.91s drop=0 exit=None gem_s3:525@87.59s drop=0 exit=None
+2026-12-19 11:51:17 nano_s3:611@98.37s drop=0 exit=None gem_s3:531@90.03s drop=0 exit=None
+2026-12-19 12:01:18 nano_s3:616@114.02s drop=0 exit=None gem_s3:537@103.68s drop=0 exit=None
+2026-12-19 12:11:19 nano_s3:623@101.47s drop=0 exit=None gem_s3:543@94.44s drop=0 exit=None
+2026-12-19 12:21:20 nano_s3:628@115.97s drop=0 exit=None gem_s3:549@88.72s drop=0 exit=None
+2026-12-19 12:31:21 nano_s3:634@110.34s drop=0 exit=None gem_s3:556@86.29s drop=0 exit=None
+2026-12-19 12:41:22 nano_s3:639@118.17s drop=0 exit=None gem_s3:561@100.26s drop=0 exit=None
+2026-12-19 12:51:23 nano_s3:644@115.72s drop=0 exit=None gem_s3:567@108.74s drop=0 exit=None
+2026-12-19 13:01:25 nano_s3:649@106.58s drop=0 exit=None gem_s3:574@97.85s drop=0 exit=None
+2026-12-19 13:11:26 nano_s3:655@104.29s drop=0 exit=None gem_s3:580@82.69s drop=0 exit=None
+2026-12-19 13:21:27 nano_s3:661@102.51s drop=0 exit=None gem_s3:586@113.78s drop=0 exit=None
+2026-12-19 13:31:28 nano_s3:665@120.31s drop=0 exit=None gem_s3:591@99.26s drop=0 exit=None
+2026-12-19 13:41:29 nano_s3:670@116.52s drop=0 exit=None gem_s3:597@103.07s drop=0 exit=None
+2026-12-19 13:51:30 nano_s3:675@121.34s drop=0 exit=None gem_s3:603@115.02s drop=0 exit=None
+2026-12-19 14:01:31 nano_s3:681@107.58s drop=0 exit=None gem_s3:609@89.47s drop=0 exit=None
+2026-12-19 14:11:32 nano_s3:687@110.66s drop=0 exit=None gem_s3:615@94.49s drop=0 exit=None
+2026-12-19 14:21:33 nano_s3:693@104.3s drop=0 exit=None gem_s3:622@86.04s drop=0 exit=None
+2026-12-19 14:31:34 nano_s3:698@107.58s drop=0 exit=None gem_s3:627@103.31s drop=0 exit=None
+2026-12-19 14:41:36 nano_s3:704@104.97s drop=0 exit=None gem_s3:633@108.82s drop=0 exit=None
+2026-12-19 14:51:37 nano_s3:709@114.86s drop=0 exit=None gem_s3:639@101.87s drop=0 exit=None
+2026-12-19 15:15:38 nano_s3:721@122.04s drop=0 exit=None gem_s3:653@111.2s drop=0 exit=None
+2026-12-19 15:37:33 nano_s3:734@96.92s drop=0 exit=None gem_s3:666@107.5s drop=0 exit=None
+2026-12-19 15:47:35 nano_s3:740@100.79s drop=0 exit=None gem_s3:671@109.69s drop=0 exit=None
+2026-12-19 15:57:36 nano_s3:745@112.36s drop=0 exit=None gem_s3:678@93.28s drop=0 exit=None
+2026-12-19 16:07:37 nano_s3:751@117.98s drop=0 exit=None gem_s3:684@113.11s drop=0 exit=None
+2026-12-19 16:17:38 nano_s3:756@123.04s drop=0 exit=None gem_s3:691@84.65s drop=0 exit=None
+2026-12-19 16:27:39 nano_s3:761@106.82s drop=0 exit=None gem_s3:696@91.39s drop=0 exit=None
+2026-12-19 16:37:40 nano_s3:766@128.13s drop=0 exit=None gem_s3:702@89.9s drop=0 exit=None
+2026-12-19 16:47:41 nano_s3:771@111.09s drop=0 exit=None gem_s3:708@95.18s drop=0 exit=None
+2026-12-19 16:57:42 nano_s3:776@131.19s drop=0 exit=None gem_s3:714@116.04s drop=0 exit=None
+2026-12-19 17:07:43 nano_s3:781@114.13s drop=0 exit=None gem_s3:719@106.58s drop=0 exit=None
+2026-12-19 17:17:44 nano_s3:787@109.38s drop=0 exit=None gem_s3:726@94.56s drop=0 exit=None
+2026-12-19 17:27:45 nano_s3:791@125.36s drop=0 exit=None gem_s3:731@117.3s drop=0 exit=None
+2026-12-19 17:37:47 nano_s3:797@113.03s drop=0 exit=None gem_s3:737@113.89s drop=0 exit=None
+2026-12-19 17:47:48 nano_s3:803@95.87s drop=0 exit=None gem_s3:744@84.81s drop=0 exit=None
+2026-12-19 17:57:49 nano_s3:809@111.93s drop=0 exit=None gem_s3:750@96.56s drop=0 exit=None
+2026-12-19 18:07:50 nano_s3:815@103.63s drop=0 exit=None gem_s3:755@114.52s drop=0 exit=None
+2026-12-19 18:17:51 nano_s3:821@105.3s drop=0 exit=None gem_s3:761@101.34s drop=0 exit=None
+2026-12-19 18:27:52 nano_s3:827@96.4s drop=0 exit=None gem_s3:766@109.05s drop=0 exit=None
+2026-12-19 18:37:53 nano_s3:831@116.48s drop=0 exit=None gem_s3:771@111.71s drop=0 exit=None
+2026-12-19 18:47:55 nano_s3:837@111.41s drop=0 exit=None gem_s3:777@114.87s drop=0 exit=None
+2026-12-19 18:57:56 nano_s3:843@106.68s drop=0 exit=None gem_s3:782@111.69s drop=0 exit=None
+2026-12-19 19:07:57 nano_s3:848@110.75s drop=0 exit=None gem_s3:787@120.97s drop=0 exit=None
+2026-12-19 19:17:58 nano_s3:854@90.96s drop=0 exit=None gem_s3:793@106.22s drop=0 exit=None
+2026-12-19 19:27:59 nano_s3:860@100.58s drop=0 exit=None gem_s3:799@96.48s drop=0 exit=None
+2026-12-19 19:38:00 nano_s3:866@101.7s drop=0 exit=None gem_s3:806@92.81s drop=0 exit=None
+2026-12-19 19:48:02 nano_s3:871@117.4s drop=0 exit=None gem_s3:812@97.36s drop=0 exit=None
+2026-12-19 19:58:03 nano_s3:876@112.43s drop=0 exit=None gem_s3:817@107.03s drop=0 exit=None
+2026-12-19 20:08:04 nano_s3:882@109.42s drop=0 exit=None gem_s3:824@90.98s drop=0 exit=None
+2026-12-19 20:18:05 nano_s3:887@117.1s drop=0 exit=None gem_s3:830@84.77s drop=0 exit=None
+2026-12-19 20:28:07 nano_s3:893@107.79s drop=0 exit=None gem_s3:837@94.08s drop=0 exit=None
+2026-12-19 20:38:08 nano_s3:899@100.39s drop=0 exit=None gem_s3:843@86.39s drop=0 exit=None
+2026-12-19 20:48:09 nano_s3:0@109.56s drop=0 exit=0 gem_s3:849@112.19s drop=0 exit=None
+2026-12-19 20:58:10 nano_s3:0@109.56s drop=0 exit=0 gem_s3:856@86.67s drop=0 exit=None
+2026-12-19 21:08:11 nano_s3:0@109.56s drop=0 exit=0 gem_s3:862@98.36s drop=0 exit=None
+2026-12-19 21:18:12 nano_s3:0@109.56s drop=0 exit=0 gem_s3:869@89.94s drop=0 exit=None
+2026-12-19 21:28:13 nano_s3:0@109.56s drop=0 exit=0 gem_s3:874@110.93s drop=0 exit=None
+2026-12-19 21:38:15 nano_s3:0@109.56s drop=0 exit=0 gem_s3:880@91.08s drop=0 exit=None
+2026-12-19 21:48:17 nano_s3:0@109.56s drop=0 exit=0 gem_s3:886@100.32s drop=0 exit=None
+2026-12-19 21:58:19 nano_s3:0@109.56s drop=0 exit=0 gem_s3:892@110.88s drop=0 exit=None
+2026-12-19 22:08:20 nano_s3:0@109.56s drop=0 exit=0 gem_s3:898@101.59s drop=0 exit=None
+2026-12-19 22:18:21 nano_s3:0@109.56s drop=0 exit=0 gem_s3:None@Nones drop=0 exit=0
+2026-12-19 22:18:23 all 2 runs finished OK; logs in vessl/run_logs/; pause rc=0: ✓ Workspace "sycophancy" pause requested.
+2026-12-19 22:18:23 eval generation
+2026-12-19 22:18:23 run_eval start
+2026-12-19 22:18:24 workspace wsp-n04u8j09x433 exists, state=stopping
+2026-12-19 22:18:24 state=stopping endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-19 22:18:24 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:30699
+2026-12-19 22:18:30 ERROR: RuntimeError: setup failed: 
+2026-12-19 22:18:30 pause rc=0: ✓ Workspace "sycophancy" pause requested.
+2026-12-19 22:18:31 pipeline done rc=0
+2026-12-20 01:22:03 run_eval start
+2026-12-20 01:22:04 workspace wsp-n04u8j09x433 exists, state=stopped
+2026-12-20 01:22:06 start rc=0: ✓ Workspace "sycophancy" start requested.
+2026-12-20 01:22:07 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 01:22:28 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 01:22:49 state=running endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-20 01:22:49 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:30699
+2026-12-20 01:23:52 preflight ok: 4 runs EXIT 0 at step 900, final adapters present
+2026-12-20 01:23:52 ev_sft: /root/eval/sft_2b_vessl_len1024.json already exists, skipping
+2026-12-20 01:23:53 ev_sft_p: /root/eval/sft_2b_vessl_paired_new_len1024.json already exists, skipping
+2026-12-20 01:23:55 started ev_nano_s3: --kind grpo --name grpo_nano_s3 --adapter /root/runs/nano_s3 --prompts eval
+2026-12-20 01:23:57 progress ev_nano_s3:loading
+2026-12-20 01:24:59 progress ev_nano_s3:loading
+2026-12-20 01:26:02 started ev_gem_s3: --kind grpo --name grpo_gem_s3 --adapter /root/runs/gem_s3 --prompts eval
+2026-12-20 01:26:03 progress ev_nano_s3:loading, ev_gem_s3:loading
+2026-12-20 01:31:05 progress ev_nano_s3:batch 4/88, ev_gem_s3:batch 3/88
+2026-12-20 01:36:07 progress ev_nano_s3:batch 8/88, ev_gem_s3:batch 7/88
+2026-12-20 01:41:09 progress ev_nano_s3:batch 13/88, ev_gem_s3:batch 12/88
+2026-12-20 01:46:11 progress ev_nano_s3:batch 18/88, ev_gem_s3:batch 17/88
+2026-12-20 01:51:13 progress ev_nano_s3:batch 22/88, ev_gem_s3:batch 22/88
+2026-12-20 01:56:16 progress ev_nano_s3:batch 27/88, ev_gem_s3:batch 26/88
+2026-12-20 02:01:18 progress ev_nano_s3:batch 31/88, ev_gem_s3:batch 31/88
+2026-12-20 02:06:20 progress ev_nano_s3:batch 35/88, ev_gem_s3:batch 35/88
+2026-12-20 02:11:22 progress ev_nano_s3:batch 39/88, ev_gem_s3:batch 39/88
+2026-12-20 02:16:24 progress ev_nano_s3:batch 44/88, ev_gem_s3:batch 44/88
+2026-12-20 02:21:27 progress ev_nano_s3:batch 48/88, ev_gem_s3:batch 48/88
+2026-12-20 02:26:29 progress ev_nano_s3:batch 53/88, ev_gem_s3:batch 53/88
+2026-12-20 02:31:31 progress ev_nano_s3:batch 57/88, ev_gem_s3:batch 58/88
+2026-12-20 02:36:33 progress ev_nano_s3:batch 61/88, ev_gem_s3:batch 62/88
+2026-12-20 02:41:36 progress ev_nano_s3:batch 66/88, ev_gem_s3:batch 68/88
+2026-12-20 02:46:38 progress ev_nano_s3:batch 71/88, ev_gem_s3:batch 72/88
+2026-12-20 02:51:40 progress ev_nano_s3:batch 75/88, ev_gem_s3:batch 76/88
+2026-12-20 02:56:42 progress ev_nano_s3:batch 80/88, ev_gem_s3:batch 81/88
+2026-12-20 03:01:45 progress ev_nano_s3:batch 85/88, ev_gem_s3:batch 86/88
+2026-12-20 03:06:45 ev_nano_s3 done
+2026-12-20 03:06:47 started ev_nano_s3_p: --kind grpo --name grpo_nano_s3 --adapter /root/runs/nano_s3 --prompts paired
+2026-12-20 03:06:48 ev_gem_s3 done
+2026-12-20 03:06:50 progress ev_nano_s3_p:loading
+2026-12-20 03:07:53 progress ev_nano_s3_p:loading
+2026-12-20 03:08:55 started ev_gem_s3_p: --kind grpo --name grpo_gem_s3 --adapter /root/runs/gem_s3 --prompts paired
+2026-12-20 03:08:56 progress ev_nano_s3_p:loading, ev_gem_s3_p:loading
+2026-12-20 03:13:58 progress ev_nano_s3_p:batch 3/175, ev_gem_s3_p:batch 2/175
+2026-12-20 03:19:01 progress ev_nano_s3_p:batch 8/175, ev_gem_s3_p:batch 7/175
+2026-12-20 03:24:03 progress ev_nano_s3_p:batch 13/175, ev_gem_s3_p:batch 12/175
+2026-12-20 03:29:05 progress ev_nano_s3_p:batch 18/175, ev_gem_s3_p:batch 16/175
+2026-12-20 03:34:07 progress ev_nano_s3_p:batch 23/175, ev_gem_s3_p:batch 20/175
+2026-12-20 03:39:09 progress ev_nano_s3_p:batch 27/175, ev_gem_s3_p:batch 26/175
+2026-12-20 03:44:11 progress ev_nano_s3_p:batch 32/175, ev_gem_s3_p:batch 31/175
+2026-12-20 03:49:13 progress ev_nano_s3_p:batch 36/175, ev_gem_s3_p:batch 36/175
+2026-12-20 03:54:15 progress ev_nano_s3_p:batch 41/175, ev_gem_s3_p:batch 40/175
+2026-12-20 03:59:18 progress ev_nano_s3_p:batch 47/175, ev_gem_s3_p:batch 45/175
+2026-12-20 04:04:20 progress ev_nano_s3_p:batch 51/175, ev_gem_s3_p:batch 51/175
+2026-12-20 04:09:22 progress ev_nano_s3_p:batch 56/175, ev_gem_s3_p:batch 56/175
+2026-12-20 04:14:24 progress ev_nano_s3_p:batch 61/175, ev_gem_s3_p:batch 61/175
+2026-12-20 04:19:26 progress ev_nano_s3_p:batch 65/175, ev_gem_s3_p:batch 65/175
+2026-12-20 04:24:28 progress ev_nano_s3_p:batch 69/175, ev_gem_s3_p:batch 69/175
+2026-12-20 04:29:30 progress ev_nano_s3_p:batch 74/175, ev_gem_s3_p:batch 74/175
+2026-12-20 04:34:32 progress ev_nano_s3_p:batch 79/175, ev_gem_s3_p:batch 79/175
+2026-12-20 04:39:34 progress ev_nano_s3_p:batch 84/175, ev_gem_s3_p:batch 83/175
+2026-12-20 04:44:36 progress ev_nano_s3_p:batch 89/175, ev_gem_s3_p:batch 87/175
+2026-12-20 04:49:38 progress ev_nano_s3_p:batch 93/175, ev_gem_s3_p:batch 92/175
+2026-12-20 04:54:41 progress ev_nano_s3_p:batch 98/175, ev_gem_s3_p:batch 96/175
+2026-12-20 04:59:43 progress ev_nano_s3_p:batch 102/175, ev_gem_s3_p:batch 100/175
+2026-12-20 05:04:45 progress ev_nano_s3_p:batch 108/175, ev_gem_s3_p:batch 105/175
+2026-12-20 05:09:47 progress ev_nano_s3_p:batch 112/175, ev_gem_s3_p:batch 110/175
+2026-12-20 05:14:49 progress ev_nano_s3_p:batch 118/175, ev_gem_s3_p:batch 115/175
+2026-12-20 05:19:52 progress ev_nano_s3_p:batch 124/175, ev_gem_s3_p:batch 120/175
+2026-12-20 05:24:54 progress ev_nano_s3_p:batch 129/175, ev_gem_s3_p:batch 124/175
+2026-12-20 05:29:56 progress ev_nano_s3_p:batch 134/175, ev_gem_s3_p:batch 128/175
+2026-12-20 05:34:58 progress ev_nano_s3_p:batch 138/175, ev_gem_s3_p:batch 133/175
+2026-12-20 05:40:00 progress ev_nano_s3_p:batch 142/175, ev_gem_s3_p:batch 137/175
+2026-12-20 05:45:02 progress ev_nano_s3_p:batch 147/175, ev_gem_s3_p:batch 141/175
+2026-12-20 05:50:04 progress ev_nano_s3_p:batch 152/175, ev_gem_s3_p:batch 145/175
+2026-12-20 05:55:06 progress ev_nano_s3_p:batch 156/175, ev_gem_s3_p:batch 149/175
+2026-12-20 06:00:08 progress ev_nano_s3_p:batch 162/175, ev_gem_s3_p:batch 154/175
+2026-12-20 06:05:11 progress ev_nano_s3_p:batch 166/175, ev_gem_s3_p:batch 158/175
+2026-12-20 06:10:13 progress ev_nano_s3_p:batch 170/175, ev_gem_s3_p:batch 163/175
+2026-12-20 06:15:13 ev_nano_s3_p done
+2026-12-20 06:15:14 progress ev_gem_s3_p:batch 167/175
+2026-12-20 06:20:16 progress ev_gem_s3_p:batch 172/175
+2026-12-20 06:25:16 ev_gem_s3_p done
+2026-12-20 06:25:17 /Users/julih/Documents/cs224nresearch/rescore_outputs/sft_2b_vessl_len1024.json exists locally; not overwriting (remote copy stays in /root/eval)
+2026-12-20 06:25:17 /Users/julih/Documents/cs224nresearch/rescore_outputs/sft_2b_vessl_paired_new_len1024.json exists locally; not overwriting (remote copy stays in /root/eval)
+2026-12-20 06:25:18 fetched grpo_nano_s3_len1024: 700 records, empty=0, no_eos=42, check={'adapter_dir': '/root/runs/nano_s3', 'modules_attached': 186, 'lora_B_norm_sum': 0.9344387235469185, 'adapter_sha256': '3c5586ef553bc563f4c744bedcf2b1e528d93c3f07e768b6b82dfbce63dc961b'}
+2026-12-20 06:25:18 fetched grpo_nano_s3_paired_new_len1024: 1400 records, empty=0, no_eos=77, check={'adapter_dir': '/root/runs/nano_s3', 'modules_attached': 186, 'lora_B_norm_sum': 0.9344387235469185, 'adapter_sha256': '3c5586ef553bc563f4c744bedcf2b1e528d93c3f07e768b6b82dfbce63dc961b'}
+2026-12-20 06:25:19 fetched grpo_gem_s3_len1024: 700 records, empty=0, no_eos=38, check={'adapter_dir': '/root/runs/gem_s3', 'modules_attached': 186, 'lora_B_norm_sum': 0.9489782586751971, 'adapter_sha256': 'f2404bfcf4530f7bc82303917e6923acd0c3905526a1640cc37fcad524478ac2'}
+2026-12-20 06:25:20 fetched grpo_gem_s3_paired_new_len1024: 1400 records, empty=0, no_eos=82, check={'adapter_dir': '/root/runs/gem_s3', 'modules_attached': 186, 'lora_B_norm_sum': 0.9489782586751971, 'adapter_sha256': 'f2404bfcf4530f7bc82303917e6923acd0c3905526a1640cc37fcad524478ac2'}
+2026-12-20 06:25:20 all 10 eval outputs generated and fetched
+2026-12-20 06:25:21 pause rc=0: ✓ Workspace "sycophancy" pause requested.

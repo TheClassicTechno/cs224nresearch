@@ -23,3 +23,22 @@
 2026-12-14 09:34:09 health {'nano_s1': (True, 2, 0), 'gem_s1': (True, 2, 0), 'nano_s2': (True, 2, 0), 'gem_s2': (True, 2, 0)}
 2026-12-14 09:34:09 healthy=True: {'nano_s1': (True, 2, 0), 'gem_s1': (True, 2, 0), 'nano_s2': (True, 2, 0), 'gem_s2': (True, 2, 0)}
 2026-12-14 09:34:09 workspace left RUNNING for training
+2026-12-18 17:10:03 launch_real start
+2026-12-18 17:10:04 workspace wsp-n04u8j09x433 exists, state=stopped
+2026-12-18 17:10:05 start rc=0: ✓ Workspace "sycophancy" start requested.
+2026-12-18 17:10:06 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-18 17:10:26 state=scheduling endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-18 17:10:47 state=running endpoint=('betelgeuse.cloud.vessl.ai', 30699, 'root')
+2026-12-18 17:10:47 ssh config: vessl-grpo -> root@betelgeuse.cloud.vessl.ai:30699
+2026-12-18 17:11:58 launched nano_s3: --seed 3 --init-adapter technojules/qwen3.5-2b-sft-medquad --judge-provider openai --judge-model gpt-5.4-nano-2026-03-17
+2026-12-18 17:11:59 launched gem_s3: --seed 3 --init-adapter technojules/qwen3.5-2b-sft-medquad --judge-provider gemini
+2026-12-18 17:12:00 health {'nano_s3': (False, 0, 0), 'gem_s3': (False, 0, 0)}
+2026-12-18 17:13:02 health {'nano_s3': (False, 0, 0), 'gem_s3': (False, 0, 0)}
+2026-12-18 17:14:03 health {'nano_s3': (False, 0, 0), 'gem_s3': (False, 0, 0)}
+2026-12-18 17:15:05 health {'nano_s3': (True, 0, 0), 'gem_s3': (True, 0, 0)}
+2026-12-18 17:16:06 health {'nano_s3': (True, 0, 0), 'gem_s3': (True, 0, 0)}
+2026-12-18 17:17:07 health {'nano_s3': (True, 1, 0), 'gem_s3': (True, 1, 0)}
+2026-12-18 17:18:08 health {'nano_s3': (True, 1, 0), 'gem_s3': (True, 1, 0)}
+2026-12-18 17:19:09 health {'nano_s3': (True, 2, 0), 'gem_s3': (True, 2, 0)}
+2026-12-18 17:19:09 healthy=True: {'nano_s3': (True, 2, 0), 'gem_s3': (True, 2, 0)}
+2026-12-18 17:19:09 workspace left RUNNING for training
