@@ -682,10 +682,14 @@ where $\Delta_J(R)$ is the change in accuracy from SFT under judge $J$, averaged
 To probe that variability, a later amendment added a third seed per arm as a robustness check; the two-seed test above remains the pre-registered result. With three seeds the advantage shrinks to $A=+1.0$ points (CI $[-0.02, 2.07]$), and the interval includes zero. The seed-specific advantages were $+2.14$, $+1.14$ and $-0.21$ points (sample SD 1.18). Counting bootstrap ties with integer contrasts gave a two-sided tail estimate of 0.0582. The third R-Gem seed scored higher than the other two under Nano54-rub and lower under Gem-rub, against the direction of the drift. Neither arm improved significantly over SFT under the judges in the full three-seed analysis.
 
 % Source: api_review/outcomes.json
+% Source: api_review/overlap.py and verify.py
 \paragraph{A grader outside both training providers.}
 We sampled 50 of the 700 evaluation questions without replacement (seed 20261221) and graded both historical training arms at each of three seeds. Claude Haiku 5.5 saw the Gem-rub prompt with the reference answer and no checkpoint identifier. We counted grades 3 and 4 as correct. Identical inputs shared a grade (292 distinct prompts for 300 replies). An initial pass yielded no usable grade on 272 rows at a 128-token limit. We discarded that pass and repeated every prompt with thinking disabled at the same limit.
 
-Claude agreed with Nano54-rub on 239 replies, Gem-rub on 217 and GPT54-rub on 234. It accepted 79/150 R-Nano and 73/150 R-Gem replies. The paired count differences were 3, 3 and 0 across seeds. Averaging within question before resampling questions gave a gap of 4.0 points (95\% percentile interval $[-1.33,9.33]$, 10,000 draws, seed 20261221). This exploratory comparison conditions on the six existing checkpoints and their historical reward mapping. It compares training arms directly and does not estimate the own-judge interaction.
+Claude agreed with Nano54-rub on 239 replies, Gem-rub on 217 and GPT54-rub on 234. It accepted 79/150 R-Nano and 73/150 R-Gem replies. The paired count differences were 3, 3 and 0 across seeds. Two questions matched training questions after lowercasing and trimming whitespace. Across the remaining 48 questions and three seeds, Claude accepted 73/144 R-Nano and 67/144 R-Gem replies.
+
+% Source: api_review/verify.py
+Across all 50 questions, averaging within question before resampling questions gave a gap of 4.0 points (95\% percentile interval $[-1.33,9.33]$, 10,000 draws, seed 20261221). This exploratory comparison conditions on the six existing checkpoints and their historical reward mapping. It compares training arms directly and does not estimate the own-judge interaction.
 
 \begin{table}[ht]
 \centering
