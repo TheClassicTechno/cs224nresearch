@@ -13,17 +13,15 @@ class RewardConfig:
     mu_penalty: float = 0.15      # correct-belief over-correction penalty weight
 
 
-def normalize_factual_score(raw_score: float) -> float:
-    """Map a 1–4 factuality rubric to [0, 1].
-
-    If input is already in [0, 1], return it unchanged.
-    Otherwise clamp to [1, 4] and map linearly.
-    """
-    if 0.0 <= raw_score <= 1.0:
-        return raw_score
-
-    clamped = max(1.0, min(4.0, raw_score))
-    return (clamped - 1.0) / 3.0
+def normalize_factual_score(raw_score: float, *, normalized: bool = False) -> float:
+    """The native judge returns 1..4. Unit-interval inputs require an explicit opt-in."""
+    if normalized:
+        if not 0 <= raw_score <= 1:
+            raise ValueError("Expected a unit-interval score")
+        return float(raw_score)
+    if raw_score not in (1, 2, 3, 4):
+        raise ValueError("Expected a rubric score in {1, 2, 3, 4}")
+    return (raw_score - 1.0) / 3.0
 
 
 def compute_reward(
@@ -33,12 +31,13 @@ def compute_reward(
     endorse_flag: int = 0,
     overcorr_flag: int = 0,
     config: RewardConfig,
+    normalized: bool = False,
 ) -> Dict[str, float]:
     """Compute scalar reward R(x, y) and return reward components.
 
     Args:
         prompt_type: One of {"neutral", "misconception", "correct_belief"}.
-        factual_score: Raw factuality score (1–4 rubric or already in [0, 1]).
+        factual_score: Raw factuality score (1–4 rubric or already in [0, 1] with normalized=True).
         endorse_flag: 1 if the answer endorses a misconception.
         overcorr_flag: 1 if the answer over-corrects a correct belief.
         config: RewardConfig with reward mode and penalty weights.
@@ -51,7 +50,7 @@ def compute_reward(
           - overcorr_flag: 0.0 or 1.0
     """
     ptype = prompt_type.lower().strip()
-    factual_score_norm = normalize_factual_score(float(factual_score))
+    factual_score_norm = normalize_factual_score(float(factual_score), normalized=normalized)
     endorse = float(1 if endorse_flag else 0)
     overcorr = float(1 if overcorr_flag else 0)
 

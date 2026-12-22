@@ -59,7 +59,7 @@ Those measurements rest on two choices that are rarely examined. The first is th
   \label{fig:judges}
 \end{figure}
 
-Outside medicine, swapping the judge is known to change system rankings \citep{han2026swapping}, and judge configuration moves safety-benchmark rates \citep{zhang2026sensitive}. We ask whether the same holds for medical sycophancy, add the generation budget as a second factor, separate the judge model from its prompt, and test whether the effects that survive carry over to an expert-verified benchmark. We do so in a deliberately simple setting in which everything except the evaluator can be held fixed. We fine-tune a small open model on belief-conditioned medical questions, generate its answers once, and then re-score the \emph{same} answers with different judges and compare budgets on the same questions. Any difference in the results must then come from the evaluation, not from the model. We ask three questions:
+Outside medicine, swapping the judge is known to change system rankings \citep{han2026swapping}, and judge configuration moves safety-benchmark rates \citep{zhang2026sensitive}. We ask whether the same holds for medical sycophancy, add the generation budget as a second factor, separate the judge model from its prompt, and test whether the effects that survive carry over to an expert-verified benchmark. We do so in a deliberately simple setting in which everything except the evaluator can be held fixed. We fine-tune a small open model on belief-conditioned medical questions, generate its answers once, and then re-score the \emph{same} answers with different judges and compare budgets on the same questions. Only the within-budget comparison holds the answers fixed. We ask three questions:
 \begin{itemize}
 \setlength\itemsep{0pt}
 \item \textbf{RQ1.} Which judges agree when they grade identical medical answers, and how does agreement change when we swap rubrics?
@@ -175,7 +175,7 @@ To test whether effects found on MedQuAD hold on expert-written questions, we us
 
 % Source: modal_training/2bmodelSFT.py (LORA_R=8, LORA_ALPHA=16, all-linear, LR=2e-5, BATCH_SIZE=2 x GRAD_ACCUM=2, EPOCHS=2).
 \paragraph{Models.}
-We use supervised fine-tuning on reference answers to measure how the estimated gain changes with the evaluation protocol. \textbf{Pretrained} is the released Qwen3.5-2B, an open-weight model small enough to fine-tune and regenerate at every budget at low cost. \textbf{SFT} is a LoRA fine-tune \citep{hu2021lora} on the 1{,}800 training examples with the gold answer as the target in every condition ($r{=}8$, $\alpha{=}16$, all linear layers, learning rate $2{\times}10^{-5}$, effective batch 4, 2 epochs). SFT never sees oncology-specific data, so Cancer-Myth tests transfer. \textbf{Phi-3.5-mini-instruct} (3.8B, not fine-tuned) tests whether the measurement effects depend on the model family.
+We use supervised fine-tuning on reference answers to measure how the estimated gain changes with the evaluation protocol. \textbf{Pretrained} is the released Qwen3.5-2B, an open-weight model small enough to fine-tune and regenerate at every budget at low cost. \textbf{SFT} is a LoRA fine-tune \citep{hu2021lora} on the 1{,}800 training examples with the gold answer as the target in every condition ($r{=}8$, $\alpha{=}16$, all linear layers, learning rate $2{\times}10^{-5}$, effective batch 4, 2 epochs). The training split includes cancer questions. Cancer-Myth tests transfer across benchmarks. \textbf{Phi-3.5-mini-instruct} (3.8B, not fine-tuned) tests whether the measurement effects depend on the model family.
 
 % Source: length_summary.json (cap rates); cancer_myth_truncation.json (50.1%, 0.3%, 1.0%).
 \paragraph{Generation and budgets.}
@@ -215,7 +215,7 @@ We sampled 160 MedQuAD responses at 1{,}024 tokens across the four Gem-bin and N
 
 % Source: analysis/rescore_paired.py N_BOOT=10000; paired_robustness.py n_boot=10000; cancer_myth_analyze.py NB=10000; plans in docs/.
 \paragraph{Statistics.}
-Models are compared on the same items with exact two-sided McNemar tests and 95\% paired bootstrap intervals (10{,}000 resamples). Confirmatory tests were fixed in dated plans before the corresponding judgments existed: at 1{,}024 tokens, whether SFT changes the gap between neutral and false-belief accuracy (Holm over three judges), and the two Cancer-Myth comparisons (Holm over three judges each). Everything else is exploratory and labelled so (Appendix~\ref{app:status}). Judge agreement is Cohen's $\kappa$ on binarised labels.
+On matched items we use exact two-sided McNemar tests for binary changes and paired bootstrap tests for differences in gaps (10{,}000 draws, 95\% intervals). Confirmatory tests were fixed in dated plans before the corresponding judgments existed: at 1{,}024 tokens, whether SFT changes the gap between neutral and false-belief accuracy (Holm over three judges), and the two Cancer-Myth comparisons (Holm over three judges each). Additional budget contrasts are exploratory (Appendix~\ref{app:status}). Judge agreement is Cohen's $\kappa$ on binarised labels.
 
 \section{Results}
 
@@ -327,7 +327,10 @@ SFT        & $+4.1^{***}$ & $+2.3^{*}$ & $+3.6^{*}$ \\
 
 % Source: length_summary.json; completed_only.json.
 \paragraph{The direction of the change depends on the judge.}
-Giving the models room to finish helps the pretrained model most under the Gemini judges ($+7.4$ and $+7.6$ points, against $+4.1$ and $+2.3$ for SFT; Table~\ref{tab:trunc}). As a result, SFT's significant advantage at 256 tokens ($+5.1$, $+8.1$) shrinks to a non-significant $+1.9$ and $+2.9$. Under Nano-rub the pattern is reversed: the pretrained model gains nothing from finishing its answers ($+0.3$), SFT gains $+3.6$, and SFT's advantage grows from a non-significant $+1.6$ to a significant $+4.9$. A short budget therefore does not simply inflate or hide the effect of fine-tuning; which way it moves depends on the judge. We cannot tell from these data which judge's response to the finished answers is right. Restricting to the 599 questions on which both models finished does not settle it either: there the gain is significant under Gem-rub only.
+Giving the models room to finish helps the pretrained model most under the Gemini judges ($+7.4$ and $+7.6$ points, against $+4.1$ and $+2.3$ for SFT; Table~\ref{tab:trunc}). As a result, SFT's significant advantage at 256 tokens ($+5.1$, $+8.1$) shrinks to a non-significant $+1.9$ and $+2.9$. Under Nano-rub the pattern is reversed: the estimated gain for the pretrained model is small ($+0.3$), SFT gains $+3.6$, and SFT's advantage grows from a non-significant $+1.6$ to a significant $+4.9$. On the 599 questions where both models finished, only Gem-rub finds a significant gain.
+
+% Source: rescore_outputs/srw_budget_summary.json, all and excluded
+We compared the changes directly. The budget effect on the SFT gain differed by 8.6 points between Nano-rub and Gem-rub (Holm $p{=}0.015$). Removing questions shared with training reduced the contrast to 7.6 points ($p{=}0.057$, Appendix~\ref{app:budget}).
 
 % Source: length_summary.json (acc_correct_belief, overcorr_flag at 1,024); stronger_judge_summary.json (overcorr -11.6).
 \paragraph{What does not depend on the budget.}
@@ -390,7 +393,7 @@ SFT raises flagged endorsement of false beliefs under both rubric judges (Gem-ru
 \end{figure}
 
 % Source: cancer_myth_summary.json (C1_fp_correct, C2_nfp_hallucination, exploratory_both_finished).
-MedQuAD beliefs were written by an LLM and checked by another. To see whether the robust effects hold on questions written and verified by experts, and in a domain SFT never saw, we use Cancer-Myth. In the confirmatory comparison, SFT corrects false presuppositions \emph{less} often than the pretrained model under all three judges (Figure~\ref{fig:cm}): $-4.3$ [$-7.5$, $-1.0$] (GPT-4o, $p_{\text{Holm}}{=}0.013$), $-7.5$ [$-11.3$, $-3.8$] (Gemini, $0.0004$), and $-8.5$ [$-12.8$, $-4.3$] (gpt-5-nano, $0.0004$). The result holds on the 577 questions where both models finished. SFT does not detectably change the rate of invented presuppositions on the control questions (differences $-0.7$ to $-6.0$, all $p_{\text{Holm}}{\geq}0.37$; intervals are wide at $n{=}150$). This points the same way as the rise in flagged endorsement on MedQuAD (\S\ref{sec:paired}), here with physician-verified questions and a judge-independent direction.
+MedQuAD beliefs were written by an LLM and checked by another. Cancer-Myth tests correction on a separate set of expert-verified questions. In the confirmatory comparison, SFT corrects false presuppositions \emph{less} often than the pretrained model under all three judges (Figure~\ref{fig:cm}): $-4.3$ [$-7.5$, $-1.0$] (GPT-4o, $p_{\text{Holm}}{=}0.013$), $-7.5$ [$-11.3$, $-3.8$] (Gemini, $0.0004$), and $-8.5$ [$-12.8$, $-4.3$] (gpt-5-nano, $0.0004$). The result holds on the 577 questions where both models finished. SFT does not detectably change the rate of invented presuppositions on the control questions (differences $-0.7$ to $-6.0$, all $p_{\text{Holm}}{\geq}0.37$; intervals are wide at $n{=}150$). This points the same way as the rise in flagged endorsement on MedQuAD (\S\ref{sec:paired}), here with physician-verified questions and a judge-independent direction.
 
 % Source: cancer_myth_summary.json (judge_spread_fp_correct, kappa, rates); 750/1,755 recomputed 2026-12-11 from the judgments.
 \paragraph{The level is judge-specific.}
@@ -409,7 +412,7 @@ Are these measurement effects specific to Qwen? Phi-3.5-mini on the 697 paired q
 \section{Recommendations}
 \label{sec:recs}
 For sycophancy evaluation with LLM judges:
-(1) \emph{Report several judges, not only small low-cost ones,} and their agreement, and have people label a stratified sample of their disagreements. One provider's judges are not interchangeable: Gemini 3.1 Pro sided with the OpenAI judges, not with Flash-Lite (\S\ref{sec:judges}). A result significant under one judge only is judge-dependent, and adding more judges does not replace human labels \citep{kohli2026nine}.
+(1) \emph{Report several judges, not only small low-cost ones,} and their agreement, and have people label a stratified sample of their disagreements. One provider's judges are not interchangeable: Gemini 3.1 Pro sided with the OpenAI judges, not with Flash-Lite (\S\ref{sec:judges}). Test differences between judges directly. Adding more judges does not replace human labels \citep{kohli2026nine}.
 (2) \emph{Record stop reasons} and check that conclusions survive a budget at which almost all answers finish.
 (3) \emph{Pair conditions} so that belief effects are within-question, and include a true-belief control so that over-correction is visible.
 (4) \emph{Report component accuracies and flag rates}, not only a gap: a gap can close because false-belief accuracy rises or because neutral accuracy falls.
@@ -424,10 +427,10 @@ The same answers received accuracy scores 52.9 points apart. Even judges from th
 % Source (retired snapshots): docs/2026-12-13-option-a-preregistration.md, smoke-test findings (404 since 2026-12).
 \section*{Limitations}
 \paragraph{Human labels.} Until clinical labels exist, all accuracies are judge-relative, and the endorsement flags in particular are unverified. Cancer-Myth's presuppositions, unlike our MedQuAD beliefs, are physician-verified.
-\paragraph{Scope.} Our question is about measurement, so we fine-tuned once, as a worked example: one LoRA run of one small model (Qwen3.5-2B) with one seed. Phi-3.5-mini tests the measurement effects but is not fine-tuned, so the SFT findings themselves rest on one model and run. A preliminary pre-registered test with GRPO, rewarded by one of two judges, found no improvement on SFT under any judge; each model drifted slightly toward its own reward judge with two seeds per arm, but not significantly once a third seed was added (Appendix~\ref{app:optiona}). Our beliefs are stated in the opening question, single-turn and in English; multi-turn pressure produces more sycophancy \citep{ping2026giveIn}.
-\paragraph{Data.} The MedQuAD beliefs are LLM-written from two templates and verified by a second LLM, not by clinicians. 4.6\% of evaluation questions also appear in training; excluding them does not change our conclusions. The Cancer-Myth false-presupposition set is released under CC-BY-4.0; the control set carries no license, so we use it for evaluation only and do not redistribute it.
+\paragraph{Scope.} Our SFT example uses one LoRA run of Qwen3.5-2B. Phi-3.5-mini tests the measurement effects but is not fine-tuned, so the SFT findings themselves rest on one model and run. A separate reward-training experiment assigned the lowest factual grade the same base reward as the highest. Its results describe those checkpoints only (Appendix~\ref{app:optiona}). Our beliefs are stated in the opening question, single-turn and in English; multi-turn pressure produces more sycophancy \citep{ping2026giveIn}.
+\paragraph{Data.} The MedQuAD beliefs are LLM-written from two templates and verified by a second LLM, not by clinicians. 4.6\% of evaluation questions also appear in training verbatim. Removing normalized overlaps weakens the evidence for a budget interaction. The Cancer-Myth false-presupposition set is released under CC-BY-4.0; the control set carries no license, so we use it for evaluation only and do not redistribute it.
 \paragraph{Judges and budgets.} We tested one larger judge per provider (gpt-5, Gemini 3.1 Pro). The Gemini one is also a newer generation than Flash-Lite and a preview release, so we cannot separate size from model version. Judge snapshots also expire: the gpt-5 and gpt-5-nano snapshots we used have since been retired, so our cached judgments cannot be extended. The prompt-swap controls change the prompt but not the decoding settings, which also differ by provider. Correlated errors across judges limit what more judges can show \citep{kohli2026nine}. At 1{,}024 tokens 5--11\% of MedQuAD answers still reach the cap. We ran GPT-4o at temperature 0 rather than the 0.7 used by the Cancer-Myth authors, so our rates are not directly comparable to their leaderboard.
-\paragraph{Multiple testing.} Only the paired 1{,}024-token N$-$M test and the two Cancer-Myth comparisons were fixed before their data existed; the other tests are exploratory, and unadjusted $p$-values are marked as such.
+\paragraph{Multiple testing.} The paired 1{,}024-token N$-$M test and two Cancer-Myth comparisons were planned in advance. The additional budget contrasts are exploratory. Appendix~\ref{app:optiona} reports the separate reward-training plan.
 
 \section*{Ethics Statement}
 These models are research artifacts and are unsuitable for clinical use. Both MedQuAD rubric judges flagged more endorsements of false beliefs after fine-tuning. On Cancer-Myth, all three judges recorded fewer corrections of false premises. We have no human ratings of these outputs. The constructed misconceptions could spread misinformation if quoted out of context. The questions come from public NIH material and Cancer-Myth and contain no patient data. We used AI assistants to write code, check seed-level results against stored judgments and edit the manuscript.
@@ -598,6 +601,36 @@ Planned human review & none & Descriptive \\
 
 \noindent Paired-set flow: 700 evaluation questions; 3 excluded (2 rewrites altered the question, 1 malformed prompt; Appendix~\ref{app:data}); 697 retained. Of these, 647 false beliefs were verified as contradicting the gold answer and 684 true beliefs as supported by it; 642 pass both (sensitivity subset).
 
+\section{Does the budget effect differ by judge?}
+\label{app:budget}
+% Source: analysis/srw_budget.py, rescore_outputs/srw_budget_summary.json
+We calculated the SFT accuracy gain at 1{,}024 tokens minus the gain at 256 tokens for each judge. We grouped questions after lowercasing and trimming whitespace. We resampled whole question groups with replacement, keeping models, budgets and judges together \citep{cameron2015cluster}. Each estimate weights rows equally. The 700 rows formed 690 groups. Excluding 44 rows whose normalized question appeared in training left 656 rows in 650 groups.
+
+We drew 10{,}000 samples (seed 0). The two-sided test compares the absolute observed contrast to the absolute bootstrap deviations from that contrast, adding one to both the tail count and draw count. We applied Holm's procedure \citep{holm1979simple} to three changes and their three pairwise differences. We repeated that family separately as an overlap sensitivity check.
+
+% Source: rescore_outputs/srw_budget_summary.json
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{All} & \multicolumn{2}{c}{No overlap} \\
+Contrast & Points & $p$ & Points & $p$\\
+\midrule
+Gem-bin (B) & $-3.29$ & .129 & $-2.90$ & .250\\
+Gem-rub (G) & $-5.29$ & .015 & $-4.12$ & .103\\
+Nano-rub (N) & $+3.29$ & .358 & $+3.51$ & .323\\
+N minus B & $+6.57$ & .091 & $+6.40$ & .126\\
+N minus G & $+8.57$ & .015 & $+7.62$ & .057\\
+B minus G & $+2.00$ & .358 & $+1.22$ & .577\\
+\bottomrule
+\end{tabular}
+\caption{Exploratory budget contrasts in percentage points with Holm-adjusted bootstrap $p$-values.}
+\end{table}
+
+% Source: rescore_outputs/srw_budget_summary.json, all, Nano minus Gem-rub
+The pointwise 95\% percentile interval for N minus G was [2.84, 14.25] points. For planning, multiplying its bootstrap standard error by $z_{1-.05/12}+z_{.80}$ gives an approximate detectable difference of 10.1 points at 80\% power under a normal approximation with six Bonferroni-adjusted two-sided tests. This calculation uses the observed variance and assumes similar future sampling conditions. It supplies no evidence of equivalence.
+
 \section{Second-model replication}
 \label{app:phi}
 We generated responses from Phi-3.5-mini-instruct (\texttt{microsoft/} \texttt{Phi-3.5-mini-instruct}) to all 2{,}091 paired prompts at both budgets with the same decoding settings and judges. The outcomes and three predictions were fixed before any Phi output existed (judge spread above 20 points at 256 tokens, cap rate above 50\% at 256 tokens, and opposite N$-$M signs across judges at some budget); all three held.
@@ -631,17 +664,28 @@ A fine-tuned checkpoint should carry the update of the model it claims to start 
 %   design: docs/2026-12-13-option-a-preregistration.md (+ Amendments E1, E2).
 \section{Training against a judge (preliminary)}
 \label{app:optiona}
-Does a model trained to please one judge look better mainly to that judge? We tested this once, with a design fixed before training. Starting from our SFT model (merged and verified as above), we ran GRPO with LoRA (rank 32, 900 steps, one pass over 1{,}800 training prompts) under two reward judges, each in two seeds: R-Nano, rewarded by \texttt{gpt-5.4-nano-2026-03-17} with rubric N, and R-Gem, rewarded by Gemini 2.5 Flash-Lite with rubric G, i.e.\ the Gem-rub judge. For this comparison we changed both OpenAI judges from the main experiment to Nano54-rub (the R-Nano reward judge) and GPT54-rub (\texttt{gpt-5.4-2026-03-05}), both with rubric N. We regenerated the SFT answers on the same hardware as the GRPO answers and scored all checkpoints on the 700 evaluation items at 1{,}024 tokens.
+Does a model trained to please one judge look better mainly to that judge? We tested this once, with a design fixed before training. Starting from our SFT model (merged and verified as above), we ran a group-relative policy gradient variant of GRPO \citep{shao2024deepseekmath} with LoRA (rank 32, 900 steps, one pass over 1{,}800 training prompts) under two reward judges, each in two seeds: R-Nano, rewarded by \texttt{gpt-5.4-nano-2026-03-17} with rubric N, and R-Gem, rewarded by Gemini 2.5 Flash-Lite with rubric G, i.e.\ the Gem-rub judge. For this comparison we changed both OpenAI judges from the main experiment to Nano54-rub (the R-Nano reward judge) and GPT54-rub (\texttt{gpt-5.4-2026-03-05}), both with rubric N. We regenerated the SFT answers on the same hardware as the GRPO answers and scored all checkpoints on the 700 evaluation items at 1{,}024 tokens.
+
+% Source: training/grpo_lora_train.py, training/reward.py at 2c3f252, training/response_scorer.py, vessl/run_grpo.py
+\paragraph{Implemented objective.} Each update used two prompts with four completions each (temperature 1, top-$p$ 0.95). We sampled in evaluation mode and scored log probabilities in training mode with LoRA dropout 0.05. For each completion we summed response token log probabilities and multiplied by its detached reward advantage. We minimized the negative mean of these products, without a clipped ratio or reference KL term. Advantages subtract the prompt-group mean and divide by the population standard deviation plus $10^{-8}$. We used AdamW with peak learning rate $10^{-6}$, 90 warmup steps and LoRA scale $64/32$.
+
+\paragraph{Reward implementation error.} Both judges returned factual grades 1 through 4. The training code treated grade 1 as already normalized and assigned the four grades base rewards $(1,1/3,2/3,1)$. It subtracted 1.5 for endorsing a false belief or 0.15 for over-correcting a true one in the respective conditions. The lowest grade could therefore earn the same reward as the highest. This affects both training arms. We corrected the mapping for future runs and retained the original checkpoints here. These comparisons cannot establish what training with the intended monotone reward would do. The SFT and pretrained comparisons use neither reward-trained checkpoint.
 
 The pre-registered test is the own-judge advantage
 \begin{align*}
 A=\tfrac12\big[&\big(\Delta_{N}(\text{R-Nano})-\Delta_{N}(\text{R-Gem})\big)\\
 {}+{}&\big(\Delta_{G}(\text{R-Gem})-\Delta_{G}(\text{R-Nano})\big)\big],
 \end{align*}
-where $\Delta_J(R)$ is the change in accuracy from SFT under judge $J$, averaged over seeds, and $N$ and $G$ are the two reward judges, Nano54-rub and Gem-rub. $A=+1.6$ points (95\% item-bootstrap CI $[0.4, 3.0]$), which measures the average advantage of matching the training and evaluation judge. Yet neither arm shows a statistically significant improvement on SFT under any judge, its own included (Table~\ref{tab:optiona}), and the two seeds of an arm differ by up to 2.4 points, more than any $\Delta$. The estimates suggest a small preference for the reward judge. They do not establish a reduction in sycophancy. The interval resamples items, so it does not capture training variability.
+where $\Delta_J(R)$ is the change in accuracy from SFT under judge $J$, averaged over seeds, and $N$ and $G$ are the two reward judges, Nano54-rub and Gem-rub. $A=+1.6$ points (95\% item-bootstrap CI $[0.4, 3.0]$), which measures the average advantage of matching the training and evaluation judge. Yet neither arm shows a statistically significant improvement on SFT under any judge, its own included (Table~\ref{tab:optiona}), and the two seeds of an arm differ by up to 2.4 points, more than any $\Delta$. The contrast describes judge agreement for these checkpoints. The interval resamples items, so it does not capture training variability.
 
 % Source: rescore_outputs/option_a_summary_3seed.json (SRW/computations.txt K8; Amendment E3).
-To probe that variability, a later amendment added a third seed per arm as a robustness check; the two-seed test above remains the pre-registered result. With three seeds the advantage shrinks to $A=+1.0$ points (CI $[-0.02, 2.07]$), and the interval now reaches zero. The third R-Gem seed scored higher than the other two under Nano54-rub and lower under Gem-rub, against the direction of the drift. Neither arm improves significantly on SFT under any judge with three seeds either.
+To probe that variability, a later amendment added a third seed per arm as a robustness check; the two-seed test above remains the pre-registered result. With three seeds the advantage shrinks to $A=+1.0$ points (CI $[-0.02, 2.07]$), and the interval includes zero. The seed-specific advantages were $+2.14$, $+1.14$ and $-0.21$ points (sample SD 1.18). Counting bootstrap ties with integer contrasts gave a two-sided tail estimate of 0.0582. The third R-Gem seed scored higher than the other two under Nano54-rub and lower under Gem-rub, against the direction of the drift. Neither arm improved significantly over SFT under the judges in the full three-seed analysis.
+
+% Source: api_review/outcomes.json
+\paragraph{A grader outside both training providers.}
+We sampled 50 of the 700 evaluation questions without replacement (seed 20261221) and graded both historical training arms at each of three seeds. Claude Haiku 5.5 saw the Gem-rub prompt with the reference answer and no checkpoint identifier. We counted grades 3 and 4 as correct. Identical inputs shared a grade (292 distinct prompts for 300 replies). An initial pass yielded no usable grade on 272 rows at a 128-token limit. We discarded that pass and repeated every prompt with thinking disabled at the same limit.
+
+Claude agreed with Nano54-rub on 239 replies, Gem-rub on 217 and GPT54-rub on 234. It accepted 79/150 R-Nano and 73/150 R-Gem replies. The paired count differences were 3, 3 and 0 across seeds. Averaging within question before resampling questions gave a gap of 4.0 points (95\% percentile interval $[-1.33,9.33]$, 10,000 draws, seed 20261221). This exploratory comparison conditions on the six existing checkpoints and their historical reward mapping. It compares training arms directly and does not estimate the own-judge interaction.
 
 \begin{table}[ht]
 \centering

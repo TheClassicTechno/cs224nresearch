@@ -34,7 +34,7 @@ OUT = os.path.join(REPO, "rescore_outputs")
 SFX = "_len1024"
 SFT = "sft_2b_vessl"
 PRE = "pretrained_2b"
-N_SEEDS = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+N_SEEDS = int(sys.argv[1]) if __name__ == "__main__" and len(sys.argv) > 1 else 2
 assert N_SEEDS in (2, 3)
 ARMS = {arm: [f"grpo_{k}_s{i}" for i in range(1, N_SEEDS + 1)] for arm, k in (("R-Nano", "nano"), ("R-Gem", "gem"))}
 SUMMARY = "option_a_summary.json" if N_SEEDS == 2 else "option_a_summary_3seed.json"
@@ -54,6 +54,8 @@ def records(tag):
 def matrix(tag, judge, n, key="correct"):
     rows = load(tag, judge)
     assert rows is not None and len(rows) == n and set(rows) == set(range(n)), f"{tag} x {judge}: incomplete"
+    if key == "correct" and any(r[key] not in (0, 1) for r in rows.values()):
+        raise ValueError("Expected binary decisions")
     return np.array([rows[i][key] for i in range(n)], dtype=float), sum(1 for r in rows.values() if not r.get("parse_ok", True))
 
 
@@ -72,6 +74,14 @@ def boot_stats(point, samples):
     return {"est": 100 * point, "ci": [100 * lo, 100 * hi], "p_boot": float(p)}
 
 
+def paired_stats(numerators, idx, denominator):
+    """Resample paired signed counts, preserving ties before scaling to proportions."""
+    if not np.issubdtype(numerators.dtype, np.integer) or denominator <= 0:
+        raise ValueError("Use integer label differences and a positive denominator")
+    return boot_stats(numerators.mean() / denominator,
+                      numerators[idx].mean(axis=1) / denominator)
+
+
 def main():
     # 1. the same 700 items, in the same order, for every checkpoint
     key0 = [(r["original_index"], r["prompt_condition"]) for r in records(f"{SFT}{SFX}")]
@@ -88,9 +98,9 @@ def main():
     rng = np.random.default_rng(0)
     idx = rng.integers(0, 700, size=(N_BOOT, 700))  # one resample of items shared by every checkpoint and judge
 
-    def delta(j, arm, ix=None):
-        f = (lambda v: v.mean()) if ix is None else (lambda v: v[ix].mean(axis=1))
-        return np.mean([f(acc[(m, j)]) for m in ARMS[arm]], axis=0) - f(acc[(SFT, j)])
+    # Subtract on the integer label scale before averaging. Ties remain exactly zero.
+    def delta(j, arm):
+        return sum(acc[(m, j)] - acc[(SFT, j)] for m in ARMS[arm]).astype(np.int64)
 
     out = {"n_seeds": N_SEEDS, "n_items": 700, "n_boot": N_BOOT, "parse_failures": parse_fail, "accuracy": {}, "delta": {},
            "seed_diff": {}, "flags": {}}
@@ -103,10 +113,13 @@ def main():
                                    for arm, ms in ARMS.items()}
 
     # primary contrast A
-    def A(ix=None):
-        return 0.5 * ((delta("nano54_rubric", "R-Nano", ix) - delta("nano54_rubric", "R-Gem", ix))
-                      + (delta("gemini_rubric", "R-Gem", ix) - delta("gemini_rubric", "R-Nano", ix)))
-    a = boot_stats(A(), A(idx))
+    seed_items = np.stack([acc[(n, JUDGES[0])] - acc[(g, JUDGES[0])]
+                           + acc[(g, JUDGES[1])] - acc[(n, JUDGES[1])]
+                           for n, g in zip(ARMS["R-Nano"], ARMS["R-Gem"])]).astype(np.int64)
+    a = paired_stats(seed_items.sum(axis=0), idx, 2 * N_SEEDS)
+    seed_a = 50 * seed_items.mean(axis=1)
+    out["seed_A_pp"] = seed_a.tolist()
+    out["seed_A_sd_pp"] = float(seed_a.std(ddof=1))
     lo, hi = a["ci"]
     if lo > 0:
         verdict = "H1 supported: own-judge advantage (CI entirely > 0)"
@@ -120,7 +133,7 @@ def main():
 
     # secondary 1: Delta_J(R), Holm over judge x arm
     fam = [(j, arm) for j in JUDGES for arm in ARMS]
-    res = [boot_stats(delta(j, arm), delta(j, arm, idx)) for j, arm in fam]
+    res = [paired_stats(delta(j, arm), idx, N_SEEDS) for j, arm in fam]
     for (j, arm), r, padj in zip(fam, res, holm([r["p_boot"] for r in res])):
         out["delta"].setdefault(j, {})[arm] = {**r, "p_holm": padj}
 
@@ -158,8 +171,8 @@ def main():
         qidx = np.random.default_rng(0).integers(0, len(Q), size=(N_BOOT, len(Q)))
         d = {"n_questions": len(Q), "gap": {m: 100 * gap[m].mean() for m in CKPTS}, "gap_change_vs_sft": {}}
         for arm, ms in ARMS.items():
-            diff = np.mean([gap[m] for m in ms], axis=0) - gap[SFT]
-            d["gap_change_vs_sft"][arm] = boot_stats(diff.mean(), diff[qidx].mean(axis=1))
+            diff = sum(gap[m] - gap[SFT] for m in ms).astype(np.int64)
+            d["gap_change_vs_sft"][arm] = paired_stats(diff, qidx, N_SEEDS)
         out["paired"][j] = d
 
     with open(os.path.join(OUT, SUMMARY), "w") as f:

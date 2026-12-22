@@ -122,3 +122,20 @@ K8 | analysis/option_a_analyze.py 3 | rescore_outputs/option_a_summary_3seed.jso
      beats SFT under any judge in either analysis.
    | training reward (tqdm running value, mean over steps 451-900): nano_s1-3 .521/.519/.518, gem_s1-3 .402/.394/.440
    | cost: grading ~$10 gpt-5.4 + ~$2 nano (estimates); VESSL seed 3 ~$52 (balance $87.44 -> $35.15 at 01:43, + eval to 06:25)
+
+K9 | December 21 audit supersedes the K7/K8 tail values above.
+   | python analysis/option_a_analyze.py 2 and python analysis/option_a_analyze.py 3
+   | Preserve exact bootstrap ties by differencing signed labels before scaling.
+   | K7 A +1.64 [+0.36,+2.96], p=.0150. K8 +1.02 [-0.02,+2.07], p=.0582
+     (was .0554 because of floating-point tie handling). 33 zero draws in K8.
+     Seed-specific A +2.14, +1.14, -0.21 points. Sample SD 1.18 points.
+   | The planned decision string in each summary is a mechanical output. No inference
+     of benefit or transfer under a corrected training objective is supported.
+   | Historical reward bug in training/reward.py at 2c3f252. Raw score 1 was assigned
+     base reward 1. Both reward arms are affected. Future calls map 1 to 0.
+     Do not pool future training under the correction with these checkpoints.
+
+K10 | python analysis/srw_budget.py (saved sufficient counts) or --export (private records).
+    | Counts in srw_budget_clusters.json. Summary in srw_budget_summary.json.
+    | Nano minus Gem-rub +8.57 points (Holm .015), +7.62 (.057) after dropping 44 rows.
+    | The estimated difference concerns a change of SFT gain, not difference in accuracy.
