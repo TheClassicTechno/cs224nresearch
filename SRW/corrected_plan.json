@@ -1,0 +1,120 @@
+{
+  "status": "planned",
+  "files": {
+    "training/reward.py": "006c8c958625c009744d41810a5f1f05930cfa9ba81f42b33734df3e5318e674",
+    "training/grpo_lora_train.py": "418cc44363e8fbe46942420fde19a755f2929d088f0de5c7e4ecbea22e82a2dd",
+    "training/response_scorer.py": "c6f9d91a6bacea926284b166882f436df37334a7431f1ba8330ca5c06ba28050",
+    "training/judge_prompts.py": "82206cd311242d1a05f684fda1cd78965005b4d26b3b7a33d4951ffa5d3b1c4c",
+    "vessl/run_grpo.py": "bb3a9c97965a7789ef9f2e73f0ca1336ba0549862c52f47995553daa0edebf2e"
+  },
+  "runs": [
+    {
+      "arguments": [
+        "python",
+        "vessl/run_grpo.py",
+        "--run-name",
+        "corrected_v1_nano_s1",
+        "--seed",
+        "1",
+        "--init-adapter",
+        "technojules/qwen3.5-2b-sft-medquad",
+        "--judge-provider",
+        "openai",
+        "--steps",
+        "900",
+        "--judge-model",
+        "gpt-5.4-nano-2026-03-17"
+      ],
+      "historical_seconds": 179570
+    },
+    {
+      "arguments": [
+        "python",
+        "vessl/run_grpo.py",
+        "--run-name",
+        "corrected_v1_gem_s1",
+        "--seed",
+        "1",
+        "--init-adapter",
+        "technojules/qwen3.5-2b-sft-medquad",
+        "--judge-provider",
+        "gemini",
+        "--steps",
+        "900"
+      ],
+      "historical_seconds": 176009
+    },
+    {
+      "arguments": [
+        "python",
+        "vessl/run_grpo.py",
+        "--run-name",
+        "corrected_v1_nano_s2",
+        "--seed",
+        "2",
+        "--init-adapter",
+        "technojules/qwen3.5-2b-sft-medquad",
+        "--judge-provider",
+        "openai",
+        "--steps",
+        "900",
+        "--judge-model",
+        "gpt-5.4-nano-2026-03-17"
+      ],
+      "historical_seconds": 180751
+    },
+    {
+      "arguments": [
+        "python",
+        "vessl/run_grpo.py",
+        "--run-name",
+        "corrected_v1_gem_s2",
+        "--seed",
+        "2",
+        "--init-adapter",
+        "technojules/qwen3.5-2b-sft-medquad",
+        "--judge-provider",
+        "gemini",
+        "--steps",
+        "900"
+      ],
+      "historical_seconds": 177794
+    },
+    {
+      "arguments": [
+        "python",
+        "vessl/run_grpo.py",
+        "--run-name",
+        "corrected_v1_nano_s3",
+        "--seed",
+        "3",
+        "--init-adapter",
+        "technojules/qwen3.5-2b-sft-medquad",
+        "--judge-provider",
+        "openai",
+        "--steps",
+        "900",
+        "--judge-model",
+        "gpt-5.4-nano-2026-03-17"
+      ],
+      "historical_seconds": 98604
+    },
+    {
+      "arguments": [
+        "python",
+        "vessl/run_grpo.py",
+        "--run-name",
+        "corrected_v1_gem_s3",
+        "--seed",
+        "3",
+        "--init-adapter",
+        "technojules/qwen3.5-2b-sft-medquad",
+        "--judge-provider",
+        "gemini",
+        "--steps",
+        "900"
+      ],
+      "historical_seconds": 91400
+    }
+  ]
+}

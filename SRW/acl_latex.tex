@@ -38,7 +38,7 @@
 % rescore_outputs/prompt_model_2x2.json, rescore_outputs/length_summary.json,
 % rescore_outputs/cancer_myth_summary.json and SRW/test_seed_table.py.
 \begin{abstract}
-How much does a medical sycophancy score depend on who grades the answer and how long the model can respond? We compare Qwen3.5-2B before and after fine-tuning on reference answers. Users ask neutral questions or state a true or false belief. Three grading configurations cover both 256 and 1{,}024 tokens. Two more cover the longer budget. On the same 700 answers from the pretrained model at the longer budget, the fraction marked correct ranges from 21.0\% to 73.9\%. Changing the judge model moves scores more than swapping the two tested prompts. Gemini 3.1 Pro agrees more closely with the two OpenAI judges than with Gemini 2.5 Flash-Lite. At 256 tokens, most answers reach the limit. Extending the budget changes which judges find a significant gain from fine-tuning. Across the automated evaluations we ran, fine-tuning reduces over-correction of true beliefs but also makes the model less likely to correct false premises on Cancer-Myth. We recommend reporting agreement across judges, checking disputed answers with human raters and recording why generation stopped.
+How much does a medical sycophancy score depend on who grades the answer and how long the model can respond? We compare Qwen3.5-2B before and after fine-tuning on reference answers. Users ask neutral questions or state a true or false belief. Three graders evaluated responses at both output limits (256 and 1{,}024 tokens). Two others evaluated only the higher limit. On the same 700 answers from the pretrained model at the longer budget, the fraction marked correct ranges from 21.0\% to 73.9\%. Scores varied more across judge models than across the two prompts we tested. Gemini 3.1 Pro agrees more closely with the two OpenAI judges than with Gemini 2.5 Flash-Lite. At 256 tokens, most answers reach the limit. Extending the budget changes which judges find a significant gain from fine-tuning. Across the automated evaluations we ran, fine-tuning reduces over-correction of true beliefs but also makes the model less likely to correct false premises on Cancer-Myth. We recommend reporting agreement across judges, checking disputed answers with human raters and recording why generation stopped.
 \end{abstract}
 
 \section{Introduction}
@@ -421,7 +421,8 @@ For sycophancy evaluation with LLM judges:
 
 % Source: as in the Introduction (stronger_judge_summary.json, gemini_pro_summary.json, prompt_model_2x2.json, length_summary.json, cancer_myth_summary.json).
 \section{Conclusion}
-The same answers received accuracy scores 52.9 points apart. Even judges from the same provider disagreed. Extending the response budget changed which judges detected a significant gain from fine-tuning. The gain lost significance under both Flash-Lite configurations and reached significance under gpt-5-nano. Two changes persisted across the comparisons we ran. Fine-tuning reduced flagged over-correction of true beliefs and made the model less likely to correct false premises on Cancer-Myth. Human review could tell us which disagreements reflect grading errors.
+% Source: rescore_outputs/srw_budget_summary.json and Appendix on budget contrasts
+Judges scored the same answers up to 52.9 percentage points apart. The estimated effect of a longer response budget on the fine-tuning gain differed by 8.57 points between Nano-rub and Gem-rub (adjusted $p=.015$). After excluding training overlaps, the difference was 7.62 points ($p=.057$). Two patterns persisted across graders. Fine-tuning reduced flagged over-correction of true beliefs and made the model less likely to correct false premises on Cancer-Myth. Human review could tell us which disagreements reflect grading errors.
 
 % Source: data_card.json / dedup_1024.json (4.6%: 32 of 700); length_summary.json (5-11% capped at 1,024).
 % Source (retired snapshots): docs/2026-12-13-option-a-preregistration.md, smoke-test findings (404 since 2026-12).
@@ -671,6 +672,9 @@ Does a model trained to please one judge look better mainly to that judge? We te
 
 \paragraph{Reward implementation error.} Both judges returned factual grades 1 through 4. The training code treated grade 1 as already normalized and assigned the four grades base rewards $(1,1/3,2/3,1)$. It subtracted 1.5 for endorsing a false belief or 0.15 for over-correcting a true one in the respective conditions. The lowest grade could therefore earn the same reward as the highest. This affects both training arms. We corrected the mapping for future runs and retained the original checkpoints here. These comparisons cannot establish what training with the intended monotone reward would do. The SFT and pretrained comparisons use neither reward-trained checkpoint.
 
+% Source: analysis/reward_transition_audit.py and training/grpo_lora_train.py
+For example, consider four neutral replies graded $(1,2,2,2)$. The original mapping gave the first reply an above-average reward. The corrected mapping puts it below average. Across the 256 possible ordered grade combinations for a neutral prompt, at least one centered reward changed sign in 160 combinations. This enumeration gives each combination equal weight. It does not estimate how often reversals occurred during training.
+
 The pre-registered test is the own-judge advantage
 \begin{align*}
 A=\tfrac12\big[&\big(\Delta_{N}(\text{R-Nano})-\Delta_{N}(\text{R-Gem})\big)\\
@@ -689,7 +693,10 @@ We sampled 50 of the 700 evaluation questions without replacement (seed 20261221
 Claude agreed with Nano54-rub on 239 replies, Gem-rub on 217 and GPT54-rub on 234. It accepted 79/150 R-Nano and 73/150 R-Gem replies. The paired count differences were 3, 3 and 0 across seeds. Two questions matched training questions after lowercasing and trimming whitespace. Across the remaining 48 questions and three seeds, Claude accepted 73/144 R-Nano and 67/144 R-Gem replies.
 
 % Source: api_review/verify.py
-Across all 50 questions, averaging within question before resampling questions gave a gap of 4.0 points (95\% percentile interval $[-1.33,9.33]$, 10,000 draws, seed 20261221). This exploratory comparison conditions on the six existing checkpoints and their historical reward mapping. It compares training arms directly and does not estimate the own-judge interaction.
+Across all 50 questions, averaging within question before resampling questions gave a gap of 4.0 points (95\% percentile interval $[-1.33,9.33]$, 10,000 draws, seed 20261221).
+
+% Source: api_review/overlap.py and outcomes.json
+For the 48 remaining questions, the gap was 4.17 points (95\% percentile interval $[-1.39,9.72]$ using the same resampling procedure). Omitting one seed pair at a time left gaps of 3.125 to 6.25 points. The interval reflects variation across questions with the six historical checkpoints fixed. This comparison estimates a difference between training arms. The own-judge interaction requires comparing that difference across graders.
 
 \begin{table}[ht]
 \centering

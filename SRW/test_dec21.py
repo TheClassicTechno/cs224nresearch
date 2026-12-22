@@ -85,3 +85,25 @@ def test_frozen_draws_reject_changed_clusters():
     hist[0][2] += 1
     with pytest.raises(ValueError, match='frozen SRW histogram'):
         b.analyze(hist)
+
+
+def test_advantage_sign_check():
+    from analysis.reward_transition_audit import audit
+    from itertools import product
+    out=audit()
+    assert sum(x['groups'] for x in out.values())==8448
+    groups=list(product(range(1,5),repeat=4))
+    def reversal(grades):
+        old=[4 if g==1 else g for g in grades]
+        return any((a-np.mean(old))*(b-np.mean(grades))<0 for a,b in zip(old,grades))
+    assert reversal([1,2,2,2])
+    assert sum(map(reversal,groups))==out['neutral']['opposite_sign']==160
+    assert out['neutral']['zero_historical_nonzero_corrected']==14
+
+
+def test_corrected_manifest():
+    from analysis.corrected_plan import manifest
+    frozen = json.loads((ROOT/'SRW/corrected_plan.json').read_text())
+    assert frozen == manifest()
+    assert len({r['arguments'][3] for r in frozen['runs']}) == 6
+    assert sum(r['historical_seconds'] for r in frozen['runs']) == 904128

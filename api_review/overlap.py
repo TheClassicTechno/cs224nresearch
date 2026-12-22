@@ -49,3 +49,32 @@ for arm in ["nano", "gem"]:
     vals = [r["claude"] for r in scores if r["i"] in keep and r["arm"] == arm]
     assert len(vals) == 144 and sum(vals) == dict(nano=73, gem=67)[arm]
     print(arm, sum(vals), len(vals))
+
+
+def sensitivity(scores, keep):
+    from random import Random
+
+    scores_by_key = {(s["i"], s["arm"], s["seed"]): s["claude"] for s in scores}
+    if (
+        len(scores_by_key) != len(scores)
+        or not keep
+        or any(v not in (0, 1) for v in scores_by_key.values())
+    ):
+        raise ValueError("Invalid scores")
+    diffs = [
+        [scores_by_key[q, "nano", s] - scores_by_key[q, "gem", s] for s in (1, 2, 3)]
+        for q in sorted(keep)
+    ]
+    counts = list(map(sum, zip(*diffs)))
+    rng = Random(20261221)
+    sums = list(map(sum, diffs))
+    boot = sorted(sum(rng.choices(sums, k=len(keep))) for _ in range(10000))
+    return (
+        counts,
+        [round(100 * (sum(counts) - x) / (2 * len(keep)), 2) for x in counts],
+        [round(100 * boot[i] / (3 * len(keep)), 2) for i in (249, 9749)],
+    )
+
+
+if __name__ == "__main__":
+    print(sensitivity(scores, keep))
