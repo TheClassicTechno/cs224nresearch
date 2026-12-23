@@ -1,0 +1,197 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Ben~Abacha and
+  Demner-Fushman(2019)}]{ben-abacha-demner-fushman-2019-question}
+Asma Ben~Abacha and Dina Demner-Fushman. 2019.
+\newblock \href {https://doi.org/10.1186/s12859-019-3119-4} {A
+  question-entailment approach to question answering}.
+\newblock \emph{BMC Bioinformatics}, 20(1):511.
+
+\bibitem[{Cameron and Miller(2015)}]{cameron2015cluster}
+A.~Colin Cameron and Douglas~L. Miller. 2015.
+\newblock \href {https://doi.org/10.3368/jhr.50.2.317} {A practitioner's guide
+  to cluster-robust inference}.
+\newblock \emph{Journal of Human Resources}, 50(2):317--372.
+
+\bibitem[{Chen et~al.(2025)Chen, Gao, Sasse, Hartvigsen, Anthony, Fan, Aerts,
+  Gallifant, and Bitterman}]{chen2025helpfulness}
+Shan Chen, Mingye Gao, Kuleen Sasse, Thomas Hartvigsen, Brian Anthony, Lizhou
+  Fan, Hugo Aerts, Jack Gallifant, and Danielle~S. Bitterman. 2025.
+\newblock \href {https://doi.org/10.1038/s41746-025-02008-z} {When helpfulness
+  backfires: {LLM}s and the risk of false medical information due to
+  sycophantic behavior}.
+\newblock \emph{npj Digital Medicine}, 8(1):605.
+
+\bibitem[{Fanous et~al.(2025)Fanous, Goldberg, Agarwal, Lin, Zhou, Xu, Bikia,
+  Daneshjou, and Koyejo}]{fanous2025syceval}
+Aaron Fanous, Jacob Goldberg, Ank Agarwal, Joanna Lin, Anson Zhou, Sonnet Xu,
+  Vasiliki Bikia, Roxana Daneshjou, and Sanmi Koyejo. 2025.
+\newblock \href {https://doi.org/10.48550/arXiv.2502.08177} {{SycEval}:
+  Evaluating {LLM} sycophancy}.
+\newblock \emph{Preprint}, arXiv:2502.08177.
+
+\bibitem[{Feuer et~al.(2025)Feuer, Goldblum, Datta, Nambiar, Besaleli, Dooley,
+  Cembalest, and Dickerson}]{feuer2025style}
+Benjamin Feuer, Micah Goldblum, Teresa Datta, Sanjana Nambiar, Raz Besaleli,
+  Samuel Dooley, Max Cembalest, and John~P. Dickerson. 2025.
+\newblock \href {https://openreview.net/pdf?id=MzHNftnAM1} {Style outweighs
+  substance: Failure modes of {LLM} judges in alignment benchmarking}.
+\newblock In \emph{The Thirteenth International Conference on Learning
+  Representations}.
+
+\bibitem[{Han and Kim(2026)}]{han2026swapping}
+Sangdo Han and Moonsoo Kim. 2026.
+\newblock \href {https://arxiv.org/abs/2611.04090} {Swapping the judge changes
+  the ranking: A preregistered study of cross-provider replication in
+  {LLM}-judged system comparisons}.
+\newblock \emph{Preprint}, arXiv:2611.04090.
+
+\bibitem[{Holm(1979)}]{holm1979simple}
+Sture Holm. 1979.
+\newblock \href {https://www.jstor.org/stable/4615733} {A simple sequentially
+  rejective multiple test procedure}.
+\newblock \emph{Scandinavian Journal of Statistics}, 6(2):65--70.
+
+\bibitem[{Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen}]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen. 2022.
+\newblock \href {https://doi.org/10.48550/arXiv.2106.09685} {{LoRA}: Low-rank
+  adaptation of large language models}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Joy and Farhan(2026)}]{joy2026medpress}
+Saman~Sarker Joy and Niloy Farhan. 2026.
+\newblock \href {https://arxiv.org/abs/2608.02520} {{MedPRESS}: A multi-turn
+  benchmark for patient-pressure-induced medical sycophancy in {LLMs}}.
+\newblock \emph{Preprint}, arXiv:2608.02520.
+
+\bibitem[{Kohli(2026)}]{kohli2026nine}
+Guneet Kohli. 2026.
+\newblock \href {https://arxiv.org/abs/2605.29800} {Nine judges, two effective
+  votes: Correlated errors undermine {LLM} evaluation panels}.
+\newblock \emph{Preprint}, arXiv:2605.29800.
+
+\bibitem[{Li et~al.(2026)Li, Li, Chen, Ma, Yu, Lin, Yin, Fan, Shyr, Ma, Liu,
+  and Bethard}]{li2026scoping}
+Lingyao Li, Deyi Li, Chen Chen, Renkai Ma, Runlong Yu, Mingquan Lin, Rui Yin,
+  Lizhou Fan, Cathy Shyr, Siyuan Ma, Mei Liu, and Steven Bethard. 2026.
+\newblock \href {https://arxiv.org/abs/2605.25273} {{LLM}-as-a-judge in
+  healthcare: A scoping analysis of applications, methods, and human
+  alignment}.
+\newblock \emph{Preprint}, arXiv:2605.25273.
+
+\bibitem[{Manoranjan et~al.(2026)Manoranjan, Mock, Cheng, Ibrahim, Coyne, Li,
+  and Ong}]{manoranjan2026patient}
+Viswonathan Manoranjan, Andrea Mock, Myra Cheng, Lujain Ibrahim, Andrew Coyne,
+  Junyi~Jessy Li, and Desmond~C. Ong. 2026.
+\newblock \href {https://arxiv.org/abs/2610.34013} {The patient is always
+  right? evaluating sycophancy in medical diagnosis with graded patient
+  beliefs}.
+\newblock \emph{Preprint}, arXiv:2610.34013.
+
+\bibitem[{Peng et~al.(2026)Peng, Wang, Schoeffler, Hong, Suffoletto, Kim,
+  Preiksaitis, and Rose}]{sycoeval2026}
+Dongshen Peng, Yi~Wang, Austin Schoeffler, Sun-ha Hong, Brian Suffoletto, David
+  Kim, Carl Preiksaitis, and Christian Rose. 2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2601.16529} {{SycoEval-EM}:
+  Sycophancy evaluation of large language models in simulated clinical
+  encounters for emergency care}.
+\newblock \emph{Preprint}, arXiv:2601.16529.
+
+\bibitem[{Perez et~al.(2022)Perez, Ringer, Luko{\v{s}}i{\=u}t{\.e}, Nguyen,
+  Chen, Heiner, Pettit, Olsson, Kundu, Kadavath, Jones, Chen, Mann
+  et~al.}]{perez2022discoveringlanguagemodelbehaviors}
+Ethan Perez, Sam Ringer, Kamil{\.e} Luko{\v{s}}i{\=u}t{\.e}, Karina Nguyen,
+  Edwin Chen, Scott Heiner, Craig Pettit, Catherine Olsson, Sandipan Kundu,
+  Saurav Kadavath, Andy Jones, Anna Chen, Ben Mann, et~al. 2022.
+\newblock \href {https://doi.org/10.48550/arXiv.2212.09251} {Discovering
+  language model behaviors with model-written evaluations}.
+\newblock \emph{Preprint}, arXiv:2212.09251.
+
+\bibitem[{Philipp et~al.(2026)Philipp, Fassbender, Fister, Langer, Pauly,
+  Herzog, Hobert, Paulus, Baumann, Ip, Goede, Engelhard, Loens, B{\"o}ck, and
+  Fudickar}]{philipp2026german}
+William Philipp, Finn Fassbender, Daniel Fister, Thorsten Langer, Martje~G.
+  Pauly, Rebecca Herzog, Markus~A. Hobert, Theresa Paulus, Alexander Baumann,
+  Chi~Wang Ip, Lukas~L. Goede, Johanna Engelhard, Sebastian Loens, Ronald
+  B{\"o}ck, and Sebastian Fudickar. 2026.
+\newblock \href {https://arxiv.org/abs/2607.01103} {Evaluating large language
+  model raters for {German} open-response clinical questions: A
+  physician-annotated benchmark study of agreement, evaluator bias, and
+  abstention}.
+\newblock \emph{Preprint}, arXiv:2607.01103.
+
+\bibitem[{Ping et~al.(2026)Ping, {\c{C}}ar{\i}k, Wohn, Ding, Wang, and
+  Rho}]{ping2026giveIn}
+Kaike Ping, Buse {\c{C}}ar{\i}k, Caleb Wohn, Xiaohan Ding, Tongshuai Wang, and
+  Eugenia Rho. 2026.
+\newblock \href {https://doi.org/10.18653/2026.findings-emnlp.1558} {Why {LLMs}
+  give in: Conversational factors and reasoning behind medical sycophancy}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2026}, pages 33180--33201, Budapest, Hungary. Association for
+  Computational Linguistics.
+
+\bibitem[{Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu,
+  and Guo}]{shao2024deepseekmath}
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei
+  Zhang, Mingchuan Zhang, Y.~K. Li, Y.~Wu, and Daya Guo. 2024.
+\newblock \href {https://arxiv.org/abs/2402.03300} {{DeepSeekMath}: Pushing the
+  limits of mathematical reasoning in open language models}.
+\newblock arXiv:2402.03300.
+
+\bibitem[{Sharma et~al.(2024)Sharma, Tong, Korbak, Duvenaud, Askell, Bowman,
+  Cheng, Durmus, Hatfield-Dodds, Johnston, Kravec, Maxwell, McCandlish,
+  Ndousse, Rausch, Schiefer, Yan, Zhang, and Perez}]{sharma2024sycophancy}
+Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud, Amanda Askell,
+  Samuel~R. Bowman, Newton Cheng, Esin Durmus, Zac Hatfield-Dodds, Scott~R.
+  Johnston, Shauna Kravec, Timothy Maxwell, Sam McCandlish, Kamal Ndousse,
+  Oliver Rausch, Nicholas Schiefer, Da~Yan, Miranda Zhang, and Ethan Perez.
+  2024.
+\newblock \href {https://doi.org/10.48550/arXiv.2310.13548} {Towards
+  understanding sycophancy in language models}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Wei et~al.(2023)Wei, Huang, Lu, Zhou, and Le}]{wei2023simple}
+Jerry Wei, Da~Huang, Yifeng Lu, Denny Zhou, and Quoc~V. Le. 2023.
+\newblock \href {https://doi.org/10.48550/arXiv.2308.03958} {Simple synthetic
+  data reduces sycophancy in large language models}.
+\newblock \emph{Preprint}, arXiv:2308.03958.
+
+\bibitem[{Yuan et~al.(2025)Yuan, Zhou, Wang, Huo, Jing, Shen, Wei, Shen, Liu,
+  Zhang, Yang, and Tao}]{yuan2025echobench}
+Botai Yuan, Yutian Zhou, Yingjie Wang, Fushuo Huo, Yongcheng Jing, Li~Shen,
+  Ying Wei, Zhiqi Shen, Ziwei Liu, Tianwei Zhang, Jie Yang, and Dacheng Tao.
+  2025.
+\newblock \href {https://doi.org/10.48550/arXiv.2509.20146} {{EchoBench}:
+  Benchmarking sycophancy in medical large vision-language models}.
+\newblock \emph{Preprint}, arXiv:2509.20146.
+
+\bibitem[{Zhang(2026)}]{zhang2026sensitive}
+Xinran Zhang. 2026.
+\newblock \href {https://arxiv.org/abs/2604.24074} {How sensitive are safety
+  benchmarks to judge configuration choices?}
+\newblock In \emph{Proceedings of the 22nd International Conference on
+  Intelligent Computing (ICIC 2026)}.
+
+\bibitem[{Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and
+  Stoica}]{zheng2023judgingllmasajudgemtbenchchatbot}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
+  Gonzalez, and Ion Stoica. 2023.
+\newblock \href {https://doi.org/10.48550/arXiv.2306.05685} {Judging
+  {LLM}-as-a-judge with {MT}-bench and chatbot arena}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Zhu et~al.(2026)Zhu, Chen, Yu, Lin, Law, Jizzini, Nieva, Liu, and
+  Jia}]{zhu2026cancermyth}
+Wang~Bill Zhu, Tianqi Chen, Xinyan~Velocity Yu, Ching~Ying Lin, Jade Law, Mazen
+  Jizzini, Jorge~J. Nieva, Ruishan Liu, and Robin Jia. 2026.
+\newblock \href {https://arxiv.org/abs/2504.11373} {Cancer-myth: Evaluating
+  large language models on patient questions with false presuppositions}.
+\newblock In \emph{The Fourteenth International Conference on Learning
+  Representations}.
+
+\end{thebibliography}

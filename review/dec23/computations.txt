@@ -1,0 +1,21 @@
+Offline verification, 23 December 2026. Repository baseline 382e287.
+
+python3 review/dec23/check_tables.py
+168 displayed cells agree with independent reconstruction from the saved judgments. This includes the five-configuration table, token limits, paired gaps and Cancer-Myth. For binary changes the script calculates the exact two-sided binomial tail on discordant pairs. It compares significance markers and preserves the sign of each difference. See table_checks.csv. It also confirms the 256-token generation logs match the text graded in both 700-item files. Actual middle-pair medians at 1,024 are 751.5 and 440.0. analysis/rescore_length.py uses the upper middle observation. 752 is correct to the nearest whole token.
+
+The following scripts in analysis/ ran against copies of the saved files. Each corresponding parsed JSON matched the repository output. Reusing cached decisions tests the computation conditional on those grades. It cannot establish whether a given medical answer is correct.
+rescore_analyze.py, rescore_length.py, rescore_paired.py with no argument and with --suffix _len1024, paired_robustness.py, cancer_myth_analyze.py, cancer_myth_truncation.py, phi_replication.py, completed_only.py, stronger_judge_analyze.py, gemini_pro_analyze.py, agreement_counts.py, data_card.py, survey_counts.py, dedup_1024.py, judge_kappa_budget.py, prompt_model_2x2.py, srw_budget.py, option_a_analyze.py 2, option_a_analyze.py 3, paired_counts.py.
+21 matching outputs. The three-seed estimate of 1.02 points has a 95% interval of [-0.02, 2.07]. The two-seed result cannot be presented as robust to adding seed 3. PYTHONPATH=. python3 analysis/reward_transition_audit.py confirmed 160/256 neutral groups with a sign reversal. This is an enumeration, not a rate observed in training.
+python3 -m pytest -q SRW api_review passed 13 tests. python3 api_review/verify.py and python3 api_review/overlap.py gave 79 vs 73 and 73 vs 67 accepted responses, respectively. The saved external grades are the basis for this replay. Neither model training nor remote API calls were repeated.
+Both plotting scripts ran in the isolated copy. The reported data points reproduced. Raster outputs were not pixel-identical. The paper's two editions use identical figure files.
+No ratings were entered on either of the two 160-row sheets or either of the two 40-row sheets. No blinded key was consulted.
+
+Correction log for the initial papers
+Figure 2 shows four judges. There are four underlying model identities but five primary grading configurations and two swap controls. Two of the five apply to the 1,024-token unpaired set only. Phi also has a Cancer-Myth run at 1,024.
+Cancer-Myth maximum adjusted p = 0.013378703, so use p < .014 in the caption. Minimum adjusted control p = .36623436, so report .366 as a rounded minimum or use p > .36.
+The 32 exact matching rows and 44 normalized matching rows are different sensitivity checks. The judge-by-budget comparison weakens from 8.57 (Holm p=.015) to 7.62 (.057) under normalized exclusion. In the paired gap analysis, one of the three malformed rows also matched training, leaving 666 after exact exclusion. A positive change in a negative N minus M gap is not necessarily a larger absolute gap.
+Judge rankings depend on the task. Nano-rub ranks below both Flash-Lite configurations but above GPT5-rub and GemPro-rub on the pretrained MedQuAD set. Avoid any blanket claim about strictness.
+Format before edits: both 14 pages. Anonymous ACL page 9 includes Limitations and Ethics. The SRW call explicitly exempts references and appendices. Fit both sections in eight to avoid ambiguity. Avoid verbatim transfer of the ACL layout to ACM KDD. The existing ZIPs are intact and match the initial preprint body.
+
+Extended table check
+The same script now verifies 88 additional numbers against regenerated outputs, including all budget interactions and adjusted p-values, Phi accuracy and agreement, the two-seed comparison with confidence endpoints and all seed-specific entries. All 256 numeric checks passed. This count is a check of selected numeric fields and does not include every number in narrative prose.
