@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 import re,tempfile,subprocess as sp,zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -44,4 +45,4 @@ def verify(z):
    assert r'\author{' + r' \quad '.join(authors) + ' ' in t
   print(z,'OK',txt.count('\f'),'pages',len(fonts),'embedded fonts')
 if __name__=='__main__':
- with ThreadPoolExecutor(4) as e:list(e.map(verify,[z for folder in ['SRW','arxiv','KDD'] for z in Path(folder).glob('Who-Grades*.zip')]))
+ with ThreadPoolExecutor(4) as e:list(e.map(verify,[z for folder in (['SRW','KDD'] if '--conferences' in sys.argv else ['SRW','arxiv','KDD']) for z in Path(folder).glob('Who-Grades*.zip')]))

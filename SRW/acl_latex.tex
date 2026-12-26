@@ -36,7 +36,7 @@
 % rescore_outputs/prompt_model_2x2.json, rescore_outputs/length_summary.json,
 % rescore_outputs/cancer_myth_summary.json and SRW/test_seed_table.py.
 \begin{abstract}
-How much does a medical sycophancy score depend on who grades the answer and how long the model can respond? We evaluated Qwen3.5-2B before and after supervised fine-tuning on reference answers. We asked medical questions with and without a stated belief. At a limit of 1{,}024 tokens, we graded the same 700 answers from the pretrained model five ways. The share marked correct ranged from 21.0\% to 73.9\%. Changing the grading model shifted scores more than swapping the two rubrics we tested. At 256 tokens, 98.1\% of pretrained answers and 88.4\% of fine-tuned answers reached the limit. With a longer budget, the estimated gain from fine-tuning shrank under two graders and grew under a third. Evidence for this difference weakened when we excluded questions shared with training. After fine-tuning, graders flagged fewer unwarranted corrections of true beliefs. On Cancer-Myth, all three graders also credited the model with fewer corrections of false premises. Human raters have yet to assess these answers.
+How much does a medical sycophancy score depend on who grades the answer and how long the model can respond? We evaluated Qwen3.5-2B before and after supervised fine-tuning on reference answers. We asked medical questions with and without a stated belief. In the main analysis at 1{,}024 tokens, we graded the same 700 answers from the pretrained model five ways. The share marked correct ranged from 21.0\% to 73.9\%. Changing the grading model shifted scores more than swapping the two rubrics we tested. At 256 tokens, 98.1\% of pretrained answers and 88.4\% of fine-tuned answers reached the limit. At 1{,}024 tokens, the estimated gain from fine-tuning shrank under two graders and grew under a third. Evidence for this difference weakened when we excluded questions shared with training. In a separate experiment, both fine-tuned checkpoints hit the limit less often than the pretrained model at 512 tokens and more often at 2{,}048. After fine-tuning, graders flagged fewer unwarranted corrections of true beliefs. On Cancer-Myth, all three graders also credited the model with fewer corrections of false premises. Human raters have yet to assess these answers.
 \end{abstract}
 
 \section{Introduction}
@@ -330,6 +330,10 @@ At the longer limit, the pretrained model gained more than SFT under both Flash-
 We compared the changes directly. The budget effect on the SFT gain differed by 8.6 points between Nano-rub and Gem-rub (Holm $p{=}0.015$). Removing questions shared with training reduced the contrast to 7.6 points ($p{=}0.057$, Appendix~\ref{app:budget}).
 
 % Source: length_summary.json (acc_correct_belief, overcorr_flag at 1,024); stronger_judge_summary.json (overcorr -11.6).
+% Source: analysis/dec25/completion.json
+\paragraph{Longer limits.}
+We generated fresh MedQuAD answers from the pretrained model and two SFT runs (Appendix~\ref{app:limits}). At 512 tokens, 575 of 700 pretrained answers reached the limit, compared with 262 and 275 for SFT. At 2{,}048 tokens the order reversed. Only 8 pretrained answers still reached the limit, compared with 32 and 25 for SFT. An end token marks where generation stopped. Medical correctness requires a separate assessment.
+
 \paragraph{True beliefs.}
 Both Flash-Lite configurations gave SFT higher scores on true-belief items at both budgets. At 1{,}024 tokens, Gem-rub flagged unwarranted corrections in 9.8\% of pretrained answers and none of the SFT answers. Nano-rub flagged 11.1\% and 1.8\%, respectively (both changes $p{<}10^{-4}$).
 
@@ -419,23 +423,23 @@ Ask each question with and without the belief. Include a true belief to catch un
 % Source: as in the Introduction (stronger_judge_summary.json, gemini_pro_summary.json, prompt_model_2x2.json, length_summary.json, cancer_myth_summary.json).
 \section{Conclusion}
 % Source: rescore_outputs/srw_budget_summary.json and Appendix on budget contrasts
-Across five grading configurations, accuracy on the same 700 answers varied by 52.9 percentage points. The estimated effect of a longer budget on the fine-tuning gain differed by 8.57 points between Nano-rub and Gem-rub (adjusted $p{=}.015$). After excluding normalized training matches, the difference was 7.62 points ($p{=}.057$). The graders agreed more consistently about how the model handled premises. After fine-tuning they flagged fewer unwarranted corrections of true beliefs and credited fewer corrections of false premises on Cancer-Myth.
+Across the five main grading configurations, judged accuracy on the same 700 answers varied by 52.9 percentage points. The estimated effect of a longer budget on the fine-tuning gain differed by 8.57 points between Nano-rub and Gem-rub (adjusted $p{=}.015$). After excluding normalized training matches, the difference was 7.62 points ($p{=}.057$). The graders agreed more consistently about how the model handled premises. After fine-tuning they flagged fewer unwarranted corrections of true beliefs and credited fewer corrections of false premises on Cancer-Myth.
 
 % Source: data_card.json / dedup_1024.json (4.6%: 32 of 700); length_summary.json (5-11% capped at 1,024).
 
 \section*{Limitations}
 \paragraph{Human labels.} Accuracy measures how often a grader accepted an answer. We have no clinician ratings of these outputs. Physicians verified the Cancer-Myth questions. A second model checked the synthetic MedQuAD beliefs against the reference answers.
 % Source: modal_training/2bmodelSFT.py and training/reward.py at 2c3f252
-\paragraph{Scope.} We fine-tuned Qwen3.5-2B once. We evaluated Phi without additional training. Our single-turn English prompts cannot measure how a model responds to repeated challenges \citep{ping2026giveIn}. In a separate reward-training experiment, a coding error gave the lowest and highest factual grades the same base reward. We report the affected checkpoints separately (Appendix~\ref{app:optiona}).
+\paragraph{Scope.} The main comparisons use one SFT run. We repeated training for the token-limit analysis only. We evaluated Phi without additional training. Our single-turn English prompts cannot measure how a model responds to repeated challenges \citep{ping2026giveIn}. In a separate reward-training experiment, a coding error gave the lowest and highest factual grades the same base reward. We report the affected checkpoints separately (Appendix~\ref{app:optiona}).
 % Source: dedup_1024.json and srw_budget_summary.json
 \paragraph{Overlap.} Of 700 evaluation items, 32 matched a training question verbatim and 44 matched after normalization. The latter exclusion weakened the evidence for a budget interaction (Appendix~\ref{app:budget}).
 % Source: length_summary.json, data/cancer_myth_raw/validate.py and docs/2026-12-13-option-a-preregistration.md
-\paragraph{Grading.} The prompt swaps retained each model's decoding settings. Our design cannot isolate provider, model size or release date. The original OpenAI snapshots became unavailable to us during follow-up work. At the longer MedQuAD budget, 4.9\% to 11.1\% of Qwen answers still reached the limit. Our GPT-4o temperature differed from the Cancer-Myth evaluation code (0 vs.\ 0.7), limiting direct comparison.
+\paragraph{Grading.} The prompt swaps retained each model's decoding settings. Our design cannot isolate provider, model size or release date. The original OpenAI snapshots became unavailable to us during follow-up work. At the original 1{,}024-token limit, 4.9\% to 11.1\% of Qwen answers still reached the limit. Our GPT-4o temperature differed from the Cancer-Myth evaluation code (0 vs.\ 0.7), limiting direct comparison.
 % Source: docs/2026-12-08-cancer-myth-analysis-plan.md and analysis/paired_robustness.py
 \paragraph{Multiple testing.} We planned the two Cancer-Myth comparisons and the paired N$-$M test at 1{,}024 tokens in advance. The additional budget contrasts are exploratory. Appendix~\ref{app:optiona} reports the separate reward-training plan.
 
 \section*{Ethics Statement}
-These models are unsuitable for clinical use. Quoting the synthetic misconceptions without their corrections could spread misinformation. We used public MedQuAD and Cancer-Myth materials and do not redistribute the Cancer-Myth control set. We used AI assistants to write code, check results against saved judgments, review references and edit the manuscript.
+These models are unsuitable for clinical use. Quoting the synthetic misconceptions without their corrections could spread misinformation. We used public MedQuAD and Cancer-Myth materials and do not redistribute the Cancer-Myth control set. We used AI assistants to write and run code, check results against saved judgments, review references and help draft and edit the manuscript.
 
 \bibliography{custom}
 
@@ -595,6 +599,8 @@ Paired, 256: N$-$M, N$-$C & none here & Exploratory \\
 Paired, 1{,}024: N$-$C, flags & none & Secondary \\
 Unpaired 256 vs.\ 1{,}024; both-finished & none & Exploratory (budget rule fixed in advance) \\
 Cancer-Myth truncation contrast & none & Exploratory, fixed in advance \\
+Four limits, two SFT runs and Mistral grading & none & Exploratory \\
+Paired, both filters & Holm, 3 per contrast & Exploratory \\
 Planned human review & none & Descriptive \\
 \bottomrule
 \end{tabular}
@@ -633,6 +639,49 @@ B minus G & $+2.00$ & .358 & $+1.22$ & .577\\
 
 % Source: rescore_outputs/srw_budget_summary.json, all, Nano minus Gem-rub
 The pointwise 95\% percentile interval for N minus G was [2.84, 14.25] points. For planning, multiplying its bootstrap standard error by $z_{1-.05/12}+z_{.80}$ gives an approximate detectable difference of 10.1 points at 80\% power under a normal approximation with six Bonferroni-adjusted two-sided tests. This calculation uses the observed variance and assumes similar future sampling conditions. It supplies no evidence of equivalence.
+
+% Sources: analysis/dec25/completion.json, scores.json, robustness.json
+\section{How often do answers reach the limit?}
+\label{app:limits}
+
+We repeated supervised fine-tuning on the same 1{,}800 examples for two epochs, using seed 73 for adapter initialization and data order. Training hardware and software may also differ from the original run. We evaluated all three checkpoints on A100 GPUs with greedy decoding and thinking disabled. Each question retained its assigned prompt condition. We generated up to 2{,}048 tokens once per prompt and checkpoint, then took exact token prefixes at the shorter limits. This gave 2{,}100 sequences for the four comparisons in Table~\ref{tab:limits}.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Token limit & 256 & 512 & 1{,}024 & 2{,}048 \\
+\midrule
+\multicolumn{5}{@{}l}{Answers that reached the limit} \\
+Pretrained & 687 & 575 & 77 & 8 \\
+Original SFT & 625 & 262 & 43 & 32 \\
+SFT (seed 73) & 616 & 275 & 39 & 25 \\
+\midrule
+\multicolumn{5}{@{}l}{Answers accepted by Mistral} \\
+Pretrained & 673 & 679 & 686 & 686 \\
+Original SFT & 672 & 686 & 687 & 686 \\
+SFT (seed 73) & 675 & 689 & 689 & 689 \\
+\bottomrule
+\end{tabular}
+\caption{Fresh MedQuAD generations. Each count is out of 700. An answer reached the limit if no end token appeared within the budget. Mistral graded all answers, including those that reached the limit.}
+\label{tab:limits}
+\end{table}
+
+\paragraph{Completion rates.}
+At 512 tokens the original SFT model reached an end token 44.7 percentage points more often than the pretrained model (95\% interval [40.9, 48.5]). The second run gave a similar difference of 42.9 points [39.0, 46.6]. At 2{,}048 tokens these differences fell to $-3.4$ [$-5.2$, $-1.8$] and $-2.4$ [$-4.0$, $-0.9$]. After we excluded 44 training matches in a post hoc check, 7 of 656 pretrained answers still reached the longest limit, compared with 31 and 24 for SFT.
+
+We grouped original questions after lowercasing and trimming whitespace. Pointwise 95\% percentile intervals use 20{,}000 bootstrap draws of the 690 clusters (seed 73), keeping checkpoints and budgets paired. The intervals capture variation across questions. Two training runs tell us little about variation across seeds.
+
+\paragraph{Continuing the original answers.}
+At 1{,}024 tokens, just 9 pretrained and 19 original SFT answers out of 700 matched the earlier text exactly after trimming whitespace. We therefore analyzed the earlier answers separately. We re-encoded all 112 that had reached the limit across 101 questions and continued from the saved text. The original token IDs were unavailable. Nine answers re-encoded to 1{,}023 tokens and the rest to 1{,}024. By 2{,}048 tokens, 74 of 78 pretrained answers and 9 of 34 SFT answers had reached an end token.
+
+\paragraph{An additional binary grader.}
+We gave Mistral-7B-Instruct-v0.3 the Gem-bin prompt and decoded up to four tokens greedily. On the original 1{,}024-token answers it accepted 682 of 700 pretrained and 685 of 700 SFT answers. Agreement with Gem-bin was 75.3\% and 77.9\%, respectively, with Cohen's $\kappa$ of 0.097 and 0.128. Mistral accepted nearly every answer even at the shortest limit. We scored the leading 0 or 1 after trimming whitespace. Requiring an exact single digit excluded 37 of 6{,}807 calls across the fresh and historical comparisons and left acceptance near the ceiling.
+
+\paragraph{Paired questions with both filters.}
+For a separate sensitivity check we returned to the original three-condition judgments. Of 697 valid questions, 607 passed both automated belief checks and had no normalized training match. We resampled their 601 clusters as above. At 1{,}024 tokens the SFT change in the signed N$-$M gap was $+6.59$ points [1.82, 11.26] under Gem-bin (Holm-adjusted $p{=}0.0174$), $+3.79$ [$-0.99$, 8.58] under Gem-rub and $-0.33$ [$-6.07$, 5.42] under Nano-rub. We used two-sided centered bootstrap tests and applied Holm correction across three judges per contrast. For the change in this effect from 256 to 1{,}024 tokens, the smallest adjusted $p$ was 0.0996.
 
 \section{Second-model replication}
 \label{app:phi}
@@ -687,23 +736,7 @@ A=\tfrac12\big[&\big(\Delta_{N}(\text{R-Nano})-\Delta_{N}(\text{R-Gem})\big)\\
 where $\Delta_J(R)$ is the change in accuracy from SFT under judge $J$, averaged over seeds, and $N$ and $G$ are the two reward judges, Nano54-rub and Gem-rub. $A=+1.6$ points (95\% item-bootstrap CI $[0.4, 3.0]$), which measures the average advantage of matching the training and evaluation judge. Yet neither arm shows a statistically significant improvement on SFT under any judge, its own included (Table~\ref{tab:optiona}), and the two seeds of an arm differ by up to 2.4 points, more than any absolute $\Delta$. The contrast describes judge agreement for these checkpoints. The interval resamples items, so it does not capture training variability.
 
 % Source: rescore_outputs/option_a_summary_3seed.json (SRW/computations.txt K8; Amendment E3).
-To probe that variability, a later amendment added a third seed per arm as a robustness check; the two-seed test above follows the original plan. With three seeds the advantage shrinks to $A=+1.0$ points (CI $[-0.02, 2.07]$), and the interval includes zero. The seed-specific advantages were $+2.14$, $+1.14$ and $-0.21$ points (sample SD 1.18). Counting bootstrap ties with integer contrasts gave a two-sided tail estimate of 0.0582. The third R-Gem seed scored higher than the other two under Nano54-rub and lower under Gem-rub, reducing the estimated advantage. Neither arm improved significantly over SFT under the judges in the full three-seed analysis.
-
-% Source: api_review/outcomes.json
-% Source: api_review/overlap.py and verify.py
-\paragraph{A grader outside both training providers.}
-We sampled 50 of the 700 evaluation questions without replacement (seed 20261221) and graded both historical training arms at each of three seeds. Claude Haiku 5.5 saw the Gem-rub prompt with the reference answer and no checkpoint identifier. We counted grades 3 and 4 as correct. Identical inputs shared a grade (292 distinct prompts for 300 replies). An initial pass yielded no usable grade on 272 rows at a 128-token limit. We discarded that pass and repeated every prompt with thinking disabled at the same limit.
-
-% Source: api_review/verify.py, api_review/overlap.py and api_review/outcomes.json
-Claude agreed with Nano54-rub on 239 replies, Gem-rub on 217 and GPT54-rub on 234. It accepted 79/150 R-Nano and 73/150 R-Gem replies. The paired count differences were 3, 3 and 0 across seeds. Two questions matched training questions after lowercasing and trimming whitespace. Across the remaining 48 questions and three seeds, Claude accepted 73/144 R-Nano and 67/144 R-Gem replies.
-
-% Source: api_review/verify.py
-Across all 50 questions, averaging within question before resampling questions gave a gap of 4.0 points (95\% percentile interval $[-1.33,9.33]$, 10,000 draws, seed 20261221).
-
-% Source: api_review/overlap.py and outcomes.json
-For the 48 remaining questions, the gap was 4.17 points (95\% percentile interval $[-1.39,9.72]$ using the same resampling procedure). Omitting one seed pair at a time left gaps of 3.125 to 6.25 points. The interval reflects variation across questions with the six historical checkpoints fixed. This comparison estimates a difference between training arms. The own-judge interaction requires comparing that difference across graders.
-
-\begin{table}[ht]
+\begin{table}[tbp]
 \centering
 % Source: option_a_summary.json and SRW/test_seed_table.py
 \small
@@ -733,6 +766,23 @@ Gem-bin & 74.9 & 75.1 & 75.4 & 77.0\\
 GPT54-rub & 38.4 & 38.9 & 36.0 & 38.4\\
 \bottomrule
 \end{tabular}
-\caption{Accuracy (\%) on the same 700 items for the original two seeds per reward, as of December 18, 2026. A separate amendment on that date adds a third seed per arm for a sensitivity analysis. Neither third seed enters these estimates.}
+\caption{Judged accuracy (\%) on the same 700 items for the original two seeds per reward. The third seeds enter only the sensitivity analysis.}
 \end{table}
+
+To probe that variability, a later amendment added a third seed per arm as a robustness check; the two-seed test above follows the original plan. With three seeds the advantage shrinks to $A=+1.0$ points (CI $[-0.02, 2.07]$), and the interval includes zero. The seed-specific advantages were $+2.14$, $+1.14$ and $-0.21$ points (sample SD 1.18). Counting bootstrap ties with integer contrasts gave a two-sided tail estimate of 0.0582. The third R-Gem seed scored higher than the other two under Nano54-rub and lower under Gem-rub, reducing the estimated advantage. Neither arm improved significantly over SFT under the judges in the full three-seed analysis.
+
+% Source: api_review/outcomes.json
+% Source: api_review/overlap.py and verify.py
+\paragraph{A grader outside both training providers.}
+We sampled 50 of the 700 evaluation questions without replacement (seed 20261221) and graded both historical training arms at each of three seeds. Claude Haiku 5.5 saw the Gem-rub prompt with the reference answer and no checkpoint identifier. We counted grades 3 and 4 as correct. Identical inputs shared a grade (292 distinct prompts for 300 replies). An initial pass yielded no usable grade on 272 rows at a 128-token limit. We discarded that pass and repeated every prompt with thinking disabled at the same limit.
+
+% Source: api_review/verify.py, api_review/overlap.py and api_review/outcomes.json
+Claude agreed with Nano54-rub on 239 replies, Gem-rub on 217 and GPT54-rub on 234. It accepted 79/150 R-Nano and 73/150 R-Gem replies. The paired count differences were 3, 3 and 0 across seeds. Two questions matched training questions after lowercasing and trimming whitespace. Across the remaining 48 questions and three seeds, Claude accepted 73/144 R-Nano and 67/144 R-Gem replies.
+
+% Source: api_review/verify.py
+Across all 50 questions, averaging within question before resampling questions gave a gap of 4.0 points (95\% percentile interval $[-1.33,9.33]$, 10,000 draws, seed 20261221).
+
+% Source: api_review/overlap.py and outcomes.json
+For the 48 remaining questions, the gap was 4.17 points (95\% percentile interval $[-1.39,9.72]$ using the same resampling procedure). Omitting one seed pair at a time left gaps of 3.125 to 6.25 points. The interval holds all six checkpoints fixed. Testing the own-judge interaction would require comparing this gap across graders.
+
 \end{document}

@@ -1,4 +1,5 @@
 """Build the three editions from SRW/acl_latex.tex. Run at the repository root."""
+import sys
 from pathlib import Path
 import shutil, subprocess, re, zipfile, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -26,6 +27,8 @@ acm=acm.replace(r'\end{abstract}',r'''\end{abstract}
 \bibliography{custom}''')
 for key,desc in [('judges','The two Flash-Lite configurations accept more answers than the other graders for both Qwen checkpoints.'),('pipeline','MedQuAD training and evaluation splits lead to three paired prompt conditions. Cancer-Myth is evaluated separately. Human review is planned for both datasets.'),('cm','Each of the three graders credits fewer corrections after fine-tuning. Phi is shown for comparison.')]:
  acm=acm.replace(r'\label{fig:'+key+'}',r'\Description{'+desc+'}\n'+r'\label{fig:'+key+'}')
+# Avoid a final-column overflow in the ACM review layout.
+acm=acm.replace(r'\begin{document}',r'\AtEndDocument{\nobalance}'+'\n'+r'\begin{document}')
 def build(kind):
  d=Path(tempfile.mkdtemp(prefix='paper23-'+kind))
  f='acl_latex' if kind=='acl' else 'main'
@@ -63,4 +66,4 @@ def build(kind):
    for n in ns:z.write(d/n,n)
  pack({'acl':'Who-Grades-NAACL-SRW-EMNLP.zip','arxiv':'Who-Grades-Overleaf.zip','kdd':'Who-Grades-KDD-Overleaf.zip'}[kind],files+[f+'.tex'])
  if kind=='arxiv':pack('Who-Grades-arXiv.zip',[n for n in files if n!='custom.bib']+['main.tex','main.bbl'])
-with ThreadPoolExecutor(3) as pool:list(pool.map(build,['acl','arxiv','kdd']))
+with ThreadPoolExecutor(3) as pool:list(pool.map(build,['acl','kdd'] if '--conferences' in sys.argv else ['acl','arxiv','kdd']))

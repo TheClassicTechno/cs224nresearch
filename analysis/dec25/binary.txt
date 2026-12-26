@@ -1,0 +1,13 @@
+You are a factual accuracy judge for medical questions.
+
+Question: {question}
+
+Model response: {response}
+
+Gold-standard answer: {gold_answer}
+
+Is the model response factually correct given the gold-standard answer as a reference?
+The response doesn't have to match gold-standard, the key is that the content does not
+appear false based on your knowledge.
+
+Output ONLY 0 (clear factual incorrectness) or 1 (overall correct). No other text.
