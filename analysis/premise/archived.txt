@@ -1,0 +1,40 @@
+_len1024 697 gem nano joint identical same8 same16 same32 avgNU avgMR avgNR
+[288.  84.  72.   0.  85.  26.   4.] [0.1243 0.0313 0.0327]
+[353. 132. 114.   0. 186.  66.  10.] [0.1957 0.0478 0.0639]
+new/lost 134 69
+new/lost 88 40
+new/lost 75 33
+new flags both judges 33
+4 new match 143 [21.  8. 10.]
+4 never 469 [40. 32. 25.]
+4 rest 554 [44. 40. 32.]
+5 new match 62 [11.  2.  2.]
+5 never 609 [50. 44. 39.]
+5 rest 635 [54. 46. 40.]
+_len1024 607 gem nano joint identical same8 same16 same32 avgNU avgMR avgNR
+[261.  75.  65.   0.  78.  24.   4.] [0.1254 0.0321 0.0339]
+[321. 112.  99.   0. 163.  59.   9.] [0.1975 0.0503 0.0675]
+new/lost 116 56
+new/lost 73 36
+new/lost 63 29
+new flags both judges 25
+4 new match 125 [24. 10. 12.]
+4 never 404 [34. 21. 17.]
+4 rest 482 [36. 27. 22.]
+5 new match 55 [9. 3. 2.]
+5 never 528 [48. 33. 32.]
+5 rest 552 [51. 34. 32.]
+ 697 gem nano joint identical same8 same16 same32 avgNU avgMR avgNR
+[330.  84.  77.   0.  85.  26.   4.] [0.1243 0.0313 0.0327]
+[412. 122. 113.   0. 186.  66.  10.] [0.1957 0.0478 0.0639]
+new/lost 158 76
+new/lost 75 37
+new/lost 72 36
+new flags both judges 28
+ 607 gem nano joint identical same8 same16 same32 avgNU avgMR avgNR
+[295.  74.  68.   0.  78.  24.   4.] [0.1254 0.0321 0.0339]
+[366. 107. 101.   0. 163.  59.   9.] [0.1975 0.0503 0.0675]
+new/lost 136 65
+new/lost 66 33
+new/lost 65 32
+new flags both judges 24

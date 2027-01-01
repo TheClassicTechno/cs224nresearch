@@ -1,0 +1,16 @@
+{
+  "targets": {
+    "b": "ca0007d94827e13f4c9e27e967789e58fd84c27aafc1b56e252b6a1f3a3bc037",
+    "c": "662466978b4ca43f05c397d7973eae4b17fe970c69336b86823ae2dcacd30483",
+    "d": "166e302e6272a64b68e13f56df194210caf49940c75458329192204598891b53"
+  },
+  "count": {
+    "correct_belief": 556,
+    "neutral": 707,
+    "misconception": 537
+  },
+  "over_limit": 14,
+  "added_tokens": {
+    "6": 536
+  }
+}
