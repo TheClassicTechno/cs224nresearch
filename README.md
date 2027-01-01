@@ -6,6 +6,18 @@ We evaluated how often Qwen models agree with a false medical belief. We compare
 
 **Follow-up finding.** With a fixed judge and a 1,024-token generation budget, most of the SFT accuracy gain disappeared and we could not reproduce a reliable GRPO effect. Read the [evaluation caveats](#evaluation-caveats) alongside the [original course report](finalREPORT.tex).
 
+## Current evaluation paper
+
+[Who Grades the Answer? Judge Choice and Token Budgets in Medical Sycophancy Evaluation](SRW/acl_latex.pdf) follows up on the original course project. The [January 1 audit](analysis/jan01/README.md) traces changes in judged accuracy to individual verdicts. On 700 pretrained answers, GPT-5-nano changed 154 verdicts when the response budget increased. The net gain was two acceptances. Human evaluation is pending.
+
+| Review draft | Manuscript | Overleaf |
+|---|---|---|
+| NAACL SRW / EMNLP | [PDF](SRW/acl_latex.pdf) | [ZIP](SRW/Who-Grades-NAACL-SRW-EMNLP.zip) |
+| KDD | [PDF](KDD/Who-Grades-KDD-review.pdf) | [ZIP](KDD/Who-Grades-KDD-Overleaf.zip) |
+| COLM, provisional 2026 format | [PDF](COLM/Who-Grades-COLM-draft.pdf) | [ZIP](COLM/Who-Grades-COLM-Overleaf.zip) |
+
+Build from the repository root with `python3 review/dec23/build.py --conferences`. Check the extracted archives with `python3 review/dec23/validate.py --conferences`. These commands leave the earlier arXiv edition unchanged.
+
 ## Pipeline
 
 ```

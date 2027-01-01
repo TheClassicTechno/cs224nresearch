@@ -5,6 +5,15 @@ from concurrent.futures import ThreadPoolExecutor
 def call(*args):return sp.check_output(args,text=True)
 def raw(p):return call('pdftotext','-layout',p,'-')
 def body(t):
+ if r'\usepackage[submission]{colm2026_conference}' in t:
+  t,tail=t.split(r'\section{Survey of medical sycophancy studies}')
+  survey,end=tail.split(r'\end{table}')
+  marker=r'\paragraph{What varies across comparisons?}'
+  t=t.replace(marker,survey.replace('[htbp]','[t]',1)+r'\end{table}'+marker)+end
+  t=t.replace(r'\bibliographystyle{colm2026_conference}','')
+  t=t.replace(r'width=0.65\columnwidth',r'width=\columnwidth').replace(r'0.83\columnwidth',r'\columnwidth')
+  t=t.replace(r'font=\small, node',r'font=\footnotesize, node').replace(r'{\small[',r'{\scriptsize[')
+  t=t.replace(r'\setlength{\tabcolsep}{2pt}',r'\setlength{\tabcolsep}{4pt}',1)
  x=t.split(r'\section{Introduction}')[1]
  x="".join(l for l in x.splitlines(True) if not l.lstrip().startswith("%"))
  return re.sub(r'\\Description\{.*?\}|\\bibliographystyle\{ACM-Reference-Format\}|(?m:^\s*%[^\n]*)|\s+','',x)
@@ -33,7 +42,10 @@ def verify(z):
   txt=raw(pdf)
   original=Path('SRW/acl_latex.pdf') if z.parent.name=='SRW' else next(z.parent.glob('*.pdf'))
   assert txt==raw(original) and '??' not in txt
-  assert 'Ethics Statement' in ''.join(txt.split('\f')[:8])
+  limit=9 if z.parent.name=='COLM' else 8
+  main_pages=''.join(txt.split('\f')[:limit])
+  assert 'Ethics Statement' in main_pages and 'clinical use' in main_pages
+  assert 'Which verdicts changed?' in txt and '78/76' in txt
   fonts=call('pdffonts',pdf).splitlines()[2:]
   assert all('Type 3' not in x and x.split()[-5]=='yes' for x in fonts)
   if z.parent.name!='arxiv':
@@ -45,4 +57,4 @@ def verify(z):
    assert r'\author{' + r' \quad '.join(authors) + ' ' in t
   print(z,'OK',txt.count('\f'),'pages',len(fonts),'embedded fonts')
 if __name__=='__main__':
- with ThreadPoolExecutor(4) as e:list(e.map(verify,[z for folder in (['SRW','KDD'] if '--conferences' in sys.argv else ['SRW','arxiv','KDD']) for z in Path(folder).glob('Who-Grades*.zip')]))
+ with ThreadPoolExecutor(4) as e:list(e.map(verify,[z for folder in (['SRW','KDD','COLM'] if '--conferences' in sys.argv else ['SRW','arxiv','KDD','COLM']) for z in Path(folder).glob('Who-Grades*.zip')]))

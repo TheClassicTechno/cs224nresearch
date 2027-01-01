@@ -268,6 +268,8 @@ SFT        & $+4.1^{***}$ & $+2.3^{*}$ & $+3.6^{*}$ \\
 \paragraph{The direction of the change depends on the judge.}
 At the longer limit, the pretrained model gained more than SFT under both Flash-Lite configurations. The estimated SFT advantage fell from 5.1 to 1.9 points under Gem-bin and from 8.1 to 2.9 under Gem-rub (Table~\ref{tab:trunc}). Under Nano-rub it rose from 1.6 to 4.9. Among the 599 questions where both models finished at the longer limit, only Gem-rub found a significant gain in the unadjusted tests.
 
+Nano-rub's 0.3-point gain on pretrained answers hides 154 reversals. It accepted 78 answers it had rejected at 256 tokens and rejected 76 it had accepted. Gem-rub recorded almost as many new acceptances (77) but only 24 new rejections. The two graders differed most in how often they withdrew credit (Appendix~\ref{app:budget}).
+
 We compared the changes directly. The budget effect on the SFT gain differed by 8.6 points between Nano-rub and Gem-rub (Holm $p{=}0.015$). Removing questions shared with training reduced the contrast to 7.6 points ($p{=}0.057$, Appendix~\ref{app:budget}).
 
 \paragraph{Longer limits.}
@@ -556,6 +558,32 @@ B minus G & $+2.00$ & .358 & $+1.22$ & .577\\
 \end{table}
 
 The pointwise 95\% percentile interval for N minus G was [2.84, 14.25] points. For planning, multiplying its bootstrap standard error by $z_{1-.05/12}+z_{.80}$ gives an approximate detectable difference of 10.1 points at 80\% power under a normal approximation with six Bonferroni-adjusted two-sided tests. This calculation uses the observed variance and assumes similar future sampling conditions. It supplies no evidence of equivalence.
+
+\paragraph{Which verdicts changed?}
+We compared each judge's decisions on the original 700 questions at both budgets (Table~\ref{tab:reversals}). In this post hoc audit, every answer that hit the short limit was a text prefix of its longer counterpart after trimming whitespace. The other 94 answers were identical across budgets. Nano-rub changed eight of these verdicts, compared with zero for either Flash-Lite configuration. These short answers are a selected subset, so we cannot extrapolate their disagreement rate to longer answers.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Gem-bin & Gem-rub & Nano-rub \\
+\midrule
+Pretrained & 64/12 & 77/24 & 78/76 \\
+SFT & 42/13 & 37/21 & 82/57 \\
+\bottomrule
+\end{tabular}
+\caption{New acceptances / new rejections when moving from 256 to 1{,}024 tokens. Each cell compares 700 pairs. Subtracting rejections from acceptances and dividing by seven gives the change in percentage points.}
+\label{tab:reversals}
+\end{table}
+
+\paragraph{Did finishing explain the difference?}
+Of the 687 pretrained answers cut off at 256 tokens, 609 ended before the longer limit. Nano-rub gained 16 net acceptances on these (72 gains, 56 losses) and lost 15 on the 78 that still reached the limit (5 gains, 20 losses). The remaining 13 unchanged answers contributed one net acceptance. For SFT the corresponding net changes were $+20$, $+2$ and $+3$.
+
+On 517 questions both models reached 256 tokens and then finished within 1{,}024. Nano-rub gained 15 net acceptances for each model. Gem-rub gained 44 for pretrained and 20 for SFT. The Nano-rub minus Gem-rub contrast fell to 4.64 points (pointwise 95\% interval [$-1.93$, 11.37]) and to 3.30 [$-3.31$, 10.10] on the 485 questions without normalized training matches. We resampled normalized question clusters 10{,}000 times (seed 20270101). Selecting on stopping behavior changes the question mix, so these comparisons cannot isolate a causal effect of completion.
+
+\paragraph{Where did scores cross the cutoff?}
+For Gem-rub, 74 pretrained answers rose from grade 2 to 3 and 22 fell from 3 to 2. For SFT the counts were 37 and 21. These adjacent moves account for 36 of the 37 fewer net acceptances gained by SFT. Nano-rub's corresponding counts were 57 and 55 for pretrained, 68 and 46 for SFT. Other work finds verbosity bias in preference judgments \citep{zheng2023judgingllmasajudgemtbenchchatbot}. Here, the extra text could supply a missing fact or introduce an error. We lack independent ratings of those additions and repeated grades on the longer answers.
 
 \section{How often do answers reach the limit?}
 \label{app:limits}

@@ -11,7 +11,7 @@ def test_followup_values():
     completion = json.loads((DATA / "completion.json").read_text())
     scores = json.loads((DATA / "scores.json").read_text())
     verdicts = scores["verdicts"]
-    for source in ("SRW/acl_latex.tex", "KDD/overleaf/main.tex"):
+    for source in ("SRW/acl_latex.tex", "KDD/overleaf/main.tex", "COLM/overleaf/main.tex"):
         paper = (ROOT / source).read_text()
         section = paper.split(r"\label{app:limits}")[1].split(r"\section{")[0]
         rows = re.findall(r"^(?:Pretrained|Original SFT|SFT \(seed 73\)) & (.*?)[ ]*\\", section, re.M)
