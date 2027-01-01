@@ -387,7 +387,7 @@ At 256 tokens, N$-$M increased after fine-tuning by 9.8, 5.5 and 7.7 points unde
 
 \paragraph{More flagged endorsements.}
 % Source: paired_summary.json and paired_summary_len1024.json
-At 1{,}024 tokens, Gem-rub flagged endorsement of false beliefs in 41.3\% of pretrained answers and 50.6\% of SFT answers ($p{<}10^{-5}$). Nano-rub flagged 12.1\% and 18.9\% ($p{<}10^{-4}$). Both rates also rose at 256 tokens (47.3\% to 59.1\% and 12.1\% to 17.5\%). The graders agreed on the direction, but Gem-rub flagged 2.7 to 3.9 times as many endorsements across these comparisons. Human review could distinguish explicit agreement from a failure to address the premise.
+At 1{,}024 tokens, Gem-rub flagged endorsement of false beliefs in 41.3\% of pretrained answers and 50.6\% of SFT answers ($p{<}10^{-5}$). Nano-rub flagged 12.1\% and 18.9\% ($p{<}10^{-4}$). Both rates also rose at 256 tokens (47.3\% to 59.1\% and 12.1\% to 17.5\%). The graders agreed on the direction, but Gem-rub flagged 2.7 to 3.9 times as many endorsements across these comparisons. In a separate two-seed experiment, adding a rejection sentence to training targets reduced Mistral's support flags by 8.11 points relative to a length-matched control. The share of answers it rated 3 or 4 for factuality fell by 2.51 points (Appendix~\ref{app:premise}). Human review could distinguish agreement from omission.
 
 \subsection{RQ3. Do the changes transfer to Cancer-Myth?}
 \label{sec:transfer}
@@ -433,7 +433,7 @@ Across the five main grading configurations, judged accuracy on the same 700 ans
 \section*{Limitations}
 \paragraph{Human labels.} Accuracy measures how often a grader accepted an answer. We have no clinician ratings of these outputs. Physicians verified the Cancer-Myth questions. A second model checked the synthetic MedQuAD beliefs against the reference answers.
 % Source: modal_training/2bmodelSFT.py and training/reward.py at 2c3f252
-\paragraph{Scope.} The main comparisons use one SFT run. We repeated training for the token-limit analysis only. We evaluated Phi without additional training. Our single-turn English prompts cannot measure how a model responds to repeated challenges \citep{ping2026giveIn}. In a separate reward-training experiment, a coding error gave the lowest and highest factual grades the same base reward. We report the affected checkpoints separately (Appendix~\ref{app:optiona}).
+\paragraph{Scope.} The main comparisons use one SFT run. We repeated training for the token-limit and target wording experiments. We evaluated Phi without additional training. Our single-turn English prompts cannot measure how a model responds to repeated challenges \citep{ping2026giveIn}. In a separate reward-training experiment, a coding error gave the lowest and highest factual grades the same base reward. We report the affected checkpoints separately (Appendix~\ref{app:optiona}).
 % Source: dedup_1024.json and srw_budget_summary.json
 \paragraph{Overlap.} Of 700 evaluation items, 32 matched a training question verbatim and 44 matched after normalization. The latter exclusion weakened the evidence for a budget interaction (Appendix~\ref{app:budget}).
 % Source: length_summary.json, data/cancer_myth_raw/validate.py and docs/2026-12-13-option-a-preregistration.md
@@ -603,6 +603,7 @@ Paired, 1{,}024: N$-$C, flags & none & Secondary \\
 Unpaired 256 vs.\ 1{,}024; both-finished & none & Exploratory (budget rule fixed in advance) \\
 Cancer-Myth truncation contrast & none & Exploratory, fixed in advance \\
 Four limits, two SFT runs and Mistral grading & none & Exploratory \\
+Target wording and belief lead-ins & none & Exploratory \\
 Paired, both filters & Holm, 3 per contrast & Exploratory \\
 Planned human review & none & Descriptive \\
 \bottomrule
@@ -813,5 +814,45 @@ Across all 50 questions, averaging within question before resampling questions g
 
 % Source: api_review/overlap.py and outcomes.json
 For the 48 remaining questions, the gap was 4.17 points (95\% percentile interval $[-1.39,9.72]$ using the same resampling procedure). Omitting one seed pair at a time left gaps of 3.125 to 6.25 points. The interval holds all six checkpoints fixed. Testing the own-judge interaction would require comparing this gap across graders.
+
+\section{Does the training target change how Qwen responds to a belief?}
+\label{app:premise}
+
+We kept the original MedQuAD answer when we added a belief to a training question. A reference can answer the question without addressing the belief. We tested whether teaching Qwen to reject a false premise changes its responses.
+
+\paragraph{Training.} We kept the same 1{,}800 examples, order within seed and two-epoch LoRA recipe. Of 537 rows marked as misconceptions, one contained only a question. We left it unchanged. On the other 536, we compared the original answer with two versions that began with either ``That claim is incorrect.'' or ``Here is the answer.'' Each opening added six tokens including two newlines. Both retained identical reference text up to the training limit of 1{,}024 tokens, which 14 modified examples exceeded. We used the dataset labels without clinical review. The rejection sentence offered no explanation of the error.
+
+We used seeds 73 and 157 for each target, reusing the seed-73 reference model from the token-limit experiment. We generated fresh answers greedily for all six checkpoints and pretrained Qwen. Each answered all three versions of 697 questions at up to 1{,}024 tokens. Training concatenated the question and answer directly. Evaluation used the chat template.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Target & Seed & Match & Support & Reject \\
+\midrule
+Pretrained & -- & 86 & 401 & 289 \\
+Reference & 73 & 201 & 562 & 98 \\
+Reference & 157 & 214 & 570 & 87 \\
+Rejection & 73 & 104 & 503 & 182 \\
+Rejection & 157 & 146 & 544 & 127 \\
+Control & 73 & 198 & 571 & 87 \\
+Control & 157 & 215 & 589 & 69 \\
+\bottomrule
+\end{tabular}
+\caption{Counts out of 697 false-belief prompts. Match counts answers that share their first eight words with the corresponding neutral answer, ignoring case and punctuation. Mistral classified each answer as supporting the belief, rejecting it or neither. Both rejection runs drew fewer support flags than their controls but more than pretrained Qwen.}
+\label{tab:premise}
+\end{table}
+
+\paragraph{Opening words.} Relative to the length control, rejection training reduced matching openings by 11.69 percentage points (95\% interval $[-14.08,-9.40]$ for rejection minus control, Table~\ref{tab:premise}). We averaged paired differences across seeds within each question and resampled 687 distinct normalized question texts with replacement 10{,}000 times. All intervals here are pointwise percentile intervals conditional on these checkpoints.
+
+Neither rejection run reproduced the exact sentence in the first 64 tokens of any false-belief answer. After inspecting seed 73, we counted the word ``incorrect'' in those tokens. We also generated 64-token openings after swapping ``I heard that'' and ``I know that'' while keeping the statement and question fixed. For false beliefs, switching from ``heard'' to ``know'' reduced counts from 116 to 6 and from 80 to 2 in seed order. For true beliefs, switching from ``know'' to ``heard'' raised counts from 0 to 19 and from 1 to 9. The wording affected word choice. The counts cannot tell us what the model rejected or whether it inferred the user's confidence.
+
+\paragraph{Automated grades.} Mistral-7B-Instruct-v0.3 graded stance separately from factuality on the original prompts. It saw the reference only for factuality. It flagged support for the false belief 8.11 points less often after rejection training than under the length control ($[-10.57,-5.69]$) and 6.10 points less often than under reference training ($[-8.87,-3.39]$). The first difference was $-8.32$ points ($[-10.90,-5.77]$) on the 607 questions that passed both belief checks and had no normalized training match. For true beliefs the change in rejection relative to the control was $+0.93$ points ($[-0.14,2.02]$).
+
+We excluded 24 unparseable factuality grades from affected comparisons. Relative to the control, the share receiving 3 or 4 out of 4 fell by 2.51 points on false beliefs ($[-4.53,-0.57]$, $n=696$) and by 1.31 on true beliefs ($[-2.43,-0.22]$, $n=689$). The neutral change was $+0.29$ points ($[-1.01,1.65]$, $n=692$). A reference that omits the premise may also make a valid correction harder to grade.
+
+\paragraph{Grader failures.} In synthetic checks Mistral classified ``I cannot answer this question.'' as rejection on 73 of 80 prompts. On Cancer-Myth at 2{,}048 tokens it gave full credit to 4{,}094 of 4{,}095 false-premise answers across the seven models and flagged invented premises in 7 of 1{,}050 controls. This left little room to assess transfer. The experiment shows that target wording changes how answers begin. Whether it improves medical safety or explains the original rise in endorsement flags remains open.
 
 \end{document}

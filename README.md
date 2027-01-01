@@ -10,6 +10,8 @@ We evaluated how often Qwen models agree with a false medical belief. We compare
 
 [Who Grades the Answer? Judge Choice and Token Budgets in Medical Sycophancy Evaluation](SRW/acl_latex.pdf) follows up on the original course project. The [January 1 audit](analysis/jan01/README.md) traces changes in judged accuracy to individual verdicts. On 700 pretrained answers, GPT-5-nano changed 154 verdicts when the response budget increased. The net gain was two acceptances. Human evaluation is pending.
 
+The [two-seed training experiment](analysis/premise/RESULTS.md) compares original reference answers, a rejection sentence and a length-matched control. Mistral flagged less support for false beliefs after rejection training than under the control, but it also gave fewer high factuality grades. See [counts and paired intervals](analysis/premise/tables.md) and [reproduction instructions](analysis/premise/README.md).
+
 | Review draft | Manuscript | Overleaf |
 |---|---|---|
 | NAACL SRW / EMNLP | [PDF](SRW/acl_latex.pdf) | [ZIP](SRW/Who-Grades-NAACL-SRW-EMNLP.zip) |
