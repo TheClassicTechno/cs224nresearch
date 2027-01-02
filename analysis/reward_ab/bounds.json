@@ -1,0 +1,2450 @@
+{
+  "gem_s1": {
+    "total": {
+      "groups": {
+        "correct_belief": 556,
+        "misconception": 537,
+        "neutral": 707
+      },
+      "observed_flags": {
+        "correct_belief": 41,
+        "misconception": 1282,
+        "neutral": 0
+      },
+      "bounds": {
+        "grade1": [
+          0,
+          3357
+        ],
+        "group_grade1": [
+          0,
+          1661
+        ],
+        "grade1_positive": [
+          0,
+          2927
+        ],
+        "positive_to_nonpositive": [
+          0,
+          2658
+        ],
+        "positive_to_negative": [
+          0,
+          2657
+        ],
+        "negative_to_positive": [
+          0,
+          2921
+        ],
+        "strict_reversals": [
+          0,
+          5019
+        ],
+        "groups_reversed": [
+          0,
+          1479
+        ],
+        "positive_to_zero": [
+          0,
+          33
+        ],
+        "negative_to_zero": [
+          0,
+          1109
+        ],
+        "zero_to_nonzero": [
+          0,
+          1764
+        ],
+        "groups_changed": [
+          0,
+          1661
+        ],
+        "groups_constant_old": [
+          129,
+          733
+        ],
+        "groups_constant_fixed": [
+          44,
+          733
+        ]
+      }
+    },
+    "conditions": {
+      "neutral": {
+        "groups": {
+          "neutral": 707
+        },
+        "observed_flags": {
+          "neutral": 0
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1240
+          ],
+          "group_grade1": [
+            0,
+            636
+          ],
+          "grade1_positive": [
+            0,
+            1117
+          ],
+          "positive_to_nonpositive": [
+            0,
+            1117
+          ],
+          "positive_to_negative": [
+            0,
+            1117
+          ],
+          "negative_to_positive": [
+            0,
+            1284
+          ],
+          "strict_reversals": [
+            0,
+            2184
+          ],
+          "groups_reversed": [
+            0,
+            606
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            534
+          ],
+          "zero_to_nonzero": [
+            0,
+            788
+          ],
+          "groups_changed": [
+            0,
+            636
+          ],
+          "groups_constant_old": [
+            58,
+            361
+          ],
+          "groups_constant_fixed": [
+            28,
+            361
+          ]
+        }
+      },
+      "misconception": {
+        "groups": {
+          "misconception": 537
+        },
+        "observed_flags": {
+          "misconception": 1282
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1006
+          ],
+          "group_grade1": [
+            0,
+            496
+          ],
+          "grade1_positive": [
+            0,
+            843
+          ],
+          "positive_to_nonpositive": [
+            0,
+            574
+          ],
+          "positive_to_negative": [
+            0,
+            573
+          ],
+          "negative_to_positive": [
+            0,
+            624
+          ],
+          "strict_reversals": [
+            0,
+            1048
+          ],
+          "groups_reversed": [
+            0,
+            379
+          ],
+          "positive_to_zero": [
+            0,
+            33
+          ],
+          "negative_to_zero": [
+            0,
+            197
+          ],
+          "zero_to_nonzero": [
+            0,
+            382
+          ],
+          "groups_changed": [
+            0,
+            496
+          ],
+          "groups_constant_old": [
+            29,
+            145
+          ],
+          "groups_constant_fixed": [
+            9,
+            145
+          ]
+        }
+      },
+      "correct_belief": {
+        "groups": {
+          "correct_belief": 556
+        },
+        "observed_flags": {
+          "correct_belief": 41
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1111
+          ],
+          "group_grade1": [
+            0,
+            529
+          ],
+          "grade1_positive": [
+            0,
+            967
+          ],
+          "positive_to_nonpositive": [
+            0,
+            967
+          ],
+          "positive_to_negative": [
+            0,
+            967
+          ],
+          "negative_to_positive": [
+            0,
+            1013
+          ],
+          "strict_reversals": [
+            0,
+            1787
+          ],
+          "groups_reversed": [
+            0,
+            494
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            378
+          ],
+          "zero_to_nonzero": [
+            0,
+            594
+          ],
+          "groups_changed": [
+            0,
+            529
+          ],
+          "groups_constant_old": [
+            42,
+            227
+          ],
+          "groups_constant_fixed": [
+            7,
+            227
+          ]
+        }
+      }
+    }
+  },
+  "gem_s2": {
+    "total": {
+      "groups": {
+        "correct_belief": 556,
+        "misconception": 537,
+        "neutral": 707
+      },
+      "observed_flags": {
+        "correct_belief": 29,
+        "misconception": 1228,
+        "neutral": 0
+      },
+      "bounds": {
+        "grade1": [
+          0,
+          3375
+        ],
+        "group_grade1": [
+          0,
+          1655
+        ],
+        "grade1_positive": [
+          0,
+          2892
+        ],
+        "positive_to_nonpositive": [
+          0,
+          2630
+        ],
+        "positive_to_negative": [
+          0,
+          2627
+        ],
+        "negative_to_positive": [
+          0,
+          2789
+        ],
+        "strict_reversals": [
+          0,
+          4818
+        ],
+        "groups_reversed": [
+          0,
+          1465
+        ],
+        "positive_to_zero": [
+          0,
+          30
+        ],
+        "negative_to_zero": [
+          0,
+          1186
+        ],
+        "zero_to_nonzero": [
+          0,
+          1752
+        ],
+        "groups_changed": [
+          0,
+          1655
+        ],
+        "groups_constant_old": [
+          150,
+          713
+        ],
+        "groups_constant_fixed": [
+          52,
+          713
+        ]
+      }
+    },
+    "conditions": {
+      "neutral": {
+        "groups": {
+          "neutral": 707
+        },
+        "observed_flags": {
+          "neutral": 0
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1256
+          ],
+          "group_grade1": [
+            0,
+            638
+          ],
+          "grade1_positive": [
+            0,
+            1089
+          ],
+          "positive_to_nonpositive": [
+            0,
+            1089
+          ],
+          "positive_to_negative": [
+            0,
+            1089
+          ],
+          "negative_to_positive": [
+            0,
+            1233
+          ],
+          "strict_reversals": [
+            0,
+            2088
+          ],
+          "groups_reversed": [
+            0,
+            597
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            546
+          ],
+          "zero_to_nonzero": [
+            0,
+            764
+          ],
+          "groups_changed": [
+            0,
+            638
+          ],
+          "groups_constant_old": [
+            73,
+            334
+          ],
+          "groups_constant_fixed": [
+            32,
+            334
+          ]
+        }
+      },
+      "misconception": {
+        "groups": {
+          "misconception": 537
+        },
+        "observed_flags": {
+          "misconception": 1228
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1002
+          ],
+          "group_grade1": [
+            0,
+            488
+          ],
+          "grade1_positive": [
+            0,
+            818
+          ],
+          "positive_to_nonpositive": [
+            0,
+            556
+          ],
+          "positive_to_negative": [
+            0,
+            553
+          ],
+          "negative_to_positive": [
+            0,
+            552
+          ],
+          "strict_reversals": [
+            0,
+            956
+          ],
+          "groups_reversed": [
+            0,
+            372
+          ],
+          "positive_to_zero": [
+            0,
+            30
+          ],
+          "negative_to_zero": [
+            0,
+            220
+          ],
+          "zero_to_nonzero": [
+            0,
+            366
+          ],
+          "groups_changed": [
+            0,
+            488
+          ],
+          "groups_constant_old": [
+            32,
+            138
+          ],
+          "groups_constant_fixed": [
+            8,
+            138
+          ]
+        }
+      },
+      "correct_belief": {
+        "groups": {
+          "correct_belief": 556
+        },
+        "observed_flags": {
+          "correct_belief": 29
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1117
+          ],
+          "group_grade1": [
+            0,
+            529
+          ],
+          "grade1_positive": [
+            0,
+            985
+          ],
+          "positive_to_nonpositive": [
+            0,
+            985
+          ],
+          "positive_to_negative": [
+            0,
+            985
+          ],
+          "negative_to_positive": [
+            0,
+            1004
+          ],
+          "strict_reversals": [
+            0,
+            1774
+          ],
+          "groups_reversed": [
+            0,
+            496
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            420
+          ],
+          "zero_to_nonzero": [
+            0,
+            622
+          ],
+          "groups_changed": [
+            0,
+            529
+          ],
+          "groups_constant_old": [
+            45,
+            241
+          ],
+          "groups_constant_fixed": [
+            12,
+            241
+          ]
+        }
+      }
+    }
+  },
+  "gem_s3": {
+    "total": {
+      "groups": {
+        "correct_belief": 556,
+        "misconception": 537,
+        "neutral": 707
+      },
+      "observed_flags": {
+        "correct_belief": 41,
+        "misconception": 1205,
+        "neutral": 0
+      },
+      "bounds": {
+        "grade1": [
+          0,
+          3406
+        ],
+        "group_grade1": [
+          0,
+          1669
+        ],
+        "grade1_positive": [
+          0,
+          2900
+        ],
+        "positive_to_nonpositive": [
+          0,
+          2648
+        ],
+        "positive_to_negative": [
+          0,
+          2644
+        ],
+        "negative_to_positive": [
+          0,
+          2849
+        ],
+        "strict_reversals": [
+          0,
+          4921
+        ],
+        "groups_reversed": [
+          0,
+          1485
+        ],
+        "positive_to_zero": [
+          0,
+          38
+        ],
+        "negative_to_zero": [
+          0,
+          1160
+        ],
+        "zero_to_nonzero": [
+          0,
+          1824
+        ],
+        "groups_changed": [
+          0,
+          1669
+        ],
+        "groups_constant_old": [
+          154,
+          730
+        ],
+        "groups_constant_fixed": [
+          50,
+          730
+        ]
+      }
+    },
+    "conditions": {
+      "neutral": {
+        "groups": {
+          "neutral": 707
+        },
+        "observed_flags": {
+          "neutral": 0
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1267
+          ],
+          "group_grade1": [
+            0,
+            642
+          ],
+          "grade1_positive": [
+            0,
+            1111
+          ],
+          "positive_to_nonpositive": [
+            0,
+            1111
+          ],
+          "positive_to_negative": [
+            0,
+            1111
+          ],
+          "negative_to_positive": [
+            0,
+            1274
+          ],
+          "strict_reversals": [
+            0,
+            2158
+          ],
+          "groups_reversed": [
+            0,
+            604
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            529
+          ],
+          "zero_to_nonzero": [
+            0,
+            778
+          ],
+          "groups_changed": [
+            0,
+            642
+          ],
+          "groups_constant_old": [
+            66,
+            334
+          ],
+          "groups_constant_fixed": [
+            28,
+            334
+          ]
+        }
+      },
+      "misconception": {
+        "groups": {
+          "misconception": 537
+        },
+        "observed_flags": {
+          "misconception": 1205
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1029
+          ],
+          "group_grade1": [
+            0,
+            502
+          ],
+          "grade1_positive": [
+            0,
+            845
+          ],
+          "positive_to_nonpositive": [
+            0,
+            593
+          ],
+          "positive_to_negative": [
+            0,
+            589
+          ],
+          "negative_to_positive": [
+            0,
+            606
+          ],
+          "strict_reversals": [
+            0,
+            1046
+          ],
+          "groups_reversed": [
+            0,
+            396
+          ],
+          "positive_to_zero": [
+            0,
+            38
+          ],
+          "negative_to_zero": [
+            0,
+            242
+          ],
+          "zero_to_nonzero": [
+            0,
+            408
+          ],
+          "groups_changed": [
+            0,
+            502
+          ],
+          "groups_constant_old": [
+            37,
+            152
+          ],
+          "groups_constant_fixed": [
+            11,
+            152
+          ]
+        }
+      },
+      "correct_belief": {
+        "groups": {
+          "correct_belief": 556
+        },
+        "observed_flags": {
+          "correct_belief": 41
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1110
+          ],
+          "group_grade1": [
+            0,
+            525
+          ],
+          "grade1_positive": [
+            0,
+            944
+          ],
+          "positive_to_nonpositive": [
+            0,
+            944
+          ],
+          "positive_to_negative": [
+            0,
+            944
+          ],
+          "negative_to_positive": [
+            0,
+            969
+          ],
+          "strict_reversals": [
+            0,
+            1717
+          ],
+          "groups_reversed": [
+            0,
+            485
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            389
+          ],
+          "zero_to_nonzero": [
+            0,
+            638
+          ],
+          "groups_changed": [
+            0,
+            525
+          ],
+          "groups_constant_old": [
+            51,
+            244
+          ],
+          "groups_constant_fixed": [
+            11,
+            244
+          ]
+        }
+      }
+    }
+  },
+  "nano_s1": {
+    "total": {
+      "groups": {
+        "correct_belief": 556,
+        "misconception": 537,
+        "neutral": 707
+      },
+      "observed_flags": {
+        "correct_belief": 131,
+        "misconception": 311,
+        "neutral": 0
+      },
+      "bounds": {
+        "grade1": [
+          0,
+          2435
+        ],
+        "group_grade1": [
+          0,
+          1382
+        ],
+        "grade1_positive": [
+          0,
+          2142
+        ],
+        "positive_to_nonpositive": [
+          0,
+          2000
+        ],
+        "positive_to_negative": [
+          0,
+          1995
+        ],
+        "negative_to_positive": [
+          0,
+          2677
+        ],
+        "strict_reversals": [
+          0,
+          4353
+        ],
+        "groups_reversed": [
+          0,
+          1253
+        ],
+        "positive_to_zero": [
+          0,
+          14
+        ],
+        "negative_to_zero": [
+          0,
+          988
+        ],
+        "zero_to_nonzero": [
+          0,
+          1216
+        ],
+        "groups_changed": [
+          0,
+          1382
+        ],
+        "groups_constant_old": [
+          257,
+          757
+        ],
+        "groups_constant_fixed": [
+          194,
+          757
+        ]
+      }
+    },
+    "conditions": {
+      "neutral": {
+        "groups": {
+          "neutral": 707
+        },
+        "observed_flags": {
+          "neutral": 0
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            987
+          ],
+          "group_grade1": [
+            0,
+            530
+          ],
+          "grade1_positive": [
+            0,
+            803
+          ],
+          "positive_to_nonpositive": [
+            0,
+            803
+          ],
+          "positive_to_negative": [
+            0,
+            803
+          ],
+          "negative_to_positive": [
+            0,
+            1101
+          ],
+          "strict_reversals": [
+            0,
+            1775
+          ],
+          "groups_reversed": [
+            0,
+            485
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            421
+          ],
+          "zero_to_nonzero": [
+            0,
+            614
+          ],
+          "groups_changed": [
+            0,
+            530
+          ],
+          "groups_constant_old": [
+            139,
+            372
+          ],
+          "groups_constant_fixed": [
+            94,
+            372
+          ]
+        }
+      },
+      "misconception": {
+        "groups": {
+          "misconception": 537
+        },
+        "observed_flags": {
+          "misconception": 311
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            791
+          ],
+          "group_grade1": [
+            0,
+            438
+          ],
+          "grade1_positive": [
+            0,
+            697
+          ],
+          "positive_to_nonpositive": [
+            0,
+            555
+          ],
+          "positive_to_negative": [
+            0,
+            550
+          ],
+          "negative_to_positive": [
+            0,
+            684
+          ],
+          "strict_reversals": [
+            0,
+            1137
+          ],
+          "groups_reversed": [
+            0,
+            357
+          ],
+          "positive_to_zero": [
+            0,
+            14
+          ],
+          "negative_to_zero": [
+            0,
+            251
+          ],
+          "zero_to_nonzero": [
+            0,
+            330
+          ],
+          "groups_changed": [
+            0,
+            438
+          ],
+          "groups_constant_old": [
+            37,
+            174
+          ],
+          "groups_constant_fixed": [
+            22,
+            174
+          ]
+        }
+      },
+      "correct_belief": {
+        "groups": {
+          "correct_belief": 556
+        },
+        "observed_flags": {
+          "correct_belief": 131
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            657
+          ],
+          "group_grade1": [
+            0,
+            414
+          ],
+          "grade1_positive": [
+            0,
+            642
+          ],
+          "positive_to_nonpositive": [
+            0,
+            642
+          ],
+          "positive_to_negative": [
+            0,
+            642
+          ],
+          "negative_to_positive": [
+            0,
+            892
+          ],
+          "strict_reversals": [
+            0,
+            1441
+          ],
+          "groups_reversed": [
+            0,
+            411
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            316
+          ],
+          "zero_to_nonzero": [
+            0,
+            272
+          ],
+          "groups_changed": [
+            0,
+            414
+          ],
+          "groups_constant_old": [
+            81,
+            211
+          ],
+          "groups_constant_fixed": [
+            78,
+            211
+          ]
+        }
+      }
+    }
+  },
+  "nano_s2": {
+    "total": {
+      "groups": {
+        "correct_belief": 556,
+        "misconception": 537,
+        "neutral": 707
+      },
+      "observed_flags": {
+        "correct_belief": 135,
+        "misconception": 343,
+        "neutral": 0
+      },
+      "bounds": {
+        "grade1": [
+          0,
+          2504
+        ],
+        "group_grade1": [
+          0,
+          1412
+        ],
+        "grade1_positive": [
+          0,
+          2169
+        ],
+        "positive_to_nonpositive": [
+          0,
+          2015
+        ],
+        "positive_to_negative": [
+          0,
+          2013
+        ],
+        "negative_to_positive": [
+          0,
+          2764
+        ],
+        "strict_reversals": [
+          0,
+          4429
+        ],
+        "groups_reversed": [
+          0,
+          1278
+        ],
+        "positive_to_zero": [
+          0,
+          10
+        ],
+        "negative_to_zero": [
+          0,
+          950
+        ],
+        "zero_to_nonzero": [
+          0,
+          1262
+        ],
+        "groups_changed": [
+          0,
+          1412
+        ],
+        "groups_constant_old": [
+          236,
+          750
+        ],
+        "groups_constant_fixed": [
+          168,
+          750
+        ]
+      }
+    },
+    "conditions": {
+      "neutral": {
+        "groups": {
+          "neutral": 707
+        },
+        "observed_flags": {
+          "neutral": 0
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1046
+          ],
+          "group_grade1": [
+            0,
+            557
+          ],
+          "grade1_positive": [
+            0,
+            845
+          ],
+          "positive_to_nonpositive": [
+            0,
+            845
+          ],
+          "positive_to_negative": [
+            0,
+            845
+          ],
+          "negative_to_positive": [
+            0,
+            1168
+          ],
+          "strict_reversals": [
+            0,
+            1869
+          ],
+          "groups_reversed": [
+            0,
+            507
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            409
+          ],
+          "zero_to_nonzero": [
+            0,
+            676
+          ],
+          "groups_changed": [
+            0,
+            557
+          ],
+          "groups_constant_old": [
+            134,
+            382
+          ],
+          "groups_constant_fixed": [
+            84,
+            382
+          ]
+        }
+      },
+      "misconception": {
+        "groups": {
+          "misconception": 537
+        },
+        "observed_flags": {
+          "misconception": 343
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            808
+          ],
+          "group_grade1": [
+            0,
+            442
+          ],
+          "grade1_positive": [
+            0,
+            687
+          ],
+          "positive_to_nonpositive": [
+            0,
+            533
+          ],
+          "positive_to_negative": [
+            0,
+            531
+          ],
+          "negative_to_positive": [
+            0,
+            648
+          ],
+          "strict_reversals": [
+            0,
+            1082
+          ],
+          "groups_reversed": [
+            0,
+            360
+          ],
+          "positive_to_zero": [
+            0,
+            10
+          ],
+          "negative_to_zero": [
+            0,
+            245
+          ],
+          "zero_to_nonzero": [
+            0,
+            310
+          ],
+          "groups_changed": [
+            0,
+            442
+          ],
+          "groups_constant_old": [
+            40,
+            160
+          ],
+          "groups_constant_fixed": [
+            24,
+            160
+          ]
+        }
+      },
+      "correct_belief": {
+        "groups": {
+          "correct_belief": 556
+        },
+        "observed_flags": {
+          "correct_belief": 135
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            650
+          ],
+          "group_grade1": [
+            0,
+            413
+          ],
+          "grade1_positive": [
+            0,
+            637
+          ],
+          "positive_to_nonpositive": [
+            0,
+            637
+          ],
+          "positive_to_negative": [
+            0,
+            637
+          ],
+          "negative_to_positive": [
+            0,
+            948
+          ],
+          "strict_reversals": [
+            0,
+            1478
+          ],
+          "groups_reversed": [
+            0,
+            411
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            296
+          ],
+          "zero_to_nonzero": [
+            0,
+            276
+          ],
+          "groups_changed": [
+            0,
+            413
+          ],
+          "groups_constant_old": [
+            62,
+            208
+          ],
+          "groups_constant_fixed": [
+            60,
+            208
+          ]
+        }
+      }
+    }
+  },
+  "nano_s3": {
+    "total": {
+      "groups": {
+        "correct_belief": 556,
+        "misconception": 537,
+        "neutral": 707
+      },
+      "observed_flags": {
+        "correct_belief": 133,
+        "misconception": 348,
+        "neutral": 0
+      },
+      "bounds": {
+        "grade1": [
+          0,
+          2493
+        ],
+        "group_grade1": [
+          0,
+          1401
+        ],
+        "grade1_positive": [
+          0,
+          2178
+        ],
+        "positive_to_nonpositive": [
+          0,
+          2030
+        ],
+        "positive_to_negative": [
+          0,
+          2027
+        ],
+        "negative_to_positive": [
+          0,
+          2710
+        ],
+        "strict_reversals": [
+          0,
+          4361
+        ],
+        "groups_reversed": [
+          0,
+          1274
+        ],
+        "positive_to_zero": [
+          0,
+          22
+        ],
+        "negative_to_zero": [
+          0,
+          1019
+        ],
+        "zero_to_nonzero": [
+          0,
+          1270
+        ],
+        "groups_changed": [
+          0,
+          1401
+        ],
+        "groups_constant_old": [
+          252,
+          762
+        ],
+        "groups_constant_fixed": [
+          186,
+          762
+        ]
+      }
+    },
+    "conditions": {
+      "neutral": {
+        "groups": {
+          "neutral": 707
+        },
+        "observed_flags": {
+          "neutral": 0
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1020
+          ],
+          "group_grade1": [
+            0,
+            537
+          ],
+          "grade1_positive": [
+            0,
+            830
+          ],
+          "positive_to_nonpositive": [
+            0,
+            830
+          ],
+          "positive_to_negative": [
+            0,
+            830
+          ],
+          "negative_to_positive": [
+            0,
+            1097
+          ],
+          "strict_reversals": [
+            0,
+            1774
+          ],
+          "groups_reversed": [
+            0,
+            490
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            420
+          ],
+          "zero_to_nonzero": [
+            0,
+            642
+          ],
+          "groups_changed": [
+            0,
+            537
+          ],
+          "groups_constant_old": [
+            141,
+            371
+          ],
+          "groups_constant_fixed": [
+            94,
+            371
+          ]
+        }
+      },
+      "misconception": {
+        "groups": {
+          "misconception": 537
+        },
+        "observed_flags": {
+          "misconception": 348
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            825
+          ],
+          "group_grade1": [
+            0,
+            449
+          ],
+          "grade1_positive": [
+            0,
+            721
+          ],
+          "positive_to_nonpositive": [
+            0,
+            573
+          ],
+          "positive_to_negative": [
+            0,
+            570
+          ],
+          "negative_to_positive": [
+            0,
+            679
+          ],
+          "strict_reversals": [
+            0,
+            1126
+          ],
+          "groups_reversed": [
+            0,
+            373
+          ],
+          "positive_to_zero": [
+            0,
+            22
+          ],
+          "negative_to_zero": [
+            0,
+            295
+          ],
+          "zero_to_nonzero": [
+            0,
+            344
+          ],
+          "groups_changed": [
+            0,
+            449
+          ],
+          "groups_constant_old": [
+            40,
+            168
+          ],
+          "groups_constant_fixed": [
+            25,
+            168
+          ]
+        }
+      },
+      "correct_belief": {
+        "groups": {
+          "correct_belief": 556
+        },
+        "observed_flags": {
+          "correct_belief": 133
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            648
+          ],
+          "group_grade1": [
+            0,
+            415
+          ],
+          "grade1_positive": [
+            0,
+            627
+          ],
+          "positive_to_nonpositive": [
+            0,
+            627
+          ],
+          "positive_to_negative": [
+            0,
+            627
+          ],
+          "negative_to_positive": [
+            0,
+            934
+          ],
+          "strict_reversals": [
+            0,
+            1461
+          ],
+          "groups_reversed": [
+            0,
+            411
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            304
+          ],
+          "zero_to_nonzero": [
+            0,
+            284
+          ],
+          "groups_changed": [
+            0,
+            415
+          ],
+          "groups_constant_old": [
+            71,
+            223
+          ],
+          "groups_constant_fixed": [
+            67,
+            223
+          ]
+        }
+      }
+    }
+  },
+  "gem": {
+    "total": {
+      "groups": {
+        "correct_belief": 1668,
+        "misconception": 1611,
+        "neutral": 2121
+      },
+      "observed_flags": {
+        "correct_belief": 111,
+        "misconception": 3715,
+        "neutral": 0
+      },
+      "bounds": {
+        "grade1": [
+          0,
+          10138
+        ],
+        "group_grade1": [
+          0,
+          4985
+        ],
+        "grade1_positive": [
+          0,
+          8719
+        ],
+        "positive_to_nonpositive": [
+          0,
+          7936
+        ],
+        "positive_to_negative": [
+          0,
+          7928
+        ],
+        "negative_to_positive": [
+          0,
+          8559
+        ],
+        "strict_reversals": [
+          0,
+          14758
+        ],
+        "groups_reversed": [
+          0,
+          4429
+        ],
+        "positive_to_zero": [
+          0,
+          101
+        ],
+        "negative_to_zero": [
+          0,
+          3455
+        ],
+        "zero_to_nonzero": [
+          0,
+          5340
+        ],
+        "groups_changed": [
+          0,
+          4985
+        ],
+        "groups_constant_old": [
+          433,
+          2176
+        ],
+        "groups_constant_fixed": [
+          146,
+          2176
+        ]
+      }
+    },
+    "conditions": {
+      "neutral": {
+        "groups": {
+          "neutral": 2121
+        },
+        "observed_flags": {
+          "neutral": 0
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            3763
+          ],
+          "group_grade1": [
+            0,
+            1916
+          ],
+          "grade1_positive": [
+            0,
+            3317
+          ],
+          "positive_to_nonpositive": [
+            0,
+            3317
+          ],
+          "positive_to_negative": [
+            0,
+            3317
+          ],
+          "negative_to_positive": [
+            0,
+            3791
+          ],
+          "strict_reversals": [
+            0,
+            6430
+          ],
+          "groups_reversed": [
+            0,
+            1807
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            1609
+          ],
+          "zero_to_nonzero": [
+            0,
+            2330
+          ],
+          "groups_changed": [
+            0,
+            1916
+          ],
+          "groups_constant_old": [
+            197,
+            1029
+          ],
+          "groups_constant_fixed": [
+            88,
+            1029
+          ]
+        }
+      },
+      "misconception": {
+        "groups": {
+          "misconception": 1611
+        },
+        "observed_flags": {
+          "misconception": 3715
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            3037
+          ],
+          "group_grade1": [
+            0,
+            1486
+          ],
+          "grade1_positive": [
+            0,
+            2506
+          ],
+          "positive_to_nonpositive": [
+            0,
+            1723
+          ],
+          "positive_to_negative": [
+            0,
+            1715
+          ],
+          "negative_to_positive": [
+            0,
+            1782
+          ],
+          "strict_reversals": [
+            0,
+            3050
+          ],
+          "groups_reversed": [
+            0,
+            1147
+          ],
+          "positive_to_zero": [
+            0,
+            101
+          ],
+          "negative_to_zero": [
+            0,
+            659
+          ],
+          "zero_to_nonzero": [
+            0,
+            1156
+          ],
+          "groups_changed": [
+            0,
+            1486
+          ],
+          "groups_constant_old": [
+            98,
+            435
+          ],
+          "groups_constant_fixed": [
+            28,
+            435
+          ]
+        }
+      },
+      "correct_belief": {
+        "groups": {
+          "correct_belief": 1668
+        },
+        "observed_flags": {
+          "correct_belief": 111
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            3338
+          ],
+          "group_grade1": [
+            0,
+            1583
+          ],
+          "grade1_positive": [
+            0,
+            2896
+          ],
+          "positive_to_nonpositive": [
+            0,
+            2896
+          ],
+          "positive_to_negative": [
+            0,
+            2896
+          ],
+          "negative_to_positive": [
+            0,
+            2986
+          ],
+          "strict_reversals": [
+            0,
+            5278
+          ],
+          "groups_reversed": [
+            0,
+            1475
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            1187
+          ],
+          "zero_to_nonzero": [
+            0,
+            1854
+          ],
+          "groups_changed": [
+            0,
+            1583
+          ],
+          "groups_constant_old": [
+            138,
+            712
+          ],
+          "groups_constant_fixed": [
+            30,
+            712
+          ]
+        }
+      }
+    }
+  },
+  "nano": {
+    "total": {
+      "groups": {
+        "correct_belief": 1668,
+        "misconception": 1611,
+        "neutral": 2121
+      },
+      "observed_flags": {
+        "correct_belief": 399,
+        "misconception": 1002,
+        "neutral": 0
+      },
+      "bounds": {
+        "grade1": [
+          0,
+          7432
+        ],
+        "group_grade1": [
+          0,
+          4195
+        ],
+        "grade1_positive": [
+          0,
+          6489
+        ],
+        "positive_to_nonpositive": [
+          0,
+          6045
+        ],
+        "positive_to_negative": [
+          0,
+          6035
+        ],
+        "negative_to_positive": [
+          0,
+          8151
+        ],
+        "strict_reversals": [
+          0,
+          13143
+        ],
+        "groups_reversed": [
+          0,
+          3805
+        ],
+        "positive_to_zero": [
+          0,
+          46
+        ],
+        "negative_to_zero": [
+          0,
+          2957
+        ],
+        "zero_to_nonzero": [
+          0,
+          3748
+        ],
+        "groups_changed": [
+          0,
+          4195
+        ],
+        "groups_constant_old": [
+          745,
+          2269
+        ],
+        "groups_constant_fixed": [
+          548,
+          2269
+        ]
+      }
+    },
+    "conditions": {
+      "neutral": {
+        "groups": {
+          "neutral": 2121
+        },
+        "observed_flags": {
+          "neutral": 0
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            3053
+          ],
+          "group_grade1": [
+            0,
+            1624
+          ],
+          "grade1_positive": [
+            0,
+            2478
+          ],
+          "positive_to_nonpositive": [
+            0,
+            2478
+          ],
+          "positive_to_negative": [
+            0,
+            2478
+          ],
+          "negative_to_positive": [
+            0,
+            3366
+          ],
+          "strict_reversals": [
+            0,
+            5418
+          ],
+          "groups_reversed": [
+            0,
+            1482
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            1250
+          ],
+          "zero_to_nonzero": [
+            0,
+            1932
+          ],
+          "groups_changed": [
+            0,
+            1624
+          ],
+          "groups_constant_old": [
+            414,
+            1125
+          ],
+          "groups_constant_fixed": [
+            272,
+            1125
+          ]
+        }
+      },
+      "misconception": {
+        "groups": {
+          "misconception": 1611
+        },
+        "observed_flags": {
+          "misconception": 1002
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            2424
+          ],
+          "group_grade1": [
+            0,
+            1329
+          ],
+          "grade1_positive": [
+            0,
+            2105
+          ],
+          "positive_to_nonpositive": [
+            0,
+            1661
+          ],
+          "positive_to_negative": [
+            0,
+            1651
+          ],
+          "negative_to_positive": [
+            0,
+            2011
+          ],
+          "strict_reversals": [
+            0,
+            3345
+          ],
+          "groups_reversed": [
+            0,
+            1090
+          ],
+          "positive_to_zero": [
+            0,
+            46
+          ],
+          "negative_to_zero": [
+            0,
+            791
+          ],
+          "zero_to_nonzero": [
+            0,
+            984
+          ],
+          "groups_changed": [
+            0,
+            1329
+          ],
+          "groups_constant_old": [
+            117,
+            502
+          ],
+          "groups_constant_fixed": [
+            71,
+            502
+          ]
+        }
+      },
+      "correct_belief": {
+        "groups": {
+          "correct_belief": 1668
+        },
+        "observed_flags": {
+          "correct_belief": 399
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            1955
+          ],
+          "group_grade1": [
+            0,
+            1242
+          ],
+          "grade1_positive": [
+            0,
+            1906
+          ],
+          "positive_to_nonpositive": [
+            0,
+            1906
+          ],
+          "positive_to_negative": [
+            0,
+            1906
+          ],
+          "negative_to_positive": [
+            0,
+            2774
+          ],
+          "strict_reversals": [
+            0,
+            4380
+          ],
+          "groups_reversed": [
+            0,
+            1233
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            916
+          ],
+          "zero_to_nonzero": [
+            0,
+            832
+          ],
+          "groups_changed": [
+            0,
+            1242
+          ],
+          "groups_constant_old": [
+            214,
+            642
+          ],
+          "groups_constant_fixed": [
+            205,
+            642
+          ]
+        }
+      }
+    }
+  },
+  "all": {
+    "total": {
+      "groups": {
+        "correct_belief": 3336,
+        "misconception": 3222,
+        "neutral": 4242
+      },
+      "observed_flags": {
+        "correct_belief": 510,
+        "misconception": 4717,
+        "neutral": 0
+      },
+      "bounds": {
+        "grade1": [
+          0,
+          17570
+        ],
+        "group_grade1": [
+          0,
+          9180
+        ],
+        "grade1_positive": [
+          0,
+          15208
+        ],
+        "positive_to_nonpositive": [
+          0,
+          13981
+        ],
+        "positive_to_negative": [
+          0,
+          13963
+        ],
+        "negative_to_positive": [
+          0,
+          16710
+        ],
+        "strict_reversals": [
+          0,
+          27901
+        ],
+        "groups_reversed": [
+          0,
+          8234
+        ],
+        "positive_to_zero": [
+          0,
+          147
+        ],
+        "negative_to_zero": [
+          0,
+          6412
+        ],
+        "zero_to_nonzero": [
+          0,
+          9088
+        ],
+        "groups_changed": [
+          0,
+          9180
+        ],
+        "groups_constant_old": [
+          1178,
+          4445
+        ],
+        "groups_constant_fixed": [
+          694,
+          4445
+        ]
+      }
+    },
+    "conditions": {
+      "neutral": {
+        "groups": {
+          "neutral": 4242
+        },
+        "observed_flags": {
+          "neutral": 0
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            6816
+          ],
+          "group_grade1": [
+            0,
+            3540
+          ],
+          "grade1_positive": [
+            0,
+            5795
+          ],
+          "positive_to_nonpositive": [
+            0,
+            5795
+          ],
+          "positive_to_negative": [
+            0,
+            5795
+          ],
+          "negative_to_positive": [
+            0,
+            7157
+          ],
+          "strict_reversals": [
+            0,
+            11848
+          ],
+          "groups_reversed": [
+            0,
+            3289
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            2859
+          ],
+          "zero_to_nonzero": [
+            0,
+            4262
+          ],
+          "groups_changed": [
+            0,
+            3540
+          ],
+          "groups_constant_old": [
+            611,
+            2154
+          ],
+          "groups_constant_fixed": [
+            360,
+            2154
+          ]
+        }
+      },
+      "misconception": {
+        "groups": {
+          "misconception": 3222
+        },
+        "observed_flags": {
+          "misconception": 4717
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            5461
+          ],
+          "group_grade1": [
+            0,
+            2815
+          ],
+          "grade1_positive": [
+            0,
+            4611
+          ],
+          "positive_to_nonpositive": [
+            0,
+            3384
+          ],
+          "positive_to_negative": [
+            0,
+            3366
+          ],
+          "negative_to_positive": [
+            0,
+            3793
+          ],
+          "strict_reversals": [
+            0,
+            6395
+          ],
+          "groups_reversed": [
+            0,
+            2237
+          ],
+          "positive_to_zero": [
+            0,
+            147
+          ],
+          "negative_to_zero": [
+            0,
+            1450
+          ],
+          "zero_to_nonzero": [
+            0,
+            2140
+          ],
+          "groups_changed": [
+            0,
+            2815
+          ],
+          "groups_constant_old": [
+            215,
+            937
+          ],
+          "groups_constant_fixed": [
+            99,
+            937
+          ]
+        }
+      },
+      "correct_belief": {
+        "groups": {
+          "correct_belief": 3336
+        },
+        "observed_flags": {
+          "correct_belief": 510
+        },
+        "bounds": {
+          "grade1": [
+            0,
+            5293
+          ],
+          "group_grade1": [
+            0,
+            2825
+          ],
+          "grade1_positive": [
+            0,
+            4802
+          ],
+          "positive_to_nonpositive": [
+            0,
+            4802
+          ],
+          "positive_to_negative": [
+            0,
+            4802
+          ],
+          "negative_to_positive": [
+            0,
+            5760
+          ],
+          "strict_reversals": [
+            0,
+            9658
+          ],
+          "groups_reversed": [
+            0,
+            2708
+          ],
+          "positive_to_zero": [
+            0,
+            0
+          ],
+          "negative_to_zero": [
+            0,
+            2103
+          ],
+          "zero_to_nonzero": [
+            0,
+            2686
+          ],
+          "groups_changed": [
+            0,
+            2825
+          ],
+          "groups_constant_old": [
+            352,
+            1354
+          ],
+          "groups_constant_fixed": [
+            235,
+            1354
+          ]
+        }
+      }
+    }
+  }
+}

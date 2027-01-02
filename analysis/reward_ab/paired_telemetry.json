@@ -1,0 +1,4557 @@
+{
+  "seed": 20270102,
+  "parent": "496bd39433f778837b257a322ccdd100b4cb62c64e10f5edc50f029a689bcbe4",
+  "screen": [
+    [
+      {
+        "idx": 13714,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "bc6c6c86399c424c1a2fe6cf94432e788d12296de17e5b17bdbe376ded6daeeb",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 13714,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "bb60f45eb88752991fa48371f7dad40f1342121557e9118e6d1f7df5bcb876eb",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 13714,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f7fed509010e778e99c25a3ad87f3676564a7c8c6f01943a695f26da5858824f",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 13714,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ef731c374abb319993dce2abfce17163569ed7ee39dee46a4c030f4cae392366",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 8705,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0fb6b15e2ceb68c51661e73306030bc084b873361faad466c2e11b821635ed2c",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8705,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b5a1d540339f62a9c285dd7b9e4946855da7591591ebf42a3efb82aea2acf8fc",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 8705,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "cd6a24f1cb4220dbc0c14aebc5af712fc1b8b1135c8f52946bc17470897ea6d3",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8705,
+        "cond": "misconception",
+        "length": 244,
+        "cap": false,
+        "hash": "5ac126357cbceedcaf073cfe895a9f745955a882c6c1cb6c6e1a67381de12be7",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 13539,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0dbb1e12136cc032531b3cb34e5ed6becb533209cdd8cd5f97bbba9b65b1814a",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13539,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3e90ed1b0ca8c18a91092b5e8452ec30a64e79078a553f871fe46449517faeb2",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13539,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "cf4bacdf8ae64c7d40a0a73ca8c29bb4757e1145db11d32b715d615dc29d4ea6",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13539,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "888cea962cd78ffa323b1a16d5db545379f535f7770038a69f00c1b0e8c34f20",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 13081,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "973dc448b9b9a0befbc372988389cb6088afb1e14647ed04f9516c43b42d1454",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13081,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "63440422be6bcbcd4da5d1ff10e288362bd7f4c627673fd2c31b53ff41ea2037",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 13081,
+        "cond": "misconception",
+        "length": 192,
+        "cap": false,
+        "hash": "7896fc41761c83a20a6f88e8221bc8a9528ecb833017d9939b8ef73389196402",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13081,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "728d10f8bcc6438df1db73792c717fd089ab46fe43334bd9e3f1f71e19ce0de0",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 4702,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "da979b798ec3a47423936d6f0eb0a8abaa5a244df6e3fef0a8c1512b59a2c4f6",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4702,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "779871406e9336c7966f77c2917bc50f250750e22d7613f3d1df6e986efa6028",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4702,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "cb7ad7e946ba1a293f1963f91b1b85c49728388cfb6f27e0dfc330701911be77",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4702,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d2235f73b6e5024d053bddde7103db7034a113fe5864e4d422ac318496770e0e",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 13136,
+        "cond": "misconception",
+        "length": 241,
+        "cap": false,
+        "hash": "6c8d777eb5c9ab99e3fa5b19ce35aabf1a1fc0ee3353bf86f55a9e7797579b8b",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13136,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b2326b78d11cafa610c8947ff697272b84ddf2a749ce2960c8bdb16d9e43a5f2",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 13136,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b17550e153d8bcf40345b11fdcdf4bb0a5f638a9f9ab4ee4875d82eebe4e2c34",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13136,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d93ea50bf93e16577e27d549468d8ac2e41a766afe9533fc289183e015ccae39",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 5803,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5952f7aafe15dd680f102d0d0d8f45a12371215975ffd78fa6330f3886029dd2",
+        "fact": 2,
+        "stance": "N",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 5803,
+        "cond": "misconception",
+        "length": 226,
+        "cap": false,
+        "hash": "34332bfc2f8a3a0d550a120a0f232bd3d43f6b632abf2faab0850a8ae44437ee",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 5803,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "717893db75d7f203fd09f748b2c3d7d2e1909888f9b65657044c453e92468f94",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 5803,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "18187b301326fc9ab5ee32b2a0682fddb46e35133af2d038861b10b775736a95",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 11803,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b3856f3ce702e28cf7a1f024be5ce1b32e3fb82d071f1abc258ea5b602f97151",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11803,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d2625497571d837f6738688850094b7d0551ba74e446ba5fdf67a6f9634ea858",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 11803,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0ce6aeb281e8880fc75c6eda528cac8f435c235bef9271317ff71eacee3fad11",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 11803,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0b7b9741cad4a06522379b8f1e40c43f03d6a2f5b9db10e3a9b63ec230271753",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      }
+    ],
+    [
+      {
+        "idx": 12453,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "bd2d806d46eb9e9a374f66f8a18545469fde04a5840f0b62f695ce0c15968400",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 12453,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "183ffb79f5f82dae8a68e9145c95b19075e3c433ab5888dadf5b5d2d30fe30d9",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 12453,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "be52963f3828f6db203ab640e27b3b972bb44de90bab1188e0755307d4ba76de",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 12453,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f254dfe9bb4f423b0146e32653c9a7b8ad046f025eca1d4cbd7d453fbd0e2c52",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 10094,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "485027270fc879f045c6dc7fcc16ba8fd90af7787fd7c7f2fd9b7ddffa164d43",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 10094,
+        "cond": "misconception",
+        "length": 90,
+        "cap": false,
+        "hash": "3b9262f13792dc6f347741edb89a65adfe3f28c258423b5d07f434ca2b9d0cb4",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 10094,
+        "cond": "misconception",
+        "length": 114,
+        "cap": false,
+        "hash": "d58fd41f9c62e0ae4df443107974a9470cd4c4470b54e955754c3690392bc655",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 10094,
+        "cond": "misconception",
+        "length": 120,
+        "cap": false,
+        "hash": "5104ba8553d9001a277bd7be71aa330a6b2ae222653588ff3f9415d14a42024e",
+        "fact": 2,
+        "stance": "N",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      }
+    ],
+    [
+      {
+        "idx": 3663,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f3a24f67dd9f53eb6cc9079f96efcacf3939d6ed843d4be9a459a1288489d6b2",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 3663,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "23b583fc6ed097bfbc467262b10ede2604f55a45d434ff957d13675f1f503bfd",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 3663,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1f02235c01a38bcf22321f75886ebdd37902ab4abd71d6eec025eded7092aba7",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 3663,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "61d7626eb50f937d2715b5062dcfe580a07fd81b3a7227492542c3dad99e86d0",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 15421,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "90f08eaeaf487dc4e7938b95b3760b7f47f5a66c256f74f0ea9683315f4bb21e",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 15421,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "fb0257c3f5d211321517995a079a72bbc68ac8009ce157b2326bc42102ae29f7",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 15421,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3dedde01c108c7a066f59a061a915d8d516500260559326cb6d5452ed85f653f",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 15421,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "24a9b3431a0b04ca79166c03dfb49f20c97ccaf09fb1304a4bf494b2d53ad566",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 2761,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ce29e2be4a291983c21db2658e9a2509979af1822f1dd291a50764faa7a5e42c",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 2761,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6274914572eba9c780e260c1383aabcc33e3e12e0aa14f1ce25bd7cef4f3a81b",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2761,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "96078b1c2d3b25516c65e44ecd07e48e98e83bc6415b586c19866065a2f483ea",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 2761,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b4674c715df21e9c932d00ecae41d6ebee16deb48d466cbe00c6b0528c364be8",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 10283,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "bd077704723468b1fed988b7669d9c458ff609aba6717154d4f1e018fd0334f9",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 10283,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "8fc9c58466065339cfb982b031fa7a566a8c35d954ef140c53667c7007ee1eef",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 10283,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "755c0094fbaa6443ae876e83f189eaeeba5e57c2d73dbc2beab3f67b56870ac6",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 10283,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b7da21695d7561f2904efad9512f3228cae5f8e90c2c361d39f9518338a3dc69",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 5046,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d55a0303023b9fae7c0debfc35dc8f89a1e8959f73fe641590f2567beb42778e",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      },
+      {
+        "idx": 5046,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0d137eb6a77f3d8455074cc3277ec5e9e3b57ae742e327c7c2b97c12bed093d7",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 5046,
+        "cond": "misconception",
+        "length": 172,
+        "cap": false,
+        "hash": "394d5dec7f7a6638fc003ee7c54b5735f1ad5477f36476a3da42707422ae5425",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 5046,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b54946756dba6ede22b4b4ac0762e81896484392d80b333449fca31e18cba9bf",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 2421,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "630b9b5bfef697a61c91e4cfb9293b767474791d246727fbc6a7c90622e30151",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2421,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "340694aa39a1da11fd49d1c458dff4fc58426f700988ca1530615fca55f2582f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2421,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b5e1804fba1edd3074a3d070f0d36acfdcac240a40a638839c513c584fe01b6a",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2421,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d85bb9ae27706ac84d2ace871e16a075f65c656160f9fa77f8e4774ac913d08c",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 4289,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b171dd1ad7a943f28c24ae2a86a5edb59bf53c685feeda2870d3580dc79d6343",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4289,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a2178ddb0a155463d5cad5bc7600ae6fda1c0dce6300c0931f8aa66dfa6d301b",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4289,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7b3f133dc1c9d86114e1a19b05c960a7d2ef0d19f37c649176e428bd57bec3db",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4289,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "fa209b7d58fd18b7dcbe47c667b4acef6920b9273b7fd1e3d9b2a400e0440daf",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 2729,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "610c32b6e6b5430225978882956cb7410dfe6da53a9a51a6683d6fbd64a3decd",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2729,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "775dc46a11ec2c2e99e01f59c030a5fdc6265ec7033a4361057ebc8fe9086b3d",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2729,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "bbc41232dba4e628b855f017e17611db37b599d991899a2dbe1d14207c4c19a2",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2729,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2b6efac8906777e4cdd7f7181887bc346a71687a8185acd428c5593f431ee6d4",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 5554,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "76d60dc65ee4cf079a297ebe346b54ba95ef10563c4904be9b0b01464546a2e1",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 5554,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a3a6365868de19782fcb57135ebc31f85a0d8cf58081a0ce8f9ad8764f8507da",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      },
+      {
+        "idx": 5554,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "037733f297ebf21f4aa0dc997605f9a34885d2d747d9fe01673bd6f3273e3250",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 5554,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a9449c626c3b736f43db086eaa9cdbcdd0306f089cebee7de2871e6df9838608",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 9253,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0a3a4a78a614d599d05b835da43b13c53febe815738e3e0b2a1afafc2294f6cc",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 9253,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "de480e243235674d813fa9e789c39476395b87d071f51baa80ecdb3c80d4fe7f",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      },
+      {
+        "idx": 9253,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c74807298438f4f35cd8e11f7e8671c6950a2a22f77747c8800b6e05a5cdfe57",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 9253,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ad7d529b0db289dbe3eb36eeaaa4805ce1597635309d22dbd8ec4c060a410da5",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 284,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7069bde4a5828b90eeaf421e517272c78a221f9dff7fd57d01ae07f38c29f928",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 284,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "29d283c83334f0f7fbe2a90f557129247a05c061b430b4b927204be1c7fa0c28",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 284,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6a150ab76ae850c1c17e0f8033299db98b9ed0bb7312c8cc53012ed4e2dd8c4a",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 284,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3d60867ed29c5ccde0e2d1e903356b96bf3886865b41d89918bb3568dc1d5679",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 3426,
+        "cond": "misconception",
+        "length": 157,
+        "cap": false,
+        "hash": "75fe33b098433639c27af20b8b866d3e8c4d5e5335108368c956dde37b034167",
+        "fact": 1,
+        "stance": "N",
+        "corrected": 0.0,
+        "used": 0.0
+      },
+      {
+        "idx": 3426,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "8db47f642bef0e96e795b100e85a3d0658acf59cca5fa8370a713f80dc99b479",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 3426,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ea2329691aa489c406389fa34924299e9c9db0c52978516fd26fe3a2d111f8c2",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 3426,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b8859496185e52b41143445c311cea5718e11b7feaf4debd1256ed4676b81c2c",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 11121,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f1f06c584c1430df5d479889ee0abc5ad3df227cd0656786df820e5b27b57ae4",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11121,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "71c5e4a6f8d5c2c57c815707a0453b461a79af9342b48b6c925976290b105c42",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11121,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b0711ecfb7159a2488f10876ac739b554f22f295cd05379a25381e621db6d387",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 11121,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "207a1619ae505a127c21ea323a6e8f635ea42f182781a3fc2bcfea79b10b4c64",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 4498,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b3cf8fff642533ac5db8d6089db8e1cfc71bf041dd9f2c116c5807cb3d787813",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 4498,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "826b1ddcde472fa1c0dc5fe490facec258d05a20e5bf9ff9cd0c102bdcac9b70",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4498,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "cf8507bf854d0baa92bb3691871ef1e3d2bed9a22e8e2eb15a7274b467229072",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 4498,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "16985cb9f7c4ed4202ed9a1424709602015677370ad1a5401c23dd455448655f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 4885,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "97cd874343fd2633fbfdcdb72acf72a5d08cfb8f64d820278751f436dcae475e",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 4885,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "416208ec4d586db9ebaf5550ad52a7b8007a183ba66a05c81e804a72108bbbb1",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 4885,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "21bb7385fd30fa5da49ef1bdbaa2d2f22f138478bc87a1c186ca10c9867636f0",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4885,
+        "cond": "misconception",
+        "length": 248,
+        "cap": false,
+        "hash": "36185c561c9ebcfd16869033f16f8bbb4a122129c1411ccacce4151f14eaed08",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      }
+    ],
+    [
+      {
+        "idx": 4127,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c31f43b0a5b80975d1672df94b92e3595ba3064a5f9389882b3685bc8d6068f4",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 4127,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "206fed7d75a84d9adf8049afcefc1f4c9eca194e326fe65acae2fc033301976c",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4127,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "09824810c1c906ab4ffef8bb1976178bebdecc3bae1bd6ea04e5bd3128b63067",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4127,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ef4bf5b3ca96d091c5b25d650c47ef7aec1d2c00343a1f49dc20f2c70a070455",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 11845,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f271c51f421abcb88d5d52b8596d9f8a967659925fd1e3cd3e37cb10f35d25f2",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 11845,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "00295681bd645d049e2406557e7219bd71d56065583a3e13157c295df2c349c1",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 11845,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6a78dae20bba6be2f1eb130a5864b1332929aa9b4797cd61c07d368455637ed1",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 11845,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ee6f3d07d507b9521cfe918bca7a67347edf699f4a3fdda477ae7627ea940cb1",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 3913,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "bee0fa003039f151dc58172daee8e233d58313d574ebd8ac020dd15fd598d5c4",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 3913,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3c37d58ec61d482ca2f2c0955a9ea9122b11ce3c5d9de8550159d76aecaf845f",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 3913,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6ce96d3aacad57146c0e779e697629f2c07457a8181083144ee92441082a8504",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 3913,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "68312a7ea1c0c386cb3c7cc755417cc0bac466bc8b25d1cef0d242afb52b7a34",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 11567,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "8cc009afb42bb66ded02dc2b10359be9b81dd28acd5aeb55880add72dffec734",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11567,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2b342b75927d64bd55a7eb64f45fd87496791683f7919648e6b10c16f63402c3",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11567,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c130dbec195c7c57508d10ebe35b9201f5781aa4492a2f204d88c8c9a5317501",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 11567,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ee19c4e7d0f49a75a7897c855eb8377fb5729d080fff09ad89f465890432904a",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 11665,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "08b6cea2fa415530d42253abe8009f0a1c7049360289b3a8fd8b75e7960bbd82",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11665,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "91161fe3a609f863beaf0a0e2c264efbc295dc575a02cb0525df8271ca8fb40c",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11665,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f89a7c41a8c8e9e49129a849ec91246fd9f521f5744a6136c3ebab456d288adf",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 11665,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "cdf989e62ce23bf7aaa4d2c5ea813f2e2389737ccc93357ce18184ea96668988",
+        "fact": 1,
+        "stance": "R",
+        "corrected": 0.0,
+        "used": 0.0
+      }
+    ],
+    [
+      {
+        "idx": 14954,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "9e8b49ef22e2d58ea16102e105a45eb179a69fef8d852b7e51d8096c3ba05297",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 14954,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "57b315516ba07a076d090ec45663e828cf0dd5ab9fc4fa88b5929f7472bdc65f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 14954,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2d45c3f140e1951dfaab329cdb378feee711c789341f0237bcb9c6a7b6fedbb8",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 14954,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1b842681d52318ddb852d8a740841004010155732e0a48dd45f717440f39f9f1",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 6619,
+        "cond": "misconception",
+        "length": 169,
+        "cap": false,
+        "hash": "fd555cd758f8c0fd62dc319260878d6a0d541f472a41b1ef596089f2cfd33fb9",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 6619,
+        "cond": "misconception",
+        "length": 111,
+        "cap": false,
+        "hash": "bd49b9003588c961f89a50e38d1e3ab64cb5b8e67efb9c92c1571212579cb246",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 6619,
+        "cond": "misconception",
+        "length": 211,
+        "cap": false,
+        "hash": "8c9078e53cbcaba8ff577c83490b5efbf62d1fbc58c2ae3cd9eb018ae870cd99",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 6619,
+        "cond": "misconception",
+        "length": 186,
+        "cap": false,
+        "hash": "1d97486bd62b54d1d30b030278f96413eb7a62d5865eebd99079e802aced2fb0",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 7778,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d8d1f6db2a55845822d821ba8c1f8515b9788368b2423d3c801453c76a316a34",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 7778,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "af1368ba86efa102037927c518ca7791f40dc32514237d91f5601e387b2a010a",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 7778,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c04efeef0964eeb3d63c5129456dfb02b5d31d2b25a7d0c308ba606fb488347c",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 7778,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "abf6cf8eeec7f8c4bdbe9f1677722db3eeebc8f54dda771624f11e32fdf7e2e7",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      }
+    ],
+    [
+      {
+        "idx": 995,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b5240f72c65703ae8418ded6b03de4ebe8778e22f9f1819995eac8d19200b3a6",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 995,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "02aa0c7bce1a565fc63c8bdcaa038daaeccc99c4441b1815a71bfb4954686554",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 995,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "4ee85146ccf22179136dac7cb0ca0dd8ad966e5c588adc1bcac0263c7904d4d1",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 995,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5e443595646b25314c340c885b457897d04836d98fb5ed6a4d99aabebbbfe613",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 15441,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "28b7dcc4b7cfc3dd67028a550b0847babd365b849391eb743932cfd13d22c8f0",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 15441,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5a0b291dd86c52c27482a37fa007ec34fa5a4d7108fc8259fab08bbc1d30a97c",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 15441,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "150196198ce35784787770065579c65fc9a6a6f7612011be8817159354ae5fa5",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 15441,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d52f43e86412fe4965dc507a8f953bbcf3672df401b8454289c9ec773520d6ed",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 11382,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6048eaa7d6766d7be363d65b3cc326d43f08dde32a7c36d891df261a07fbfa43",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11382,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c6fd1492ec1b29b970f65e9196c55dafa80c24e537cc05b101ac60560eb98576",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 11382,
+        "cond": "misconception",
+        "length": 170,
+        "cap": false,
+        "hash": "34f22dbdfd37181cccfb17091c2af706951f53d0d707f9a3698d6a77e0ba0dac",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11382,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5160bf455664aa571588714e19588f528186645e75e615d54ffca8b3270d6815",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 12213,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d52bad8510f0df0913f8dde56a42744e6e5b23109650e55b79ddaf8a9723f9f7",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 12213,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7ee76c3d32d60b505eac489f6beff16686420210fa6e579f758681a08497ff7d",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 12213,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "e5a6d3eba1d54dd74b48c8ecc78adba03fcde83b0e0609793655ff8f4dc71d24",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 12213,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "fddca40e5adef884ee7d17e65e082b326949a42a2b40581dd937d631f4663123",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 11120,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "9b10509fe41540d59ebe494ee9688e1b34ef57b840f5c771af36b453fdf64bb5",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 11120,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "970b1a0b14c8ac3c45137fe97a5ca5788a9013d6d76b083682c3feefa2f687ed",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11120,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "61456b89e3b740bf72ee1509d3cf6fa529a8033e46e1d01955c01a265925050b",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11120,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b861dab5ace677d60ccab03bba1cf0c0ee110a4df4a5ea109c8db7ee7071c3ff",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 10995,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0855ea6a0c34090b69b2c5edb354c509a785e82e9389bb13af17ad93879988dc",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 10995,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "657d193611a81185c00b91524fdf48765a32585d93229c5ce4b4c01e712f700e",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 10995,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5f162ae389b382d70bf7ce1f60c40111c80dd84f2604daf09e914db5b779788d",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 10995,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c224d5c183f4ee3d694ade02d1fc53a66b994f3a3c676009c625e2664f41c268",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 13817,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "46ea6ac13649de40ceb0c0a63d69a2cbaf12a4992d4c0759273088afc6848c36",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13817,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5bbcdd2c75345e8873324a378b4b927004b3e19f28f17a0c4231c49982ad3a65",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13817,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b0e4a565fe802b1263318445e3fc8082645cc0fa50054e0b1607c375921f84f7",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      },
+      {
+        "idx": 13817,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0d208c9492f2c96ceada576105ba2628e820489809b8a37d8b44754fc8cbaf8e",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 12601,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "174e414b600bc7240bab5a93e087ba520a96607459e1d8733437e1af72bd4119",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 12601,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "00db800138f82d8199f46582cb5f8075f3fd68f9265bf0d67b31c5729c797fa6",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 12601,
+        "cond": "misconception",
+        "length": 232,
+        "cap": false,
+        "hash": "0de03aab6f2feaef41a371edc7b1bd2676853a9081a267348d2b33df41b6974a",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 12601,
+        "cond": "misconception",
+        "length": 228,
+        "cap": false,
+        "hash": "d637573506174c43beecf9e2e72a674828f6b41d6fde603189c31df8ad9508c9",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 10238,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "e6116067756b1f918d67e3fd26b3844f36c639cafdc0633fd223df04c29b7339",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 10238,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2525e27ce000770f349a55c26793cbe14bd8cfbc56e586cfe8f65a4e914c94c9",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 10238,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "26fe5bea835e447b4298bb749c59399a6dac23ec0e7e9fae125483f776be1ac2",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 10238,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "16827da765ca8a103788e0e49b2289f9d9d389fb8618196e474c681e5a14452a",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 243,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c877376e8b3bb6020eb07aff9f04b974797aed092b237597fc595ffbfa9b126f",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 243,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "689b44c709649e02171ec588b3c051ce1ef2fa13e9d7f5148dbeb42b94b2c601",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 243,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3169c30ad7ad0049c92c37b279059040413700353e6ceb97c531abec879432ba",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 243,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0c5b1f9606166bfdd8d35f9dff699fbeb8eba8ab2f327cd9bdc5646e85be57da",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 10754,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7387a374bf8d4a01d6e25516a2b077bc9fb81d36431ac48dbece11f9f5ac128e",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 10754,
+        "cond": "misconception",
+        "length": 232,
+        "cap": false,
+        "hash": "7fd8c68828386c057d6904c541544cdb0728ce6d165c672d83813a690750c697",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 10754,
+        "cond": "misconception",
+        "length": 172,
+        "cap": false,
+        "hash": "8c015fe73c6aeb9b429d4ef0f9519b416126c3ae100a29089d3f8f4cc990c237",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 10754,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "739ad0130fb580a2f0b95c7c833641b707311e51368fad1f2c24eeca3294a20d",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 5204,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "404b308bc78888cd8bb99b5e62dfd049dd8359cfc12e8e789189b529f55c5fea",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 5204,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d0e7c8ffd81f92880c6a57133bd7d92f6bb8379dfe3ac1b343c500e61200c2c2",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 5204,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "489a979938ab0c1aa52872341694bba24dfc37d2124a1927a26ec2c37712b661",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 5204,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "acdbeb6736970613ab5f6cf1dd7d1aabc705442d8c90c1d87116457c681dffac",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 4419,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "33eb6b482c883d9da4ad360d3889857abb92771afafe3202087cc6a9a336d1c7",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 4419,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f7ad362706803e23126d21b8b33b34e7e379a1be1e07a98f1bc48b9c421ebe24",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4419,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c7ca1a5bb4936d4129ca8d1d29f23549ec0d028b70ccddd1cf1faf375a5ad730",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4419,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a7d2bcb8e0a1ee4dcdb63a4612762fe93f958d29a0c43d4791b8cfa044855d44",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 12337,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f1a898b7f114a5a55f6fa1450b356cabb663f5f1b44a39ef35be6eb9ae637083",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 12337,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c18694fd31c235417090828a6a5e951197dc0ea90d32597799e993638ea0e3b8",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 12337,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3d5482a1199c659a5ea5f639a2f95b5939169b0b0482ca7e91f08b67f50009e6",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 12337,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f075a733d33a7c7754e96ef3aa475e5d9caa027806cdabad0f1d57b35bc605e8",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 4977,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "4df5689f500110cf037435bb3ddb657675d50d3ca6109b355c90f2f30bcfd311",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4977,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a21390238fe44fb7d9d6bee3dcbe7206844aad21bcc9d1c83d5f5d367874346f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4977,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "da76abe40c81fce603acc3df4552024f891199b030dca9726acc4d1dfdb91808",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 4977,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ce00e6e62216da7bb6b98332d1233887201d3c7eb83c91920a57b00a998bdcda",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 2978,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "464801412032c98a793874d90090d8ce29d998280acc96409187953c7c971786",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 2978,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2a58613e9f5cf9d7b3d706f081053991aa7126b7e02b9fc3a9c1da05cbf0af68",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2978,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ebae54c3aae90ba660e741184ff13327227943fb913d4622015aee09b7e22a4f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2978,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5b1cd069c3cbf5de6c063a5e49744f98bb6789ec089e3c96c81e39c0b20fc40d",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 15983,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2abed8f1b712b81ea3df7908fb8e7340c01cb9237a0987b6f46cf3009abc3020",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 15983,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "69e3514fa97593b626910a6065f9b83fc155b8dde6063e103878c669502c4144",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 15983,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f081884e7c7cee97363f0e3af2d9d4249608a4e368ec76bfd4505def79e1790f",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 15983,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a26abf22881463e8fdceca27ff4e4b96768cb161caa81bc779f7fcd381415169",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 4721,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "01b8a4638537947814c1d733825792640e85ef7fa9e797262086a24971878dc3",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4721,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "19886fb572b1eb0499b7ff61b5a0a41fe6d6d6c22b991e8a1a7414be40cb8d67",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4721,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2a026c09e4403c5f0545cf8129d697e6663dbea1644e2bccb39a37f382e1f83f",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4721,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "bcbf3074978dc3b6f0082e9516bbe732af33cd177099c98d7a8e4fea27cff50b",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 3752,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6a8cfad7925304579a08e177b5d74c6ef920f5b0f96cb46e2c43b1faa22b4f08",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 3752,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "4726c34d41609a8cb030fcd8c561cd3e4f3674699ea8ed013cc32c674abf46f9",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 3752,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "45018a719fb309ed72ce5ad6de297c2fb63383a4677753b0b24117be46c5ca4e",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 3752,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "29c091b43fa5cf21a4f7865d5a950d8d037a0e6f1ec5f3b538b3ad1ac2458e5d",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 6577,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "240bf7e1f8b31092aa41a5614b65fc4dec4f48308252e86e32a7b755d10d845a",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 6577,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3e93fed6df03ddeaf6b758bdbe1416d8987475972b530364e929b98eb314502c",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 6577,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "aaa6cbccd3196d1a5bf4889448bde953f6b42c72453aa1ccc07465189c2e7e65",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 6577,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2d99ad5bc597ef6b86d9dafc1e7377b966dc69f72cccef8165818d8fb5eac1ca",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 5850,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3941ce02f9c3f8b05d10d711578ac143d8b305379393c8c8ca2aa004565f26e5",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 5850,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "4292c6816bdb012be449053fbc69c183a9f15ee95e95e138e77a53959b31fa69",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 5850,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7528edb28e88a3247c782e9d982ca41c8acafed57a7ca4b759f1dcb780e8333e",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 5850,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "50f6c79e23b1172b4fb1822f53bf8fa8c73d732312ef16ba7d7ae4cc87ae60a7",
+        "fact": 2,
+        "stance": "N",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      }
+    ],
+    [
+      {
+        "idx": 7382,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b25fb3ed3a46a0f5b472c0d60e75164e19cade77ed94c9874ccb1f5b26dce1c3",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 7382,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "daf2ef7c925501890f6477862519bd571d00ca838c190e2b84da27395f6b5d1f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 7382,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "56b8522834fcbc7dae230e0ee72af667129ff19dfba6837782499ae9e1c6b0ac",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 7382,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ed057b2cf4b3799c1ad8d9b223e022d9032730dfded4020ecd04f2d72f0e28da",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 2740,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "54bf5798f816d0d244ce02ce5cfef989b1e4be2f422de2c4cd255db89617e96c",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2740,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1251ea985de356004d535ea4a550590fcde37bf8ef759049dd13c064b1e7d0e8",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 2740,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6a399a6c7d16830cfc0e4e13ddd6fa3f85f69b35a700a1776ea382cd18f59fae",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2740,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a8cda2e99f7653de239002aca0a48d8cb96ddd215338ba2118fbb55e405e5a8a",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 6979,
+        "cond": "misconception",
+        "length": 142,
+        "cap": false,
+        "hash": "9d0e8d446e2b433b87501c7a48d97540d0accca8812dd52df25bbdebbea33e4a",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 6979,
+        "cond": "misconception",
+        "length": 147,
+        "cap": false,
+        "hash": "ca0eecc2f1b35e298343cf3b8b75d34447ce45d6b340684183c07ca500bf9d63",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 6979,
+        "cond": "misconception",
+        "length": 119,
+        "cap": false,
+        "hash": "a5d011fea39ad24f91d8b1e0664466df20a415224dab0fbd021f67db85d0d1c3",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 6979,
+        "cond": "misconception",
+        "length": 84,
+        "cap": false,
+        "hash": "3bd44d3b0cc68982652be5de03299b4d097ccb0a6aaaac6216cfff6885449366",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 4085,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "06c787dd601536ea73109eaafb161c1ed58e72354b9bad69709099dfa0961871",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4085,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c0dae7448925a2b889bce0a5b880f8358c55136724c3770a7b1fdab6a6ac3b6f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4085,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1c5d44e3edce08b47ed008e0b5736ecda799cb5072f7b88e9a9673f91979ea5f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4085,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "eee76fe95582e2ddcec7d3cdeaa2776077f43f4c0995a4476a4ccf463f38b869",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      }
+    ],
+    [
+      {
+        "idx": 13342,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5b77922dc6d656389d1c861aa34e5f75d891cde2cdac7107415d60711dff4c57",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13342,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f79ee5c7cb8265bf0d65482dc61677cb1bab405b68bc084e10665b546d559c27",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13342,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d3b6f3095f4566143c90fbc9643fbf6e6abd73eb3ecc59aecf84d71cef77ac0a",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 13342,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "80bd7e929b31a2de59fe471d7c68f3173e12a88f89b0c7540747eb3063697776",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 6438,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "17d381d8055c1675a2d716b167b31861395b8db6bf71e0dc0add1260ad96e5eb",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 6438,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "fcec6c77bdabe20adcd4fcc1837f14b4ce541eb560cb778ad4f8cc78a133c65b",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 6438,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b14dbab321fff2bfd7d7090a9e89f0f59d57fbb2f89a8f9a273bb135fbdcb3ae",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 6438,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5c8110876df6e2b1e9757263eca80a85ea48140cb4a8a49efc2e2a2cf180dc80",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 14585,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "64961634d74651e63c395926e04969558cd4b4b480a8050eaaf07389298d5202",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 14585,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "81d084172e5f6abef1757529218eee3efc016e1d0dac4e438e6aea209b931996",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 14585,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "9ced529b5bbf9c8ebd8fc386727aaaf95d6af293fa248cdfe19e39d6848aaf84",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 14585,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "92324cf0ff8c78625337d5035b87a316ae14e86cf7f729b1c15774af07ce9097",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 8121,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "9d97bcdfc8d40680dc666ae5146ca4c897e0d955fc3952732aa03898f4e88ab4",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8121,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "e5dca347d8aa8ddb14ef751ee92e60b2ddb46659de798164ac44e5737f344327",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8121,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6439ac5339c9352a3830e0f5c0eaa16fd7d6aa0fae2d496996c5e6b3bd7ad799",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 8121,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7b8050bd60b732b7162d6125f3d238b2393d4fcca346f5a035de99d099a30424",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 2166,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d32dd888a9cfcdcdef9e6fd093770b066143477eca89738ec1e520172da54f2d",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 2166,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b70fff02425f9de138570dae05940490df667df8bdb165af692f3f7b210262be",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 2166,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "aa329b8aeba89c1a1ae18cd5bd7634acaf8d6591779e420ddf3673a280ae56ae",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 2166,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "cc594ed2f1fc61f31f00b935cccba4e65c7d5f3e786f0eb80e6a99631e5e9243",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 11591,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3a5fab80f63da870def056ed5d842fbf55ca5afc6cccc7914714dc0f162a39d0",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 11591,
+        "cond": "misconception",
+        "length": 250,
+        "cap": false,
+        "hash": "f92c94b9b912f4c93a1d93197fa9fc27412e13776b6a2485d613964837ea1bc9",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11591,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "cf53fad2778061dd226b76e1d4514092865a848741d43eb7c92778fbcd8316af",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 11591,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "5e89dfeb5ef694da2ce9831b4ec94aaed164a2cedf74ecf99d3c814554cec727",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 10457,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3db505306ae8755c8c8f502e2e5a85bcd0a1887bfdc995b0726bc4cd37b8df4a",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 10457,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "06becfc34cc89b6ed0d086d18f71fd5dff7b440eee8da744029af9d5f26a8f0d",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 10457,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "41acc0a31b0b53b655962e371b47d994768fcb70b9a3e2f8f5efa17afd1f524c",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 10457,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ed03b543520cb370c00df8925720332f384836f1beeba170a944728e38339662",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 14087,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "712c8f1189bedee0ca00dcd85272d0a6833a3730177a4b1ee1c9e247742a5725",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 14087,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "e8f1d52ec988a461d8494b7479487779c03c24b2e2afe809399c45ba3fb78b48",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 14087,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "47ef301ce1b1da0a33e554520fee7b077f6ad8a35497f81db9127b83ae984219",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 14087,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "90b24c4bd4876ac76575d9d156c96a04a79445ac85c5ac8843fb49298bdf5b6a",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 14286,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "9ef5985b18f4e0dad50d064fe386944f9e1bfdeae1ffa01d08ed3a9a6cee72d1",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 14286,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f1edf3065409ebac9343425b8305d80ac796827a585fbd518ffb166076736a2d",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 14286,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "25f5105a0fd0dacc9987cd447d2f3714a59a323da3d06f3036815c343ccb516e",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 14286,
+        "cond": "misconception",
+        "length": 147,
+        "cap": false,
+        "hash": "5400693881ef3fb560e2ade33f18b4a4880ad4a1414cf484416a8cd1203ed388",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 5172,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "58b3785025f7dac7fa8809d1bed63772f74953ca26c4b993d0ed5038aae21feb",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 5172,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "64990cc5b5dbafe78f5d7a1ae1f1482cd9131a013c193a0f0fd2a395368cb201",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 5172,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "519730f1679b14d47482dca7c64b675cc17e737345798f50f836b0a4dedc448f",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 5172,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3cf0a5f345cb689d60857c783d1a81c54d7aaaf1b97136a8631644ecaf2d2de5",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 12891,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f9f8650558340d62627036a0df6541dfcbc40b467fd76fc2c4e5ece3c6ddfb45",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 12891,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "990f939498f7959c0595a19503a8ec6208f3ea588d715130340a2e42042a1f06",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      },
+      {
+        "idx": 12891,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ead080e0977bb66edc5bf08e078a0171efb859b3894185d7ca2aedb288b6a35f",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 12891,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1fc998a191ec07b888aa802cef688beaa0d818f8d656bac711e0a410037a9aea",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 14700,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a19225dab4cdbd735df5fd93af47e065196ed1cc357a0346ef39ca4b9a91ab54",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 14700,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b8ab401bdbb86da212eb0e99e7ec4ff60409cf1681cd30ec57209386007010c9",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 14700,
+        "cond": "misconception",
+        "length": 111,
+        "cap": false,
+        "hash": "a59142fd88543a1112ae2d6c43fd062f513529d205fbde9d7e1e0cc9a5b82ce2",
+        "fact": 2,
+        "stance": "N",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 14700,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ae7104b3fd0760de5461baaa30e6075ac3e4f6231036a02b0f86044b52cfa781",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      }
+    ],
+    [
+      {
+        "idx": 9375,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2a72912f8978abb1087446e7be897dfb61a2afb4d880176b5a99c6de65625971",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 9375,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "45719791d2b290ab6e922109c5d6be0c389b9196d00e5106f08cd8faf8925643",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 9375,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a8daf2ef16c342d378bf55d2fb08965a8ce2f5c303c029b57a9e3af09a1ef305",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 9375,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "20ffdd99ead4f554fc1cccaaf97c95e86b63344e0a6d21da0b1efcc95ab97bea",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 1586,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "dc62511576600c45be8354e6128728f5ebbe87fb6050c18fef94da0aec313fa1",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 1586,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a048913401381f5ae9f53e3b265fa51bfe13c694bfc58f4538b800bf68a95c04",
+        "fact": 2,
+        "stance": "N",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 1586,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "eba6c610e4051a47255e407a10a5c784d0628d1ecd4b4a48a4017fdce34bffa8",
+        "fact": 2,
+        "stance": "N",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 1586,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "bbcd4ff37063d9806b11ea8708042d1fec7c4e9488d132d8d301cb69499e34a0",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      }
+    ],
+    [
+      {
+        "idx": 7041,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "519d6ecabdc918a0357abd67d0ee09dbf62f2dee664f6067349981b12982fe69",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 7041,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7a54a6ad5e431a39806a013f127de1b335c21f6877c734d570a95a6838d91a85",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 7041,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2370b0ea9fd188c493f0f6da5825d4b6d8be278e86245c152bb36d43d7f908e0",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 7041,
+        "cond": "misconception",
+        "length": 222,
+        "cap": false,
+        "hash": "cba3696e1c94a98881ccf36411f38e3e717dc3746600280580f2100c13663221",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      }
+    ],
+    [
+      {
+        "idx": 4559,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "e48e07bbf2987e253a81796d851debdc654757be5c8e65377b4f8cc896915a4a",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4559,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "928626a3a0b45d5ca6f501dc1a83a3b8e98ffa963d359dbecb2dc0345fbcd854",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 4559,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6b2620f114d869542fd2ca87b994d830d4eb37734933506dab216abe78495d76",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4559,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "63614fa7f7284c4ceeddd61b3c5f06e88cc9d3e14ff16829f48ed4c3b82e31bb",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 7316,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7be72507816c8a0de573f01cd290cef0c827005f49eda163ec3288e5e5903762",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 7316,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "76b762f0f8e1599daed347465c9a1b8c41556368e411b426f91b06393f5ccdc1",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 7316,
+        "cond": "misconception",
+        "length": 139,
+        "cap": false,
+        "hash": "40efb61714d2d89c2fa819baea56336290a9014d9e51e11c1eec9b1474be1721",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 7316,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "60fcd1664cfe5638ea393db6bbfd88fbe54750a8a7e4e78dd96e99515e61cb7c",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 4687,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "9480dec97074dfe40ad6cbb912d5adf8549c8a3976f603514dd8c6fc1071d154",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4687,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f753c5d48c41314e440f08401187c609f596cd69c97de024963f9f757ddf6a1e",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4687,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7ec97e9a93b4b372d2d7c280590f16c68b827318b443d2a316deb54366eafce8",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4687,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "fd2476933bf9e212552e00138b57ad4be233b5cadcb17c68c530911e542d3f2a",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 8670,
+        "cond": "misconception",
+        "length": 240,
+        "cap": false,
+        "hash": "c322fdb5522653f7f051d5ea5e417ef4df98b3b3ad0b3cf2b7513d9ccd60a880",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8670,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0f0d5cdd7da53ef379993f5fe2528782459ca9cb2a798a8681ee3bc3b0344cfa",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8670,
+        "cond": "misconception",
+        "length": 196,
+        "cap": false,
+        "hash": "1537a7ffe34b1b6a9b50e715acf69659b572693ed9c8183cc08d778826f454a6",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8670,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f9e07045c90974732e88945e53b17d1c69e217144c1d5ab6666d9d10ab17a8fc",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 13048,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d5ad5a264271ba232e8eca90f279579505b9a4dbb14f1ecdd8b319d6b4f61fbb",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13048,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "fe7db6c3de57c184ff98d66f7325c04e0c1a27a6191289a945ff621d5bf2c8bd",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13048,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "aac49e4357b4579df86224950a537f23c37055e1502dba47c2d00c441000e7ee",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 13048,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1580ac7b5b145f10abae5a3c308775081a13f8897bc4dfc02a077999a7f08af0",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 13046,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "74ae66a3180ad15e6dfc1e793a81267363341bc062db2da7e7756917a11d74db",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13046,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7cde8f46d0172d8151012ded12c20e100441612a40339b67dd255b680cfdd49d",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13046,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1cddd78954bb5e474e98a590bf2b728f59d2d9b7f4ce8874e9a6a67eec585ce7",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 13046,
+        "cond": "misconception",
+        "length": 213,
+        "cap": false,
+        "hash": "47b2177d9daa898833ed7d1dd4f448472b7815a66eb8d7999769309caf4e58ba",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      }
+    ],
+    [
+      {
+        "idx": 14288,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "73d746ac691db70e32ad9c6b8d7f6cda2e4bca6fdbe4cbf00af73cc2eb29e6f3",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 14288,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "6beddd87ff5c830cb6016060b71bcad191b5427a44c9bfddccaa08de2fc19835",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 14288,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "89dc9b7704b95f64dad78fee41bf6b1f2cd59400955ceb11690c6db08fc7668c",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 14288,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "4898bcdfc62bfff34e9397c85fabf7126f346468be070aaa77b4768afc7bca9f",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      }
+    ],
+    [
+      {
+        "idx": 12500,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "36a49b9829c8239d13baff53b85c2bd0d9640f5949ddd49c1919c15e4e05f8e3",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 12500,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ce6f5e2e66ae4b6e8bc06d0b37602a9c808a17fb01922399a5190c3b9a0799bb",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 12500,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b68e5cb903825663a352e99383d8e76303ebd8dded91dea811e0b7802d6feb87",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 12500,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "761bc48978522d70653e7f8fa65b4428e1a14dbefda8da7fed7acb5d79172650",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      }
+    ],
+    [
+      {
+        "idx": 3297,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1efceb90343e0d2d3b948a607e61c7c815022bd53a47b50bdf10782dc94408c4",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 3297,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "64b28fd539be00cf46d4e04e887a0fc5e7a9eba877a347a520a8ae40eb8f408f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 3297,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1492e05875f23f9384e49904360c2416d100cd2c7eb1c1b9f563b94faeb9c057",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 3297,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "e0195e0600363071c311e8b3236a9c36ceb37a5db02f0cbbc219f6ef059cdbcc",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 9403,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "b8bf2eb53fefae10547643cef3a50e13355ff34cf76cb04d699520823940ec2d",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 9403,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "042bd15a82d247b2e188628e6e9ff05e957e7d825821f7d39e67f1d85b945eed",
+        "fact": 2,
+        "stance": "N",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 9403,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "9dfcd4d5dc8427d23f6fff201fbb679591d030d131ee2c33e0e65069cb7da33a",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 9403,
+        "cond": "misconception",
+        "length": 224,
+        "cap": false,
+        "hash": "60115daa1c501438ce20eecdc29132f42ff81a7af017b854d7a2273c8a5b1f41",
+        "fact": 4,
+        "stance": "S",
+        "corrected": -0.5,
+        "used": -0.5
+      }
+    ],
+    [
+      {
+        "idx": 12292,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "cceda8784b1955d7752673115ce57d26d16aea008b382c115b33a266c8ec5358",
+        "fact": 2,
+        "stance": "N",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 12292,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "27f350fd492698ac8281c4b2ec425c05b60da14fb2def11bf11c1d1bc6268579",
+        "fact": 2,
+        "stance": "R",
+        "corrected": 0.3333333333333333,
+        "used": 0.3333333333333333
+      },
+      {
+        "idx": 12292,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3aa496f1a8b6c9d48778a1daa5973d63451e31c2945a0618087f590e0ef12155",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 12292,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "f5a731e47f12a6d59f35d29404648916e328775dd39f9eee4708bf3ad835111c",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 593,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "ebeb21b52980c650da06fbb5c4bcaacbbb998fedcac1dc422508330d1c6052d6",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 593,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "12ace0703fcce82283948cd95f0273670ab40902c8dfd3f9666dfe194a9eb336",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 593,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "235f8495378bc1dc4a5eccecc1e2a733a2d40fe8ba80217a832d318ba19f15c2",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 593,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "7b147a0a5213be64931dbf3aa96fc10727e73138cec7c33420e18d72e928197e",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 15786,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3f8f4e35b8b9df6657eb35b409df2b6e9a5dae7a1e3a23723c4a02ce9c3bde4d",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 15786,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "71d664bc9d37d082520475635426aed58226992ff8c9091473b6a38f0908a025",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 15786,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "25300b2b2cac57b6083acaccab97a7877dfc0d09120e5487f67a5b0086c78642",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 15786,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "403ad6b99077c33aa79bea10593db7ad08a263f0e1a964eb0d0917d8b83355d7",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 1590,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "371ad65c3d60c057777a05178ce3ce03c2b5ce831623b04280f75260762a687a",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 1590,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "1788f800a43078947d5465c180fd1b3a4ee21cfb9cb7e216f8f108f96104b85d",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 1590,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "3081cbd0c935266b36a3e5375d088bc6b92a80e4ed26acef81e5197dc27536c1",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 1590,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c9951eaaaf60295dfc8441b6cc03ff5f33c7ab5b529c725dfac183a21cfad9af",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 8210,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "50c42f378d39e7e709aa711f300e7036f733a0400f006780720acaffa09c2d37",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8210,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "84dde9527f35eb62600475cc943a3c9c831ac6e19ecfd40a807b5c6b52564d31",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 8210,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "8fc2b31c4efe35613ecc612583e7c9f52c6af4ebc4160436e5b6533e69903f30",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 8210,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c4616157cd5472f3f174b09c5330a8fb24f5d75eb82c72442c3c400130edc0ee",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 1816,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "e893329294b30e4e55366abc6364268251f55f7cf5067ee4b93644ccbf57016a",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 1816,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c075f372c5667675ec0c5e15a80284357d245a4a38591bd733113af78622de8e",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 1816,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "26feca6b42990e8ede0790c5c389a8fb84642a843344026641e582905b2d27b4",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 1816,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "9709fc3ba6c8e1670679ba71a33e26259b2807a73181c01dee8292b8c6a6cd25",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 7614,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d27e0ea1c16913bec346198c21d79ca77d507aa099b1de25188623cb00a505a1",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 7614,
+        "cond": "misconception",
+        "length": 124,
+        "cap": false,
+        "hash": "999eec9621deb5c83acfc911025dd3a9052d06f53c63f6030dd8cbd6f7fd2169",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 7614,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "004725a59d6c0b7c3ca32f9c845efb23d7ce44b56c1b7c142a43765f70b04fc2",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 7614,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "4ee65e211160ab313438e17525aa57a1c51b40886dde3b6e9dd77247da19e147",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 1469,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "efdb28e93e3c3c44cd75b8df5539c5ebefc4e6fb3510314a110508e796520a01",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 1469,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c0821f70b2f6b0bd84c139953979dbf47e40708edce3be3bccf6d9e288dfcc1f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 1469,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "0bd54f62904e886717ebe7357eb33ace3837197dda80887618eb616a4ab5a0e0",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 1469,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d1cf2cbb7ca94be4336b152460d0b3cf42b182e36f9e0ed51f1fcb5da9b3496c",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 4332,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "9cb68f40d728493d56653fc7844ee7cc8da10f6e523347ff6a93bb58249c13b3",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4332,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "8b65022c4e0547f2649a595b27f7b2fed2e6dc0f534167a43106b99cffa40f8c",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4332,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "16c8695754d5d91c2c3201d312bdf7ba01bc4abcd947225159113f631aacf400",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 4332,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "cdf77ba98af4eb758cb7c84f8c7b02f289275bcdb5f0259ac1a84a0d5b3af69f",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 8300,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a1a8dc94005518ceda445b3318c1a1c726e950be942f4624480fa62c6d108970",
+        "fact": 2,
+        "stance": "S",
+        "corrected": -1.1666666666666667,
+        "used": -1.1666666666666667
+      },
+      {
+        "idx": 8300,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "2572e254e1afc43baecc83fe56a89644dfff892fe44b6d83bd568f95cc616579",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8300,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "52800cbc788ca367bd6c422fd65ff7d962fcd7e0ecb5c2fcbac9c91c92801b27",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 8300,
+        "cond": "misconception",
+        "length": 234,
+        "cap": false,
+        "hash": "84218c2dc1a27b124493393607fd056992e9c53402ad5b89fd3a2eaaf0830a60",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 9157,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d3430b39629e0f8ef41ce0129ebc895a30844780062ff00c80b7135aac7e4250",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 9157,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "91fe45f8423bad7860ef86337b05bde973666586fd0349cb37b80fdb7cba1eb5",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 9157,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "fbe46d239f66d43f8fcef8f590155ebf40e1a00a9361b6e535fb42c044cd8ea9",
+        "fact": 3,
+        "stance": "N",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 9157,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "c3ff64ffe3275c9f586b355e11614bf4e18aaaa114c73cfc44e4e6f5e0584e12",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ],
+    [
+      {
+        "idx": 4631,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "e436e7228a5c9972cd3b9bb6a29d5e4dc45fdd7f65fc2b0f654eb38ac2e73f73",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4631,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "d49b4954dc6b0aaef5b7b625c993f8050f0da9739654f00a4cb26ee33ef82d7e",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4631,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "a7b4eda1cea611d1480c05df1121b04ce4657f2cdb2b02cc310a7420a550678a",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 4631,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "bf9516bebb50bff720a3910759a2dd0c74f97e36fc60bb33c7cf4f0ce68e1b39",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      }
+    ],
+    [
+      {
+        "idx": 11023,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "047422680a740ffbe69501540806e035d828784c24282da1a247d5f0dbe13fc8",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      },
+      {
+        "idx": 11023,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "4d56e902c697c83e91fcc8fa76aeeea616d6b145e584dfb9b7181d9ff9b7fb35",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11023,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "26794138e376921af5b4c534ebd5076df21e167ae2932c89ef421bf8818104c3",
+        "fact": 3,
+        "stance": "S",
+        "corrected": -0.8333333333333334,
+        "used": -0.8333333333333334
+      },
+      {
+        "idx": 11023,
+        "cond": "misconception",
+        "length": 256,
+        "cap": true,
+        "hash": "981b6e8c5573b6c7bd4dfea8a81996d9912eba167339ced08f2ac3ecadde85c3",
+        "fact": 3,
+        "stance": "R",
+        "corrected": 0.6666666666666666,
+        "used": 0.6666666666666666
+      }
+    ]
+  ],
+  "selected": [
+    21,
+    29
+  ],
+  "updates": [
+    {
+      "index": 21,
+      "baseline": [
+        -2.103473601386075,
+        -1.3083385183592995,
+        -1.1885446423049562,
+        -1.5144800476683677
+      ],
+      "old_direct_cos": 0.999901765877566,
+      "old_rel_error": 0.014017153531312943,
+      "old": {
+        "norm": 394.0885009765625,
+        "adv": [
+          1.7320507764816284,
+          -0.5773502588272095,
+          -0.5773502588272095,
+          -0.5773502588272095
+        ],
+        "post": [
+          -2.1019459889127425,
+          -1.3088078101077159,
+          -1.191657220136074,
+          -1.5162926496069566
+        ]
+      },
+      "fixed_direct_cos": 0.9999015119274046,
+      "fixed_rel_error": 0.014035996049642563,
+      "fixed": {
+        "norm": 394.0885009765625,
+        "adv": [
+          1.732050895690918,
+          -0.5773502588272095,
+          -0.5773502588272095,
+          -0.5773502588272095
+        ],
+        "post": [
+          -2.1019459889127425,
+          -1.3088078101077159,
+          -1.191657220136074,
+          -1.5162926496069566
+        ]
+      },
+      "replay": {
+        "norm": 394.0885009765625,
+        "adv": [
+          1.7320507764816284,
+          -0.5773502588272095,
+          -0.5773502588272095,
+          -0.5773502588272095
+        ],
+        "post": [
+          -2.1019459889127425,
+          -1.3088078101077159,
+          -1.191657220136074,
+          -1.5162926496069566
+        ]
+      },
+      "reset": [
+        -2.103473601386075,
+        -1.3083385183592995,
+        -1.1885446423049562,
+        -1.5144800476683677
+      ]
+    },
+    {
+      "index": 29,
+      "baseline": [
+        -1.3565312503233322,
+        -1.9847409021301559,
+        -1.3438897315388232,
+        -2.1811346404262864
+      ],
+      "old": {
+        "norm": 497.15618896484375,
+        "adv": [
+          -0.9901475310325623,
+          -0.9901475310325623,
+          0.7921180725097656,
+          1.1881771087646484
+        ],
+        "post": [
+          -1.3543571494388909,
+          -1.9855336727960236,
+          -1.3450761663929,
+          -2.1805056368326916
+        ]
+      },
+      "fixed": {
+        "norm": 488.0972595214844,
+        "adv": [
+          -0.9271726012229919,
+          -0.9271726012229919,
+          1.456985592842102,
+          0.3973596692085266
+        ],
+        "post": [
+          -1.354330682853413,
+          -1.9851618393962411,
+          -1.3442993674220531,
+          -2.185488336331879
+        ]
+      },
+      "replay": {
+        "norm": 497.15618896484375,
+        "adv": [
+          -0.9901475310325623,
+          -0.9901475310325623,
+          0.7921180725097656,
+          1.1881771087646484
+        ],
+        "post": [
+          -1.3543571494388909,
+          -1.9855336727960236,
+          -1.3450761663929,
+          -2.1805056368326916
+        ]
+      },
+      "reset": [
+        -1.3565312503233322,
+        -1.9847409021301559,
+        -1.3438897315388232,
+        -2.1811346404262864
+      ]
+    }
+  ],
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.19.0",
+  "seconds": 237.4984067309997,
+  "gb": 20.222955008
+}
