@@ -14,6 +14,8 @@ The [two-seed training experiment](analysis/premise/RESULTS.md) compares origina
 
 The [GRPO implementation pilot](analysis/grpo_pilot/RESULTS.md) checks the clipped objective and reference KL penalty in Appendix I. Clipping affected three token evaluations in the KL arm. None of the training answers received the grade affected by the reward bug, so this pilot cannot measure the effect of fixing it. See the [protocol and validation commands](analysis/grpo_pilot/README.md).
 
+The [historical audit and paired updates](analysis/reward_ab/RESULTS.md) examine the reward error in Appendix I. A [six-weight comparison](analysis/penalty/README.md) uses the same 384 cached responses. At the original penalty, a lower factual grade outranked a higher grade in 21 of 50 groups with different grades. These are incentives assigned to fixed answers. The comparison did not train six new models.
+
 | Review draft | Manuscript | Overleaf |
 |---|---|---|
 | NAACL SRW / EMNLP | [PDF](SRW/acl_latex.pdf) | [ZIP](SRW/Who-Grades-NAACL-SRW-EMNLP.zip) |

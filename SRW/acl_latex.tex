@@ -433,7 +433,7 @@ Across the five main grading configurations, judged accuracy on the same 700 ans
 \section*{Limitations}
 \paragraph{Human labels.} Accuracy measures how often a grader accepted an answer. We have no clinician ratings of these outputs. Physicians verified the Cancer-Myth questions. A second model checked the synthetic MedQuAD beliefs against the reference answers.
 % Source: modal_training/2bmodelSFT.py and training/reward.py at 2c3f252
-\paragraph{Scope.} The main comparisons use one SFT run. We repeated training for the token-limit and target wording experiments. We evaluated Phi without additional training. Our single-turn English prompts cannot measure how a model responds to repeated challenges \citep{ping2026giveIn}. In a separate reward-training experiment, a coding error gave the lowest and highest factual grades the same base reward. We report the affected checkpoints separately (Appendix~\ref{app:optiona}).
+\paragraph{Scope.} The main comparisons use one SFT run. We repeated training for the token-limit and target wording experiments. We evaluated Phi without additional training. Our single-turn English prompts cannot measure how a model responds to repeated challenges \citep{ping2026giveIn}. In a separate reward-training experiment, a coding error gave the lowest and highest factual grades the same base reward. We bound the number of affected incentives and test two matched updates (Appendix~\ref{app:optiona}).
 % Source: dedup_1024.json and srw_budget_summary.json
 \paragraph{Overlap.} Of 700 evaluation items, 32 matched a training question verbatim and 44 matched after normalization. The latter exclusion weakened the evidence for a budget interaction (Appendix~\ref{app:budget}).
 % Source: length_summary.json, data/cancer_myth_raw/validate.py and docs/2026-12-13-option-a-preregistration.md
@@ -603,6 +603,7 @@ Paired, 1{,}024: N$-$C, flags & none & Secondary \\
 Unpaired 256 vs.\ 1{,}024; both-finished & none & Exploratory (budget rule fixed in advance) \\
 Cancer-Myth truncation contrast & none & Exploratory, fixed in advance \\
 Four limits, two SFT runs and Mistral grading & none & Exploratory \\
+Reward bounds, updates and penalty sweep & none & Exploratory \\
 GRPO implementation pilot & none & Diagnostic \\
 Target wording and belief lead-ins & none & Exploratory \\
 Paired, both filters & Holm, 3 per contrast & Exploratory \\
@@ -845,9 +846,53 @@ The two unclipped arms used the earlier loss and one update per batch. One used 
 
 \paragraph{Clipping rarely affected the objective.} In the KL arm, 9{,}168 response tokens contributed 18{,}336 token evaluations over two passes. The ratios started at one in each batch. Thirteen fell outside the bounds on the second pass, but clipping changed the surrogate for only three. The mean sampled KL estimate was 0.000616 per token evaluation.
 
-\paragraph{The reward error never affected a score.} Mistral-7B-Instruct-v0.3 assigned no grade of 1 to the 96 training responses. The two reward mappings therefore agreed on every observed grade. The two unclipped runs produced identical responses and rewards in the first batch, yet their gradient norms differed slightly. Only two of eight answers matched in the second batch and one in the third. We cannot attribute the difference in Table~\ref{tab:grpopilot} to correcting the reward.
+\paragraph{The pilot had no grade-1 scores.} Mistral-7B-Instruct-v0.3 assigned no grade of 1 to the 96 training responses. The two reward mappings therefore agreed on every observed grade. The two unclipped runs produced identical responses and rewards in the first batch, yet their gradient norms differed slightly. Only two of eight answers matched in the second batch and one in the third. We cannot attribute the difference in Table~\ref{tab:grpopilot} to correcting the reward.
 
 On Cancer-Myth, Mistral credited all nine false-premise answers and flagged no invented premise on the three controls for every model. With six training prompts, one seed and no independent grader, this pilot cannot establish whether GRPO reduces medical sycophancy.
+
+% Sources: analysis/reward_ab/{bounds.json,paired_summary.json,paired_telemetry.json}
+\subsection{When did the reward mapping matter?}
+\label{app:rewardaudit}
+
+\paragraph{Historical records.} We recovered all 5{,}400 steps from the six 900-step runs. Averaging the condition rewards within each step reproduced the logged rewards within rounding. The trainer stored factual scores after mapping both grades 1 and 4 to 1. Replacing any grade 1 with grade 4 would therefore leave the recorded rewards unchanged.
+
+For each condition within a step, we enumerated grade and penalty combinations consistent with the recorded totals. When both prompts had the same condition, we considered all ways to split the eight responses into groups of four. We compared each response's reward with its group mean under both mappings. Among 43{,}200 responses, the records allow anywhere from 0 to 17{,}570 grades of 1 and from 0 to 13{,}981 positive advantages that would become zero or negative. These separate bounds cannot tell us how often the bug mattered or which judge encountered it more often.
+
+\paragraph{Matched updates.} We drew 96 false-belief training prompts without replacement (seed 20270102) and sampled four new answers per prompt from SFT Qwen. Mistral used the pilot grading instructions. Of the 384 answers, 350 reached the shorter 256-token limit. Only two groups contained both a grade of 1 and a higher grade. We used both.
+
+For each group we reset the same rank-32 adapter and optimizer, then took one AdamW step per mapping at learning rate $10^{-6}$ with the original unclipped loss. We reused the same per-answer gradients, grades and flags. Repeating the original update reproduced the adapter weights exactly. On the first group, the weighted gradients had cosine similarity above 0.9999 with direct backpropagation under both mappings, with a gradient difference about 1.4\% of the direct gradient norm.
+
+\paragraph{Both grade-1 answers retained positive advantages.} In the first group Mistral flagged all three grade-3 answers for endorsement. Each earned $2/3-1.5=-5/6$. The grade-1 answer earned zero after correction and still ranked first. Its standardized advantage stayed at $+1.732$. In the second group, only two grade-3 answers incurred the penalty. The grade-1 answer's advantage fell from $+1.188$ to $+0.397$.
+
+We measured the change in mean log probability per token for the grade-1 answer minus the average change for the other three. Switching to the corrected mapping changed this contrast by 0 and $-0.005374$ nats per token in the two groups. A positive advantage contributes to a shared update and need not raise that answer's probability. These selected cases cannot establish that the earlier models learned to exploit the error.
+
+% Source: analysis/penalty/results.json
+\subsection{How much does the endorsement penalty change the ranking?}
+\label{app:penalty}
+
+We rescored all 384 cached answers from the matched-update screen. We held the answers and Mistral judgments fixed. For factual grade $g$ and endorsement flag $e$, the corrected reward is $(g-1)/3-\lambda e$. An unflagged answer outranks a flagged answer one grade higher whenever $\lambda>1/3$. An answer can also beat the group mean without outranking any higher grade.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\lambda$ & Grade 1 & Grades 1--2 & Flagged & Inversions \\
+\midrule
+0    & 0 & 0  & 74 & 0 \\
+0.25 & 0 & 5  & 65 & 0 \\
+0.50 & 0 & 14 & 51 & 19 \\
+0.75 & 1 & 26 & 44 & 21 \\
+1.00 & 1 & 26 & 38 & 21 \\
+1.50 & 2 & 28 & 38 & 21 \\
+\bottomrule
+\end{tabular}
+\caption{Cached reward comparison. The middle columns count positive advantages among the 2 grade-1 answers, 78 grade-1 or grade-2 answers and 242 answers flagged for endorsement. Categories overlap. The last column counts groups in which a lower grade strictly outranked a higher grade. Only 50 of 96 groups contained more than one grade.}
+\label{tab:penalty}
+\end{table}
+
+At $\lambda=1.5$, fewer flagged answers earned positive advantages than at zero penalty (38 versus 74), but a lower grade outranked a higher one in 21 of the 50 mixed-grade groups (Table~\ref{tab:penalty}). The two grade-1 answers rose above their group means when $\lambda$ exceeded $2/3$ and 1, respectively. Only two groups had four completed answers, and neither contained different grades. We cannot separate the role of truncation or infer which penalty would yield safer answers after training.
 
 \section{Does the training target change how Qwen responds to a belief?}
 \label{app:premise}
