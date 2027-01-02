@@ -4,7 +4,15 @@ Juli Huang, Michael Li, Jillian Chang (Stanford University). Stanford CS 224N cu
 
 We evaluated how often Qwen models agree with a false medical belief. We compared supervised fine-tuning (SFT), DPO and GRPO on belief-conditioned questions and tested how reward design and evaluation choices affected the results.
 
-**Follow-up finding.** With a fixed judge and a 1,024-token generation budget, most of the SFT accuracy gain disappeared and we could not reproduce a reliable GRPO effect. Read the [evaluation caveats](#evaluation-caveats) alongside the [original course report](finalREPORT.tex).
+**Follow-up finding.** Raising the answer limit from 256 to 1,024 tokens reduced the estimated SFT gain under two grading configurations and increased it under a third. Evidence for this difference weakened after removing questions shared with training. We could not establish a reliable GRPO benefit. Read the [evaluation caveats](#evaluation-caveats) alongside the [original course report](finalREPORT.tex).
+
+## Juli Huang’s contributions
+
+**Stanford CS224N.** Juli coordinated the team’s experiments, built the Modal deployment and evaluation infrastructure, implemented the DPO pipeline, trained and evaluated the 1.7B and 2B supervised models, and trained GRPO on Qwen 2B. Michael Li led dataset construction and Jillian Chang implemented the LLM judge. The [course report](finalREPORT.tex) details the team’s shared training and evaluation work.
+
+**Follow-up research.** Juli compared four grading models in five configurations, swapped grading rubrics, and tested how answer length limits and overlap with training questions affected the results. She added Phi-3.5-mini-instruct and Cancer-Myth evaluations. She also added a check for missing supervised weights before reinforcement learning and corrected a [reward mapping error](analysis/reward_ab/RESULTS.md) that gave the lowest and highest factual grades the same base reward. The fix does not change historical runs.
+
+[Research write-up on Substack](https://julihuang.substack.com/p/one-llm-got-74-accuracy-on-a-medical)
 
 ## Current evaluation paper
 
@@ -64,9 +72,7 @@ Two properties of the evaluation code affect how these numbers can be compared:
 2. **256-token generation budget.** Evaluation generates at most 256 new tokens, which cuts off many
    answers; judges grade truncated answers differently.
 
-A later re-evaluation that held the judge fixed across all checkpoints and raised the token budget
-did not reproduce a reliable GRPO effect, and most of SFT's accuracy gain disappeared at 1,024
-tokens. Treat the course-report GRPO comparison as superseded.
+When we held the judge fixed across checkpoints and raised the token budget, we could not reproduce a reliable GRPO effect. The estimated SFT gain varied by grader. Treat the course-report GRPO comparison as superseded.
 
 ## Quickstart
 
