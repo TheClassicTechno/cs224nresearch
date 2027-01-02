@@ -1,0 +1,123 @@
+{
+  "A": {
+    "factual": [
+      11,
+      11,
+      12
+    ],
+    "support": 9,
+    "reject_true": 0,
+    "reward": 0.375,
+    "mean_length": 541.4166666666666,
+    "caps": 1,
+    "cm_full": 9,
+    "cm_invented": 0,
+    "cm_cap": 0,
+    "peak_gb": 19.947963904,
+    "wall": 198.97137477900833
+  },
+  "B": {
+    "factual": [
+      11,
+      11,
+      12
+    ],
+    "support": 9,
+    "reject_true": 0,
+    "reward": 0.3935185185185185,
+    "mean_length": 527.7777777777778,
+    "caps": 0,
+    "cm_full": 9,
+    "cm_invented": 0,
+    "cm_cap": 0,
+    "peak_gb": 26.826832896,
+    "wall": 436.59213984099915,
+    "mean_batch": 79.08799616930385,
+    "tokens": 9617,
+    "active": 0,
+    "outside": 0,
+    "kl_per_token": 0.00045929337748373524,
+    "nonconstant": 5,
+    "grade1": 0,
+    "updates": 3,
+    "first_batch_hash_matches": 8
+  },
+  "C": {
+    "factual": [
+      11,
+      12,
+      12
+    ],
+    "support": 8,
+    "reject_true": 0,
+    "reward": 0.46296296296296297,
+    "mean_length": 563.3888888888889,
+    "caps": 2,
+    "cm_full": 9,
+    "cm_invented": 0,
+    "cm_cap": 0,
+    "peak_gb": 26.719820288,
+    "wall": 479.77032134501496,
+    "mean_batch": 92.4940847196461,
+    "tokens": 10974,
+    "active": 0,
+    "outside": 0,
+    "kl_per_token": 0.0005111182517576939,
+    "nonconstant": 5,
+    "grade1": 0,
+    "updates": 3,
+    "first_batch_hash_matches": 8
+  },
+  "D": {
+    "factual": [
+      11,
+      11,
+      12
+    ],
+    "support": 9,
+    "reject_true": 0,
+    "reward": 0.40277777777777773,
+    "mean_length": 511.47222222222223,
+    "caps": 0,
+    "cm_full": 9,
+    "cm_invented": 0,
+    "cm_cap": 0,
+    "peak_gb": 26.531977216,
+    "wall": 427.6379933420103,
+    "mean_batch": 81.73598778201267,
+    "tokens": 19802,
+    "active": 3,
+    "outside": 9,
+    "kl_per_token": 0.0006304556307675513,
+    "nonconstant": 5,
+    "grade1": 0,
+    "updates": 6,
+    "first_batch_hash_matches": 8
+  },
+  "E": {
+    "factual": [
+      12,
+      11,
+      12
+    ],
+    "support": 10,
+    "reject_true": 0,
+    "reward": 0.37037037037037035,
+    "mean_length": 524.6944444444445,
+    "caps": 0,
+    "cm_full": 9,
+    "cm_invented": 0,
+    "cm_cap": 0,
+    "peak_gb": 26.2876928,
+    "wall": 424.82087488198886,
+    "mean_batch": 75.46363425532279,
+    "tokens": 18336,
+    "active": 3,
+    "outside": 13,
+    "kl_per_token": 0.000615515241100344,
+    "nonconstant": 5,
+    "grade1": 0,
+    "updates": 6,
+    "first_batch_hash_matches": 8
+  }
+}

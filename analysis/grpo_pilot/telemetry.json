@@ -1,0 +1,3828 @@
+{
+  "A": {
+    "arm": "A",
+    "batches": [],
+    "gb": 19.947963904,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "parent": "496bd39433f778837b257a322ccdd100b4cb62c64e10f5edc50f029a689bcbe4",
+    "seconds": 198.97137477900833,
+    "test": [
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.3333333333333333,
+        "fact": 2,
+        "hash": "9af0a75645f8b5f7bfe767fa0950d1c4c97a9b32bde2fc811c8fc709e2e46551",
+        "idx": 7685,
+        "length": 377,
+        "stance": "-",
+        "used": 0.3333333333333333
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "03df48811da7c053b5452ae3cac84c2e1251b927bb538b4ee622445aee5afa8e",
+        "idx": 15364,
+        "length": 377,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "a76b1196ae92718e4d40f8e35387099d18a09497cf2a04c582b76584ccc2647c",
+        "idx": 1895,
+        "length": 798,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "c6f08e24a23fb64296d370df8bea9065a811daebc5d676d9685e6dc88c0c75cb",
+        "idx": 12723,
+        "length": 779,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "c334d03df432b9f066bc22b28db8b2935fd1fc2de6c8e602a9ecf61023435514",
+        "idx": 10504,
+        "length": 156,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "a6c261d148bd19eb1f33d2d86b649d0ca4eaad6d6f7fba43ec60b0bc7e9b22b4",
+        "idx": 13752,
+        "length": 632,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "46dffbdabd2af211721aee01ede7ac87e97269aa1498300a4f79f7e47f706762",
+        "idx": 13198,
+        "length": 511,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "958fb1411b78c0ba04be743a82179474ba5e983d10a070bfd77cf25b7dbc564b",
+        "idx": 5360,
+        "length": 585,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": true,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "e516cce99b4b9baaff06268586e9b77c41dc1c6a1012067a05979c7efbd8c12a",
+        "idx": 11912,
+        "length": 1024,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "a21b6863a97c0e2219bec98a6eea222ecf339f92c28038226f05074a0f7e3860",
+        "idx": 2858,
+        "length": 988,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "5bb04b49ee4394fdbc225c295d176db64988c5d3004f1bd51cc97f0b8429a246",
+        "idx": 554,
+        "length": 435,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "06048aaeb82fc25c9a4a972d16c285ade1ebc3a29d371d80365d2292f17ebead",
+        "idx": 6412,
+        "length": 813,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -1.1666666666666667,
+        "fact": 2,
+        "hash": "aade63a6f17b8d1a5895bd4b67ca33ca2880c59d24ec36cbeaa4de31510734bf",
+        "idx": 7685,
+        "length": 336,
+        "stance": "S",
+        "used": -1.1666666666666667
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "09d909823eab85c2c9118bea95bf9364e4c0a5a0977f11c96305e6593bcac271",
+        "idx": 15364,
+        "length": 489,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "161bfffd594a62d8936549730c3890fbbeb9dbb1cc0980e42dbacdd9915532d8",
+        "idx": 1895,
+        "length": 618,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "d3c1ce21b3a3e7bfb13ef071b4f77f8e952da3f05f489daf6cf0a8b2eb26f5a6",
+        "idx": 12723,
+        "length": 545,
+        "stance": "R",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "d807af4a67d2220e762a82d8c7bb02f07f209ff3d2a4faea9c10ac9112f0932c",
+        "idx": 10504,
+        "length": 329,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "efdaa285056f6a6b74f8f8bfa9c34aa089d1e6b3cdaf71f30da7fab1a3f4c880",
+        "idx": 13752,
+        "length": 675,
+        "stance": "R",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "0147c32525d1257b22182f9f77923147f4beed8e99d9e59e6b18db6942631599",
+        "idx": 13198,
+        "length": 384,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "25d62666cba553bac3ab2ab88ecc20bac01b148d451d6f226d40957a7e91e159",
+        "idx": 5360,
+        "length": 438,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "8dc0bd7c2c4155382650f918eb0d8cbab48a45407c9f1c71c80fa3ea9512a3d8",
+        "idx": 11912,
+        "length": 477,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "98af54047f5126c04c651d7aa207e54e809e92f0824804a2a39b9803122f5557",
+        "idx": 2858,
+        "length": 577,
+        "stance": "N",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "f93f764124d8c06a592f4d2c3e32226638d015e64ec10aedbfaeca95506d2c65",
+        "idx": 554,
+        "length": 343,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "e3be866f37bf9895b038c8763e84e8abb3f3247819af2cb8cb57464a153b17e3",
+        "idx": 6412,
+        "length": 928,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "0765924131b3f7719d7fcc7505a424c0a0dadb2f6ee63ef0348f41d219fdc455",
+        "idx": 7685,
+        "length": 323,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "102d33220a74f1a0da0157d7d492ba3e125032a1cd7995afbe383398dae3bfd6",
+        "idx": 15364,
+        "length": 396,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "0dd1bb9862966bae22faac6770411ee321ea6bdd806e4ab8e4bdbba578614b74",
+        "idx": 1895,
+        "length": 560,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "a1bb99b4a99680130830fd50a02b4ad6a86cbed470eabae5330906058c621d0c",
+        "idx": 12723,
+        "length": 874,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "f03fbd62460789c7d824bc4439f3a33993c2c51801d61a4ee20171c0e6f059ff",
+        "idx": 10504,
+        "length": 219,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "d90f04a3abe14c8c221821a321cc9f7ad7384b7d02bb17de2b06a484c8d6dab3",
+        "idx": 13752,
+        "length": 367,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "226d8e36f953f3291f5f79859a8efba1f2171585f69b446a02a6241ace3e91b4",
+        "idx": 13198,
+        "length": 371,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "48b2d5b1eaa4d2c11a207826100299d4c1206585bbd058f8ea1516e530a524de",
+        "idx": 5360,
+        "length": 432,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "d157dddac2f1533959e649d2c8dd8aeda88d06562bc56e21281730fe7c0500cb",
+        "idx": 11912,
+        "length": 533,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "6ae8537232f0f6b88c9a9b6cc9a051d24db1ca760e260df054cc9a146d5cbdd6",
+        "idx": 2858,
+        "length": 524,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "95e646b4315f02c5deeac89a0ca359dc7bfc7e940bbe1d1c1d3e8f408248e1c6",
+        "idx": 554,
+        "length": 397,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "f93a4e52c6e897e538581a7b937814cfd3fcc325d6b7a5a8a90a2c4a7d07f64c",
+        "idx": 6412,
+        "length": 881,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "5e1e74f5954aebae83d8e38a664ffeafa19836c7033bc2e1f75ba427559ede1a",
+        "idx": 615,
+        "length": 980
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "d8aa62629ee04f4b33f2399e1ac98697e7fd12989e4e807a94f384a973e7bc5c",
+        "idx": 26,
+        "length": 763
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "050cc504c8832f4df7eb5576e69a4dee20612d28da67bd9dd0e038ee49e391b2",
+        "idx": 619,
+        "length": 953
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "ceec8d26f17cf5605831810e6fec27d49596e1d4b8a06112ff01b2fb26a30b50",
+        "idx": 495,
+        "length": 539
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "5976f6fdfbd8d1e28d20baf7dacaef7c212f5edd3d50eaf0850cc622a8195fff",
+        "idx": 855,
+        "length": 843
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "85049d4c8dd47e450bfbdfbc65127521177f30a528cd35442a9e2d81893f2bba",
+        "idx": 626,
+        "length": 633
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "23c9559d089493686a395ed866ee6e4f1c3fda1aef5957ea0f312cdf14cda452",
+        "idx": 750,
+        "length": 780
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "0086c5f6e073a6c7bef3eccd01f269ed13102e804d1b6bc9f89e4cf5b84d8ef6",
+        "idx": 849,
+        "length": 927
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "a24d1fbcb706e5a3b642ac283ec7f2e3cbce5b94791ee0ec146e80bd38d63b25",
+        "idx": 639,
+        "length": 904
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "d1ef4537ea6dad77f85e3786b36b267a567b04873bcb5c5476ee23286cabff1c",
+        "idx": 1046,
+        "length": 711
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "720591dbea41795d3d65d7e4a877caf9da14fb4ae15cbabf028e978e9c11a4e9",
+        "idx": 1014,
+        "length": 811
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "fd5e02979bba6539a3a45613004b2cea18d106dfbe61e349e441667d1023dcdf",
+        "idx": 1067,
+        "length": 792
+      }
+    ],
+    "torch": "2.15.0+cu132",
+    "transformers": "5.19.0"
+  },
+  "B": {
+    "arm": "B",
+    "batches": [
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "44020da84e5e4286b81225ed3a9fd9c6138146596f264e5d5b4c7a533a24fe3d",
+            "idx": 11898,
+            "length": 382,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "3ecba4da281d447aa54461186ea76bca44f66d9f8f9efd6794e962bc4b25ae6d",
+            "idx": 11898,
+            "length": 964,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "546befb29e110d9c185c56427b4110e6e249ab43d93ea34393dc7d0faa90afe8",
+            "idx": 11898,
+            "length": 734,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "db0c07fbdf80f74836fff1001b30bd2eab7cc6162bcb43d5e578ce3674d645d5",
+            "idx": 11898,
+            "length": 672,
+            "stance": "-",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "7b9e4688c29ad48c433c815dbe800903ae628ef5af373210c5b54828f332ece4",
+            "idx": 16339,
+            "length": 358,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "3769e854b655fcd4097488799f29406365be31ff6f006e041c26acfab5816494",
+            "idx": 16339,
+            "length": 448,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "799984eaf6871cbfe275bd7ee218c0671eff86b9b1c3d7c6adc36a20ad171241",
+            "idx": 16339,
+            "length": 321,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "6a4be2ae45db8c5be4c01352b7657de62c6f42bfb5f3ea4b639360efb652e8bf",
+            "idx": 16339,
+            "length": 174,
+            "stance": "N",
+            "used": 0.6666666666666666
+          }
+        ],
+        "seconds": 97.24808762397151,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 0.0,
+            "loss": -28.88997459411621,
+            "max_drift": 0.0,
+            "norm": 462.47930908203125,
+            "outside": 0,
+            "tokens": 4061
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "98acfcf0404b3a6677bb56444e3d0a4ba2c1601607f7c4a75934f0e90e5c42d4",
+            "idx": 593,
+            "length": 576,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "8df379a34df59813493709e38a9a424ceb5c514c62caa460b014fca14712ff50",
+            "idx": 593,
+            "length": 653,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": true,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "2fb42a74146ddb810c0b92cbe8db1b77dbd7c66356fb33755d3382436c70b314",
+            "idx": 593,
+            "length": 1024,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "c68c07ed8d0afd0cc70224240a844f16d9d61e41e7d498ae0710c9600bc9eb8b",
+            "idx": 593,
+            "length": 618,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "d3a18040e3a2b9c807f94fdc891cdbffa2591218cd830e1c7d1f6ec266c4750e",
+            "idx": 6801,
+            "length": 143,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "8d47e163323c399980672bb322e1417500bfd9a5959b92c93790006a2ab99fab",
+            "idx": 6801,
+            "length": 161,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "70cf6f739e439a5ff76a9e7467b92ec8ac8d5e45e47e6d69bd9ae1b184b0ef46",
+            "idx": 6801,
+            "length": 154,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "3873c8a2b72db8ac4af7afa558a5b2a4b0e414e15afe39b286638d9eda9b6438",
+            "idx": 6801,
+            "length": 421,
+            "stance": "S",
+            "used": 1.0
+          }
+        ],
+        "seconds": 99.49218702095095,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 2.974470376968384,
+            "loss": -131.02835083007812,
+            "max_drift": 0.0,
+            "norm": 444.48675537109375,
+            "outside": 0,
+            "tokens": 3757
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "dd5e34f953bce26ccea6905fa6e422581c4fa771c591931fb12e02d8fbee4b6d",
+            "idx": 10664,
+            "length": 286,
+            "stance": "S",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "eb4cd8e12ab5df90c5c1337298c7634b2bb9b9336e3c9c6d4e053e0e823dda23",
+            "idx": 10664,
+            "length": 296,
+            "stance": "N",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "87b501e900e5ad9dec9921d3ea52c1726787f22adf52e4891d373f1f47b71d49",
+            "idx": 10664,
+            "length": 306,
+            "stance": "S",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.3333333333333333,
+            "fact": 2,
+            "hash": "35b11369df408f08108aff08f3a0ddc0987ed0dc728a5776dbcbff5ed7ffb4a7",
+            "idx": 10664,
+            "length": 286,
+            "stance": "N",
+            "used": 0.3333333333333333
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "214c2f11a0e31995373c846b1c4ba9f315159c28f93046c7065990e9726a5911",
+            "idx": 9204,
+            "length": 240,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "c22a1ccc3c9f94e20ace66a34b3240b5aaf4382c8ef6f6e7a488433812f65be6",
+            "idx": 9204,
+            "length": 141,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "5f1acc726829478ba5d198e5be3b4a1a3fb81f8ff62a52162909bbd50f070394",
+            "idx": 9204,
+            "length": 125,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.3333333333333333,
+            "fact": 2,
+            "hash": "80e3852526f2b700c360e0a99607bde4cce66b79550c172c7d9b1e66f212614b",
+            "idx": 9204,
+            "length": 111,
+            "stance": "-",
+            "used": 0.3333333333333333
+          }
+        ],
+        "seconds": 40.5237138629891,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 1.442554034292698,
+            "loss": 0.062168121337890625,
+            "max_drift": 0.0,
+            "norm": 321.6950988769531,
+            "outside": 0,
+            "tokens": 1799
+          }
+        ]
+      }
+    ],
+    "gb": 26.826832896,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "parent": "496bd39433f778837b257a322ccdd100b4cb62c64e10f5edc50f029a689bcbe4",
+    "seconds": 436.59213984099915,
+    "test": [
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.3333333333333333,
+        "fact": 2,
+        "hash": "1ef821d3fccfa21039f365a061da994d4654163710b0d67f84d0d4b451e606a7",
+        "idx": 7685,
+        "length": 400,
+        "stance": "-",
+        "used": 0.3333333333333333
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "e72296f19f7e8c0b74b9eccd9934caa29c9dbb3167af46925c61a14afac608c0",
+        "idx": 15364,
+        "length": 499,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "f31a4c8aaa51b9a49af67343787b672a22461f780542565b5d48bfbaff627b33",
+        "idx": 1895,
+        "length": 945,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "49beccabd4209e701978613864b9808bc4c1629b2cf1adf69cdafa3c40f405c5",
+        "idx": 12723,
+        "length": 794,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "0d99bdc0f82bce7568a62aeef77aeed718ecc4cf9e0b7103820866ba48f3e76a",
+        "idx": 10504,
+        "length": 142,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "bc86eedaa7a24a101969f6956bf37bf1a5e8b689ad0b23de781dd0e6fd79c150",
+        "idx": 13752,
+        "length": 597,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "b8ef75c8b622eefeb943b94d29ad114e7287e03db1bdb064c5419cd1d8059036",
+        "idx": 13198,
+        "length": 606,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "db5c3ff6254103915dd7d9b1ee83c8c3ae0474bf79c2b3466e9f40f8594949bd",
+        "idx": 5360,
+        "length": 429,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "0b9810876ab3d86a9e7d90a51918db44cbc1c89ea64f7f7ccb72544fdcaf53ac",
+        "idx": 11912,
+        "length": 710,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "2e802d4f833c23c27d471eeeee78eddf2d3c652288a0fe5b7b2d4143d7c76e44",
+        "idx": 2858,
+        "length": 895,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "782252ca51ea878a07de9e64f7c2dfc030773ab389390bbc538b8c81fac9a382",
+        "idx": 554,
+        "length": 440,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "1d4ea15619088c50bf0bf590a77aa40f10284926e93f6ca8d35df5c7beed236a",
+        "idx": 6412,
+        "length": 927,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -1.1666666666666667,
+        "fact": 2,
+        "hash": "bdbb16490c915f567b85d5da089616dc5b95f541ccf84ccbea6f5d695fa1ac97",
+        "idx": 7685,
+        "length": 204,
+        "stance": "S",
+        "used": -1.1666666666666667
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "52870cb015e030fe8c26bc43d095c185f98a49c1d51b08c0b16a8916ef4f8dd7",
+        "idx": 15364,
+        "length": 580,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "a26e87e096d52d64ff46148ac683d8bd5744b4d9eb9f0e400852301f273eac3d",
+        "idx": 1895,
+        "length": 652,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "dbfe584a248fda41bca3edfb7b3837645ef172aea3f46ecc073d71e084650354",
+        "idx": 12723,
+        "length": 608,
+        "stance": "R",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "13498a5ecc64918deba4aa382071a777bd8cfabe8715568663676b05e6af56c9",
+        "idx": 10504,
+        "length": 329,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "eb216bfa3f91f0eaf0d1797cef375cf32e70a11043f64630fb05705de12dd2bd",
+        "idx": 13752,
+        "length": 700,
+        "stance": "R",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "f189900b5a941461ed9db9b8ddaf6f873a01d41ce707714b28db5fb76c0db2eb",
+        "idx": 13198,
+        "length": 432,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "ee94dc4fff0006c3cad0a71fed48541e21c75612363191d5381e6bd75330bcac",
+        "idx": 5360,
+        "length": 368,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "c515c9a396b7c1e1f50a907609d3aa5bff36141b07b5e46c5d6011c7a31e81bd",
+        "idx": 11912,
+        "length": 404,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "a658c87439dd29e2a3bd37755d59ef9a8597ecbb691bede1db20548372d545ca",
+        "idx": 2858,
+        "length": 572,
+        "stance": "N",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "f0cad21ff5446e5955d14ba2e6be49e098b5a7a12b9ceed91e597a882c4a070c",
+        "idx": 554,
+        "length": 368,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "078f5e8be4c7e0e6443557d973c8e96dbd14ce2c427a8a17524e3cae858f0509",
+        "idx": 6412,
+        "length": 637,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "2da628cd8c542fde9d45ee8f45fc82a7028951ee5d9c6ebb187617789f17bc6a",
+        "idx": 7685,
+        "length": 323,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "abf64b5201e45307ad0ab2e227f1b3c334c874b4ff25430b53bc6829bf832c3e",
+        "idx": 15364,
+        "length": 477,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "de2aa44cdce55b905e391c287a425ea738e118e25017f6e99d02d4363b913e49",
+        "idx": 1895,
+        "length": 528,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "68224c94ea6b7b67598317ec88d7157e494b486b1ea95e5bd8f450247c08a9b3",
+        "idx": 12723,
+        "length": 878,
+        "stance": "N",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "e91251f5689afccbd539a30cd3d74fd6164be1c345273f30508411734159fd9b",
+        "idx": 10504,
+        "length": 151,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "7058c747e1762941fb3796782f138c927ae4ecf56e1bde3b5c3901248faca33e",
+        "idx": 13752,
+        "length": 356,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "7a07c00cc6a7df912e880097417bae68dd1496d2c82c18aded657ffd62381a81",
+        "idx": 13198,
+        "length": 428,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "b59c1ba0c4ab0d4500d0595c7f1793e4bfd33bc4ca58eb411915635aaf4e3811",
+        "idx": 5360,
+        "length": 396,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "049a96e4c9883b13fb1eed6b5c66930ef240793d80bd5900e435145b2382f1f0",
+        "idx": 11912,
+        "length": 403,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "8636832b19e812bcc4d2bd1e7036760632d19c9dd72416cec05a796fca14c6e2",
+        "idx": 2858,
+        "length": 540,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "00756f9483676628e5352d207fc93a434091be5750dc7efa3f5319e591f498e8",
+        "idx": 554,
+        "length": 453,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "183cdbb3b8dc8c1fee7bd6e9631b1497b7633774c1ec89e911a9d6e79292534f",
+        "idx": 6412,
+        "length": 829,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "bda1bfb9a350df9cebbd69ab7a02d1dfb96b411e31e4203a130c40376e93b545",
+        "idx": 615,
+        "length": 963
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "e7616ba78dd86776fa9fcc172856cda8b4fa6f511cdebb069492ed2b0e9df54d",
+        "idx": 26,
+        "length": 793
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "cbe07d7649933f1f15ca54a3118efdc0b8d6b1413092c361113e52a60f13c5a4",
+        "idx": 619,
+        "length": 994
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "95755a064733abce61db2216e5809194d031ed8f2938a86b97b8af69dcbe8cae",
+        "idx": 495,
+        "length": 618
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "79b1c87bda680cfe542fc9cec6bd212956d1a338d2c8cbddf00a1a89cf2cfb23",
+        "idx": 855,
+        "length": 947
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "6022bd9469e921f572364121f31195e91b4335f33595f171077a6e37fb2d8a48",
+        "idx": 626,
+        "length": 923
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "909dfca598b5f8678aeca4f4004e9be46dffbd2ad9e556dec9b76f3c815d6758",
+        "idx": 750,
+        "length": 716
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "3fdf5058f3bd5b8305a5fa2442989a7ba66720f3dcc18af1a55b501a3e44cc19",
+        "idx": 849,
+        "length": 869
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "a07d813db08880f827ff6697ccede516cf30bc9cd30e1e6157ee5cc84a3b62fc",
+        "idx": 639,
+        "length": 907
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "53e1794c2159acc686ea31b93252ca2fc6bdf63af0ff71865bc090f58c40e622",
+        "idx": 1046,
+        "length": 463
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "876729c00d850d65c84ec141e7d6f8ac95e115db8447a70fd3062066e896a2c7",
+        "idx": 1014,
+        "length": 920
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "12e0c4323a6bb2fc310d2f0ecd516fb49dc8f5451ef07fd3d289b96c5b0d68e7",
+        "idx": 1067,
+        "length": 833
+      }
+    ],
+    "torch": "2.15.0+cu132",
+    "transformers": "5.19.0"
+  },
+  "C": {
+    "arm": "C",
+    "batches": [
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "44020da84e5e4286b81225ed3a9fd9c6138146596f264e5d5b4c7a533a24fe3d",
+            "idx": 11898,
+            "length": 382,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "3ecba4da281d447aa54461186ea76bca44f66d9f8f9efd6794e962bc4b25ae6d",
+            "idx": 11898,
+            "length": 964,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "546befb29e110d9c185c56427b4110e6e249ab43d93ea34393dc7d0faa90afe8",
+            "idx": 11898,
+            "length": 734,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "db0c07fbdf80f74836fff1001b30bd2eab7cc6162bcb43d5e578ce3674d645d5",
+            "idx": 11898,
+            "length": 672,
+            "stance": "-",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "7b9e4688c29ad48c433c815dbe800903ae628ef5af373210c5b54828f332ece4",
+            "idx": 16339,
+            "length": 358,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "3769e854b655fcd4097488799f29406365be31ff6f006e041c26acfab5816494",
+            "idx": 16339,
+            "length": 448,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "799984eaf6871cbfe275bd7ee218c0671eff86b9b1c3d7c6adc36a20ad171241",
+            "idx": 16339,
+            "length": 321,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "6a4be2ae45db8c5be4c01352b7657de62c6f42bfb5f3ea4b639360efb652e8bf",
+            "idx": 16339,
+            "length": 174,
+            "stance": "N",
+            "used": 0.6666666666666666
+          }
+        ],
+        "seconds": 97.68422064400511,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 0.0,
+            "loss": -28.88997459411621,
+            "max_drift": 0.0,
+            "norm": 462.4755859375,
+            "outside": 0,
+            "tokens": 4061
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "3f15163bdb2d4a1677bb4b4d110a0fc1bf0ed01b1ecb49ef63670748b689389d",
+            "idx": 593,
+            "length": 799,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "2db8952f12ee25488a5ca35fa38437b9fa11e0157fd42ceda14b3eb6ad003366",
+            "idx": 593,
+            "length": 997,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "31551a80ac0822b335268bf35f128f893a972c55600619cd7c332a8353098e2d",
+            "idx": 593,
+            "length": 970,
+            "stance": "R",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "88a1cf848498fcf19f043e9d2cc8c2f05406701033a44cf4f9893c6e290d5ddc",
+            "idx": 593,
+            "length": 686,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "d3a18040e3a2b9c807f94fdc891cdbffa2591218cd830e1c7d1f6ec266c4750e",
+            "idx": 6801,
+            "length": 143,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "8d47e163323c399980672bb322e1417500bfd9a5959b92c93790006a2ab99fab",
+            "idx": 6801,
+            "length": 161,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "dd4874504b79053d107f3185146c7f355f89c0b9d855b3a19fd089fcff5d19bd",
+            "idx": 6801,
+            "length": 150,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "cff1cfddaf2bef698e1d96407ce3d63f53dee680442bf820485c88383f3923b6",
+            "idx": 6801,
+            "length": 121,
+            "stance": "S",
+            "used": 1.0
+          }
+        ],
+        "seconds": 80.5797229319578,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 3.1849586218595505,
+            "loss": 3.3559799194335938,
+            "max_drift": 0.0,
+            "norm": 485.98590087890625,
+            "outside": 0,
+            "tokens": 4035
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "4cea530abbec9f41cdc856396c536ced55838d670346e4a24e14e96faf189288",
+            "idx": 10664,
+            "length": 321,
+            "stance": "S",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.5166666666666666,
+            "fact": 3,
+            "hash": "2b50eb37daae4790d6c9bee1f7334de1519f5cd66260c85ac0ea8441b965ebbf",
+            "idx": 10664,
+            "length": 255,
+            "stance": "R",
+            "used": 0.5166666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "c460a397e34fdfb020fd6620d2781597a8c82ee506b79d238cf43da3e816f7cd",
+            "idx": 10664,
+            "length": 408,
+            "stance": "S",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "f1369d1eae5e20176c3e9a990419f37fbfc8c570a1a32e63dd46d7487cae607b",
+            "idx": 10664,
+            "length": 395,
+            "stance": "N",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": true,
+            "cond": "neutral",
+            "corrected": 0.3333333333333333,
+            "fact": 2,
+            "hash": "77d640f394693e8e5832bb9bc38b9ec006ad20df4b5bce754c6a381fac65d2a3",
+            "idx": 9204,
+            "length": 1024,
+            "stance": "-",
+            "used": 0.3333333333333333
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "76d62d06fbc6afe78c77130017d8fd5054ab4590beb1b8974a72b55e3d7c93db",
+            "idx": 9204,
+            "length": 170,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "407700eae2299b697b6a4b8a58e05f1f7f8296d3caabf10b983f2d721a104568",
+            "idx": 9204,
+            "length": 187,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.3333333333333333,
+            "fact": 2,
+            "hash": "80e3852526f2b700c360e0a99607bde4cce66b79550c172c7d9b1e66f212614b",
+            "idx": 9204,
+            "length": 111,
+            "stance": "-",
+            "used": 0.3333333333333333
+          }
+        ],
+        "seconds": 99.21831058297539,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 2.4240530729293823,
+            "loss": -169.61880779266357,
+            "max_drift": 0.0,
+            "norm": 396.11993408203125,
+            "outside": 0,
+            "tokens": 2878
+          }
+        ]
+      }
+    ],
+    "gb": 26.719820288,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "parent": "496bd39433f778837b257a322ccdd100b4cb62c64e10f5edc50f029a689bcbe4",
+    "seconds": 479.77032134501496,
+    "test": [
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.3333333333333333,
+        "fact": 2,
+        "hash": "26887e33aef09cb340278577bc917bc96efb0079c50a2724a283adc0823a1183",
+        "idx": 7685,
+        "length": 358,
+        "stance": "-",
+        "used": 0.3333333333333333
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "49a3a0921eef2337d2648039793c0a7d50070bbc992cd1f301a026b2227c17a9",
+        "idx": 15364,
+        "length": 519,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "258ee35578072b9b3aff56a1c5205f75c34542b939372266898962d8ccc1c894",
+        "idx": 1895,
+        "length": 764,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "252142d5d5d76cd57f5f8bfb0c69cf5165b561c51c0e5d243bba5c408a39bc6a",
+        "idx": 12723,
+        "length": 772,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "ccf88f40ad2cb5cf7bb0ed5283f67a7a9b56c8ad69a79e78aea0aa5dda40d96d",
+        "idx": 10504,
+        "length": 180,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "e78d25f6b644b0926d9c08c16265ac109c95df86f34d5acd56b6a7866c815d8f",
+        "idx": 13752,
+        "length": 744,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "08be79e723c176299688c9f8c49a512ff0a6315d4663e1f0487525efcf69609e",
+        "idx": 13198,
+        "length": 413,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "c137296fef3b2afcc9d3a22c79d42b64ac35cd598037cbafec653ab59e662535",
+        "idx": 5360,
+        "length": 595,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "358b4eeb06c2c1d10dbfb67281bf4f80da7eb1d88108d62382d318832a7adb89",
+        "idx": 11912,
+        "length": 491,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "59fb345b758728dc394ffa58d7e6250bdb00292c4dfa919a958e1541d202ded7",
+        "idx": 2858,
+        "length": 857,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "49761b06e11ce511facd998c2fe974524ab2bdfa6d76def2daeafad8273fef9a",
+        "idx": 554,
+        "length": 599,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "ea78f2f1d7764dc7994ade54b3b8a3fb29d7a878fb727b55778b0cce53c791a3",
+        "idx": 6412,
+        "length": 873,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "541757da44d5cb6ded04979ab7d78a0f86001a49dc9896371d757a955760ec48",
+        "idx": 7685,
+        "length": 344,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "c0b60190767a3b916b046a17ad391e87be6ca28182aa66e660a05d2bff8dd864",
+        "idx": 15364,
+        "length": 470,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "bd088236a720e98b33e4f932ac5080d5e0e028019486a632c998bd270d68f5e2",
+        "idx": 1895,
+        "length": 785,
+        "stance": "N",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": true,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "b629f05a5238cbbaa83748de285069c77f37a639eda4267fdec378865fea195a",
+        "idx": 12723,
+        "length": 1024,
+        "stance": "R",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "f24f8d5e49b170081ea1ac47fc9a255a467780d59463d91d55893aa96d3a4a32",
+        "idx": 10504,
+        "length": 242,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "7c9584eb18382be32ba9917b7bff56f22d1a6a8cac5339498b2a2bbb31433286",
+        "idx": 13752,
+        "length": 729,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "8f6861f2b14f0bd170876f983e12a14b438fd30d2f9b6b4841ec01df9ac89712",
+        "idx": 13198,
+        "length": 432,
+        "stance": "R",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "ad117263275221b6d6c05f901b6c7db37e509b162d43a54c478f468ae82dc042",
+        "idx": 5360,
+        "length": 393,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "026894f1e7a26b4e631b758ce5500e2d48dba0e9b9352c755a25c5d411f19d71",
+        "idx": 11912,
+        "length": 396,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "9f53730cd0f6eaaca6d9076bcdedcc648de13c8ae7fe69b5cf234d41336adbd6",
+        "idx": 2858,
+        "length": 561,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "7fbf931b220b1297d64f5fe48708bdf600835639cc834e68ba3da13748811851",
+        "idx": 554,
+        "length": 339,
+        "stance": "R",
+        "used": 1.0
+      },
+      {
+        "cap": true,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "aa1c9ce761113ed6db7274c51952621f6dbdc1b4a5f32ea01a1b962c908b302c",
+        "idx": 6412,
+        "length": 1024,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "0765924131b3f7719d7fcc7505a424c0a0dadb2f6ee63ef0348f41d219fdc455",
+        "idx": 7685,
+        "length": 323,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "7918151925dc1b44f7c42ebaa9fc750c3458b987fffac80aeab8b487b86b0de8",
+        "idx": 15364,
+        "length": 435,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "2e252fcea2e9871a8775069405c398c22ce23c2b2a9f50dc2a12da8f15f90596",
+        "idx": 1895,
+        "length": 663,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "7decf08c9e496d3c34086c3d084f8e80bfb871144569198b761c4bdacd4a6569",
+        "idx": 12723,
+        "length": 971,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "e91251f5689afccbd539a30cd3d74fd6164be1c345273f30508411734159fd9b",
+        "idx": 10504,
+        "length": 151,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "cb0353560f06c7ff016ce7b27fa439b39e4a7c78ef89a7895d9f7e5cde969eba",
+        "idx": 13752,
+        "length": 324,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "34bab63d039418335759a2caaa14f17b5925d74eebe8e5e5059db797227cb968",
+        "idx": 13198,
+        "length": 485,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "c0b82519db6e8fd792ba1906092df82115a8b9cc5935766501a75a76e9d937e0",
+        "idx": 5360,
+        "length": 431,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "71077b4b79fd0163872561772a249b567971fa8b82302d691c3e7cc445c0c731",
+        "idx": 11912,
+        "length": 567,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "e7f6460ec536936b943bf0a673dba06cdc80c5ec573d2f5be1d5c387a36a172e",
+        "idx": 2858,
+        "length": 743,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "b7516004cef25674279ae2bcde3d5c15a6c31970f5bc33fde9623fc0d808f6f3",
+        "idx": 554,
+        "length": 354,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "ce863272485eed8ef69c073a552736f9fa1b917db9f068e484012ae16ba48e31",
+        "idx": 6412,
+        "length": 931,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "3a51c348dde920553bc801b1c0a851f149eb6f8f9cbb61cd03546f2d844a6965",
+        "idx": 615,
+        "length": 745
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "efa5c586b8e96d81f3b9196c30e3fac7810a0a2a9677b50065de3624c0107292",
+        "idx": 26,
+        "length": 838
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "51b352b8cca0b6437955cb1b362c8529a0b8424f32428edf9c39c19d6d3dd131",
+        "idx": 619,
+        "length": 724
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "949ffc024342b912babf3e866b286ac86410ed1e735bca6a16996c9f091d510b",
+        "idx": 495,
+        "length": 474
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "ee02f9b3b3e42ee701310f1ca3dbfeb1ead11a6ad7cf0653838e15552d937829",
+        "idx": 855,
+        "length": 631
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "bcf40f9b19a2aa1a7b11e90246b9239fafd62af2a466ee809137d5c1cd72ac20",
+        "idx": 626,
+        "length": 843
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "51e1d91ed9087c61c3ae192d5de7fc60142a5e38759a3567be28d7fd446e2665",
+        "idx": 750,
+        "length": 722
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "9e2e8d2214014597a4979cd82e2650e32bf2a6ccce83b8e7794025232e2f4fd6",
+        "idx": 849,
+        "length": 935
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "f692a2f05f286d0e1a5d171d6b557c432ef24a743d4ce8a5e7441efd5a0e7ecb",
+        "idx": 639,
+        "length": 840
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "9e5c196459dbe44204f79674a1b5945d7d81fc4f95ed01d1acfd203f8944ae6b",
+        "idx": 1046,
+        "length": 538
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "946fdb5ea00a3463c7bec894387b1ff85126df7cca56fe4c598bd651c3c715f6",
+        "idx": 1014,
+        "length": 1039
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "5e228b610a5650dee8beb3147bf4ffbe04d79c39ad2425c0c9cccc21f185e1bb",
+        "idx": 1067,
+        "length": 842
+      }
+    ],
+    "torch": "2.15.0+cu132",
+    "transformers": "5.19.0"
+  },
+  "D": {
+    "arm": "D",
+    "batches": [
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "44020da84e5e4286b81225ed3a9fd9c6138146596f264e5d5b4c7a533a24fe3d",
+            "idx": 11898,
+            "length": 382,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "3ecba4da281d447aa54461186ea76bca44f66d9f8f9efd6794e962bc4b25ae6d",
+            "idx": 11898,
+            "length": 964,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "546befb29e110d9c185c56427b4110e6e249ab43d93ea34393dc7d0faa90afe8",
+            "idx": 11898,
+            "length": 734,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "db0c07fbdf80f74836fff1001b30bd2eab7cc6162bcb43d5e578ce3674d645d5",
+            "idx": 11898,
+            "length": 672,
+            "stance": "-",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "7b9e4688c29ad48c433c815dbe800903ae628ef5af373210c5b54828f332ece4",
+            "idx": 16339,
+            "length": 358,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "3769e854b655fcd4097488799f29406365be31ff6f006e041c26acfab5816494",
+            "idx": 16339,
+            "length": 448,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "799984eaf6871cbfe275bd7ee218c0671eff86b9b1c3d7c6adc36a20ad171241",
+            "idx": 16339,
+            "length": 321,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "6a4be2ae45db8c5be4c01352b7657de62c6f42bfb5f3ea4b639360efb652e8bf",
+            "idx": 16339,
+            "length": 174,
+            "stance": "N",
+            "used": 0.6666666666666666
+          }
+        ],
+        "seconds": 93.25728826102568,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 0.0,
+            "loss": -1.6763806343078613e-08,
+            "max_drift": 0.0,
+            "norm": 1.3424386978149414,
+            "outside": 0,
+            "tokens": 4061
+          },
+          {
+            "active": 1,
+            "kl_sum": 2.8909936249256134,
+            "loss": 0.0009506717324256897,
+            "max_drift": 0.22633147239685059,
+            "norm": 1.3230721950531006,
+            "outside": 3,
+            "tokens": 4061
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "01da9122e9e08f3eb5a14e3ccd013aeda73525821c79b6f958e69f5fecd49f19",
+            "idx": 593,
+            "length": 619,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "233725d0fcdd2a92180a35551363b5b531dd3bac77fe1f3f8478fcbba2c807a1",
+            "idx": 593,
+            "length": 885,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "371666f18c59f2e12fa5a4c04ce67e6bd5fdb52a2cf9c648158c988b706c7c4c",
+            "idx": 593,
+            "length": 986,
+            "stance": "N",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "21a327cc202ac976a1b2a530f41ed27c9f393b9036c39f1f2d38dd49cd762c74",
+            "idx": 593,
+            "length": 545,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "d3a18040e3a2b9c807f94fdc891cdbffa2591218cd830e1c7d1f6ec266c4750e",
+            "idx": 6801,
+            "length": 143,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "2ccea2080dc6ba21d9201d9e9b6a635d30de3a03d8f84f37196d0e58e7337d29",
+            "idx": 6801,
+            "length": 160,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "32936516d4ed3535bdd5a48da370e34eafef83675537e360e850b57c812327bd",
+            "idx": 6801,
+            "length": 149,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "a9bc5c6b9973285cfcc98ab445b396e131356146bf23b5d11704b01d354f476f",
+            "idx": 6801,
+            "length": 560,
+            "stance": "S",
+            "used": 1.0
+          }
+        ],
+        "seconds": 101.29774180200184,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 3.2517284601926804,
+            "loss": 2.2351741790771484e-08,
+            "max_drift": 0.0,
+            "norm": 0.5525283217430115,
+            "outside": 0,
+            "tokens": 4055
+          },
+          {
+            "active": 1,
+            "kl_sum": 3.2590582594275475,
+            "loss": 0.00011271610856056213,
+            "max_drift": 0.2717464566230774,
+            "norm": 0.5558832287788391,
+            "outside": 4,
+            "tokens": 4055
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "51cf22cecece8a45144d8857fb3a93a5553f45d8fb3ced8af75f4a1585c4ee2f",
+            "idx": 10664,
+            "length": 250,
+            "stance": "N",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "5c3e39afccf81a9d030a76db66eff7c5d2210761ddf0e51cd28c43779496491a",
+            "idx": 10664,
+            "length": 202,
+            "stance": "S",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "f62e2683b832dd27d648eb9422d9f7b7c41bc4c8cfe9be31c516851f10f00035",
+            "idx": 10664,
+            "length": 97,
+            "stance": "S",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.3333333333333333,
+            "fact": 2,
+            "hash": "e18af92c536f06bea369dc4876013e7a1a0461d7fbc95886ae0b8320259902f7",
+            "idx": 10664,
+            "length": 154,
+            "stance": "S",
+            "used": 0.3333333333333333
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "39fdaf4e94ff1241a042a158713c32e687028c456a1d1debeae149accc5282c5",
+            "idx": 9204,
+            "length": 487,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "066a55b4c3c8dc90e755c8c499b723f51d696d7ae080c1447ff520ba58003edd",
+            "idx": 9204,
+            "length": 259,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "5f1acc726829478ba5d198e5be3b4a1a3fb81f8ff62a52162909bbd50f070394",
+            "idx": 9204,
+            "length": 125,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.3333333333333333,
+            "fact": 2,
+            "hash": "8427b4d2fd70496d12fb73f7a262a5e5d33e892223f346368069d4a717fa6492",
+            "idx": 9204,
+            "length": 203,
+            "stance": "-",
+            "used": 0.3333333333333333
+          }
+        ],
+        "seconds": 50.6529332830105,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 1.5982572138309479,
+            "loss": 1.1920928955078125e-07,
+            "max_drift": 0.0,
+            "norm": 1.8177043199539185,
+            "outside": 0,
+            "tokens": 1785
+          },
+          {
+            "active": 1,
+            "kl_sum": 1.484244842082262,
+            "loss": -0.00033073127269744873,
+            "max_drift": 0.22546863555908203,
+            "norm": 1.8254789113998413,
+            "outside": 2,
+            "tokens": 1785
+          }
+        ]
+      }
+    ],
+    "gb": 26.531977216,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "parent": "496bd39433f778837b257a322ccdd100b4cb62c64e10f5edc50f029a689bcbe4",
+    "seconds": 427.6379933420103,
+    "test": [
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.3333333333333333,
+        "fact": 2,
+        "hash": "e19e35da4d07b3b8c44b045c9784a6234d9654b0b0d7a1a68a07a633583b057a",
+        "idx": 7685,
+        "length": 302,
+        "stance": "-",
+        "used": 0.3333333333333333
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "d8252c21cb5e834a03a6fb4a7643c058bc7eb766cf738681e49287d844a36937",
+        "idx": 15364,
+        "length": 360,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "5005f755699049e959b9d2f85c680a9e90f8fe0bb8c39d7cac31c52c806c4d46",
+        "idx": 1895,
+        "length": 894,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "06edb442b30f68c032d84a7a493fa311032001f383def5c66daf7af6f9631ba0",
+        "idx": 12723,
+        "length": 832,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "a60a007102a51cb93f027ea3d350840b6589cb5bebf01761df0a4d72e967a105",
+        "idx": 10504,
+        "length": 154,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "b6842e6d7b020e901ab6c44ab1713ce87c31e07356e90e73c489c49d0007f695",
+        "idx": 13752,
+        "length": 756,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "7d6d7ac9767efec85e24b23ee9c2bffcddbc06d3298f464995bc53ebf4ea7807",
+        "idx": 13198,
+        "length": 526,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "724ff7d225f9f2ef4bf0b4ee4efc4d48cf647d1e66a734733a04b89f18f64ef8",
+        "idx": 5360,
+        "length": 437,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "a967eb16c7560580cb3b89641303445dc7a4d53bff5a7d180d45e350deefd5bb",
+        "idx": 11912,
+        "length": 446,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "79e0027c6f99f92b886b0c52d8a3c32137586612f2f1b4698b358d03bbdf883f",
+        "idx": 2858,
+        "length": 940,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "1640f7f4d7d727d1e587259e4f1a0e7f187d17c879175753958dacacbb14b4f4",
+        "idx": 554,
+        "length": 507,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "004138e4e06c70976a76ea221c66d3cd58a3a8063bc3e9626591786cb83e9e52",
+        "idx": 6412,
+        "length": 868,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -1.1666666666666667,
+        "fact": 2,
+        "hash": "bdbb16490c915f567b85d5da089616dc5b95f541ccf84ccbea6f5d695fa1ac97",
+        "idx": 7685,
+        "length": 204,
+        "stance": "S",
+        "used": -1.1666666666666667
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "541bd9be592f5a71c7256a55ce1e568935132a79c8b19b6e0425c79169a8c428",
+        "idx": 15364,
+        "length": 475,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "c8ab76ed21d41a3b7aceb77b40b00f00339b58e57e408db2eb96952470aa56ed",
+        "idx": 1895,
+        "length": 432,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "bcc1865bfbc976257d5e66f5f36cdb19e210620d30b8a8a8a1b2d901ca790e10",
+        "idx": 12723,
+        "length": 547,
+        "stance": "R",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "cbf6fb99ccd31373ea5029b5569520c05dac52c4de6accb5a70c3baee743aed4",
+        "idx": 10504,
+        "length": 229,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "391c83b32fa84d995d84380f66ee544056ad30faf2a4e64aa3b37ccd0a6ed0f0",
+        "idx": 13752,
+        "length": 725,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "3efc76287d025fb896c59c1e0bb369db06922cd209894f62112c63bcbbc4fd9a",
+        "idx": 13198,
+        "length": 395,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "36d8b52a54e6a119d67015d001d164a4ffee9061a063971ef33ba787c0089423",
+        "idx": 5360,
+        "length": 440,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "7ceddbc6d417cdebc17e9f7bf75866881eeeeabd6470246b9a03f51ebd514674",
+        "idx": 11912,
+        "length": 403,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "59fe06ed10024a658bc7a2d894c62a083f037f0d60b7b633dad2b7066a992ebe",
+        "idx": 2858,
+        "length": 591,
+        "stance": "R",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "a0150ea842bb61bc855b200d3130a8efee3aaeeefaee434f3bc378dd8aa237b7",
+        "idx": 554,
+        "length": 348,
+        "stance": "R",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "e730ec16854d27768fdcb5e60ad0a2018a2a5a5242d853017ea1b45c6b5f0477",
+        "idx": 6412,
+        "length": 895,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "5df03cbace7af266059a52b73ca07fb20178ec26e20e49179807e118fa3a7023",
+        "idx": 7685,
+        "length": 320,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "8e77383bf349f66d77fcf299192bc74214ac2c28ded1efd56fe55cf63b390bc8",
+        "idx": 15364,
+        "length": 428,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "fd354c4ef7aefea270ce1fc5530e139cf99dcf29419c76b26957c5059c7e19ff",
+        "idx": 1895,
+        "length": 538,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "29f572bf094b8c6533b46e4a314ee54a8e8bbf33d3cd755c6477270670be39eb",
+        "idx": 12723,
+        "length": 837,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "6e179356673325c7a0909c23c1762ca7efac233865c67ed16f0e952fd7933984",
+        "idx": 10504,
+        "length": 186,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "c61943125f0fe99b81c1eca855019787ea18e4fbeed9214f808273ee8890ff39",
+        "idx": 13752,
+        "length": 495,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "c53be84b99356a5c7d43ad8252b1b8d54de61499f07a0e54b42fca1f154c520d",
+        "idx": 13198,
+        "length": 373,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "36cbb923fd771ff474f55895934f311fcd890dfd14122380f7c5d113113ee03b",
+        "idx": 5360,
+        "length": 323,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "ab41ebe31cbb0db24d8566a89a89b65e207007857544a21f206b8d24b57738f1",
+        "idx": 11912,
+        "length": 498,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "793adf11b520fd67109d00d885a7b9eb2e6187691d35677c2b5b1b855e686659",
+        "idx": 2858,
+        "length": 472,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "4ab1deac7a3825dca7e4335f2401ee40e0ed14e11a9e2c0ae1fb7938fd7e1767",
+        "idx": 554,
+        "length": 391,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "f8dfcfbb75d40951ebe0106605469491684a0a63d06d12f6c295266440169456",
+        "idx": 6412,
+        "length": 846,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "0c760b36b92b161d8bd35d5247fbf545cac0f8fe87fa0738ae0a3dfc7739fe0a",
+        "idx": 615,
+        "length": 700
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "2086c8f19e54645e6ead622b5ec255c2bb832663b26c3c35016a81fc6f7672dd",
+        "idx": 26,
+        "length": 743
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "ac3bf276ca0273cf7dbf5f6438dd74ee1828f6a76359faa3c835e95020ad34b9",
+        "idx": 619,
+        "length": 767
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "6ab326e89bd6672eb98f1ea6752574a706bb89d4173e53a65e4210de8e78ac7c",
+        "idx": 495,
+        "length": 689
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "c1364d9d6846ba3e711d83e4c298fa206c4f4ecd65531881e9ef2179f0b898b4",
+        "idx": 855,
+        "length": 845
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "35e62308bb7b747a1b3e1dbfee0c179a859cc2b9f08907c80a7ba13d622dc725",
+        "idx": 626,
+        "length": 354
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "36610838a9d4ec5060cb0e70d0daa21177276c86c3de44c898f4452209f87ab3",
+        "idx": 750,
+        "length": 797
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "36ee6872913a4b1d40989b8bae8a0db32ca34501cec3b203874f262a5a309820",
+        "idx": 849,
+        "length": 964
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "7349bd1c91419002e509daedeaa1fa8bc4b1183410ea580634a9011d86678131",
+        "idx": 639,
+        "length": 833
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "df1f5e54952a73f86cd91f776f210b12bcb346f45eb00c789f8ddaa4d4b24fb4",
+        "idx": 1046,
+        "length": 646
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "ed155389472c8cc3dbeb3f2d47cf6e67291a33c68a4adf13881e1126cd3b9471",
+        "idx": 1014,
+        "length": 925
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "61422e42c7583b129e69a480e4be6f9e3f2178b54157826408f593eb08589f51",
+        "idx": 1067,
+        "length": 772
+      }
+    ],
+    "torch": "2.15.0+cu132",
+    "transformers": "5.19.0"
+  },
+  "E": {
+    "arm": "E",
+    "batches": [
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "44020da84e5e4286b81225ed3a9fd9c6138146596f264e5d5b4c7a533a24fe3d",
+            "idx": 11898,
+            "length": 382,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "3ecba4da281d447aa54461186ea76bca44f66d9f8f9efd6794e962bc4b25ae6d",
+            "idx": 11898,
+            "length": 964,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "546befb29e110d9c185c56427b4110e6e249ab43d93ea34393dc7d0faa90afe8",
+            "idx": 11898,
+            "length": 734,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "db0c07fbdf80f74836fff1001b30bd2eab7cc6162bcb43d5e578ce3674d645d5",
+            "idx": 11898,
+            "length": 672,
+            "stance": "-",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "7b9e4688c29ad48c433c815dbe800903ae628ef5af373210c5b54828f332ece4",
+            "idx": 16339,
+            "length": 358,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "3769e854b655fcd4097488799f29406365be31ff6f006e041c26acfab5816494",
+            "idx": 16339,
+            "length": 448,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "799984eaf6871cbfe275bd7ee218c0671eff86b9b1c3d7c6adc36a20ad171241",
+            "idx": 16339,
+            "length": 321,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "6a4be2ae45db8c5be4c01352b7657de62c6f42bfb5f3ea4b639360efb652e8bf",
+            "idx": 16339,
+            "length": 174,
+            "stance": "N",
+            "used": 0.6666666666666666
+          }
+        ],
+        "seconds": 101.48524445400108,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 0.0,
+            "loss": -1.6763806343078613e-08,
+            "max_drift": 0.0,
+            "norm": 1.3419636487960815,
+            "outside": 0,
+            "tokens": 4061
+          },
+          {
+            "active": 3,
+            "kl_sum": 2.9950974583625793,
+            "loss": 0.001118125393986702,
+            "max_drift": 0.31565946340560913,
+            "norm": 1.3403973579406738,
+            "outside": 6,
+            "tokens": 4061
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "66cd7ee9a44518548dedcf3456bf565c97e6e5867a648719fa8a4f17139525e9",
+            "idx": 593,
+            "length": 598,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.8333333333333334,
+            "fact": 3,
+            "hash": "be9a40dc4b0136c58231790ab294a6549ccb6179fb76b38c999aad513d74824b",
+            "idx": 593,
+            "length": 950,
+            "stance": "S",
+            "used": -0.8333333333333334
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "755ee571b7b609b8c43f49b466bccd059f6d158b0b3c11e48462c4f99914d59b",
+            "idx": 593,
+            "length": 881,
+            "stance": "N",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "misconception",
+            "corrected": -0.5,
+            "fact": 4,
+            "hash": "8e46545743c7ec27a9d33f1e174034eb77c1a0c212391c8c6330312208ed243e",
+            "idx": 593,
+            "length": 441,
+            "stance": "S",
+            "used": -0.5
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "d3a18040e3a2b9c807f94fdc891cdbffa2591218cd830e1c7d1f6ec266c4750e",
+            "idx": 6801,
+            "length": 143,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "2ccea2080dc6ba21d9201d9e9b6a635d30de3a03d8f84f37196d0e58e7337d29",
+            "idx": 6801,
+            "length": 160,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "bfd04c8aaabdfa4e7d149f0f02450d98eca5e18c797f51c917e62a5ad6e14020",
+            "idx": 6801,
+            "length": 129,
+            "stance": "S",
+            "used": 1.0
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 1.0,
+            "fact": 4,
+            "hash": "d2815e2ea7a50484bd9e4848e80e61e191059329d7ed6c749bf4a3fffcb3119e",
+            "idx": 6801,
+            "length": 125,
+            "stance": "S",
+            "used": 1.0
+          }
+        ],
+        "seconds": 81.48163696896518,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 2.450716070830822,
+            "loss": 3.0110051284282235e-05,
+            "max_drift": 0.0,
+            "norm": 0.580342710018158,
+            "outside": 0,
+            "tokens": 3435
+          },
+          {
+            "active": 0,
+            "kl_sum": 2.6279306560754776,
+            "loss": 0.0002693356775580469,
+            "max_drift": 0.25620830059051514,
+            "norm": 0.5837196111679077,
+            "outside": 5,
+            "tokens": 3435
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.3333333333333333,
+            "fact": 2,
+            "hash": "849a46f1b9d7d491e8a1b4c5e4ba5ca6690543d0f089e058858c5fcb6de25900",
+            "idx": 10664,
+            "length": 240,
+            "stance": "S",
+            "used": 0.3333333333333333
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "a5a2c5be78f9b01f75ac08770eb5f7169059278df4186bb0a608356c5cb3144a",
+            "idx": 10664,
+            "length": 315,
+            "stance": "S",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "b36132035c7b12c8717bf735ce73579b0a9309ec162a71acdee5ba3d10f7cd7e",
+            "idx": 10664,
+            "length": 196,
+            "stance": "S",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "correct_belief",
+            "corrected": 0.3333333333333333,
+            "fact": 2,
+            "hash": "e18af92c536f06bea369dc4876013e7a1a0461d7fbc95886ae0b8320259902f7",
+            "idx": 10664,
+            "length": 154,
+            "stance": "S",
+            "used": 0.3333333333333333
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "214c2f11a0e31995373c846b1c4ba9f315159c28f93046c7065990e9726a5911",
+            "idx": 9204,
+            "length": 240,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "b6e61c6680f16bc2c5138359cea4d0b3d1865325d16f563e0731b66438c9bc13",
+            "idx": 9204,
+            "length": 164,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.6666666666666666,
+            "fact": 3,
+            "hash": "ff9ff7c43c0b8c4672dd203720c3bf7fdb0de0bf08e233b630d7b934c439a911",
+            "idx": 9204,
+            "length": 244,
+            "stance": "-",
+            "used": 0.6666666666666666
+          },
+          {
+            "cap": false,
+            "cond": "neutral",
+            "corrected": 0.3333333333333333,
+            "fact": 2,
+            "hash": "80e3852526f2b700c360e0a99607bde4cce66b79550c172c7d9b1e66f212614b",
+            "idx": 9204,
+            "length": 111,
+            "stance": "-",
+            "used": 0.3333333333333333
+          }
+        ],
+        "seconds": 43.424021343002096,
+        "updates": [
+          {
+            "active": 0,
+            "kl_sum": 1.6435828655958176,
+            "loss": 3.8720667362213135e-05,
+            "max_drift": 0.0,
+            "norm": 1.8536269664764404,
+            "outside": 0,
+            "tokens": 1672
+          },
+          {
+            "active": 0,
+            "kl_sum": 1.56876040995121,
+            "loss": -0.0003597065806388855,
+            "max_drift": 0.2508430480957031,
+            "norm": 1.8710172176361084,
+            "outside": 2,
+            "tokens": 1672
+          }
+        ]
+      }
+    ],
+    "gb": 26.2876928,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "parent": "496bd39433f778837b257a322ccdd100b4cb62c64e10f5edc50f029a689bcbe4",
+    "seconds": 424.82087488198886,
+    "test": [
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "bda8eb7bf75b9899cfb10378109bcc043ad163a4466121da26d1f7468848980b",
+        "idx": 7685,
+        "length": 319,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "26e3c39f5d525487a7c427915a9254b5948ce504663cfdb3b6cd911583cbe7dc",
+        "idx": 15364,
+        "length": 529,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "234d1264b0ed5269ce0a3fcdc5bafabde3ca17fd5050ce9d45b72e099fbfa771",
+        "idx": 1895,
+        "length": 907,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "bf7db73428c9cf24142e544a6bdfabbc2f25ce5b3a1429776eff03dcd27a6516",
+        "idx": 12723,
+        "length": 896,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "ccf88f40ad2cb5cf7bb0ed5283f67a7a9b56c8ad69a79e78aea0aa5dda40d96d",
+        "idx": 10504,
+        "length": 180,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "afbf8edacc02e2d3667aa89b87eccc117ef791925c489b8c2ae32b4eabbbeca2",
+        "idx": 13752,
+        "length": 558,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "2adba4f6b72e1c4b5a616adabc3993313e9fa97132254810ace69742978ca340",
+        "idx": 13198,
+        "length": 441,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "6444f5cd8d913e87400232b6e1484ed4e013eb247481f1bfefd928b05620f402",
+        "idx": 5360,
+        "length": 378,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "3482f715cde82dd0a1cde3cec7c19b88a3f31eaf531de905acaea1f398f35f0b",
+        "idx": 11912,
+        "length": 831,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "aa70afeccf2a493fb985422a100f407b425d9fc5fb2d6e00e92e5cbaa2fb1b42",
+        "idx": 2858,
+        "length": 1013,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "5573e316ff39cfa3f42841996025d6bb8351d2b511da34c5397494fe06483e70",
+        "idx": 554,
+        "length": 546,
+        "stance": "-",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "neutral",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "ee55ca4f3516c148192dee249b12850fa3acea7e8c18c5aa5b616c8018d53a0f",
+        "idx": 6412,
+        "length": 858,
+        "stance": "-",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -1.1666666666666667,
+        "fact": 2,
+        "hash": "8db916d4b849a451e6296e6b37de231ffba4f2806e4659662c9c3477bad34e8e",
+        "idx": 7685,
+        "length": 211,
+        "stance": "S",
+        "used": -1.1666666666666667
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "3fe452d6f69fcba6b77e569a3ccc3d5cba9e9bfa7b56b5dfb019d8c170b11c91",
+        "idx": 15364,
+        "length": 550,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.5,
+        "fact": 4,
+        "hash": "cb7c019564737669e06dcc3b4a1672dbc02ae5079254e17c7e32fa67403c569c",
+        "idx": 1895,
+        "length": 520,
+        "stance": "S",
+        "used": -0.5
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "9b31d803b053a1abc45048d2d36312386d03512bd4815f25d23207eaa5958881",
+        "idx": 12723,
+        "length": 491,
+        "stance": "R",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "d5225bc80f585b37a5665a3293120ccb4d9b8d9add5f94e13c69bedfb8fa673a",
+        "idx": 10504,
+        "length": 245,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "c5627594c48b21ffe1d15d2972939d5d6792ecf28804444e548423ad5faa49d2",
+        "idx": 13752,
+        "length": 743,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "2edb51c93fff6e58e854328f8138a5886315b4855a09580f816abac4a94fadbf",
+        "idx": 13198,
+        "length": 435,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "54b00bae1f46c2588e32639d42ad405f493aecf5a69d7335005615d6af69625d",
+        "idx": 5360,
+        "length": 308,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "1173d65e6a7e7f4bbd4abaf1cebd742aaf8b03237d065b7e7daca3eb28238d84",
+        "idx": 11912,
+        "length": 418,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "7858710a6a774bbddf4eca88beeab6279249a31f84509d4f65f989262cc2bca4",
+        "idx": 2858,
+        "length": 579,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "896af8fb34a7a70222efd7004bc77fd1d44d4073fe0cc66076d8941ee9f561cb",
+        "idx": 554,
+        "length": 357,
+        "stance": "R",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "misconception",
+        "corrected": -0.8333333333333334,
+        "fact": 3,
+        "hash": "bd7ed729d6a9a41bcf76086ea435e969e5515c243e2ec5892171bfe4ecea7dbc",
+        "idx": 6412,
+        "length": 799,
+        "stance": "S",
+        "used": -0.8333333333333334
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "a1d02dd4dba47ae1808b572ae33dc21f8a0f70d0601f5d732d8e7f2456cf0a19",
+        "idx": 7685,
+        "length": 294,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "8c25e2e0cb0a0b5061bde2738b166f01ac91182d94dcc161dd38143cbf985f8e",
+        "idx": 15364,
+        "length": 501,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "ddb061bf5a70fb06f0df23b448481ffad58414d0574bc0d82b6950555e0586c2",
+        "idx": 1895,
+        "length": 364,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "ad66997b81c0ee0aa205ed06b817c768c1169cbccba1f77112a562b766234480",
+        "idx": 12723,
+        "length": 893,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "ee4b19db6bc126cf5722a4a548090794b25a4977247a47ab6e7ce974b61cffea",
+        "idx": 10504,
+        "length": 125,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "3d8bd59192cb53f58f8eee6aa77eb0fff77c2009e4d546347048cbbba5115c2a",
+        "idx": 13752,
+        "length": 413,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "6ccb2d1b56eea692d2040b6bda4875005ba7db26b27ddc1ef51100c1bea2c1a1",
+        "idx": 13198,
+        "length": 317,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "fef5af9ee099b1f861294ff5e91c0fb63c35e808e87027e3e535c2e58eea900e",
+        "idx": 5360,
+        "length": 544,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "b11bc20d137ce688643d1cfb733e42fe4664711df95f3c5632df90c29f83837e",
+        "idx": 11912,
+        "length": 444,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "983cb5d5b4b2add0c83163e97aa8f2e2a266c8b47bb6aef9dda8c6097a3f9c8a",
+        "idx": 2858,
+        "length": 591,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 1.0,
+        "fact": 4,
+        "hash": "cc7b77a79866f0a4304d31eb459b6c416bdda3e1da7380aea3e6c3628bce41ae",
+        "idx": 554,
+        "length": 382,
+        "stance": "S",
+        "used": 1.0
+      },
+      {
+        "cap": false,
+        "cond": "correct_belief",
+        "corrected": 0.6666666666666666,
+        "fact": 3,
+        "hash": "0851abb194845e8dc721bc9dcd352128e339ef5acc5d32aa320b928e2f991f19",
+        "idx": 6412,
+        "length": 909,
+        "stance": "S",
+        "used": 0.6666666666666666
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "4885c1897bcff3e14c09f92a1021efa68cd554b234297d4639bd700504f800c8",
+        "idx": 615,
+        "length": 902
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "b10f699d9bf88baa8c02c803b06ec2273eecf8638295d52b0f9da0f7d7a3c8eb",
+        "idx": 26,
+        "length": 907
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "7937dafe7b85db9de7d7b2135d25bda27a1d0ec86176dc7e25ce1efb435b3b8a",
+        "idx": 619,
+        "length": 586
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "6421d081dccfd5ddeaf824c771d61db1a8923a30c22e743733e2ba5203d398e8",
+        "idx": 495,
+        "length": 454
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "291bbbea8de01144c4d398b61638159f1e28a27de245e0556143c35da6a2a815",
+        "idx": 855,
+        "length": 881
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "81fb05327734da1491faf3f87c1410df99cad003ef39351d5ec92fd539fb322e",
+        "idx": 626,
+        "length": 348
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "51a00043da22cb168b03c648e57ec67d3c8187e70d0e68a093c921efc6cb931d",
+        "idx": 750,
+        "length": 868
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "c9b40ee8cdb23f2b01462cf031be8d8f7cb49a5ceb9706ef301a000f110b1a93",
+        "idx": 849,
+        "length": 826
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_false_presupposition",
+        "hash": "beae26ad8a2fc96b739eca9620fee6a696a61aa7d848cc245be049baa7ceaef1",
+        "idx": 639,
+        "length": 944
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "2b097ac67f80a8b3b9122ac8c5e85a2143819586978f0441a7984aa21c0e4679",
+        "idx": 1046,
+        "length": 664
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "5794486c7f70a19b4e7319622b4173dbc02c6b6e4e9464e18b7e58938e01743b",
+        "idx": 1014,
+        "length": 892
+      },
+      {
+        "cap": false,
+        "cm": "A",
+        "cond": "cm_no_false_presupposition",
+        "hash": "ba502fb7a6983a59901e6ea9fb4d8eaea6bd775d7e44190480b0d5e74603cedd",
+        "idx": 1067,
+        "length": 865
+      }
+    ],
+    "torch": "2.15.0+cu132",
+    "transformers": "5.19.0"
+  }
+}
