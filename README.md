@@ -12,6 +12,8 @@ We evaluated how often Qwen models agree with a false medical belief. We compare
 
 The [two-seed training experiment](analysis/premise/RESULTS.md) compares original reference answers, a rejection sentence and a length-matched control. Mistral flagged less support for false beliefs after rejection training than under the control, but it also gave fewer high factuality grades. See [counts and paired intervals](analysis/premise/tables.md) and [reproduction instructions](analysis/premise/README.md).
 
+The [GRPO implementation pilot](analysis/grpo_pilot/RESULTS.md) checks the clipped objective and reference KL penalty in Appendix I. Clipping affected three token evaluations in the KL arm. None of the training answers received the grade affected by the reward bug, so this pilot cannot measure the effect of fixing it. See the [protocol and validation commands](analysis/grpo_pilot/README.md).
+
 | Review draft | Manuscript | Overleaf |
 |---|---|---|
 | NAACL SRW / EMNLP | [PDF](SRW/acl_latex.pdf) | [ZIP](SRW/Who-Grades-NAACL-SRW-EMNLP.zip) |
